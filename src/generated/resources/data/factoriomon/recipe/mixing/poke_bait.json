@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "c:mushrooms"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 250,
+      "tag": "c:honey"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "id": "cobblemon:poke_bait"
+    }
+  ]
+}

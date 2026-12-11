@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "factoriomon:config",
+        "flag": "disableCobblemonBallCrafting"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "apricorn_balls",
+  "key": {
+    "b": {
+      "item": "cobblemon:white_apricorn"
+    },
+    "c": {
+      "tag": "cobblemon:tier_2_poke_ball_materials"
+    },
+    "l": {
+      "item": "cobblemon:yellow_apricorn"
+    },
+    "r": {
+      "item": "cobblemon:yellow_apricorn"
+    },
+    "t": {
+      "item": "cobblemon:red_apricorn"
+    }
+  },
+  "pattern": [
+    " t ",
+    "lcr",
+    " b "
+  ],
+  "result": {
+    "count": 4,
+    "id": "cobblemon:fast_ball"
+  }
+}

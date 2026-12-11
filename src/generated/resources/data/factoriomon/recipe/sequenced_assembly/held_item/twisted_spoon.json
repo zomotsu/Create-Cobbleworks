@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:held_item_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "c:ingots/iron"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "cobblemon:twisted_spoon"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_held_item"
+        },
+        {
+          "item": "cobblemon:psychic_gem"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_held_item"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_held_item"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_held_item"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_held_item"
+  }
+}

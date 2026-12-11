@@ -1,0 +1,79 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "factoriomon:apricorn_ball_lid"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "factoriomon:brass_ancient_ball_mechanism"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_ancient_mechanism"
+        },
+        {
+          "tag": "c:plates/brass"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_ancient_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_ancient_mechanism"
+        },
+        {
+          "item": "create:polished_rose_quartz"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_ancient_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_ancient_mechanism"
+        },
+        {
+          "item": "factoriomon:iron_ancient_ball_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_ancient_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:cutting",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_ancient_mechanism"
+        }
+      ],
+      "processing_time": 50,
+      "results": [
+        {
+          "id": "factoriomon:unfinished_ancient_mechanism"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_ancient_mechanism"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.factoriomon.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "FanFiringMixin",
+    "HarvesterMovementBehaviourMixin",
+    "HealingMachineChargeMixin",
+    "FossilStructureAccessor",
+    "RestorationTankTickMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

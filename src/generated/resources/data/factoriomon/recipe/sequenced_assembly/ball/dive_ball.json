@@ -1,0 +1,62 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "factoriomon:brass_ball_mechanism"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "factoriomon:unfinished_dive_ball"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_dive_ball"
+        },
+        {
+          "item": "factoriomon:dive_ball_lid"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_dive_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_dive_ball"
+        },
+        {
+          "item": "factoriomon:white_ball_lid"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_dive_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_dive_ball"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_dive_ball"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_dive_ball"
+  }
+}

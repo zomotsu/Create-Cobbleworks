@@ -1,0 +1,16 @@
+{
+  "type": "create:item_application",
+  "ingredients": [
+    {
+      "item": "create:mechanical_press"
+    },
+    {
+      "item": "factoriomon:ball_stamp"
+    }
+  ],
+  "results": [
+    {
+      "id": "factoriomon:stamp_press"
+    }
+  ]
+}

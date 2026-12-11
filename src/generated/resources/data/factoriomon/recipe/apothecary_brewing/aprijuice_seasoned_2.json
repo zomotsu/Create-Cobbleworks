@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "factoriomon:apothecary_brewing",
+  "ingredients": [
+    {
+      "tag": "cobblemon:aprijuices"
+    },
+    {
+      "tag": "cobblemon:recipe_filters/flavour_seasoning"
+    },
+    {
+      "tag": "cobblemon:recipe_filters/flavour_seasoning"
+    }
+  ],
+  "min_tier": 1,
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "cobblemon:aprijuice_red"
+    }
+  ],
+  "seasoning": {
+    "processors": [
+      "ride_boosts"
+    ],
+    "result": "copy_base"
+  },
+  "water": 0
+}

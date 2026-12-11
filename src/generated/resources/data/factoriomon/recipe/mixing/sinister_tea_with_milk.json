@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 250,
+      "tag": "c:milk"
+    }
+  ],
+  "results": [
+    {
+      "count": 3,
+      "id": "cobblemon:sinister_tea"
+    }
+  ]
+}

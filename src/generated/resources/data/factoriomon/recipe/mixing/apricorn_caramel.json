@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "factoriomon:apricorn_crumb"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 250,
+      "tag": "factoriomon:apricorn_saps"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 250,
+      "tag": "c:honey"
+    }
+  ],
+  "results": [
+    {
+      "amount": 500,
+      "id": "factoriomon:apricorn_caramel"
+    }
+  ]
+}

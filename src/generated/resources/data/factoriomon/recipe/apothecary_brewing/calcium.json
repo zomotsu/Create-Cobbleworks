@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "factoriomon:apothecary_brewing",
+  "ingredients": [
+    {
+      "item": "cobblemon:pp_up"
+    },
+    {
+      "item": "cobblemon:hondew_berry"
+    }
+  ],
+  "min_tier": 2,
+  "processing_time": 300,
+  "results": [
+    {
+      "id": "cobblemon:calcium"
+    }
+  ],
+  "water": 100
+}

@@ -1,0 +1,66 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "factoriomon:unsoldered_copper_core"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "factoriomon:copper_ball_mechanism"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_mechanism"
+        },
+        {
+          "type": "neoforge:single",
+          "amount": 50,
+          "fluid": "minecraft:lava"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_mechanism"
+        },
+        {
+          "type": "neoforge:single",
+          "amount": 250,
+          "fluid": "minecraft:water"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_mechanism"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_mechanism"
+  }
+}

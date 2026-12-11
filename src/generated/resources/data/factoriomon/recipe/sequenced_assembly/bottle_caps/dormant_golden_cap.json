@@ -1,0 +1,96 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brendons_bottlecaps"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "bottleCapsGolden"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_new_age"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "useNewAge"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "factoriomon:saturated_golden_blank"
+  },
+  "loops": 3,
+  "results": [
+    {
+      "id": "factoriomon:dormant_golden_cap"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_battle_item"
+        },
+        {
+          "type": "neoforge:single",
+          "amount": 250,
+          "fluid": "factoriomon:gilded_enamel"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_battle_item"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_battle_item"
+        },
+        {
+          "item": "create:precision_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_battle_item"
+        }
+      ]
+    },
+    {
+      "type": "create_new_age:energising",
+      "energy_needed": 1000000,
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_battle_item"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_battle_item"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_battle_item"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_battle_item"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_battle_item"
+  }
+}

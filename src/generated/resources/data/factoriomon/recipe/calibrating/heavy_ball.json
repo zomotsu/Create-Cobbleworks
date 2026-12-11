@@ -1,0 +1,22 @@
+{
+  "type": "factoriomon:calibrating",
+  "dupe": false,
+  "ingredient": {
+    "item": "factoriomon:unfinished_heavy_ball"
+  },
+  "overspeed": "reject",
+  "result": {
+    "id": "cobblemon:heavy_ball"
+  },
+  "scrap": {
+    "id": "factoriomon:deformed_iron_casing"
+  },
+  "scrap_chance": 0.15,
+  "window": "high",
+  "yield": [
+    1,
+    1,
+    1,
+    1
+  ]
+}

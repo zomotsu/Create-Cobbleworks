@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "bottom_shaft=false,facing=east": {
+      "model": "factoriomon:block/ball_calibrator/block",
+      "y": 90
+    },
+    "bottom_shaft=false,facing=north": {
+      "model": "factoriomon:block/ball_calibrator/block"
+    },
+    "bottom_shaft=false,facing=south": {
+      "model": "factoriomon:block/ball_calibrator/block",
+      "y": 180
+    },
+    "bottom_shaft=false,facing=west": {
+      "model": "factoriomon:block/ball_calibrator/block",
+      "y": 270
+    },
+    "bottom_shaft=true,facing=east": {
+      "model": "factoriomon:block/ball_calibrator/block",
+      "y": 90
+    },
+    "bottom_shaft=true,facing=north": {
+      "model": "factoriomon:block/ball_calibrator/block"
+    },
+    "bottom_shaft=true,facing=south": {
+      "model": "factoriomon:block/ball_calibrator/block",
+      "y": 180
+    },
+    "bottom_shaft=true,facing=west": {
+      "model": "factoriomon:block/ball_calibrator/block",
+      "y": 270
+    }
+  }
+}

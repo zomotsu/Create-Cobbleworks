@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:compacting",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "cobblemon:exp_candy_xl"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 250,
+      "fluid": "factoriomon:apricorn_caramel"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 100,
+      "fluid": "factoriomon:gilded_enamel"
+    }
+  ],
+  "results": [
+    {
+      "id": "cobblemon:rare_candy"
+    }
+  ]
+}

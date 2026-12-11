@@ -1,0 +1,78 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "factoriomon:apricorn_ball_lid"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "factoriomon:sturdy_ancient_ball_mechanism"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_ancient_mechanism"
+        },
+        {
+          "item": "create:powdered_obsidian"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_ancient_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_ancient_mechanism"
+        },
+        {
+          "item": "cobblemon:black_tumblestone"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_ancient_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_ancient_mechanism"
+        },
+        {
+          "item": "factoriomon:brass_ancient_ball_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_ancient_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_ancient_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_ancient_mechanism"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_ancient_mechanism"
+  }
+}

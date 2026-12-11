@@ -1,0 +1,19 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "factoriomon:coated_black_ball_lid"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 100,
+      "fluid": "factoriomon:obsidian_enamel"
+    }
+  ],
+  "results": [
+    {
+      "id": "factoriomon:ancient_heavy_ball_lid"
+    }
+  ]
+}

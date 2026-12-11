@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "factoriomon:apothecary_brewing",
+  "ingredients": [
+    {
+      "item": "cobblemon:red_mint_leaf"
+    },
+    {
+      "item": "cobblemon:red_mint_leaf"
+    },
+    {
+      "item": "cobblemon:red_mint_leaf"
+    },
+    {
+      "item": "cobblemon:green_mint_leaf"
+    },
+    {
+      "item": "cobblemon:figy_berry"
+    }
+  ],
+  "min_tier": 1,
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "cobblemon:brave_mint"
+    }
+  ],
+  "water": 250
+}

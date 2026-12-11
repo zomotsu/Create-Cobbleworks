@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "cobblemon:remedy"
+    },
+    {
+      "tag": "cobblemon:remedy_berries"
+    }
+  ],
+  "results": [
+    {
+      "id": "cobblemon:fine_remedy"
+    }
+  ]
+}

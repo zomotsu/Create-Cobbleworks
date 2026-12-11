@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "cobblemon:exp_candy_m"
+    },
+    {
+      "item": "cobblemon:exp_candy_m"
+    },
+    {
+      "item": "cobblemon:exp_candy_m"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 250,
+      "fluid": "factoriomon:apricorn_caramel"
+    }
+  ],
+  "results": [
+    {
+      "id": "cobblemon:exp_candy_l"
+    }
+  ]
+}

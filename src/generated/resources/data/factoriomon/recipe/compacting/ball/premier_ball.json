@@ -1,0 +1,24 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "factoriomon:copper_ball_mechanism"
+    },
+    {
+      "item": "factoriomon:white_ball_lid"
+    },
+    {
+      "item": "factoriomon:white_ball_lid"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 50,
+      "tag": "factoriomon:enamel/red"
+    }
+  ],
+  "results": [
+    {
+      "id": "factoriomon:unfinished_premier_ball"
+    }
+  ]
+}

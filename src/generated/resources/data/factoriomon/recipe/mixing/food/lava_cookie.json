@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "cobblemon:hearty_grains"
+    },
+    {
+      "item": "cobblemon:hearty_grains"
+    },
+    {
+      "item": "minecraft:dried_kelp"
+    },
+    {
+      "item": "minecraft:magma_cream"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "id": "cobblemon:lava_cookie"
+    }
+  ]
+}

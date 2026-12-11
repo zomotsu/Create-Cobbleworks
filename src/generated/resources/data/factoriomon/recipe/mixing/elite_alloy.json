@@ -1,0 +1,25 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "tag": "c:ingots/netherite"
+    },
+    {
+      "item": "minecraft:netherite_scrap"
+    },
+    {
+      "item": "minecraft:echo_shard"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 100,
+      "fluid": "factoriomon:gilded_enamel"
+    }
+  ],
+  "results": [
+    {
+      "id": "factoriomon:elite_alloy"
+    }
+  ]
+}

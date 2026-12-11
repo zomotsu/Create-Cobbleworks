@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "factoriomon:apothecary_brewing",
+  "ingredients": [
+    {
+      "item": "cobblemon:medicinal_brew"
+    },
+    {
+      "item": "cobblemon:sitrus_berry"
+    }
+  ],
+  "min_tier": 1,
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "cobblemon:hyper_potion"
+    }
+  ],
+  "water": 100
+}

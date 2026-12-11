@@ -1,0 +1,76 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "factoriomon:copper_ancient_ball_mechanism"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "factoriomon:unfinished_ancient_heavy_ball"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_ancient_heavy_ball"
+        },
+        {
+          "item": "factoriomon:ancient_heavy_ball_lid"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_ancient_heavy_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_ancient_heavy_ball"
+        },
+        {
+          "item": "factoriomon:apricorn_ball_lid"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_ancient_heavy_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:cutting",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_ancient_heavy_ball"
+        }
+      ],
+      "processing_time": 50,
+      "results": [
+        {
+          "id": "factoriomon:unfinished_ancient_heavy_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_ancient_heavy_ball"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_ancient_heavy_ball"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_ancient_heavy_ball"
+  }
+}

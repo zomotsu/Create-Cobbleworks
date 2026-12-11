@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:and",
+        "values": [
+          {
+            "type": "neoforge:mod_loaded",
+            "modid": "create_new_age"
+          },
+          {
+            "type": "factoriomon:config",
+            "flag": "useNewAge"
+          }
+        ]
+      }
+    }
+  ],
+  "type": "factoriomon:calibrating",
+  "dupe": false,
+  "ingredient": {
+    "item": "factoriomon:unfinished_quick_ball"
+  },
+  "overspeed": "reject",
+  "processing_time": 90,
+  "result": {
+    "id": "cobblemon:quick_ball"
+  },
+  "scrap": {
+    "id": "factoriomon:deformed_brass_casing"
+  },
+  "scrap_chance": 0.2,
+  "window": "high_strict",
+  "yield": [
+    1,
+    1,
+    1,
+    1
+  ]
+}

@@ -1,0 +1,143 @@
+package dev.factoriomon.registry;
+
+import com.simibubi.create.api.registry.CreateRegistries;
+import com.simibubi.create.api.stress.BlockStressValues;
+import com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPointType;
+import com.simibubi.create.content.processing.AssemblyOperatorBlockItem;
+import com.simibubi.create.foundation.data.CreateRegistrate;
+import com.simibubi.create.foundation.data.SharedProperties;
+import com.simibubi.create.foundation.data.TagGen;
+import com.simibubi.create.foundation.item.KineticStats;
+import com.simibubi.create.foundation.item.TooltipModifier;
+import com.tterrag.registrate.util.entry.BlockEntityEntry;
+import com.tterrag.registrate.util.entry.BlockEntry;
+import dev.factoriomon.FactorioMon;
+import dev.factoriomon.client.CalibratorRenderer;
+import dev.factoriomon.client.CalibratorVisual;
+import dev.factoriomon.client.StampPressRenderer;
+import dev.factoriomon.client.StampPressVisual;
+import dev.factoriomon.client.ApothecaryVatRenderer;
+import dev.factoriomon.client.ApothecaryVatVisual;
+import dev.factoriomon.content.vat.ApothecaryVatArmPoint;
+import dev.factoriomon.content.vat.ApothecaryVatBlock;
+import dev.factoriomon.content.vat.ApothecaryVatBlockEntity;
+import dev.factoriomon.content.vat.VatMath;
+import dev.factoriomon.config.FmConfig;
+import dev.factoriomon.content.calibrator.CalibratorArmPoint;
+import dev.factoriomon.content.calibrator.CalibratorBlock;
+import dev.factoriomon.content.calibrator.CalibratorBlockEntity;
+import dev.factoriomon.data.FmLang;
+import dev.factoriomon.content.stamp.StampPressBlock;
+import dev.factoriomon.content.stamp.StampPressBlockEntity;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/** Blocks of the mod: the Ball Calibrator (DESIGN.md 2.1, 3), the Stamp Press (0.6.0) and the Apothecary Vat (0.7.0). */
+public final class FmBlocks {
+    private static final CreateRegistrate R = FactorioMon.REGISTRATE;
+
+    public static final BlockEntry<CalibratorBlock> BALL_CALIBRATOR = R.block("ball_calibrator", CalibratorBlock::new)
+            .initialProperties(SharedProperties::stone)
+            .properties(p -> p.mapColor(MapColor.TERRACOTTA_YELLOW).sound(SoundType.NETHERITE_BLOCK).noOcclusion())
+            .transform(TagGen.pickaxeOnly())
+            .blockstate((c, p) -> p.getVariantBuilder(c.getEntry()).forAllStates(state -> ConfiguredModel.builder()
+                    .modelFile(p.models().getExistingFile(FactorioMon.id("block/ball_calibrator/block")))
+                    .rotationY(((int) state.getValue(CalibratorBlock.HORIZONTAL_FACING).toYRot() + 180) % 360)
+                    .build()))
+            // Base impact, used by Create's tooltips and goggles; the block entity switches to the heavy value itself.
+            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> FmConfig.calibrator().stressLight()))
+            .lang("Ball Calibrator")
+            .item()
+            .model((c, p) -> p.withExistingParent(c.getName(), FactorioMon.id("block/ball_calibrator/item")))
+            .onRegister(item -> TooltipModifier.REGISTRY.register(item, KineticStats.create(item)))
+            .build()
+            .register();
+
+    public static final BlockEntityEntry<CalibratorBlockEntity> CALIBRATOR_BE = R
+            .blockEntity("ball_calibrator", CalibratorBlockEntity::new)
+            .visual(() -> CalibratorVisual::new, true)
+            .validBlocks(BALL_CALIBRATOR)
+            .renderer(() -> CalibratorRenderer::new)
+            .register();
+
+    /** 0.6.0: the Stamp Press, a Mechanical Press with the ball stamp in its head (StampPressBlock). */
+    public static final BlockEntry<StampPressBlock> STAMP_PRESS = R.block("stamp_press", StampPressBlock::new)
+            .initialProperties(SharedProperties::stone)
+            .properties(p -> p.mapColor(MapColor.PODZOL).noOcclusion())
+            .transform(TagGen.axeOrPickaxe())
+            .blockstate((c, p) -> p.getVariantBuilder(c.getEntry()).forAllStates(state -> ConfiguredModel.builder()
+                    .modelFile(p.models().getExistingFile(FactorioMon.id("block/stamp_press/block")))
+                    .rotationY(((int) state.getValue(StampPressBlock.HORIZONTAL_FACING).toYRot() + 180) % 360)
+                    .build()))
+            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> FmBlocks.STAMP_PRESS_STRESS))
+            .lang("Stamp Press")
+            .item(AssemblyOperatorBlockItem::new)
+            .model((c, p) -> p.withExistingParent(c.getName(), FactorioMon.id("block/stamp_press/item")))
+            .onRegister(item -> TooltipModifier.REGISTRY.register(item, KineticStats.create(item)))
+            .build()
+            .register();
+
+    /** Stress of the Stamp Press, SU per RPM: the Mechanical Press's default. */
+    public static final double STAMP_PRESS_STRESS = 8.0;
+
+    public static final BlockEntityEntry<StampPressBlockEntity> STAMP_PRESS_BE = R
+            .blockEntity("stamp_press", StampPressBlockEntity::new)
+            .visual(() -> StampPressVisual::new)
+            .validBlocks(STAMP_PRESS)
+            .renderer(() -> StampPressRenderer::new)
+            .register();
+
+    /** 0.7.0: the Apothecary Vat (DESIGN.md 22), driven from the top; its model only points at Create textures. */
+    public static final BlockEntry<ApothecaryVatBlock> APOTHECARY_VAT = R.block("apothecary_vat", ApothecaryVatBlock::new)
+            .initialProperties(SharedProperties::copperMetal)
+            .properties(p -> p.mapColor(MapColor.COLOR_ORANGE).sound(SoundType.COPPER).noOcclusion())
+            .transform(TagGen.pickaxeOnly())
+            .blockstate((c, p) -> p.simpleBlock(c.getEntry(), p.models().getExistingFile(FactorioMon.id("block/apothecary_vat/block"))))
+            .onRegister(block -> BlockStressValues.IMPACTS.register(block, () -> VatMath.STRESS))
+            .lang("Apothecary Vat")
+            .item()
+            .model((c, p) -> p.withExistingParent(c.getName(), FactorioMon.id("block/apothecary_vat/block")))
+            .onRegister(item -> TooltipModifier.REGISTRY.register(item, KineticStats.create(item)))
+            .build()
+            .register();
+
+    public static final BlockEntityEntry<ApothecaryVatBlockEntity> APOTHECARY_VAT_BE = R
+            .blockEntity("apothecary_vat", ApothecaryVatBlockEntity::new)
+            .visual(() -> ApothecaryVatVisual::new, true)
+            .validBlocks(APOTHECARY_VAT)
+            .renderer(() -> ApothecaryVatRenderer::new)
+            .register();
+
+    private static final DeferredRegister<ArmInteractionPointType> ARM_POINTS =
+            DeferredRegister.create(CreateRegistries.ARM_INTERACTION_POINT_TYPE, FactorioMon.ID);
+
+    static {
+        ARM_POINTS.register("ball_calibrator", CalibratorArmPoint.Type::new);
+        ARM_POINTS.register("apothecary_vat", ApothecaryVatArmPoint.Type::new);
+        FmLang.ru("block." + FactorioMon.ID + ".ball_calibrator", "Калибратор шаров");
+        FmLang.ru("block." + FactorioMon.ID + ".stamp_press", "Штамп-пресс");
+        FmLang.ru("block." + FactorioMon.ID + ".apothecary_vat", "Аптечный чан");
+    }
+
+    private FmBlocks() {
+    }
+
+    public static void register(IEventBus modBus) {
+        ARM_POINTS.register(modBus);
+        modBus.addListener(FmBlocks::registerCapabilities);
+    }
+
+    private static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CALIBRATOR_BE.get(), CalibratorBlockEntity::itemCapability);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, CALIBRATOR_BE.get(), CalibratorBlockEntity::fluidCapability);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, APOTHECARY_VAT_BE.get(), ApothecaryVatBlockEntity::itemCapability);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, APOTHECARY_VAT_BE.get(), ApothecaryVatBlockEntity::fluidCapability);
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, APOTHECARY_VAT_BE.get(), ApothecaryVatBlockEntity::energyCapability);
+    }
+}

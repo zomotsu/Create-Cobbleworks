@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_dragons_plus"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "useDragonsPlusEnding"
+    }
+  ],
+  "type": "create_dragons_plus:ending",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "components": {
+        "factoriomon:coating": {
+          "base": "factoriomon:pink_ball_lid",
+          "coat": "luminescent"
+        }
+      },
+      "items": "factoriomon:wet_ball_lid"
+    }
+  ],
+  "results": [
+    {
+      "id": "factoriomon:dream_ball_lid"
+    }
+  ]
+}

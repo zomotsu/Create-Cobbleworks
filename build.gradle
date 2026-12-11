@@ -1,0 +1,397 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = "create-cobbleworks"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    maven { url = 'https://maven.createmod.net' }                       // Create, Ponder, Flywheel
+    maven { url = 'https://mvn.devos.one/snapshots' }                   // Registrate
+    maven { url = 'https://maven.impactdev.net/repository/development/' } // Cobblemon
+    maven { url = 'https://thedarkcolour.github.io/KotlinForForge/' }  // Kotlin for Forge
+    maven { url = 'https://maven.blamejared.com' }                      // JEI
+    mavenCentral()                                                       // Gson for unit tests
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+sourceSets {
+    // Checks that run inside a headless game server. Never packed into the mod jar.
+    gametest {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+// Resources written by the data run; its hash cache is not a resource.
+sourceSets.main.resources {
+    srcDir 'src/generated/resources'
+    exclude '.cache/**'
+}
+
+configurations {
+    // Mods that are only present in dev runs and never become dependencies of the published jar.
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+    gametestRuntimeClasspath.extendsFrom runtimeClasspath
+}
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    addModdingDependenciesTo(sourceSets.gametest)
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+        "${mod_id}_test" {
+            sourceSet(sourceSets.gametest)
+        }
+    }
+
+    runs {
+        client {
+            client()
+            loadedMods = [mods."${mod_id}"]
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            loadedMods = [mods."${mod_id}"]
+        }
+        data {
+            data()
+            loadedMods = [mods."${mod_id}"]
+            gameDirectory = project.file('run-data')
+            programArguments.addAll '--mod', project.mod_id, '--all',
+                    '--output', file('src/generated/resources/').getAbsolutePath(),
+                    '--existing', file('src/main/resources/').getAbsolutePath(),
+                    '--existing-mod', 'cobblemon'
+        }
+        // Headless server that runs the game tests and exits.
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = project.file('run-gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', "${project.mod_id}_test"
+        }
+        configureEach {
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+}
+
+dependencies {
+    // Create and the libraries it ships inside its jar (Registrate, Ponder, Flywheel).
+    implementation("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
+    implementation("net.createmod.ponder:ponder-neoforge:${ponder_version}") { transitive = false }
+    implementation("com.tterrag.registrate:Registrate:${registrate_version}") { transitive = false }
+    compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}") { transitive = false }
+    runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}") { transitive = false }
+
+    // Cobblemon and Kotlin for Forge, which Cobblemon needs.
+    implementation("com.cobblemon:neoforge:${cobblemon_version}") { transitive = false }
+    implementation("thedarkcolour:kotlinforforge-neoforge:${kff_version}")
+
+    // JEI: compile against the API only, the mod works without JEI.
+    compileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
+    compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
+    if (project.dev_with_jei.toBoolean()) {
+        localRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
+    }
+
+    // Create: New Age is referenced only by id (stage 3 writes recipe JSON itself); the API jar is kept for reference.
+    compileOnly("maven.modrinth:create-new-age:${new_age_version}") { transitive = false }
+    if (project.dev_with_new_age.toBoolean()) {
+        localRuntime("maven.modrinth:create-new-age:${new_age_version}") { transitive = false }
+    }
+    // Final balance: the jar of Brendon's Bottle Caps for one-off game test runs: ./gradlew runGameTestServer -Pdev_bottle_caps_jar=<path>.
+    // Not a dependency of the mod and empty by default; without it nothing of that mod is loaded in dev runs.
+    if (project.hasProperty('dev_bottle_caps_jar') && project.property('dev_bottle_caps_jar')) {
+        localRuntime(files(project.property('dev_bottle_caps_jar')))
+    }
+    // Create: Dragons Plus is referenced only by id; dev runs only.
+    if (project.dev_with_dragons_plus.toBoolean()) {
+        localRuntime("maven.modrinth:create-dragons-plus:${dragons_plus_version}") { transitive = false }
+    }
+    // Mega Showdown (0.5.0) is referenced only by id (tag entries, recipe JSON); dev runs only, with what it needs:
+    // Architectury, Accessories and owo-lib (Accessories needs it). Modrinth project ids, version ids in gradle.properties.
+    if (project.dev_with_mega_showdown.toBoolean()) {
+        localRuntime("maven.modrinth:SszvX85I:${mega_showdown_version}") { transitive = false }
+        localRuntime("maven.modrinth:lhGA9TYQ:${architectury_version}") { transitive = false }
+        localRuntime("maven.modrinth:jtmvUHXj:${accessories_version}") { transitive = false }
+        localRuntime("maven.modrinth:ccKDOlHs:${owo_lib_version}") { transitive = false }
+    }
+}
+
+// Unit tests of pure classes (CalibrationMath, the recipe matrix): no game on the classpath needed.
+dependencies {
+    testImplementation platform("org.junit:junit-bom:5.11.4")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testImplementation "org.junit.jupiter:junit-jupiter-params"
+    // Minecraft (which ships Gson) is not on the unit test classpath; the recipe matrix is built with Gson.
+    testImplementation "com.google.code.gson:gson:2.11.0"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+tasks.named("test", Test) {
+    useJUnitPlatform()
+    testLogging { events "failed"; exceptionFormat "full" }
+}
+
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            neo_min_version        : neo_min_version,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            create_version_range   : create_version_range,
+            cobblemon_version_range: cobblemon_version_range,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('jar', Jar) {
+    from('LICENSE') { rename { "LICENSE_${project.mod_id}" } }
+    from('CREDITS.md')
+}
+
+// Release check of the built jar (stage 4). Fails the build when development files leak into the mod, a model points
+// at a missing texture, a texture is unused, or the two language files differ.
+var verifyReleaseJar = tasks.register('verifyReleaseJar') {
+    group = 'verification'
+    description = 'Checks the contents of the mod jar before a release.'
+    var jarTask = tasks.named('jar', Jar)
+    dependsOn jarTask
+    inputs.file(jarTask.flatMap { it.archiveFile })
+    var modId = project.mod_id
+    var author = project.mod_authors
+    var modName = project.mod_name
+    // 0.7.0: the Create jar, to check that the textures our models borrow by reference (create:block/*) exist there
+    var compileClasspath = configurations.named('compileClasspath')
+    doLast {
+        File jarFile = jarTask.get().archiveFile.get().asFile
+        List<String> errors = []
+        Map<String, byte[]> entries = [:]
+        new java.util.zip.ZipFile(jarFile).withCloseable { zip ->
+            zip.entries().each { e -> if (!e.directory) entries[e.name] = zip.getInputStream(e).bytes }
+        }
+        var slurper = new groovy.json.JsonSlurper()
+        Closure<Object> json = { String name -> slurper.parse(entries[name], 'UTF-8') }
+
+        // 1. Nothing from development: references, tools, game tests and their recipes, sources
+        entries.keySet().each { n ->
+            if (n.endsWith('.md') && n != 'CREDITS.md') errors << "internal document in the jar: ${n}"
+            if (n.startsWith('_ref/') || n.startsWith('tools/') || n.startsWith('run') || n.startsWith('src/') || n.startsWith('.cache/')
+                    || n.startsWith('dev/factoriomon/test/') || n.contains('factoriomon_test') || n.endsWith('.java')
+                    || (n.endsWith('.class') && (n =~ /(Test|Tests|Probe)(\$.*)?\.class$/))) {
+                errors << "development file in the jar: ${n}"
+            }
+        }
+        // 2. Recipes: only ours and the conditional Cobblemon copies; calibration only of our uncalibrated balls
+        entries.keySet().findAll { it.startsWith('data/') && it.contains('/recipe/') && it.endsWith('.json') }.each { n ->
+            String ns = n.split('/')[1]
+            // 0.6.2: the only Create recipes we replace are the two Sandpapers (paper + sand + 2 apricorn crumbs)
+            if (!(ns in [modId, 'cobblemon']) && !(n in ['data/create/recipe/crafting/materials/sand_paper.json', 'data/create/recipe/crafting/materials/red_sand_paper.json'])) {
+                errors << "recipe outside ${modId} and cobblemon: ${n}"
+            }
+            def r = json(n)
+            if (r.type == "${modId}:calibrating" && !(r.ingredient?.item ?: '').startsWith("${modId}:unfinished_")) {
+                errors << "calibration of a foreign item (test recipe?): ${n} ${r.ingredient}"
+            }
+        }
+        // 3. Models: textures and parents of our namespace exist; blockstates point at existing models
+        String prefix = "assets/${modId}/"
+        Set<String> textures = entries.keySet().findAll { it.startsWith(prefix + 'textures/') && it.endsWith('.png') } as Set
+        Set<String> used = [] as Set
+        Closure<String> file = { String ref, String folder, String ext ->
+            String rl = ref.contains(':') ? ref : "minecraft:${ref}"
+            String[] p = rl.split(':', 2)
+            p[0] == modId ? "assets/${modId}/${folder}/${p[1]}.${ext}" : null
+        }
+        entries.keySet().findAll { it.startsWith(prefix + 'models/') && it.endsWith('.json') }.each { n ->
+            def m = json(n)
+            if (m.parent) {
+                String parent = file(m.parent as String, 'models', 'json')
+                if (parent != null && !entries.containsKey(parent)) errors << "${n}: missing parent ${m.parent}"
+            }
+            (m.textures ?: [:]).each { k, v ->
+                String t = v as String
+                if (t.startsWith('#')) return
+                String f = file(t, 'textures', 'png')
+                if (f == null) return
+                used << f
+                if (!entries.containsKey(f)) errors << "${n}: missing texture ${t}"
+            }
+        }
+        entries.keySet().findAll { it.startsWith(prefix + 'blockstates/') }.each { n ->
+            (groovy.json.JsonOutput.toJson(json(n)) =~ /"model":"([^"]+)"/).each { all, ref ->
+                String f = file(ref as String, 'models', 'json')
+                if (f != null && !entries.containsKey(f)) errors << "${n}: missing model ${ref}"
+            }
+        }
+        // Fluid textures are named in code (FmFluids.STILL / FLOW), not in models
+        ['tinted_still', 'tinted_flow'].each { String f = "${prefix}textures/block/fluid/${it}.png"
+            used << f
+            if (!entries.containsKey(f)) errors << "missing fluid texture ${f}"
+            if (!entries.containsKey(f + '.mcmeta')) errors << "missing ${f}.mcmeta"
+        }
+        (textures - used).each { errors << "texture used by no model: ${it}" }
+        // 3a. 0.7.0: textures of Create that our models point at (create:block/*, never copied, CREDITS.md) exist in Create's jar
+        File createJar = compileClasspath.get().files.find { it.name.startsWith('create-1.21.1-') && it.name.endsWith('.jar') }
+        if (createJar == null) {
+            errors << "Create's jar is not on the compile classpath"
+        } else {
+            Set<String> createEntries = [] as Set
+            new java.util.zip.ZipFile(createJar).withCloseable { zip -> zip.entries().each { e -> createEntries << e.name } }
+            int borrowed = 0
+            entries.keySet().findAll { it.startsWith(prefix + 'models/') && it.endsWith('.json') }.each { n ->
+                (json(n).textures ?: [:]).each { k, v ->
+                    String t = v as String
+                    if (t.startsWith('create:')) {
+                        borrowed++
+                        String f = "assets/create/textures/${t.substring(7)}.png"
+                        if (!createEntries.contains(f)) errors << "${n}: Create has no texture ${t}"
+                        if (!t.startsWith('create:block/')) errors << "${n}: borrowed texture outside create:block/: ${t}"
+                    }
+                }
+            }
+            if (!entries.containsKey(prefix + 'models/block/apothecary_vat/block.json')) errors << 'missing the Apothecary Vat model'
+            if (borrowed == 0) errors << 'no model borrows a Create texture (the check would see nothing)'
+            entries.keySet().findAll { it.startsWith('assets/create/') }.each { errors << "a file of Create in the jar: ${it}" }
+        }
+        // 4. Language files: the same keys; Create's Russian unit for millibuckets is "мВ"
+        Map en = json(prefix + 'lang/en_us.json') as Map
+        Map ru = json(prefix + 'lang/ru_ru.json') as Map
+        if (en.keySet() != ru.keySet()) {
+            errors << "en_us without ru_ru: ${en.keySet() - ru.keySet()}; ru_ru without en_us: ${ru.keySet() - en.keySet()}"
+        }
+        ru.each { k, v -> if ((v as String).contains('мБ')) errors << "ru_ru ${k}: 'мБ' instead of 'мВ'" }
+        // 5. Metadata and legal files
+        ["LICENSE_${modId}", 'CREDITS.md', 'META-INF/neoforge.mods.toml'].each { if (!entries.containsKey(it as String)) errors << "missing ${it}" }
+        String toml = new String(entries['META-INF/neoforge.mods.toml'] ?: new byte[0], 'UTF-8')
+        if (!toml.contains("authors=\"${author}\"")) errors << "mods.toml: authors is not ${author}"
+        if (!toml.contains("displayName=\"${modName}\"")) errors << "mods.toml: displayName is not ${modName}"
+        if (!toml.contains("logoFile=\"logo.png\"")) errors << "mods.toml: logoFile is not logo.png"
+        if (!entries.containsKey("logo.png")) errors << "missing logo.png at the jar root (src/main/resources/logo.png)"
+        if (!jarFile.name.startsWith("create-cobbleworks-")) errors << "jar name ${jarFile.name} does not start with create-cobbleworks-"
+        ['create', 'cobblemon'].each { dep ->
+            if (!(toml =~ /(?s)modId="${dep}"\s+type="required"/)) errors << "mods.toml: ${dep} is not required"
+        }
+        ['create_new_age', 'create_dragons_plus', 'jei', 'mega_showdown', 'zamega', 'sliceanddice', 'brendons_bottlecaps'].each { dep ->
+            if (!(toml =~ /(?s)modId="${dep}"\s+type="optional"/)) errors << "mods.toml: ${dep} is not optional"
+        }
+        if (!(toml =~ /(?s)modId="neoforge"\s+type="required"\s+versionRange="\[21\.1\.267,\)"/)) errors << "mods.toml: neoforge range is not [21.1.267,)"
+        String machinesTag = "data/${modId}/tags/item/create_mode/machines.json"
+        if (!entries.containsKey(machinesTag)) {
+            errors << "missing tag create_mode/machines"
+        } else {
+            int machineIds = (json(machinesTag).values as List).size()
+            if (machineIds != 5) errors << "tag create_mode/machines has ${machineIds} ids, expected 5"
+        }
+        // 6. Create: Cobbleworks does not depend on Apricogs (dropped before 0.1.0): no id of it in metadata, data or assets
+        entries.each { n, bytes ->
+            if ((n.endsWith('.json') || n.endsWith('.toml')) && new String(bytes, 'UTF-8').toLowerCase().contains('apricogs')) {
+                errors << "reference to Apricogs: ${n}"
+            }
+        }
+        // 7. Mixins: the harvester (0.2.0, DESIGN_0_2.md) and the fan firing of wet lids (0.3.0), declared in mods.toml.
+        //    Recipes: 0.4.0 has 303 files: the 273 of 0.3.0 (268 of 0.1.0/0.2.0; Park lost its New Age pair: -2; lids:
+        //    14 furnace recipes became 14 campfire recipes, plus 7 Spout recipes of ancient wet lids: +7) and the 30 of
+        //    cooking mode CREATE (DESIGN.md 17), each with only the factoriomon:cooking_mode condition. 0.5.0 adds the 117
+        //    of held item mode CREATE (DESIGN.md 18), each with the factoriomon:held_item_mode condition: 420 in all, and its
+        //    part 2 the 220 mega lines (DESIGN.md 19), also held item mode: 640.
+        List<String> MIXINS = ['FanFiringMixin', 'HarvesterMovementBehaviourMixin', 'HealingMachineChargeMixin', 'FossilStructureAccessor', 'RestorationTankTickMixin']
+        String mixinConfig = "${modId}.mixins.json"
+        if (!entries.containsKey(mixinConfig)) {
+            errors << "missing ${mixinConfig}"
+        } else {
+            def mc = json(mixinConfig)
+            if (mc.package != 'dev.factoriomon.mixin' || mc.mixins != MIXINS || mc.client || mc.server) {
+                errors << "${mixinConfig}: expected only ${MIXINS} in dev.factoriomon.mixin, got ${mc}"
+            }
+        }
+        entries.keySet().findAll { it.startsWith('dev/factoriomon/mixin/') }.each { n ->
+            if (!MIXINS.any { n == "dev/factoriomon/mixin/${it}.class" }) errors << "unexpected mixin class: ${n}"
+        }
+        if (!(toml =~ /(?s)\[\[mixins]]\s+config="${modId}\.mixins\.json"/)) errors << "mods.toml: ${mixinConfig} is not declared"
+        int recipes = entries.keySet().count { it.startsWith('data/') && it.contains('/recipe/') && it.endsWith('.json') }
+        if (recipes != 972) errors << "recipe files: ${recipes}, 1.0.0: 972 = 933 + 39 (9 seasoning steps of the vat + 31 Mixer recipes of the pot dishes - the vat Throat Spray); 0.9.0 golden cap chain: 933 = 928 - 1 old golden assembly + 6 of the four-stage chain (crafter, vat, Mixer twin of mode POT, assembly, ending, Mixer); final balance: 928 = 913 + 3 Remedy line on the Mixer (Fine Remedy, two Superb Remedies) + 12 silver cap assemblies (6 caps with and without New Age); 913 = 825 + 58 medicine/endgame + 1 slurry + 1 coloring + 28 compat (1 golden cap, 6 remint, 3 slicing, 18 tera recycling); phases 1-4 had 885 (883 = 825 + 58: Revive, EV mochi, bait, mints, seasoned baits, Ability Patch chain; + 1 organic slurry + 1 red card coloring; phases 1-2 had 883: Revive, EV mochi, bait, mints, seasoned baits, Ability Patch chain; 0.8.0: 825 = 0.8.0: 825 = 775 (0.7.0) + 4 Dragons Plus + 41 evolution stones + 5 machines; 0.7.0: 775 = 740 (0.6.2) + 9 unheated medicines + 24 vat recipes + the vat + the Throat Spray; earlier: 0.6.1: 631, 0.6.0: 630, 0.5.0: 624)"
+        int cooking = entries.keySet().count { it.startsWith("data/${modId}/recipe/") && it.endsWith(".json")
+                && json(it)."neoforge:conditions"?.any { c -> c.type == "${modId}:cooking_mode" } }
+        if (cooking != 170) errors << "cooking mode recipes: ${cooking}, expected 170 (1.0.0: 131 - the vat Throat Spray + 9 seasoning steps + 31 Mixer recipes + the Throat Spray on the Mixer; golden cap chain: + the vat stage; final balance: 127 + 3 of the Remedy line; 0.9.0 phases 1-2: 69 + 58; 0.4.0: 30, + the brew and three soups; 0.7.0: + 9 medicines, 24 vat recipes, the vat and the Throat Spray)"
+        int vat = entries.keySet().count { it.startsWith("data/${modId}/recipe/apothecary_brewing/") && it.endsWith('.json') }
+        if (vat != 84) errors << "Apothecary Vat recipes: ${vat}, expected 84 (1.0.0: 76 - the Throat Spray + 9 seasoning steps; golden cap chain: + the saturated golden blank; 0.9.0: 28 + 47 mints, seasoned baits, dormant patch; 24 + 3 Mega Showdown soups + the Throat Spray)"
+        int held = entries.keySet().count { it.startsWith("data/${modId}/recipe/") && it.endsWith(".json")
+                && json(it)."neoforge:conditions"?.any { c -> c.type == "${modId}:held_item_mode" } }
+        if (held != 427) errors << "held item mode recipes: ${held}, 0.9.0 has 427 (426 + the red card coloring; 0.6.0: 322 = 117 held items + the cube New Age pair, 204 mega recipes; + 52 gimmick items in pairs)"
+        // 0.9.0: phase 5 compatibility recipes, tags, the Packager handler, the extra Ponder schematic
+        int compat = entries.keySet().count { it.startsWith("data/${modId}/recipe/") && it.endsWith('.json')
+                && (it.contains('/sequenced_assembly/bottle_caps/') || it.contains('/mechanical_crafting/bottle_caps/') || it.contains('/mixing/bottle_caps/') || it.contains('/ending/bottle_caps/') || it.contains('/compacting/bottle_caps/') || it.contains('/slicing/') || it.contains('/compacting/tera/')) }
+        if (compat != 44) errors << "soft compatibility recipes: ${compat}, expected 44 (5 of the golden cap chain outside the vat: crafter, Mixer twin, assembly, ending, Mixer + 6 remint + 3 slicing + 18 tera + 12 silver cap assemblies)"
+        // Final balance: the Healing Machine's global loot modifier (data, no mixin) and the tag of the Max Revive's herbs
+        String glm = 'data/neoforge/loot_modifiers/global_loot_modifiers.json'
+        if (!entries.containsKey(glm) || !(json(glm).entries as List).contains("${modId}:healing_machine_requires_wrench".toString())) {
+            errors << "the global loot modifier healing_machine_requires_wrench is not listed in ${glm}"
+        }
+        String glmFile = "data/${modId}/loot_modifiers/healing_machine_requires_wrench.json"
+        if (!entries.containsKey(glmFile)) {
+            errors << "missing ${glmFile}"
+        } else {
+            def g = json(glmFile)
+            if (g.type != "${modId}:healing_machine_requires_wrench" || (g.conditions as List).size() != 1 || g.conditions[0].block != 'cobblemon:healing_machine') {
+                errors << "${glmFile}: expected the type ${modId}:healing_machine_requires_wrench with a block_state_property condition on cobblemon:healing_machine, got ${g}"
+            }
+        }
+        if (!entries.containsKey("data/${modId}/tags/item/max_revive_herbs.json" as String)) errors << "missing tag max_revive_herbs"
+        ['compat/silver_caps', 'compat/tera_shards'].each { t ->
+            if (!entries.containsKey("data/${modId}/tags/item/${t}.json" as String)) errors << "missing tag ${t}"
+        }
+        ['dev/factoriomon/automation/VatUnpackingHandler.class', "assets/${modId}/ponder/vat_logistics.nbt"].each { n ->
+            if (!entries.containsKey(n as String)) errors << "missing ${n}"
+        }
+        if (textures.size() != 135) errors << "textures: ${textures.size()}, expected 135 (0.9.0 polish draws five)"
+        ['create_mode/held_items', 'create_mode/mega_items', 'create_mode/held_item_exchange_inputs'].each { t ->
+            if (!entries.containsKey("data/${modId}/tags/item/${t}.json" as String)) errors << "missing tag ${t}"
+        }
+        String exchangeTag = "data/${modId}/tags/item/create_mode/held_item_exchange_inputs.json"
+        if (entries.containsKey(exchangeTag) && new String(entries[exchangeTag], 'UTF-8').contains('structure_void')) {
+            errors << "the game tests' exchange input is in the jar's tag"
+        }
+        if (errors) {
+            throw new GradleException("Release jar check failed (${errors.size()}):\n  " + errors.join('\n  '))
+        }
+        logger.lifecycle("verifyReleaseJar: ${jarFile.name} OK, ${entries.size()} files, ${textures.size()} textures " +
+                "all used, ${en.size()} lang keys in en_us and ru_ru, ${recipes} recipes (${cooking} of cooking mode CREATE, ${vat} of them in the Apothecary Vat, ${held} of held item mode CREATE), ${MIXINS.size()} mixins, Create textures checked")
+    }
+}
+tasks.named('build') { dependsOn verifyReleaseJar }

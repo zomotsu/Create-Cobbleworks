@@ -1,0 +1,102 @@
+# Create: Cobbleworks
+
+**Industrial Poké Ball production for Create and Cobblemon.**
+
+Inspired by Factorio, **Create: Cobbleworks** turns Poké Balls from a crafting table recipe into a production line. You cut apricorn lids on a Mechanical Saw,
+build mechanisms on sequenced assembly, stamp and press the parts, and finish every ball in the **Ball Calibrator**, a
+kinetic machine where the speed of your shaft decides whether you get a ball, scrap or a bonus yield. Create's machines also
+learn to work with Cobblemon blocks, so you can automate apricorn, berry and grain farms and the Healing Machine.
+
+For Minecraft 1.21.1 on NeoForge.
+
+Create: Cobbleworks is an independent fan project; it is not affiliated with or endorsed by Wube Software (Factorio), the Create Team or the Cobblemon team.
+
+## Important: install JEI or EMI
+
+By default Create: Cobbleworks removes the crafting table recipes of Poké Balls (`recipes.disableCobblemonBallCrafting`), so balls
+are made on the Create lines instead. The lines have many steps and the recipes are the guide. **Install JEI (or EMI)** to
+look them up. Cobblemon balls also show a hint in their tooltip when their crafting recipe is switched off. If you would
+rather keep Cobblemon's crafting recipes, set `disableCobblemonBallCrafting = false` in `config/factoriomon-common.toml`.
+
+## What you get
+
+### Ball production
+- **Lids and blanks.** Apricorns are baked, washed and cut into lids (Mechanical Saw, or Slice & Dice's Slicer).
+- **Copper workshop first.** Early balls (Poké Ball and its simple relatives) need no brass, Deployers or Nether:
+  copper sheet, Saw, Mixer, Basin and Spout are enough.
+- **Mechanisms and sequenced assembly.** Copper, iron and overcharged mechanisms, then a line per ball: Great, Ultra, Quick,
+  Timer, Repeat, Dive, Net, Dusk, Luxury, Master and more.
+- **Ball Calibrator.** A kinetic machine with a speed window for each ball tier. Hit the window and the ball is made; miss it
+  and you get scrap that you can recycle. Two levers tune scrap and yield. It has goggles info, a Ponder guide and JEI
+  recipes.
+- **Stamp Press.** A kinetic press that stamps ball blanks for the higher tiers.
+
+### Automation for Cobblemon blocks
+- **Mechanical Harvester** picks ripe apricorns, berries and hearty grains and leaves the plant standing. Apricorn leaves
+  can be kept.
+- **Mechanical Arms, funnels and chutes** work with gilded chests, campfire pots, the fossil machine, the display cases and
+  the restoration tank.
+- **Restoration Tank** takes Organic Slurry from Pipes and Spouts.
+- **Healing Machine** can be taken down with a Create Wrench (optional setting).
+- Each part has its own switch in `factoriomon-common.toml`.
+
+### Optional cooking and held items
+These are off by default, so a plain install behaves like Cobblemon:
+- `recipes.cookingMode = CREATE`: the campfire pot is switched off. Candies, medicines, revives and sweets are made with the
+  Mixer, Compactor and the **Apothecary Vat** instead.
+- `recipes.heldItemMode = CREATE`: held items (type boosters, weather rocks, EV items, evolution items, battle items,
+  legendary orbs) get Create lines on sequenced assembly and Mechanical Crafters.
+- `recipes.evolutionStones` and `recipes.createMachines` add more Create recipes.
+
+### Changes to Create
+- **Sandpaper** (`create:sand_paper` and `create:red_sand_paper`) needs two **Apricorn Crumbs** on top of paper and sand.
+  The crumb comes from a washed apricorn in a Millstone or Crushing Wheels, which need no sandpaper. This replaces
+  Create's own sandpaper recipes and has no config switch.
+
+## Requirements
+
+| Mod | Version | |
+|---|---|---|
+| Minecraft | 1.21.1 | required |
+| NeoForge | 21.1.267+ | required |
+| Create | 6.0.10 up to 6.1 | required |
+| Cobblemon | 1.8.4 up to 1.9 | required |
+| JEI or EMI | JEI 19+ | strongly recommended |
+
+## Optional integrations
+
+| Mod | What it adds |
+|---|---|
+| Create: New Age | Energiser steps, overcharged gold, Forge Energy for the Apothecary Vat |
+| Create: Dragons Plus | Freezing for some lids, coloring and ending steps |
+| Create: Slice & Dice | The Slicer cuts apricorn lids; the Sprinkler uses our slurry |
+| Cobblemon: Mega Showdown | Its held items and Mega items in held item mode `CREATE` |
+| Brendon's Bottle Caps | The Golden Cap on a sequenced assembly |
+
+Everything works without them: every Poké Ball has a recipe without New Age. Only Mega Showdown's own items need Mega Showdown.
+
+## Servers
+
+Create: Cobbleworks is needed on both the server and the clients. The mod id stays `factoriomon`, so the config files keep that name. Settings live in `config/factoriomon-common.toml` (which recipes
+exist) and `factoriomon-server.toml` (numbers, synchronised to clients; it lives in the world's `serverconfig/` folder). Change the common file before the world loads.
+
+## Compatibility
+
+Not meant to be installed together with **Create Cobblemon Balls Overhaul**: both add Poké Ball recipes.
+Create: Cobbleworks replaces it.
+
+## Building
+
+Java 21.
+
+```
+./gradlew build              # mod jar in build/libs
+./gradlew runData            # regenerates src/generated/resources
+./gradlew runGameTestServer  # headless game tests
+./gradlew test               # unit tests
+```
+
+## License
+
+MIT © 2026 Zomotsu, see [`LICENSE`](LICENSE). 85 textures by xKcinnay (MIT) and 17 derived from them, 11 derived from
+Cobblemon (MPL-2.0), the rest by Zomotsu. Details in [`CREDITS.md`](CREDITS.md).

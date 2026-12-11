@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:config",
+      "flag": "createMachines"
+    }
+  ],
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "create:andesite_casing"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "minecraft:cobbled_deepslate"
+    },
+    {
+      "item": "minecraft:cobbled_deepslate"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
+  ],
+  "results": [
+    {
+      "id": "cobblemon:fossil_analyzer"
+    }
+  ]
+}

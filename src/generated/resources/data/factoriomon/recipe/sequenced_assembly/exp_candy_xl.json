@@ -1,0 +1,86 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "cobblemon:exp_candy_l"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "cobblemon:exp_candy_xl"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_exp_candy"
+        },
+        {
+          "item": "cobblemon:exp_candy_l"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_exp_candy"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_exp_candy"
+        },
+        {
+          "item": "cobblemon:exp_candy_l"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_exp_candy"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_exp_candy"
+        },
+        {
+          "type": "neoforge:single",
+          "amount": 250,
+          "fluid": "factoriomon:apricorn_caramel"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_exp_candy"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_exp_candy"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_exp_candy"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_exp_candy"
+  }
+}

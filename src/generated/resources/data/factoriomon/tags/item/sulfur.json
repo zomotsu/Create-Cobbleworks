@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:dusts/sulfur",
+      "required": false
+    },
+    {
+      "id": "burnt_additions:sulphur",
+      "required": false
+    }
+  ]
+}

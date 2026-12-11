@@ -1,0 +1,424 @@
+package dev.factoriomon.data;
+
+import dev.factoriomon.FactorioMon;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Texts that are not registry names: goggles, window names, JEI, info pages and Ponder scenes. Each entry goes to
+ * en_us through Registrate and to ru_ru through {@link FmLang}. Ponder keys follow Ponder 1.0.82
+ * ({@code PonderLocalization.langKeyForSpecific}): {@code <mod>.ponder.<scene>.header} and {@code .text_<n>},
+ * numbered in the order the scene calls {@code text(...)}.
+ */
+public final class FmTexts {
+    public static final String INFO_CALIBRATOR = key("jei.info.calibrator");
+    public static final String INFO_DIE = key("jei.info.die");
+    public static final String INFO_ENAMEL = key("jei.info.enamel");
+    public static final String INFO_SCRAP_LOOP = key("jei.info.scrap_loop");
+    public static final String INFO_WET_LID = key("jei.info.wet_lid");
+    /** 0.5.0: the copper workshop before brass (base, core, mechanism) and the Saw filter with New Age. */
+    public static final String INFO_COPPER_LINE = key("jei.info.copper_line");
+    /** 0.6.0. */
+    public static final String INFO_STAMP_PRESS = key("jei.info.stamp_press");
+    public static final String INFO_BAKED_APRICORN = key("jei.info.baked_apricorn");
+    /** 0.7.0. */
+    public static final String INFO_APOTHECARY_VAT = key("jei.info.apothecary_vat");
+    /** 1.0.1: the same page for a pack without Create: New Age (the Blaze Burner runs the vat). */
+    public static final String INFO_APOTHECARY_VAT_BURNER = key("jei.info.apothecary_vat_burner");
+    /** 0.5.0: a windmill whose speed follows the weather (Living Wind) can shatter ancient balls. */
+    public static final String INFO_WIND = key("jei.info.wind_gusts");
+    /** 0.4.0, cooking mode CREATE (DESIGN.md 17). */
+    public static final String INFO_CARAMEL = key("jei.info.caramel");
+    public static final String TOOLTIP_POT_OFF = key("tooltip.campfire_pot_off");
+    public static final String TOOLTIP_BALL_LINES = key("tooltip.ball_production_lines");
+
+    /** Ponder scene: id, English and Russian title, then its texts in order of appearance. */
+    public record Scene(String id, String titleEn, String titleRu, List<String[]> texts) {
+        public String text(int index) {
+            return texts.get(index)[0];
+        }
+
+        public int size() {
+            return texts.size();
+        }
+    }
+
+    public static final Scene PONDER_BASICS = scene("calibrator_basics", "Calibrating Poké Balls", "Калибровка шаров",
+            "The Ball Calibrator turns uncalibrated balls into finished Poké Balls",
+            "Калибратор шаров превращает неоткалиброванные шары в готовые покеболы",
+            "Power it with a shaft from the back or from below",
+            "Вал подводится сзади или снизу",
+            "Insert balls from the top: funnels, chutes, Mechanical Arms, or by hand",
+            "Шары подаются сверху: шлюзом, жёлобом, механической рукой или вручную",
+            "Every ball has its RPM window. Below the window the Calibrator waits",
+            "У каждого шара своё окно оборотов. Ниже окна Калибратор ждёт",
+            "Ancient balls use the low window, 32 to 64 RPM; modern copper balls have their own copper windows",
+            "Древние шары калибруются на низких оборотах, от 32 до 64 об/мин; у современных медных — свои медные окна",
+            "Above its window an ancient ball shatters into a Splintered Ancient Casing",
+            "Выше своего окна древний шар раскалывается в расколотый древний корпус",
+            "Iron and overcharged balls need the high windows, 192 to 256 RPM, with different exact windows; elite balls need 232 to 252 RPM; the Calibrator then takes four times the stress",
+            "Железным и заряженным шарам нужны высокие обороты, от 192 до 256 об/мин, у каждых своё точное окно; элитным — от 232 до 252; нагрузка Калибратора тогда вчетверо выше",
+            "Finished balls and scrap gather in the output buffer: take them with funnels on the sides or by hand",
+            "Готовые шары и брак копятся в выходном буфере: забирайте их шлюзами сбоку или рукой",
+            "Engineer's Goggles show the window, the status and the scrap chance",
+            "Инженерные очки показывают окно, состояние и шанс брака");
+
+    public static final Scene PONDER_LEVERS = scene("calibrator_levers", "Zero Scrap", "Ноль брака",
+            "A calibration can fail: the ball becomes a deformed casing",
+            "Калибровка может не удаться: шар становится деформированным корпусом",
+            "Three levers lower the scrap chance and raise the yield",
+            "Три рычага снижают брак и повышают выход",
+            "Most modern balls lose all scrap with any two levers. Level, Heavy, Dusk, Timer, Quick and ancient balls need all three",
+            "Большинству современных шаров хватает любых двух рычагов, чтобы брака не было. Левелболу, Хэвиболу, Даскболу, Таймерболу, Квикболу и древним шарам нужны все три",
+            "Lever 1: right-click with a Precision Calibration Die. Sneak-click with an empty hand to take it back",
+            "Рычаг 1: ПКМ прецизионной оснасткой. Снять её — ПКМ пустой рукой с Shift",
+            "Lever 2: Boiled Enamel in the tank, 10 mB per ball. Pipes connect on any side except the shaft",
+            "Рычаг 2: варёная эмаль в баке, 10 мВ на шар. Трубы подключаются с любой стороны, кроме вала",
+            "Lever 3: the exact window inside the RPM window. Cogwheels cannot hit it, a Rotation Speed Controller can",
+            "Рычаг 3: точное окно внутри окна оборотов. Шестернями в него не попасть, нужен регулятор скорости вращения",
+            "With all three levers there is no scrap at all, and the yield is the highest",
+            "Со всеми тремя рычагами брака нет совсем, а выход наибольший",
+            "Elite balls never fail",
+            "Элитные шары никогда не уходят в брак");
+
+    public static final Scene PONDER_SCRAP_LOOP = scene("calibrator_scrap_loop", "The Scrap Loop", "Петля брака",
+            "Balls and scrap leave through the same output buffer",
+            "Шары и брак выходят из одного выходного буфера",
+            "A Brass Funnel filtered to deformed casings takes only the scrap",
+            "Латунный шлюз с фильтром по деформированным корпусам забирает только брак",
+            "Crushing Wheels turn the casings back into most of their metal and some apricorn crumb",
+            "Дробильные колёса возвращают из корпусов большую часть металла и крошку априкорна",
+            "Another funnel collects the finished balls",
+            "Другой шлюз забирает готовые шары");
+
+    /** 0.6.0: the Stamp Press (also shown for the Ball Stamp). */
+    public static final Scene PONDER_STAMP_PRESS = scene("stamp_press", "Stamping Ball Blanks", "Штамповка заготовок",
+            "A Ball Stamp turns a Mechanical Press into a Stamp Press",
+            "Штамп основы шара превращает механический пресс в штамп-пресс",
+            "Right-click the Press with the stamp, or craft the two together on a crafting table",
+            "ПКМ штампом по прессу — или крафт пресса со штампом на верстаке",
+            "Like a Press, it works over a Depot or a Belt",
+            "Как и обычный пресс, он работает над депо или лентой",
+            "A copper ingot becomes a Stamped Copper Blank. A Mechanical Saw then cuts it into a Copper Ball Base",
+            "Медный слиток становится штампованной медной заготовкой. Механическая пила режет её в медную основу шара",
+            "It also stamps the sheets of the higher tiers: iron, overcharged golden (brass without Create: New Age) and sturdy",
+            "Листы старших ярусов он тоже штампует: железный, заряженный золотой (без Create: New Age — латунный) и прочный",
+            "It only stamps: no ordinary pressing recipes, and it does nothing over a Basin",
+            "Он только штампует: обычных рецептов пресса не делает и над чашей не работает");
+
+    /** 0.7.1: the Apothecary Vat, nine texts in the order the scene shows them (VatScenes). */
+    public static final Scene PONDER_APOTHECARY_VAT = scene("apothecary_vat", "Brewing in the Apothecary Vat", "Варка в аптечном чане",
+            "Place the Apothecary Vat and turn the shaft on its top. It works from 32 RPM; a faster shaft shortens the brew, up to twice as fast at 256 RPM",
+            "Поставьте аптечный чан и вращайте вал на его крышке. Он работает от 32 об/мин; чем быстрее вал, тем короче варка, до ×2 на 256 об/мин",
+            "Water goes in by a bucket or by a Create pipe from any side except the top. The tank holds 4000 mB and takes only water",
+            "Вода подаётся ведром или трубой Create с любой стороны, кроме верха. Бак вмещает 4000 мВ и принимает только воду",
+            "Power the vat with energy (FE) from any side. It takes the draw of its tier and climbs a tier when the supply keeps up",
+            "Подайте на чан энергию (FE) с любой стороны. Он берёт расход своей ступени и поднимается выше, пока поток держит нагрузку",
+            "Tiers I to VI draw 24, 128, 512, 1536, 3072 and 6144 FE/t and brew ×1, ×1.5, ×2, ×3, ×4 and ×5 faster: the thicker the stream, the faster the brew",
+            "Ступени I–VI берут 24, 128, 512, 1536, 3072 и 6144 FE/т и варят в ×1, ×1,5, ×2, ×3, ×4 и ×5 быстрее: чем мощнее поток, тем быстрее варка",
+            "A Blaze Burner below runs the vat: lit is tier II, seething is tier IV",
+            "Чан питает горелка Блейза снизу: горящая даёт ступень II, раскалённая — IV",
+            "Put the ingredients in from any side: by hand, a funnel, a chute or a belt. There are nine input slots",
+            "Ингредиенты кладутся с любой стороны: рукой, шлюзом, желобом или лентой. Входных слотов девять",
+            "The vat brews only an exact mix: the contents must be one recipe taken a whole number of times. A mix of two recipes or a stray item gives No recipe",
+            "Чан варит только строгую смесь: содержимое должно быть ровно одним рецептом, взятым целое число раз. Смесь двух рецептов или лишний предмет — статус «Нет рецепта»",
+            "Shift + right-click with an empty hand throws the extra out: it returns every ingredient you put in",
+            "Shift + ПКМ пустой рукой сбрасывает лишнее: все вложенные ингредиенты возвращаются",
+            "The result lands in the four output slots. Take it with an empty right-click or let a funnel or a hopper pull it out",
+            "Результат ложится в четыре выходных слота. Заберите его ПКМ пустой рукой или вытяните шлюзом или воронкой");
+
+    /** 0.9.0 (PLAN_090 6.3): packages, Factory Gauges and a Display Link at the vat; the schematic is a copy of the vat's. */
+    public static final Scene PONDER_VAT_LOGISTICS = scene("vat_logistics", "Feeding the Vat by Packages", "Подача в чан посылками",
+            "A Create Packager can unpack a package into the vat; so can a Frogport on a chain. A Factory Gauge set to a vat recipe orders exactly the ingredients of that recipe",
+            "Упаковщик Create распаковывает посылку в чан; так же работает и Frogport на цепи. Заводской датчик с рецептом чана заказывает ровно ингредиенты этого рецепта",
+            "The vat takes a package only if everything in it belongs to one recipe, together with what is already inside, and everything fits the nine slots",
+            "Чан берёт посылку, только если всё в ней вместе с уже лежащим внутри относится к одному рецепту и влезает в девять слотов",
+            "A package that mixes two recipes, or holds an item no recipe takes, is refused: it stays at the Packager and nothing is lost",
+            "Посылка, смешивающая два рецепта или содержащая лишний предмет, отклоняется: она остаётся у упаковщика, и ничего не теряется",
+            "A Display Link on the vat shows its status, progress and water, so the Factory Gauge can wait for the result",
+            "Дисплейная связь на чане показывает статус, ход варки и воду, так что датчик может дождаться результата");
+
+    public static final List<Scene> PONDER_SCENES = List.of(PONDER_BASICS, PONDER_LEVERS, PONDER_SCRAP_LOOP, PONDER_STAMP_PRESS,
+            PONDER_APOTHECARY_VAT, PONDER_VAT_LOGISTICS);
+
+    private FmTexts() {
+    }
+
+    private static String key(String path) {
+        return FactorioMon.ID + "." + path;
+    }
+
+    private static Scene scene(String id, String titleEn, String titleRu, String... pairs) {
+        List<String[]> texts = new ArrayList<>();
+        for (int i = 0; i < pairs.length; i += 2) {
+            texts.add(new String[]{pairs[i], pairs[i + 1]});
+        }
+        return new Scene(id, titleEn, titleRu, List.copyOf(texts));
+    }
+
+    /** Registers every text; called from the mod constructor (see {@link FmDataGen#init()}). */
+    static void register() {
+        // Window names (recipe "window": low, high, high_strict, copper, copper_fine, high_overcharged, or fixed numbers = custom);
+        // used as «%s: 32–64 об/мин»
+        FmLang.both(key("window.low"), "Low", "Низкие");
+        FmLang.both(key("window.high"), "High", "Высокие");
+        FmLang.both(key("window.high_overcharged"), "Overcharged", "Заряженные");
+        FmLang.both(key("window.high_strict"), "Strict", "Строгие");
+        FmLang.both(key("window.copper"), "Copper", "Медные");
+        FmLang.both(key("window.copper_fine"), "Improved copper", "Улучшенные медные");
+        FmLang.both(key("window.custom"), "Custom", "Особые");
+
+        // Goggles
+        g("title", "Ball Calibrator:", "Калибратор шаров:");
+        g("speed", "Speed: %s RPM", "Скорость: %s об/мин");
+        g("idle", "No ball inside", "Шара нет");
+        g("no_recipe", "This item cannot be calibrated", "Этот предмет не калибруется");
+        g("window", "%s window: %s–%s RPM", "%s обороты: %s–%s об/мин");
+        g("exact", "Exact window: %s–%s RPM", "Точное окно: %s–%s об/мин");
+        g("status.stopped", "Not turning", "Не вращается");
+        g("status.below", "Below the window: waiting", "Ниже окна: ожидание");
+        g("status.in_window", "In the window", "В окне");
+        g("status.exact_window", "In the exact window", "В точном окне");
+        g("status.overspeed_reject", "Too fast: ball not taken", "Перекрутка: шар не берётся");
+        g("status.overspeed_destroy", "Too fast: the ball will shatter!", "Перекрутка: шар расколется!");
+        g("levers", "Levers: %s of %s", "Рычаги: %s из %s");
+        g("lever.die", "Precision die", "Прецизионная оснастка");
+        g("lever.enamel", "Boiled enamel", "Варёная эмаль");
+        g("lever.exact", "Exact window", "Точное окно");
+        g("scrap", "Scrap chance: %s", "Шанс брака: %s");
+        g("yield", "Yield: %s", "Выход: %s шт.");
+        g("progress", "Progress: %s%%", "Готовность: %s %%");
+        g("enamel", "Boiled enamel: %s / %s mB", "Варёная эмаль: %s / %s мВ");
+        g("die.installed", "Die installed", "Оснастка установлена");
+        g("die.missing", "No die", "Оснастки нет");
+        g("mode.light", "Light mode: %s SU per RPM", "Лёгкий режим: %s ен на об/мин");
+        g("mode.heavy", "Heavy mode: %s SU per RPM", "Тяжёлый режим: %s ен на об/мин");
+
+        // JEI category
+        j("title", "Calibration", "Калибровка");
+        j("window", "%s: %s–%s RPM", "%s: %s–%s об/мин");
+        j("exact", "Exact: %s–%s RPM", "Точно: %s–%s об/мин");
+        j("scrap_short", "Scrap: %s", "Брак: %s");
+        j("scrap", "Scrap chance without levers: %s", "Шанс брака без рычагов: %s");
+        j("scrap_at", "With %s levers: %s", "С рычагами (%s): %s");
+        j("yield", "Yield: %s to %s", "Выход: от %s до %s");
+        j("yield_at", "With %s levers: %s", "С рычагами (%s): %s");
+        j("zero_scrap", "No scrap from %s levers on", "Брака нет начиная с рычагов: %s");
+        j("no_dupe", "Never duplicated: always 1 ball", "Без дюпа: всегда 1 шар");
+        j("stress", "Stress: %s SU per RPM", "Нагрузка: %s ен на об/мин");
+        j("time", "Time: %s s", "Время: %s с");
+        j("overspeed_short", "Too fast: shatters!", "Перекрутка: раскол!");
+        j("overspeed_reject_short", "Too fast: waits", "Перекрутка: ждёт");
+        j("overspeed_destroy", "Above the window the ball shatters into scrap", "Выше окна шар раскалывается в брак");
+        j("overspeed_reject", "Above the window the ball is not taken", "Выше окна шар не берётся");
+        j("below", "Below the window the Calibrator waits", "Ниже окна Калибратор ждёт");
+        j("bar", "%s RPM", "%s об/мин");
+        j("lever.die", "Lever 1: Precision Calibration Die in the Calibrator", "Рычаг 1: прецизионная оснастка в Калибраторе");
+        j("lever.enamel", "Lever 2: Boiled Enamel in the tank, %s mB per ball", "Рычаг 2: варёная эмаль в баке, %s мВ на шар");
+        j("lever.exact", "Lever 3: exact window %s–%s RPM (Rotation Speed Controller)",
+                "Рычаг 3: точное окно %s–%s об/мин (регулятор скорости вращения)");
+
+        // JEI info pages
+        FmLang.both(INFO_CALIBRATOR,
+                "Kinetic block. Shaft from the back or from below. Balls go in from the top (funnel, chute, arm, by hand), "
+                        + "balls and scrap come out on any side. Each recipe has an RPM window: below it the Calibrator waits, "
+                        + "above it modern balls wait and ancient balls shatter. Fast windows put the block into heavy stress mode.",
+                "Кинетический блок. Вал сзади или снизу. Шары подаются сверху (шлюз, жёлоб, рука, вручную), шары и брак "
+                        + "забираются с любой стороны. У каждого рецепта своё окно оборотов: ниже окна Калибратор ждёт, выше "
+                        + "современный шар ждёт, а древний раскалывается. На быстрых окнах блок переходит в тяжёлый режим нагрузки.");
+        FmLang.both(INFO_DIE,
+                "Right-click a Ball Calibrator to install it; sneak-right-click with an empty hand to take it back. "
+                        + "Lever 1 of 3: lowers scrap and raises the yield. Automation cannot pull it out.",
+                "ПКМ по Калибратору шаров — установить, ПКМ пустой рукой с Shift — снять. Рычаг 1 из 3: снижает брак и "
+                        + "повышает выход. Автоматика её не вытаскивает.");
+        FmLang.both(INFO_ENAMEL,
+                "Fill the Ball Calibrator's tank (1000 mB) with pipes from any side except the shaft, or with a bucket. "
+                        + "Lever 2 of 3: the Calibrator spends some per ball and lowers scrap.",
+                "Заливается в бак Калибратора шаров (1000 мВ) трубой с любой стороны, кроме вала, или ведром. Рычаг 2 из 3: "
+                        + "Калибратор тратит немного на каждый шар и даёт меньше брака.");
+        FmLang.both(INFO_SCRAP_LOOP,
+                "Scrap of the Ball Calibrator. It comes out together with the balls: sort it with a Brass Funnel filtered to "
+                        + "deformed casings and send it to Crushing Wheels to win back metal and apricorn crumb.",
+                "Брак Калибратора шаров. Выходит вместе с шарами: отделяйте его латунным шлюзом с фильтром по "
+                        + "деформированным корпусам и отправляйте в дробильные колёса, чтобы вернуть металл и крошку априкорна.");
+        FmLang.both(INFO_WET_LID,
+                "Fire a wet lid with apricorn sap on a campfire or a soul campfire, or in the air flow of an Encased Fan "
+                        + "behind lava, fire or a campfire. Furnaces, blast furnaces and smokers do not take wet lids. A blank "
+                        + "lid gives a coloured lid, a wooden lid gives a coated lid for ancient balls. Lids with hydrophobic or "
+                        + "luminescent enamel are not fired: send them to washing or haunting, a fan with lava burns them.",
+                "Сырую крышку с априсоком обжигают на костре или костре душ либо в потоке вентилятора за лавой, огнём или "
+                        + "костром. Печь, плавильная печь и коптильня сырые крышки не берут. Из пустой крышки выходит цветная, "
+                        + "из деревянной — древняя крышка того же цвета. Крышки с гидрофобной или люминесцентной эмалью "
+                        + "не обжигают: их отправляют на промывку или в огонь душ, вентилятор с лавой их сжигает.");
+
+        FmLang.both(INFO_WIND,
+                "Careful with windmills: with Living Wind their speed follows the weather. A gust can drive a geared "
+                        + "windmill above 64 RPM, and an ancient ball above its window shatters. Run ancient balls through a "
+                        + "Rotation Speed Controller or from water wheels.",
+                "Осторожно с ветряком: с LivingWind его скорость меняется вместе с погодой. Порыв может разогнать ветряк "
+                        + "через шестерни выше 64 об/мин, а древний шар выше своего окна раскалывается. Древние шары "
+                        + "калибруйте через регулятор скорости вращения или от водяных колёс.");
+        FmLang.both(INFO_COPPER_LINE,
+                "Copper workshop, before brass and the Nether, no Deployer: a Stamp Press stamps a copper ingot into a stamped "
+                        + "copper blank, a Mechanical Saw cuts the blank into a copper ball base. An unheated Mixer joins the base, "
+                        + "a block of weathered copper and a shaft into an unsoldered core; on a belt Spouts solder it with 50 mB "
+                        + "of lava and quench it with 250 mB of water, a Press finishes the mechanism. Modern copper balls: a Press "
+                        + "over a Basin with the mechanism and two lids; Great and Park balls: a Spout of sap.",
+                "Медный цех — до латуни и Незера, без Активаторов: штамп-пресс штампует медный слиток в штампованную медную "
+                        + "заготовку, механическая пила режет её в медную основу шара. Смешиватель без нагрева собирает основу, "
+                        + "блок обветренной меди и вал в неспаянное ядро; на конвейере дозаторы паяют его 50 мВ лавы и "
+                        + "закаляют 250 мВ воды, пресс доводит механизм. Современные медные шары — пресс над чашей с механизмом "
+                        + "и двумя крышками; Грейтбол и Паркбол — дозатором с соком.");
+        FmLang.both(INFO_STAMP_PRESS,
+                "A Mechanical Press with the ball stamp in its head: craft a press with a Ball Stamp, or right-click a placed "
+                        + "Mechanical Press with the stamp (it keeps its facing). Works like a press over a belt, a Depot or items "
+                        + "on the ground, but only stamps: copper ingots, iron, overcharged gold (brass without New Age) and "
+                        + "sturdy sheets into stamped blanks. It never presses in a Basin.",
+                "Механический пресс со штампом шара в головке: скрафтите пресс со штампом или ПКМ штампом по стоящему "
+                        + "механическому прессу (направление сохранится). Работает как пресс над конвейером, депо или предметами "
+                        + "на земле, но только штампует: медные слитки, железные, заряженные золотые (без New Age — латунные) и "
+                        + "прочные листы в штампованные заготовки. В чаше не работает.");
+        FmLang.both(key("jei.stamping.title"), "Stamping", "Штамповка");
+        FmLang.both(INFO_BAKED_APRICORN,
+                "An apricorn left in a Smoker or on a campfire. Edible, if you must: little food and a chance of hunger.",
+                "Априкорн, забытый в коптильне или на костре. Съедобно, если очень надо: сытости мало, может прихватить голод.");
+
+        FmLang.both(INFO_CARAMEL,
+                "Cooking mode «Create Basin and Mixer»: the base of Exp. Candies, Rare Candy, stat candies, sweets and the "
+                        + "Whipped Dream. Made in a heated Mixer from apricorn sap, honey and an apricorn crumb. Exp. Candies "
+                        + "grow in a heated Compactor (6 XS, 3 S, 3 M); an XL is assembled on a belt from three L candies; "
+                        + "a Rare Candy is one XL with caramel and gilded enamel over a superheated Blaze Burner.",
+                "Режим варки «Чаша и смешиватель Create»: основа конфет опыта, Редкой конфеты, конфет характеристик, "
+                        + "сладостей и Взбитой мечты. Варится в смешивателе над горелкой из априсока, мёда и крошки "
+                        + "априкорна. Конфеты опыта растут в уплотнителе над горелкой (6 XS, 3 S, 3 M); XL собирают на "
+                        + "конвейере из трёх L; Редкая конфета — одна XL с карамелью и позолоченной эмалью над перегретой "
+                        + "горелкой.");
+        FmLang.both(TOOLTIP_POT_OFF,
+                "Switched off by Create: Cobbleworks: cooking is done by Create's Mixer and Compactor and the Apothecary Vat",
+                "Отключён настройкой Create: Cobbleworks: варят смешиватель и уплотнитель Create и Аптечный чан");
+        FmLang.both(TOOLTIP_BALL_LINES,
+                "Made on Create production lines, not at the crafting table. See the recipes in JEI or EMI.",
+                "Делается на линиях Create, а не на верстаке. Рецепты смотрите в JEI или EMI.");
+
+        // 0.9.0 (PLAN_090 6.2): goggles of the Stamp Press
+        sp("title", "Stamp Press:", "Штамп-пресс:");
+        sp("speed", "Speed: %1$s rpm", "Скорость: %1$s об/мин");
+        sp("recipe", "Stamps: %1$s", "Штампует: %1$s");
+        sp("no_recipe", "No stamping recipe for %1$s", "Нет рецепта штамповки для %1$s");
+        sp("progress", "Stroke: %1$s %%", "Ход: %1$s %%");
+        sp("idle", "Waiting", "Ожидание");
+        sp("hint.no_basin", "Works on a belt or a depot, not over a basin", "Работает над лентой или депо, не над бассейном");
+
+        // 0.7.0: the Apothecary Vat (DESIGN.md 22)
+        v("title", "Apothecary Vat:", "Аптечный чан:");
+        v("status.idle", "Empty", "Пусто");
+        v("status.settling", "Settling the mixture...", "Смесь оседает...");
+        v("status.mixture", "No recipe: the contents must be one recipe, whole times", "Нет рецепта: внутри должен быть ровно один рецепт, целое число раз");
+        v("status.no_water", "Not enough water", "Мало воды");
+        v("status.output_full", "Output full", "Выход заполнен");
+        v("status.too_slow", "Too slow: needs 32 RPM", "Слишком медленно: нужно 32 об/мин");
+        v("status.no_power", "No power: a lit Blaze Burner below", "Нет питания: снизу нужна горящая горелка");
+        v("status.no_power_energy", "No power: connect energy (Create: New Age)", "Нет питания: подключите электричество (Create: New Age)");
+        v("status.warming", "Warming up: the power is below the recipe's tier", "Разгон: мощность ниже ступени рецепта");
+        v("status.running", "Brewing", "Варит");
+        v("recipe", "Brewing %1$s ×%2$s (batches: %3$s)", "Варится %1$s ×%2$s (партий: %3$s)");
+        v("need_tier", "Needs tier %s", "Нужна ступень %s");
+        v("time", "%s s per batch", "%s с на партию");
+        v("source.energy", "Power: energy (FE)", "Питание: энергия (FE)");
+        v("source.heat", "Power: Blaze Burner below", "Питание: горелка снизу");
+        v("source.either", "Power: energy or Blaze Burner", "Питание: энергия или горелка");
+        v("source.auto", "Power: automatic", "Питание: автоматически");
+        v("tier", "Tier %1$s: speed ×%2$s, %3$s FE/t", "Ступень %1$s: скорость ×%2$s, %3$s FE/т");
+        v("tier_heat", "Tier %1$s from the burner: speed ×%2$s", "Ступень %1$s от горелки: скорость ×%2$s");
+        v("tier_none", "No power tier", "Ступени нет");
+        v("buffer", "Buffer: %1$s / %2$s FE", "Буфер: %1$s / %2$s FE");
+        v("intake", "Intake: %s FE/t on average", "Приток: в среднем %s FE/т");
+        v("water", "Water: %1$s / %2$s mB", "Вода: %1$s / %2$s мВ");
+        v("speed", "Rotation: %1$s RPM (×%2$s)", "Вращение: %1$s об/мин (×%2$s)");
+        FmLang.both(key("jei.apothecary_brewing.title"), "Apothecary Vat", "Аптечный чан");
+        FmLang.both(key("jei.apothecary_brewing.tier"), "Min. tier %s", "Мин. ступень %s");
+        FmLang.both(key("jei.apothecary_brewing.time"), "%s s (×1)", "%s с (×1)");
+        FmLang.both(key("jei.apothecary_brewing.seasoning"), "Seasoning: %s", "Приправа: %s");
+        // 1.0.0: what each processor of Cobblemon's pot writes into the result (the names of the pot's own JSON)
+        FmLang.both(key("vat.seasoning.spawn_bait"), "spawn bait", "приманка");
+        FmLang.both(key("vat.seasoning.food_colour"), "colour", "цвет");
+        FmLang.both(key("vat.seasoning.ingredient"), "ingredients", "ингредиенты");
+        FmLang.both(key("vat.seasoning.ride_boosts"), "ride boosts", "бонусы к езде");
+        FmLang.both(key("vat.seasoning.mob_effects"), "effects", "эффекты");
+        FmLang.both(key("vat.seasoning.food"), "nutrition", "сытость");
+        FmLang.both(key("vat.seasoning.flavour"), "flavours", "вкусы");
+        FmLang.both(INFO_APOTHECARY_VAT,
+                "Cooking mode «Create Basin and Mixer»: brews strong medicine, PP items, vitamins, X items, the Ability "
+                        + "Capsule and Mega Showdown's soups. Driven from the top (at least 32 RPM; 128 RPM is normal speed, "
+                        + "256 twice as fast). Fill it with water and put in the items of exactly one recipe, whole times: after "
+                        + "half a second it brews batch after batch; a mixture of two recipes waits (empty hand with sneak "
+                        + "takes it back). Power with Create: New Age: Forge Energy from wires on any side, tiers by the flow: "
+                        + "I 24, II 128, III 512, IV 1536, V 3072, VI 6144 FE/t (speed ×1, ×1.5, ×2, ×3, ×4, ×5). It draws its "
+                        + "tier, rises when the 64 000 FE buffer stays full and falls when it runs low; below a recipe's tier "
+                        + "it warms up without brewing.",
+                "Режим варки «Чаша и смешиватель Create»: варит сильные лекарства, предметы PP, витамины, X-предметы, "
+                        + "Капсулу способности и супы Mega Showdown. Вращение сверху (от 32 об/мин; 128 об/мин — обычная "
+                        + "скорость, 256 — вдвое быстрее). Залейте воду и положите предметы ровно одного рецепта, целое число "
+                        + "раз: через полсекунды чан варит партию за партией; смесь двух рецептов ждёт (пустой рукой с Shift "
+                        + "её можно забрать). Питание с Create: New Age — Forge Energy по проводам с любой стороны, ступень по "
+                        + "потоку: I 24, II 128, III 512, IV 1536, V 3072, VI 6144 FE/т (скорость ×1, ×1,5, ×2, ×3, ×4, ×5). "
+                        + "Чан берёт расход своей ступени, поднимается, когда буфер 64 000 FE держится полным, и опускается, "
+                        + "когда он пустеет; ниже ступени рецепта разгоняется без варки.");
+        FmLang.both(INFO_APOTHECARY_VAT_BURNER,
+                "Cooking mode «Create Basin and Mixer»: brews strong medicine, PP items, vitamins, X items, the Ability "
+                        + "Capsule and Mega Showdown's soups. Driven from the top (at least 32 RPM; 128 RPM is normal speed, "
+                        + "256 twice as fast). Fill it with water and put in the items of exactly one recipe, whole times: after "
+                        + "half a second it brews batch after batch; a mixture of two recipes waits (empty hand with sneak "
+                        + "takes it back). Power: a Blaze Burner below runs it: lit is tier II, superheated is tier IV.",
+                "Режим варки «Чаша и смешиватель Create»: варит сильные лекарства, предметы PP, витамины, X-предметы, "
+                        + "Капсулу способности и супы Mega Showdown. Вращение сверху (от 32 об/мин; 128 об/мин — обычная "
+                        + "скорость, 256 — вдвое быстрее). Залейте воду и положите предметы ровно одного рецепта, целое число "
+                        + "раз: через полсекунды чан варит партию за партией; смесь двух рецептов ждёт (пустой рукой с Shift "
+                        + "её можно забрать). Питание: горелка Блейза снизу — горящая даёт ступень II, раскалённая — IV.");
+
+        // Display Link sources (0.8.0)
+        for (String[] s : new String[][]{
+                {"calibrator_progress", "Ball Calibrator: progress", "Калибратор шаров: ход работы"},
+                {"calibrator_status", "Ball Calibrator: status", "Калибратор шаров: состояние"},
+                {"apothecary_vat_progress", "Apothecary Vat: progress", "Аптечный чан: ход варки"},
+                {"apothecary_vat_status", "Apothecary Vat: status", "Аптечный чан: состояние"},
+                {"healing_machine_charge", "Healing Machine: charge", "Лечебная машина: заряд"},
+                {"healing_machine_power", "Healing Machine: power", "Лечебная машина: питание"},
+                {"restoration_tank_progress", "Restoration Tank: progress", "Бак восстановления: ход"},
+                {"pasture_count", "Pasture: Pokémon", "Пастбище: покемоны"}}) {
+            FmLang.both(key("display_source." + s[0]), s[1], s[2]);
+        }
+        FmLang.both(key("display.healing_power.powered"), "⚡ %1$s FE/t · charge %2$s/%3$s", "⚡ %1$s FE/т · заряд %2$s/%3$s");
+        FmLang.both(key("display.healing_power.emergency"), "Passive mode · %1$s s per full charge", "Пассивный режим · %1$s с на полный заряд");
+        FmLang.both(key("display.healing_power.buffer"), "Buffer %1$s FE, no intake", "Буфер %1$s FE, питания нет");
+        FmLang.both(key("display.calibrator.idle"), "Waiting", "Ожидает");
+        FmLang.both(key("display.calibrator.no_die"), "No die", "Нет штампа");
+        FmLang.both(key("display.calibrator.overspeed"), "Overspeed!", "Перекрутка!");
+
+        // Ponder
+        for (Scene scene : PONDER_SCENES) {
+            String base = FactorioMon.ID + ".ponder." + scene.id() + ".";
+            FmLang.both(base + "header", scene.titleEn(), scene.titleRu());
+            for (int i = 0; i < scene.texts().size(); i++) {
+                FmLang.both(base + "text_" + (i + 1), scene.texts().get(i)[0], scene.texts().get(i)[1]);
+            }
+        }
+    }
+
+    private static void g(String path, String en, String ru) {
+        FmLang.both(key("goggles.calibrator." + path), en, ru);
+    }
+
+    private static void sp(String path, String en, String ru) {
+        FmLang.both(key("stamp_press.goggles." + path), en, ru);
+    }
+
+    private static void v(String path, String en, String ru) {
+        FmLang.both(key("goggles.apothecary_vat." + path), en, ru);
+    }
+
+    private static void j(String path, String en, String ru) {
+        FmLang.both(key("jei.calibrating." + path), en, ru);
+    }
+}

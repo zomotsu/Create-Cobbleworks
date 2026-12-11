@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mega_showdown"
+    }
+  ],
+  "type": "factoriomon:apothecary_brewing",
+  "ingredients": [
+    {
+      "item": "mega_showdown:max_soup"
+    },
+    {
+      "item": "mega_showdown:max_honey"
+    }
+  ],
+  "min_tier": 2,
+  "processing_time": 300,
+  "results": [
+    {
+      "id": "mega_showdown:sweet_max_soup"
+    }
+  ],
+  "water": 100
+}

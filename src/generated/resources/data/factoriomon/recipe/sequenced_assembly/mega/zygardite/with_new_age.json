@@ -1,0 +1,176 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:held_item_mode",
+      "mode": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mega_showdown"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "zamega"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_new_age"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "useNewAge"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "type": "factoriomon:empty_zygarde_cube"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "zamega:zygardite"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_mega_stone"
+        },
+        {
+          "item": "minecraft:netherite_ingot"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_mega_stone"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_mega_stone"
+        },
+        {
+          "item": "mega_showdown:mega_stone"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_mega_stone"
+        }
+      ]
+    },
+    {
+      "type": "create_new_age:energising",
+      "energy_needed": 100000,
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_mega_stone"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_mega_stone"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_mega_stone"
+        },
+        {
+          "item": "minecraft:diamond"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_mega_stone"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_mega_stone"
+        },
+        {
+          "item": "create_new_age:overcharged_diamond_wire"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_mega_stone"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_mega_stone"
+        },
+        {
+          "item": "create_new_age:fluxuated_magnetite"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_mega_stone"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_mega_stone"
+        },
+        {
+          "item": "create_new_age:copper_circuit"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_mega_stone"
+        }
+      ]
+    },
+    {
+      "type": "create_new_age:energising",
+      "energy_needed": 100000,
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_mega_stone"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_mega_stone"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_mega_stone"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_mega_stone"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_mega_stone"
+  }
+}

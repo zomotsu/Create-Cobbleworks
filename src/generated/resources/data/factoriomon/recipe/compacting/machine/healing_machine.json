@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:config",
+      "flag": "createMachines"
+    }
+  ],
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "create:copper_casing"
+    },
+    {
+      "item": "cobblemon:max_revive"
+    },
+    {
+      "item": "cobblemon:sun_stone"
+    },
+    {
+      "tag": "c:plates/iron"
+    },
+    {
+      "tag": "c:plates/iron"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
+  ],
+  "results": [
+    {
+      "id": "cobblemon:healing_machine"
+    }
+  ]
+}

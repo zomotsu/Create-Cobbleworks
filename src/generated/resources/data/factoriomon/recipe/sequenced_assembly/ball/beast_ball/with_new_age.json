@@ -1,0 +1,102 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_new_age"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "useNewAge"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "factoriomon:sturdy_ball_mechanism"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "factoriomon:unfinished_beast_ball"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_beast_ball"
+        },
+        {
+          "item": "factoriomon:beast_ball_lid"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_beast_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_beast_ball"
+        },
+        {
+          "item": "factoriomon:elite_alloy"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_beast_ball"
+        }
+      ]
+    },
+    {
+      "type": "create_new_age:energising",
+      "energy_needed": 600000,
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_beast_ball"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_beast_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_beast_ball"
+        },
+        {
+          "item": "factoriomon:beast_ball_lid"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_beast_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_beast_ball"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_beast_ball"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_beast_ball"
+  }
+}

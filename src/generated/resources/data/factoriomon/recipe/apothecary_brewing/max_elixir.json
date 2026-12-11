@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "factoriomon:apothecary_brewing",
+  "ingredients": [
+    {
+      "item": "cobblemon:elixir"
+    },
+    {
+      "item": "cobblemon:pep_up_flower"
+    }
+  ],
+  "min_tier": 2,
+  "processing_time": 400,
+  "results": [
+    {
+      "id": "cobblemon:max_elixir"
+    }
+  ],
+  "water": 100
+}

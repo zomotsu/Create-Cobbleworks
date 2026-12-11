@@ -1,0 +1,19 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "factoriomon:copper_ball_base"
+    },
+    {
+      "item": "minecraft:weathered_copper"
+    },
+    {
+      "item": "create:shaft"
+    }
+  ],
+  "results": [
+    {
+      "id": "factoriomon:unsoldered_copper_core"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sliceanddice"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "sliceAndDiceCutting"
+    }
+  ],
+  "type": "sliceanddice:cutting",
+  "ingredients": [
+    {
+      "item": "cobblemon:stripped_apricorn_log"
+    }
+  ],
+  "results": [
+    {
+      "count": 4,
+      "id": "factoriomon:apricorn_ball_lid"
+    }
+  ],
+  "tool": {
+    "tag": "sliceanddice:allowed_tools"
+  }
+}

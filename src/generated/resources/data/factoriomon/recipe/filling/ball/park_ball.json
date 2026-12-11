@@ -1,0 +1,18 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "factoriomon:unfinished_verdant_ball"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 50,
+      "tag": "factoriomon:enamel/blue"
+    }
+  ],
+  "results": [
+    {
+      "id": "factoriomon:unfinished_park_ball"
+    }
+  ]
+}

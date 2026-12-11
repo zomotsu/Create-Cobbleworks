@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "brendons_bottlecaps:hpsilvercap",
+      "required": false
+    },
+    {
+      "id": "brendons_bottlecaps:atksilvercap",
+      "required": false
+    },
+    {
+      "id": "brendons_bottlecaps:defsilvercap",
+      "required": false
+    },
+    {
+      "id": "brendons_bottlecaps:spatksilvercap",
+      "required": false
+    },
+    {
+      "id": "brendons_bottlecaps:spdefsilvercap",
+      "required": false
+    },
+    {
+      "id": "brendons_bottlecaps:speedsilvercap",
+      "required": false
+    }
+  ]
+}

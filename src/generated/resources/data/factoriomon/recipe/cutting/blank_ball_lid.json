@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:config",
+      "flag": "cutRawApricorns"
+    }
+  ],
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "tag": "cobblemon:apricorns"
+    }
+  ],
+  "processing_time": 50,
+  "results": [
+    {
+      "count": 2,
+      "id": "factoriomon:blank_ball_lid"
+    }
+  ]
+}

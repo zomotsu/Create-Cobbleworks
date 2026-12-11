@@ -1,0 +1,14 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "factoriomon:stamped_copper_blank"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "factoriomon:copper_ball_base"
+    }
+  ]
+}

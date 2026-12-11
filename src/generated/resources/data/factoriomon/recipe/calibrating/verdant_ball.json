@@ -1,0 +1,22 @@
+{
+  "type": "factoriomon:calibrating",
+  "ingredient": {
+    "item": "factoriomon:unfinished_verdant_ball"
+  },
+  "overspeed": "reject",
+  "result": {
+    "id": "cobblemon:verdant_ball"
+  },
+  "scrap": {
+    "id": "factoriomon:deformed_copper_casing"
+  },
+  "scrap_chance": 0.1,
+  "window": "copper",
+  "yield": [
+    2,
+    3,
+    3,
+    4
+  ],
+  "zero_scrap_levers": 2
+}

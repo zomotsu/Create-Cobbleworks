@@ -1,0 +1,11 @@
+{
+  "type": "factoriomon:calibrating",
+  "ingredient": { "item": "minecraft:nether_star" },
+  "result": { "id": "cobblemon:master_ball" },
+  "window": "high_strict",
+  "yield": [1, 1, 1, 1],
+  "scrap_chance": 1.0,
+  "scrap": { "id": "factoriomon:deformed_brass_casing" },
+  "processing_time": 20,
+  "elite": true
+}

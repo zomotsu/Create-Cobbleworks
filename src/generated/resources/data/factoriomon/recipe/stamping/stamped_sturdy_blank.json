@@ -1,0 +1,13 @@
+{
+  "type": "factoriomon:stamping",
+  "ingredients": [
+    {
+      "item": "create:sturdy_sheet"
+    }
+  ],
+  "results": [
+    {
+      "id": "factoriomon:stamped_sturdy_blank"
+    }
+  ]
+}

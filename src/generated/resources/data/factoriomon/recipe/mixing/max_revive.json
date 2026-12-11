@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "cobblemon:revive"
+    },
+    {
+      "item": "cobblemon:revive"
+    },
+    {
+      "tag": "factoriomon:max_revive_herbs"
+    },
+    {
+      "item": "minecraft:glistering_melon_slice"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 250,
+      "tag": "c:honey"
+    }
+  ],
+  "results": [
+    {
+      "id": "cobblemon:max_revive"
+    }
+  ]
+}

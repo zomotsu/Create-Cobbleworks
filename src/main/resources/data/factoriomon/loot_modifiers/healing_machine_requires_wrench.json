@@ -1,0 +1,9 @@
+{
+  "type": "factoriomon:healing_machine_requires_wrench",
+  "conditions": [
+    {
+      "condition": "minecraft:block_state_property",
+      "block": "cobblemon:healing_machine"
+    }
+  ]
+}

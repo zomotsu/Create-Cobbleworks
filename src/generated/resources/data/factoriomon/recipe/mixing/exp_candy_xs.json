@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    [
+      {
+        "item": "create:experience_nugget"
+      },
+      {
+        "item": "minecraft:sculk"
+      }
+    ],
+    [
+      {
+        "item": "create:experience_nugget"
+      },
+      {
+        "item": "minecraft:sculk"
+      }
+    ],
+    {
+      "type": "neoforge:single",
+      "amount": 25,
+      "fluid": "factoriomon:apricorn_caramel"
+    }
+  ],
+  "results": [
+    {
+      "id": "cobblemon:exp_candy_xs"
+    }
+  ]
+}

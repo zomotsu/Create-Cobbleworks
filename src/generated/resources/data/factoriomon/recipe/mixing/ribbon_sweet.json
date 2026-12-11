@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "c:dyes/purple"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 100,
+      "fluid": "factoriomon:apricorn_caramel"
+    }
+  ],
+  "results": [
+    {
+      "id": "cobblemon:ribbon_sweet"
+    }
+  ]
+}

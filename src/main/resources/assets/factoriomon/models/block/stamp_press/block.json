@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/mechanical_press/block",
+  "textures": {
+    "4": "factoriomon:block/stamp_press_side",
+    "particle": "factoriomon:block/stamp_press_side"
+  }
+}

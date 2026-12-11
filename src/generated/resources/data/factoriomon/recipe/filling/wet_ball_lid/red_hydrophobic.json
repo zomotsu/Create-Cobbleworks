@@ -1,0 +1,24 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "factoriomon:red_ball_lid"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 100,
+      "fluid": "factoriomon:hydrophobic_enamel"
+    }
+  ],
+  "results": [
+    {
+      "components": {
+        "factoriomon:coating": {
+          "base": "factoriomon:red_ball_lid",
+          "coat": "hydrophobic"
+        }
+      },
+      "id": "factoriomon:wet_ball_lid"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "factoriomon:calibrating",
+  "ingredient": {
+    "item": "factoriomon:unfinished_heal_ball"
+  },
+  "overspeed": "reject",
+  "result": {
+    "id": "cobblemon:heal_ball"
+  },
+  "scrap": {
+    "id": "factoriomon:deformed_iron_casing"
+  },
+  "scrap_chance": 0.15,
+  "window": "high",
+  "yield": [
+    2,
+    3,
+    3,
+    4
+  ],
+  "zero_scrap_levers": 2
+}

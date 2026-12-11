@@ -1,0 +1,126 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "factoriomon:iron_ball_mechanism"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "factoriomon:unfinished_level_ball"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_level_ball"
+        },
+        {
+          "item": "create:experience_nugget"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_level_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:cutting",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_level_ball"
+        }
+      ],
+      "processing_time": 50,
+      "results": [
+        {
+          "id": "factoriomon:unfinished_level_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_level_ball"
+        },
+        {
+          "item": "factoriomon:yellow_ball_lid"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_level_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_level_ball"
+        },
+        {
+          "type": "neoforge:tag",
+          "amount": 50,
+          "tag": "factoriomon:enamel/black"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_level_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_level_ball"
+        },
+        {
+          "item": "create:experience_nugget"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_level_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_level_ball"
+        },
+        {
+          "item": "factoriomon:white_ball_lid"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_level_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_level_ball"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_level_ball"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_level_ball"
+  }
+}

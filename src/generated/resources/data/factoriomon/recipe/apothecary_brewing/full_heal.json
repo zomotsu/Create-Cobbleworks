@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "factoriomon:apothecary_brewing",
+  "ingredients": [
+    {
+      "tag": "cobblemon:full_heal_bottles"
+    },
+    {
+      "item": "cobblemon:pep_up_flower"
+    }
+  ],
+  "min_tier": 1,
+  "processing_time": 160,
+  "results": [
+    {
+      "id": "cobblemon:full_heal"
+    }
+  ],
+  "water": 100
+}

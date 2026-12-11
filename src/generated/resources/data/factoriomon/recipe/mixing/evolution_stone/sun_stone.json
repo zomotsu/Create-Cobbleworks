@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:config",
+      "flag": "evolutionStones"
+    }
+  ],
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "cobblemon:fire_stone"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    }
+  ],
+  "results": [
+    {
+      "id": "cobblemon:sun_stone"
+    }
+  ]
+}

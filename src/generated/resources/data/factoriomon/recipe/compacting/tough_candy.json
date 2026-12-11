@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "cobblemon:exp_candy_xl"
+    },
+    {
+      "item": "cobblemon:qualot_berry"
+    },
+    {
+      "item": "cobblemon:qualot_berry"
+    },
+    {
+      "item": "cobblemon:qualot_berry"
+    },
+    {
+      "item": "cobblemon:qualot_berry"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 100,
+      "fluid": "factoriomon:apricorn_caramel"
+    }
+  ],
+  "results": [
+    {
+      "count": 3,
+      "id": "cobblemon:tough_candy"
+    }
+  ]
+}

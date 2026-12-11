@@ -1,0 +1,652 @@
+{
+  "values": [
+    {
+      "id": "mega_showdown:abomasite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:absolite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:absolite_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:aerodactylite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:aggronite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:alakazite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:altarianite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:ampharosite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:audinite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:banettite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:barbaracite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:baxcalibrite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:beedrillite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:blastoisinite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:blazikenite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:cameruptite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:chandelurite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:charizardite_x",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:charizardite_y",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:chesnaughtite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:chimechite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:clefablite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:crabominite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:delphoxite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:dragalgite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:dragoninite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:drampanite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:eelektrossite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:emboarite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:excadrite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:falinksite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:feraligite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:floettite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:froslassite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:galladite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:garchompite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:garchompite_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:gardevoirite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:gengarite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:glalitite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:glimmoranite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:golisopite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:golurkite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:greninjite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:gyaradosite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:hawluchanite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:heracronite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:houndoominite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:kangaskhanite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:lopunnite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:lucarionite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:lucarionite_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:malamarite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:manectite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:mawilite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:medichamite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:meganiumite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:meowsticite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:metagrossite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:pidgeotite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:pinsirite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:pyroarite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:raichunite_x",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:raichunite_y",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:sablenite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:salamencite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:sceptilite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:scizorite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:scolipite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:scovillainite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:scraftinite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:sharpedonite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:skarmorite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:slowbronite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:staraptite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:starminite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:steelixite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:swampertite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:tyranitarite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:venusaurite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:victreebelite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:diancite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:latiasite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:latiosite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:mewtwonite_x",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:mewtwonite_y",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:archie_anchor",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:brendan_mega_cuff",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:diantha_mega_charm",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:korrina_glove",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:lisia_mega_tiara",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:lysandre_ring",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:maxie_glasses",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:may_bracelet",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:mega_bracelet",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:mega_bracelet_black",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:mega_bracelet_blue",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:mega_bracelet_green",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:mega_bracelet_pink",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:mega_bracelet_red",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:mega_bracelet_yellow",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:mega_ring",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:zinnia_mega_anklet",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:omni_ring",
+      "required": false
+    },
+    {
+      "id": "zamega:darkranite",
+      "required": false
+    },
+    {
+      "id": "zamega:heatranite",
+      "required": false
+    },
+    {
+      "id": "zamega:magearnite",
+      "required": false
+    },
+    {
+      "id": "zamega:zeraorite",
+      "required": false
+    },
+    {
+      "id": "zamega:tatsugirinite",
+      "required": false
+    },
+    {
+      "id": "zamega:zygardite",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:z_ring",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:z_ring_black",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:z_ring_blue",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:z_ring_green",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:z_ring_pink",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:z_ring_red",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:z_ring_yellow",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:z_power_ring",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:nanu_z_power_ring",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:gladion_z_power_ring",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:hapu_z_power_ring",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:hapus_z_ring",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:olivia_z_power_ring",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:olivias_z_ring",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:rocket_z_power_ring",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:buginium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:darkinium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:dragonium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:electrium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:fairium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:fightinium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:firium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:flyinium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:ghostium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:grassium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:groundium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:icium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:normalium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:poisonium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:psychium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:rockium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:steelium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:aloraichium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:decidium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:eevium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:incinium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:kommonium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:lunalium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:lycanium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:marshadium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:mewnium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:mimikium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:pikanium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:pikashunium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:primarium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:snorlium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:solganium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:tapunium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:ultranecrozium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:waterium_z",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:tera_orb",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:dynamax_band",
+      "required": false
+    }
+  ]
+}

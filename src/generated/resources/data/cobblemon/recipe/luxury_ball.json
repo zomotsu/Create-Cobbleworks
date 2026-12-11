@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "factoriomon:config",
+        "flag": "disableCobblemonBallCrafting"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "b": {
+      "item": "cobblemon:black_apricorn"
+    },
+    "c": {
+      "tag": "cobblemon:tier_3_poke_ball_materials"
+    },
+    "l": {
+      "item": "cobblemon:white_apricorn"
+    },
+    "r": {
+      "item": "cobblemon:red_apricorn"
+    },
+    "t": {
+      "item": "cobblemon:black_apricorn"
+    }
+  },
+  "pattern": [
+    " t ",
+    "lcr",
+    " b "
+  ],
+  "result": {
+    "count": 4,
+    "id": "cobblemon:luxury_ball"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_new_age"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "useNewAge"
+    }
+  ],
+  "type": "factoriomon:stamping",
+  "ingredients": [
+    {
+      "item": "create_new_age:overcharged_golden_sheet"
+    }
+  ],
+  "results": [
+    {
+      "id": "factoriomon:stamped_brass_blank"
+    }
+  ]
+}

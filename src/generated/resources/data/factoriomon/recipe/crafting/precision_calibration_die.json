@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:plates/brass"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "Q": {
+      "item": "create:polished_rose_quartz"
+    }
+  },
+  "pattern": [
+    "QBQ",
+    "BMB",
+    "QBQ"
+  ],
+  "result": {
+    "id": "factoriomon:precision_calibration_die"
+  }
+}

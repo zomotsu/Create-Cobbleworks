@@ -1,0 +1,19 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "cobblemon:tumblestone"
+    }
+  ],
+  "processing_time": 150,
+  "results": [
+    {
+      "count": 4,
+      "id": "factoriomon:tumblestone_dust"
+    },
+    {
+      "chance": 0.25,
+      "id": "factoriomon:tumblestone_dust"
+    }
+  ]
+}

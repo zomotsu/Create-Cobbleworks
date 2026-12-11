@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "create:mechanical_press"
+    },
+    {
+      "item": "factoriomon:ball_stamp"
+    }
+  ],
+  "result": {
+    "id": "factoriomon:stamp_press"
+  }
+}

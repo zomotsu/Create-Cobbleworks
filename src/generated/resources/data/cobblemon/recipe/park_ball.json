@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "factoriomon:config",
+        "flag": "disableCobblemonBallCrafting"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "b": {
+      "item": "cobblemon:green_apricorn"
+    },
+    "c": {
+      "tag": "cobblemon:tier_2_poke_ball_materials"
+    },
+    "l": {
+      "item": "cobblemon:green_apricorn"
+    },
+    "r": {
+      "item": "cobblemon:green_apricorn"
+    },
+    "t": {
+      "item": "cobblemon:red_apricorn"
+    }
+  },
+  "pattern": [
+    " t ",
+    "lcr",
+    " b "
+  ],
+  "result": {
+    "count": 4,
+    "id": "cobblemon:park_ball"
+  }
+}

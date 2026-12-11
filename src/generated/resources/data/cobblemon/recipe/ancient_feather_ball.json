@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "factoriomon:config",
+        "flag": "disableCobblemonBallCrafting"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "sky_tumblestone_balls",
+  "key": {
+    "b": {
+      "item": "cobblemon:white_apricorn"
+    },
+    "c": {
+      "tag": "cobblemon:tier_1_poke_ball_materials"
+    },
+    "l": {
+      "item": "cobblemon:sky_tumblestone"
+    },
+    "r": {
+      "item": "cobblemon:sky_tumblestone"
+    },
+    "t": {
+      "item": "cobblemon:blue_apricorn"
+    }
+  },
+  "pattern": [
+    " t ",
+    "lcr",
+    " b "
+  ],
+  "result": {
+    "count": 4,
+    "id": "cobblemon:ancient_feather_ball"
+  }
+}

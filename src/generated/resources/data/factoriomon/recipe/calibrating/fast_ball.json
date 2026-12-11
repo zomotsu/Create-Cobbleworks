@@ -1,0 +1,22 @@
+{
+  "type": "factoriomon:calibrating",
+  "ingredient": {
+    "item": "factoriomon:unfinished_fast_ball"
+  },
+  "overspeed": "reject",
+  "result": {
+    "id": "cobblemon:fast_ball"
+  },
+  "scrap": {
+    "id": "factoriomon:deformed_iron_casing"
+  },
+  "scrap_chance": 0.15,
+  "window": "high",
+  "yield": [
+    2,
+    3,
+    3,
+    4
+  ],
+  "zero_scrap_levers": 2
+}

@@ -1,0 +1,134 @@
+{
+  "values": [
+    "cobblemon:ability_shield",
+    "cobblemon:air_balloon",
+    "cobblemon:assault_vest",
+    "cobblemon:binding_band",
+    "cobblemon:black_belt",
+    "cobblemon:blunder_policy",
+    "cobblemon:cell_battery",
+    "cobblemon:charcoal_stick",
+    "cobblemon:choice_band",
+    "cobblemon:choice_scarf",
+    "cobblemon:choice_specs",
+    "cobblemon:cleanse_tag",
+    "cobblemon:clear_amulet",
+    "cobblemon:covert_cloak",
+    "cobblemon:damp_rock",
+    "cobblemon:destiny_knot",
+    "cobblemon:dragon_fang",
+    "cobblemon:dubious_disc",
+    "cobblemon:eject_pack",
+    "cobblemon:electirizer",
+    "cobblemon:electric_seed",
+    "cobblemon:eviolite",
+    "cobblemon:exp_share",
+    "cobblemon:expert_belt",
+    "cobblemon:flame_orb",
+    "cobblemon:focus_band",
+    "cobblemon:focus_sash",
+    "cobblemon:galarica_cuff",
+    "cobblemon:galarica_wreath",
+    "cobblemon:grassy_seed",
+    "cobblemon:hard_stone",
+    "cobblemon:heat_rock",
+    "cobblemon:heavy_duty_boots",
+    "cobblemon:icy_rock",
+    "cobblemon:kings_rock",
+    "cobblemon:life_orb",
+    "cobblemon:light_clay",
+    "cobblemon:link_cable",
+    "cobblemon:loaded_dice",
+    "cobblemon:luminous_moss",
+    "cobblemon:magmarizer",
+    "cobblemon:magnet",
+    "cobblemon:metal_alloy",
+    "cobblemon:metal_coat",
+    "cobblemon:metronome",
+    "cobblemon:miracle_seed",
+    "cobblemon:misty_seed",
+    "cobblemon:muscle_band",
+    "cobblemon:mystic_water",
+    "cobblemon:never_melt_ice",
+    "cobblemon:poison_barb",
+    "cobblemon:power_anklet",
+    "cobblemon:power_band",
+    "cobblemon:power_belt",
+    "cobblemon:power_bracer",
+    "cobblemon:power_lens",
+    "cobblemon:power_weight",
+    "cobblemon:protective_pads",
+    "cobblemon:protector",
+    "cobblemon:psychic_seed",
+    "cobblemon:punching_glove",
+    "cobblemon:reaper_cloth",
+    "cobblemon:red_card",
+    "cobblemon:ring_target",
+    "cobblemon:rocky_helmet",
+    "cobblemon:room_service",
+    "cobblemon:sachet",
+    "cobblemon:safety_goggles",
+    "cobblemon:scope_lens",
+    "cobblemon:sharp_beak",
+    "cobblemon:shell_bell",
+    "cobblemon:silk_scarf",
+    "cobblemon:silver_powder",
+    "cobblemon:smooth_rock",
+    "cobblemon:soft_sand",
+    "cobblemon:soothe_bell",
+    "cobblemon:spell_tag",
+    "cobblemon:terrain_extender",
+    "cobblemon:throat_spray",
+    "cobblemon:toxic_orb",
+    "cobblemon:twisted_spoon",
+    "cobblemon:upgrade",
+    "cobblemon:utility_umbrella",
+    "cobblemon:weakness_policy",
+    "cobblemon:wide_lens",
+    "cobblemon:zoom_lens",
+    {
+      "id": "mega_showdown:adamant_orb",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:adrenaline_orb",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:booster_energy",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:burn_drive",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:chill_drive",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:douse_drive",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:griseous_orb",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:lustrous_orb",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:shock_drive",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:soul_dew",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:zygarde_cube",
+      "required": false
+    }
+  ]
+}

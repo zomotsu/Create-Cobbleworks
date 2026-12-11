@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:held_item_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "minecraft:target"
+    },
+    {
+      "tag": "minecraft:wooden_slabs"
+    }
+  ],
+  "results": [
+    {
+      "id": "cobblemon:ring_target"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "factoriomon:apothecary_brewing",
+  "ingredients": [
+    {
+      "item": "cobblemon:sinister_tea"
+    },
+    {
+      "tag": "cobblemon:recipe_filters/tea_seasoning"
+    },
+    {
+      "tag": "cobblemon:recipe_filters/tea_seasoning"
+    },
+    {
+      "tag": "cobblemon:recipe_filters/tea_seasoning"
+    }
+  ],
+  "min_tier": 1,
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "cobblemon:sinister_tea"
+    }
+  ],
+  "seasoning": {
+    "processors": [
+      "ingredient",
+      "food_colour",
+      "mob_effects"
+    ],
+    "result": "copy_base"
+  },
+  "water": 0
+}

@@ -1,0 +1,17 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:barrier"
+    }
+  },
+  "pattern": [
+    "B"
+  ],
+  "result": {
+    "id": "cobblemon:metronome"
+  },
+  "show_notification": false
+}

@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:held_item_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:deploying",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "tag": "c:dyes/red"
+    }
+  ],
+  "results": [
+    {
+      "id": "cobblemon:red_card"
+    }
+  ]
+}

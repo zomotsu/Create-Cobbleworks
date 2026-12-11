@@ -1,0 +1,24 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "factoriomon:blank_ball_lid"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 100,
+      "tag": "factoriomon:enamel/green"
+    }
+  ],
+  "results": [
+    {
+      "components": {
+        "factoriomon:coating": {
+          "base": "factoriomon:blank_ball_lid",
+          "coat": "green"
+        }
+      },
+      "id": "factoriomon:wet_ball_lid"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "factoriomon:slurry_organics"
+    },
+    {
+      "tag": "factoriomon:slurry_organics"
+    },
+    {
+      "tag": "factoriomon:slurry_organics"
+    },
+    {
+      "tag": "factoriomon:slurry_organics"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 250,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "amount": 250,
+      "id": "factoriomon:organic_slurry"
+    }
+  ]
+}

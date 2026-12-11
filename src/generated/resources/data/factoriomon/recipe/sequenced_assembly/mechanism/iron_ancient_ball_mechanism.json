@@ -1,0 +1,63 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "factoriomon:apricorn_ball_lid"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "factoriomon:iron_ancient_ball_mechanism"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_ancient_mechanism"
+        },
+        {
+          "tag": "c:plates/iron"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_ancient_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_ancient_mechanism"
+        },
+        {
+          "item": "factoriomon:copper_ancient_ball_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_ancient_mechanism"
+        }
+      ]
+    },
+    {
+      "type": "create:cutting",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_ancient_mechanism"
+        }
+      ],
+      "processing_time": 50,
+      "results": [
+        {
+          "id": "factoriomon:unfinished_ancient_mechanism"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_ancient_mechanism"
+  }
+}

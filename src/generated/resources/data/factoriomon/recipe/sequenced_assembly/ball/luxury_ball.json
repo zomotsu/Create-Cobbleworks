@@ -1,0 +1,80 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "factoriomon:iron_ball_mechanism"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "factoriomon:unfinished_luxury_ball"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_luxury_ball"
+        },
+        {
+          "item": "factoriomon:luxury_ball_lid"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_luxury_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_luxury_ball"
+        },
+        {
+          "type": "neoforge:single",
+          "amount": 100,
+          "fluid": "factoriomon:gilded_enamel"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_luxury_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_luxury_ball"
+        },
+        {
+          "item": "factoriomon:black_ball_lid"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_luxury_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_luxury_ball"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_luxury_ball"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_luxury_ball"
+  }
+}

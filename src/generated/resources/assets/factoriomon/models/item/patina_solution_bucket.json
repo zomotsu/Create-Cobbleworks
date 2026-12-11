@@ -1,0 +1,6 @@
+{
+  "parent": "neoforge:item/bucket",
+  "apply_tint": true,
+  "fluid": "factoriomon:patina_solution",
+  "loader": "neoforge:fluid_container"
+}

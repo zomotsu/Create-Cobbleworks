@@ -1,0 +1,98 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:and",
+        "values": [
+          {
+            "type": "neoforge:mod_loaded",
+            "modid": "create_new_age"
+          },
+          {
+            "type": "factoriomon:config",
+            "flag": "useNewAge"
+          }
+        ]
+      }
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "factoriomon:brass_ball_mechanism"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "factoriomon:unfinished_quick_ball"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_quick_ball"
+        },
+        {
+          "item": "factoriomon:blue_ball_lid"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_quick_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_quick_ball"
+        },
+        {
+          "type": "neoforge:tag",
+          "amount": 50,
+          "tag": "factoriomon:enamel/yellow"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_quick_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_quick_ball"
+        },
+        {
+          "item": "factoriomon:white_ball_lid"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_quick_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_quick_ball"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_quick_ball"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_quick_ball"
+  }
+}

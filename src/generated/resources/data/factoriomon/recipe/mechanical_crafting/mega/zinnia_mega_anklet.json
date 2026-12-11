@@ -1,0 +1,58 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:held_item_mode",
+      "mode": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mega_showdown"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "K": {
+      "item": "factoriomon:energized_mega_core"
+    },
+    "T": {
+      "tag": "c:plates/gold"
+    },
+    "a": {
+      "item": "minecraft:chain"
+    },
+    "b": {
+      "item": "cobblemon:sky_tumblestone"
+    },
+    "c": {
+      "item": "cobblemon:sky_tumblestone"
+    },
+    "d": {
+      "tag": "c:plates/brass"
+    },
+    "e": {
+      "tag": "c:plates/brass"
+    },
+    "f": {
+      "tag": "c:plates/brass"
+    },
+    "g": {
+      "tag": "c:plates/brass"
+    },
+    "h": {
+      "tag": "c:plates/brass"
+    }
+  },
+  "pattern": [
+    "  T  ",
+    " abc ",
+    "TdKeT",
+    " fgh ",
+    "  T  "
+  ],
+  "result": {
+    "id": "mega_showdown:zinnia_mega_anklet"
+  },
+  "show_notification": false
+}

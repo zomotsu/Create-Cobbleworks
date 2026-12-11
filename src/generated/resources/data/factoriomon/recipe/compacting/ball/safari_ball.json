@@ -1,0 +1,21 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "factoriomon:unfinished_verdant_ball"
+    },
+    {
+      "item": "factoriomon:apricorn_crumb"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 50,
+      "tag": "factoriomon:enamel/yellow"
+    }
+  ],
+  "results": [
+    {
+      "id": "factoriomon:unfinished_safari_ball"
+    }
+  ]
+}

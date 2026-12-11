@@ -1,0 +1,89 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:held_item_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "minecraft:tinted_glass"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "cobblemon:flame_orb"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_held_item"
+        },
+        [
+          {
+            "item": "cobblemon:fire_stone"
+          },
+          {
+            "item": "cobblemon:fire_gem"
+          }
+        ]
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_held_item"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_held_item"
+        },
+        {
+          "item": "minecraft:blaze_powder"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_held_item"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_held_item"
+        },
+        {
+          "item": "minecraft:ender_pearl"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_held_item"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_held_item"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_held_item"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_held_item"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mega_showdown"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "teraShardRecycling"
+    }
+  ],
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "factoriomon:compat/tera_shards"
+    },
+    {
+      "tag": "factoriomon:compat/tera_shards"
+    },
+    {
+      "tag": "factoriomon:compat/tera_shards"
+    },
+    {
+      "tag": "factoriomon:compat/tera_shards"
+    },
+    {
+      "item": "cobblemon:dark_gem"
+    }
+  ],
+  "results": [
+    {
+      "count": 6,
+      "id": "mega_showdown:dark_tera_shard"
+    }
+  ]
+}

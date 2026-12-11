@@ -1,0 +1,19 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "factoriomon:copper_ball_mechanism"
+    },
+    {
+      "item": "factoriomon:blue_ball_lid"
+    },
+    {
+      "item": "factoriomon:white_ball_lid"
+    }
+  ],
+  "results": [
+    {
+      "id": "factoriomon:unfinished_azure_ball"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "neoforge:item/bucket",
+  "apply_tint": true,
+  "fluid": "factoriomon:yellow_apricorn_sap",
+  "loader": "neoforge:fluid_container"
+}

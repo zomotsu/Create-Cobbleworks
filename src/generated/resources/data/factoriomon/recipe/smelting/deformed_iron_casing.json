@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "factoriomon:deformed_iron_casing"
+  },
+  "result": {
+    "count": 6,
+    "id": "minecraft:copper_ingot"
+  }
+}

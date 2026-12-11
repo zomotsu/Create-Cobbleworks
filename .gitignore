@@ -1,0 +1,24 @@
+_ref/
+.gradle/
+build/
+run/
+run-data/
+run-gametest/
+.idea/
+*.iml
+out/
+src/generated/**/.cache/
+_backups/
+
+_art_workbench/
+*.log
+.vscode/
+
+# Release prep (not for the public repository)
+_share/
+.agent/
+
+# Internal planning notes (not for the public repository)
+PLAN_*.md
+PROGRESS.md
+DESIGN*.md

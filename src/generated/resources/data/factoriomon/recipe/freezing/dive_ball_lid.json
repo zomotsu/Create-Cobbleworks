@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_dragons_plus"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "useDragonsPlusFreezing"
+    }
+  ],
+  "type": "create_dragons_plus:freezing",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "components": {
+        "factoriomon:coating": {
+          "base": "factoriomon:blue_ball_lid",
+          "coat": "hydrophobic"
+        }
+      },
+      "items": "factoriomon:wet_ball_lid"
+    }
+  ],
+  "results": [
+    {
+      "id": "factoriomon:dive_ball_lid"
+    }
+  ]
+}

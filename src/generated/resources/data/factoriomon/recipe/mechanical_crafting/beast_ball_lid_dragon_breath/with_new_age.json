@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_dragons_plus"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "useDragonsPlusEnding"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_new_age"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "useNewAge"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "factoriomon:elite_alloy"
+    },
+    "B": {
+      "item": "factoriomon:blue_ball_lid"
+    },
+    "E": {
+      "item": "minecraft:dragon_breath"
+    },
+    "G": {
+      "item": "create_new_age:overcharged_gold"
+    }
+  },
+  "pattern": [
+    "GEG",
+    "ABA",
+    "GEG"
+  ],
+  "result": {
+    "id": "factoriomon:beast_ball_lid"
+  },
+  "show_notification": false
+}

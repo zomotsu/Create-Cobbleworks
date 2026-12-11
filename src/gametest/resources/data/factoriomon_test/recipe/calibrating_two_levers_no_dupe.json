@@ -1,0 +1,12 @@
+{
+  "type": "factoriomon:calibrating",
+  "ingredient": { "item": "minecraft:flint" },
+  "result": { "id": "cobblemon:poke_ball" },
+  "window": { "min": 32, "max": 64, "exact_min": 44, "exact_max": 52 },
+  "yield": [2, 3, 3, 4],
+  "scrap_chance": 1.0,
+  "scrap": { "id": "factoriomon:deformed_copper_casing" },
+  "processing_time": 20,
+  "zero_scrap_levers": 2,
+  "dupe": false
+}

@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "factoriomon:stamped_brass_blank"
+    }
+  ],
+  "results": [
+    {
+      "id": "factoriomon:brass_ball_base"
+    }
+  ]
+}

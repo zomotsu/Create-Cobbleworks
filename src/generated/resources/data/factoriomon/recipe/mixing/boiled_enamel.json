@@ -1,0 +1,20 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 250,
+      "tag": "factoriomon:apricorn_saps"
+    }
+  ],
+  "results": [
+    {
+      "amount": 250,
+      "id": "factoriomon:boiled_enamel"
+    }
+  ]
+}

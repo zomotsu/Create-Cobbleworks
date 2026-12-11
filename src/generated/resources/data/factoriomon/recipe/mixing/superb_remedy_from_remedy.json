@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "cobblemon:remedy"
+    },
+    {
+      "tag": "cobblemon:remedy_berries"
+    },
+    {
+      "item": "cobblemon:energy_root"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 250,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "id": "cobblemon:superb_remedy"
+    }
+  ]
+}

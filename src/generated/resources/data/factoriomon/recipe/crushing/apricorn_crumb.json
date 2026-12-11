@@ -1,0 +1,19 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "factoriomon:washed_apricorns"
+    }
+  ],
+  "processing_time": 150,
+  "results": [
+    {
+      "count": 3,
+      "id": "factoriomon:apricorn_crumb"
+    },
+    {
+      "chance": 0.25,
+      "id": "factoriomon:apricorn_crumb"
+    }
+  ]
+}

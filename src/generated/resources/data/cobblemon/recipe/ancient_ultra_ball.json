@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "factoriomon:config",
+        "flag": "disableCobblemonBallCrafting"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "ultra_balls",
+  "key": {
+    "b": {
+      "item": "cobblemon:black_apricorn"
+    },
+    "c": {
+      "tag": "cobblemon:tier_3_poke_ball_materials"
+    },
+    "l": {
+      "item": "cobblemon:tumblestone"
+    },
+    "r": {
+      "item": "cobblemon:tumblestone"
+    },
+    "t": {
+      "item": "cobblemon:yellow_apricorn"
+    }
+  },
+  "pattern": [
+    " t ",
+    "lcr",
+    " b "
+  ],
+  "result": {
+    "count": 4,
+    "id": "cobblemon:ancient_ultra_ball"
+  }
+}

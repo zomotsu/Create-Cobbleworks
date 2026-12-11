@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:held_item_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "cobblemon:galarica_nuts"
+    },
+    {
+      "item": "cobblemon:galarica_nuts"
+    },
+    {
+      "item": "cobblemon:galarica_nuts"
+    },
+    {
+      "item": "cobblemon:galarica_nuts"
+    },
+    {
+      "item": "cobblemon:galarica_nuts"
+    },
+    {
+      "item": "cobblemon:galarica_nuts"
+    },
+    {
+      "item": "cobblemon:galarica_nuts"
+    },
+    {
+      "item": "cobblemon:galarica_nuts"
+    }
+  ],
+  "results": [
+    {
+      "id": "cobblemon:galarica_wreath"
+    }
+  ]
+}

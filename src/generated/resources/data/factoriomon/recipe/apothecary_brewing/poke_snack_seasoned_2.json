@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "factoriomon:apothecary_brewing",
+  "ingredients": [
+    {
+      "item": "cobblemon:poke_snack"
+    },
+    {
+      "tag": "cobblemon:recipe_filters/bait_seasoning"
+    },
+    {
+      "tag": "cobblemon:recipe_filters/bait_seasoning"
+    }
+  ],
+  "min_tier": 2,
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "cobblemon:poke_snack"
+    }
+  ],
+  "seasoning": {
+    "processors": [
+      "food_colour",
+      "ingredient",
+      "spawn_bait"
+    ],
+    "result": "copy_base"
+  },
+  "water": 0
+}

@@ -1,0 +1,168 @@
+{
+  "values": [
+    {
+      "id": "#factoriomon:elite_balls",
+      "required": false
+    },
+    {
+      "id": "#factoriomon:ancient_balls",
+      "required": false
+    },
+    {
+      "id": "#cobblemon:apricorns",
+      "required": false
+    },
+    {
+      "id": "factoriomon:blank_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:wet_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:apricorn_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:red_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:blue_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:yellow_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:green_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:pink_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:white_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:black_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:coated_red_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:coated_blue_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:coated_yellow_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:coated_green_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:coated_pink_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:coated_white_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:coated_black_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:dive_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:net_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:lure_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:dusk_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:moon_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:dream_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:heavy_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:luxury_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:ancient_heavy_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:ancient_leaden_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:ancient_gigaton_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:master_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:beast_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:ancient_origin_ball_lid",
+      "required": false
+    },
+    {
+      "id": "factoriomon:red_apricorn_sap_bucket",
+      "required": false
+    },
+    {
+      "id": "factoriomon:blue_apricorn_sap_bucket",
+      "required": false
+    },
+    {
+      "id": "factoriomon:yellow_apricorn_sap_bucket",
+      "required": false
+    },
+    {
+      "id": "factoriomon:green_apricorn_sap_bucket",
+      "required": false
+    },
+    {
+      "id": "factoriomon:pink_apricorn_sap_bucket",
+      "required": false
+    },
+    {
+      "id": "factoriomon:white_apricorn_sap_bucket",
+      "required": false
+    },
+    {
+      "id": "factoriomon:black_apricorn_sap_bucket",
+      "required": false
+    }
+  ]
+}

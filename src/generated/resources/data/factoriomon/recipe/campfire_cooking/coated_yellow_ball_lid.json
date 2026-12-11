@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "misc",
+  "cookingtime": 300,
+  "experience": 0.1,
+  "ingredient": {
+    "type": "neoforge:components",
+    "components": {
+      "factoriomon:coating": {
+        "base": "factoriomon:apricorn_ball_lid",
+        "coat": "yellow"
+      }
+    },
+    "items": "factoriomon:wet_ball_lid"
+  },
+  "result": {
+    "id": "factoriomon:coated_yellow_ball_lid"
+  }
+}

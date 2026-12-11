@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_new_age"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "useNewAge"
+    }
+  ],
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "factoriomon:black_ball_lid"
+    },
+    {
+      "item": "create_new_age:overcharged_gold"
+    },
+    {
+      "item": "create_new_age:overcharged_gold"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 100,
+      "fluid": "factoriomon:gilded_enamel"
+    }
+  ],
+  "results": [
+    {
+      "id": "factoriomon:luxury_ball_lid"
+    }
+  ]
+}

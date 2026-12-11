@@ -1,0 +1,21 @@
+{
+  "type": "factoriomon:calibrating",
+  "ingredient": {
+    "item": "factoriomon:unfinished_ancient_leaden_ball"
+  },
+  "overspeed": "destroy",
+  "result": {
+    "id": "cobblemon:ancient_leaden_ball"
+  },
+  "scrap": {
+    "id": "factoriomon:splintered_ancient_casing"
+  },
+  "scrap_chance": 0.15,
+  "window": "low",
+  "yield": [
+    1,
+    1,
+    2,
+    2
+  ]
+}

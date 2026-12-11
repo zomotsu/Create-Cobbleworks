@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:config",
+      "flag": "createMachines"
+    }
+  ],
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "create:copper_casing"
+    },
+    {
+      "tag": "c:glass_blocks"
+    },
+    {
+      "item": "minecraft:redstone_torch"
+    },
+    {
+      "tag": "c:plates/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "cobblemon:monitor"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "create:powdered_obsidian"
+    },
+    {
+      "item": "create:powdered_obsidian"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 250,
+      "tag": "factoriomon:enamel/black"
+    }
+  ],
+  "results": [
+    {
+      "amount": 250,
+      "id": "factoriomon:obsidian_enamel"
+    }
+  ]
+}

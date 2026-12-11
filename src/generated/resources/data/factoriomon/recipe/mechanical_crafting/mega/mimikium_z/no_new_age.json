@@ -1,0 +1,57 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:held_item_mode",
+      "mode": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mega_showdown"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:and",
+        "values": [
+          {
+            "type": "neoforge:mod_loaded",
+            "modid": "create_new_age"
+          },
+          {
+            "type": "factoriomon:config",
+            "flag": "useNewAge"
+          }
+        ]
+      }
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "G": {
+      "tag": "c:plates/gold"
+    },
+    "W": {
+      "item": "create:electron_tube"
+    },
+    "f": {
+      "item": "cobblemon:ghost_gem"
+    },
+    "l": {
+      "item": "mega_showdown:fairium_z"
+    }
+  },
+  "pattern": [
+    "GfD",
+    "flf",
+    "WfG"
+  ],
+  "result": {
+    "id": "mega_showdown:mimikium_z"
+  },
+  "show_notification": false
+}

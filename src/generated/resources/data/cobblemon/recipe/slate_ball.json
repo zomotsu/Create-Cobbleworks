@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "factoriomon:config",
+        "flag": "disableCobblemonBallCrafting"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "basic_balls",
+  "key": {
+    "b": {
+      "item": "cobblemon:black_apricorn"
+    },
+    "c": {
+      "tag": "cobblemon:tier_1_poke_ball_materials"
+    },
+    "l": {
+      "item": "cobblemon:black_apricorn"
+    },
+    "r": {
+      "item": "cobblemon:black_apricorn"
+    },
+    "t": {
+      "item": "cobblemon:black_apricorn"
+    }
+  },
+  "pattern": [
+    " t ",
+    "lcr",
+    " b "
+  ],
+  "result": {
+    "count": 4,
+    "id": "cobblemon:slate_ball"
+  }
+}

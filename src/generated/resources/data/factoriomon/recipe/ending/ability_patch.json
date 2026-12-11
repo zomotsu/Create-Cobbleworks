@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_dragons_plus"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "useDragonsPlusEnding"
+    }
+  ],
+  "type": "create_dragons_plus:ending",
+  "ingredients": [
+    {
+      "item": "factoriomon:dormant_ability_patch"
+    }
+  ],
+  "results": [
+    {
+      "id": "cobblemon:ability_patch"
+    }
+  ]
+}

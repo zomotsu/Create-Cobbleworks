@@ -1,0 +1,49 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:held_item_mode",
+      "mode": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mega_showdown"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_new_age"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "useNewAge"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "G": {
+      "tag": "c:plates/gold"
+    },
+    "W": {
+      "item": "create_new_age:overcharged_golden_wire"
+    },
+    "f": {
+      "item": "cobblemon:ghost_gem"
+    },
+    "l": {
+      "item": "mega_showdown:grassium_z"
+    }
+  },
+  "pattern": [
+    "GfD",
+    "flf",
+    "WfG"
+  ],
+  "result": {
+    "id": "mega_showdown:decidium_z"
+  },
+  "show_notification": false
+}

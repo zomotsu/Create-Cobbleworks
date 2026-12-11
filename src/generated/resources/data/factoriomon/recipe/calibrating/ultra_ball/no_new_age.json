@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:and",
+        "values": [
+          {
+            "type": "neoforge:mod_loaded",
+            "modid": "create_new_age"
+          },
+          {
+            "type": "factoriomon:config",
+            "flag": "useNewAge"
+          }
+        ]
+      }
+    }
+  ],
+  "type": "factoriomon:calibrating",
+  "ingredient": {
+    "item": "factoriomon:unfinished_ultra_ball"
+  },
+  "overspeed": "reject",
+  "processing_time": 90,
+  "result": {
+    "id": "cobblemon:ultra_ball"
+  },
+  "scrap": {
+    "id": "factoriomon:deformed_iron_casing"
+  },
+  "scrap_chance": 0.15,
+  "window": "high_strict",
+  "yield": [
+    2,
+    3,
+    3,
+    4
+  ],
+  "zero_scrap_levers": 2
+}

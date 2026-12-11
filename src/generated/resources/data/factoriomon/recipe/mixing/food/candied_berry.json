@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "tag": "cobblemon:berries"
+    },
+    {
+      "tag": "cobblemon:berries"
+    },
+    {
+      "tag": "cobblemon:berries"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "results": [
+    {
+      "id": "cobblemon:candied_berry"
+    }
+  ]
+}

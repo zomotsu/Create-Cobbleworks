@@ -1,0 +1,94 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "factoriomon:copper_ancient_ball_mechanism"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "factoriomon:unfinished_ancient_poke_ball"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_ancient_poke_ball"
+        },
+        {
+          "item": "factoriomon:coated_red_ball_lid"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_ancient_poke_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_ancient_poke_ball"
+        },
+        {
+          "type": "neoforge:single",
+          "amount": 100,
+          "fluid": "factoriomon:tumblestone_glaze"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_ancient_poke_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:cutting",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_ancient_poke_ball"
+        }
+      ],
+      "processing_time": 50,
+      "results": [
+        {
+          "id": "factoriomon:unfinished_ancient_poke_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_ancient_poke_ball"
+        },
+        {
+          "item": "factoriomon:apricorn_ball_lid"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_ancient_poke_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_ancient_poke_ball"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_ancient_poke_ball"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_ancient_poke_ball"
+  }
+}

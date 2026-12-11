@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:config",
+      "flag": "createMachines"
+    }
+  ],
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "create:fluid_tank"
+    },
+    {
+      "item": "cobblemon:revive"
+    },
+    {
+      "item": "minecraft:composter"
+    }
+  ],
+  "results": [
+    {
+      "id": "cobblemon:restoration_tank"
+    }
+  ]
+}

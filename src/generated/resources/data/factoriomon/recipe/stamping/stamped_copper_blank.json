@@ -1,0 +1,13 @@
+{
+  "type": "factoriomon:stamping",
+  "ingredients": [
+    {
+      "tag": "c:ingots/copper"
+    }
+  ],
+  "results": [
+    {
+      "id": "factoriomon:stamped_copper_blank"
+    }
+  ]
+}

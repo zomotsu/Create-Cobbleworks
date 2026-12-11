@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "factoriomon:apothecary_brewing",
+  "bait_seasoning": true,
+  "ingredients": [
+    {
+      "item": "cobblemon:poke_bait"
+    },
+    {
+      "tag": "cobblemon:recipe_filters/bait_seasoning"
+    },
+    {
+      "tag": "cobblemon:recipe_filters/bait_seasoning"
+    }
+  ],
+  "min_tier": 1,
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "cobblemon:poke_bait"
+    }
+  ],
+  "water": 0
+}

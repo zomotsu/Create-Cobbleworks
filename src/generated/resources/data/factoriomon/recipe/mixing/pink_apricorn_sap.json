@@ -1,0 +1,22 @@
+{
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "cobblemon:pink_apricorn"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "amount": 1500,
+      "id": "factoriomon:pink_apricorn_sap"
+    },
+    {
+      "id": "factoriomon:washed_apricorn"
+    }
+  ]
+}

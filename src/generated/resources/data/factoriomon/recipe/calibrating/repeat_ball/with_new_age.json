@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_new_age"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "useNewAge"
+    }
+  ],
+  "type": "factoriomon:calibrating",
+  "ingredient": {
+    "item": "factoriomon:unfinished_repeat_ball"
+  },
+  "overspeed": "reject",
+  "result": {
+    "id": "cobblemon:repeat_ball"
+  },
+  "scrap": {
+    "id": "factoriomon:deformed_brass_casing"
+  },
+  "scrap_chance": 0.2,
+  "window": "high_overcharged",
+  "yield": [
+    2,
+    3,
+    3,
+    4
+  ],
+  "zero_scrap_levers": 2
+}

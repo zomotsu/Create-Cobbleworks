@@ -1,0 +1,22 @@
+{
+  "type": "factoriomon:calibrating",
+  "ingredient": {
+    "item": "factoriomon:unfinished_net_ball"
+  },
+  "overspeed": "reject",
+  "result": {
+    "id": "cobblemon:net_ball"
+  },
+  "scrap": {
+    "id": "factoriomon:deformed_brass_casing"
+  },
+  "scrap_chance": 0.2,
+  "window": "high_overcharged",
+  "yield": [
+    2,
+    2,
+    3,
+    3
+  ],
+  "zero_scrap_levers": 2
+}

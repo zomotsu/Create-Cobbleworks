@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "mega_showdown:adamant_crystal",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:griseous_core",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:lustrous_globe",
+      "required": false
+    }
+  ]
+}

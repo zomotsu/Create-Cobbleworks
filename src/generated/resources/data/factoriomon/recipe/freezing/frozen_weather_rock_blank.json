@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:held_item_mode",
+      "mode": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_dragons_plus"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "useDragonsPlusFreezing"
+    }
+  ],
+  "type": "create_dragons_plus:freezing",
+  "ingredients": [
+    {
+      "item": "factoriomon:weather_rock_blank"
+    }
+  ],
+  "results": [
+    {
+      "id": "factoriomon:frozen_weather_rock_blank"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon_test:load_probe"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "useNewAge"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:dirt"
+    }
+  ],
+  "result": {
+    "id": "factoriomon:apricorn_crumb"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "factoriomon:elite_alloy"
+    },
+    "N": {
+      "item": "minecraft:netherite_scrap"
+    },
+    "R": {
+      "item": "factoriomon:coated_red_ball_lid"
+    },
+    "T": {
+      "item": "cobblemon:black_tumblestone"
+    }
+  },
+  "pattern": [
+    "TNT",
+    "ARA",
+    "TNT"
+  ],
+  "result": {
+    "id": "factoriomon:ancient_origin_ball_lid"
+  },
+  "show_notification": false
+}

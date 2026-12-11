@@ -1,0 +1,57 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brendons_bottlecaps"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "bottleCapsGolden"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_new_age"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "useNewAge"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:and",
+        "values": [
+          {
+            "type": "neoforge:mod_loaded",
+            "modid": "create_dragons_plus"
+          },
+          {
+            "type": "factoriomon:config",
+            "flag": "useDragonsPlusEnding"
+          }
+        ]
+      }
+    }
+  ],
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "factoriomon:dormant_golden_cap"
+    },
+    {
+      "item": "minecraft:echo_shard"
+    },
+    {
+      "item": "minecraft:shulker_shell"
+    },
+    {
+      "item": "minecraft:end_crystal"
+    }
+  ],
+  "results": [
+    {
+      "id": "brendons_bottlecaps:goldencap"
+    }
+  ]
+}

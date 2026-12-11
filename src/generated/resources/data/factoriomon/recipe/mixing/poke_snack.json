@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "cobblemon:vivichoke"
+    },
+    {
+      "item": "cobblemon:hearty_grains"
+    },
+    {
+      "item": "cobblemon:hearty_grains"
+    },
+    {
+      "item": "cobblemon:hearty_grains"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 750,
+      "tag": "c:milk"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 500,
+      "tag": "c:honey"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "cobblemon:poke_snack"
+    }
+  ]
+}

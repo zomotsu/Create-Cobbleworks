@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "cobblemon:black_apricorn"
+    },
+    {
+      "item": "cobblemon:pep_up_flower"
+    },
+    {
+      "item": "cobblemon:energy_root"
+    }
+  ],
+  "results": [
+    {
+      "id": "cobblemon:aprijuice_black"
+    }
+  ]
+}

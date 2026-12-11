@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "factoriomon:apothecary_brewing",
+  "ingredients": [
+    {
+      "item": "cobblemon:max_potion"
+    },
+    {
+      "item": "cobblemon:lum_berry"
+    }
+  ],
+  "min_tier": 3,
+  "processing_time": 600,
+  "results": [
+    {
+      "id": "cobblemon:full_restore"
+    }
+  ],
+  "water": 100
+}

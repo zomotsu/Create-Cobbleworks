@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_new_age"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "minecraft:stick"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "minecraft:amethyst_shard"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create_new_age:energising",
+      "energy_needed": 125000,
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_mega_accessory"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_mega_accessory"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_mega_accessory"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_mega_accessory"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_mega_accessory"
+  }
+}

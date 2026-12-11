@@ -1,0 +1,22 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "factoriomon:coated_black_ball_lid"
+    },
+    {
+      "tag": "c:storage_blocks/iron"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 250,
+      "fluid": "factoriomon:obsidian_enamel"
+    }
+  ],
+  "results": [
+    {
+      "id": "factoriomon:ancient_gigaton_ball_lid"
+    }
+  ]
+}

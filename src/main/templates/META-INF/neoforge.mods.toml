@@ -1,0 +1,114 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="${mod_authors}"
+logoFile="logo.png"
+credits="Textures (135): 85 from Create Cobblemon Balls Overhaul by xKcinnay (MIT); 28 by Zomotsu made from sprites of xKcinnay (17) and Cobblemon (11, MPL-2.0); 22 by Zomotsu. Sources per file in CREDITS.md."
+description='''
+Industrial Poké Ball production for Create and Cobblemon: lids, mechanisms,
+sequenced assembly, a copper workshop before brass (Press, Basin, Spout) and a
+kinetic Ball Calibrator. Harvesters, Mechanical Arms,
+funnels and contraptions work with apricorns, berries and Cobblemon blocks.
+'''
+
+# Five mixin classes: two on Create, the harvester (no API for harvester targets, DESIGN_0_2.md) and the fan
+# processing types that fire wet lids by campfire recipes (0.3.0); three on Cobblemon, the Healing Machine charge,
+# the Restoration Tank tick and an accessor of the fossil structure.
+[[mixins]]
+config="${mod_id}.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_min_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="create"
+    type="required"
+    versionRange="${create_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="cobblemon"
+    type="required"
+    versionRange="${cobblemon_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="create_new_age"
+    type="optional"
+    versionRange="[1.2.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="create_dragons_plus"
+    type="optional"
+    versionRange="[1.11.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Mega Showdown (0.5.0): its held items are optional tag entries, its recipes in held item mode CREATE need it loaded.
+# Any version: its version (1.4+1.8.4+1.21.1-release) does not compare reliably; the recipes were written for 1.4.
+[[dependencies.${mod_id}]]
+    modId="mega_showdown"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="jei"
+    type="optional"
+    versionRange="[19.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Create: Cobbleworks replaces Create Cobblemon Balls Overhaul: both together give duplicate ball recipes.
+[[dependencies.${mod_id}]]
+    modId="createmonballsoverhaul"
+    type="discouraged"
+    reason="Create: Cobbleworks replaces Create Cobblemon Balls Overhaul; together they add duplicate Poké Ball recipes."
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
+
+# zamega (0.8.0): its items are optional tag entries; the recipes using them load only with it.
+[[dependencies.${mod_id}]]
+    modId="zamega"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Create: Slice & Dice (0.9.0): its Slicer mirrors our Saw recipes of the apricorn lids; its Sprinkler fertilizes with our slurry.
+[[dependencies.${mod_id}]]
+    modId="sliceanddice"
+    type="optional"
+    versionRange="[4.3.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+# Brendon's Bottle Caps (0.9.0): the Golden Cap on a sequenced assembly, the optional remint of silver caps.
+[[dependencies.${mod_id}]]
+    modId="brendons_bottlecaps"
+    type="optional"
+    versionRange="[1.2.0,)"
+    ordering="NONE"
+    side="BOTH"

@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "factoriomon:apothecary_brewing",
+  "ingredients": [
+    {
+      "item": "cobblemon:pink_mint_leaf"
+    },
+    {
+      "item": "cobblemon:pink_mint_leaf"
+    },
+    {
+      "item": "cobblemon:pink_mint_leaf"
+    },
+    {
+      "item": "cobblemon:pink_mint_leaf"
+    },
+    {
+      "item": "cobblemon:pink_mint_leaf"
+    },
+    {
+      "item": "cobblemon:cyan_mint_leaf"
+    },
+    {
+      "item": "cobblemon:cyan_mint_leaf"
+    },
+    {
+      "item": "cobblemon:aguav_berry"
+    }
+  ],
+  "min_tier": 2,
+  "processing_time": 300,
+  "results": [
+    {
+      "count": 2,
+      "id": "cobblemon:careful_mint"
+    }
+  ],
+  "water": 400
+}

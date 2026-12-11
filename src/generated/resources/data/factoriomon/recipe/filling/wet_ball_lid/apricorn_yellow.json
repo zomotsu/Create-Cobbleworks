@@ -1,0 +1,24 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "factoriomon:apricorn_ball_lid"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 100,
+      "tag": "factoriomon:enamel/yellow"
+    }
+  ],
+  "results": [
+    {
+      "components": {
+        "factoriomon:coating": {
+          "base": "factoriomon:apricorn_ball_lid",
+          "coat": "yellow"
+        }
+      },
+      "id": "factoriomon:wet_ball_lid"
+    }
+  ]
+}

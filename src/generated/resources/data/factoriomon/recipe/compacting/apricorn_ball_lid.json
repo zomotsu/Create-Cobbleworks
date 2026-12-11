@@ -1,0 +1,19 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "factoriomon:apricorn_crumb"
+    },
+    {
+      "item": "factoriomon:apricorn_crumb"
+    },
+    {
+      "item": "factoriomon:apricorn_crumb"
+    }
+  ],
+  "results": [
+    {
+      "id": "factoriomon:apricorn_ball_lid"
+    }
+  ]
+}

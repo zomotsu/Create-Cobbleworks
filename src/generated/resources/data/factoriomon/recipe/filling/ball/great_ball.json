@@ -1,0 +1,18 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    {
+      "item": "factoriomon:unfinished_azure_ball"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 50,
+      "tag": "factoriomon:enamel/red"
+    }
+  ],
+  "results": [
+    {
+      "id": "factoriomon:unfinished_great_ball"
+    }
+  ]
+}

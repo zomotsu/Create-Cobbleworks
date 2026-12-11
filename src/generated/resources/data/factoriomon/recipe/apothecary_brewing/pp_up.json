@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "factoriomon:apothecary_brewing",
+  "ingredients": [
+    {
+      "item": "cobblemon:medicinal_brew"
+    },
+    {
+      "item": "cobblemon:vivichoke"
+    }
+  ],
+  "min_tier": 2,
+  "processing_time": 300,
+  "results": [
+    {
+      "id": "cobblemon:pp_up"
+    }
+  ],
+  "water": 100
+}

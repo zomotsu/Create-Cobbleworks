@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "factoriomon:item/iron_ancient_ball_mechanism"
+  }
+}

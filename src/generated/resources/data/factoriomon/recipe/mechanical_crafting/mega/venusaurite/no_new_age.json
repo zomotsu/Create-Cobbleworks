@@ -1,0 +1,70 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:held_item_mode",
+      "mode": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mega_showdown"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:and",
+        "values": [
+          {
+            "type": "neoforge:mod_loaded",
+            "modid": "create_new_age"
+          },
+          {
+            "type": "factoriomon:config",
+            "flag": "useNewAge"
+          }
+        ]
+      }
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "1": {
+      "item": "cobblemon:grass_gem"
+    },
+    "2": {
+      "item": "cobblemon:poison_gem"
+    },
+    "B": {
+      "tag": "c:plates/brass"
+    },
+    "C": {
+      "item": "minecraft:spore_blossom"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "G": {
+      "tag": "c:plates/gold"
+    },
+    "M": {
+      "item": "mega_showdown:mega_stone"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "W": {
+      "item": "create:electron_tube"
+    }
+  },
+  "pattern": [
+    "G11G",
+    "BCMB",
+    "WDPW",
+    "G22G"
+  ],
+  "result": {
+    "id": "mega_showdown:venusaurite"
+  },
+  "show_notification": false
+}

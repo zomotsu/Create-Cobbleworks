@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:config",
+      "flag": "evolutionStones"
+    }
+  ],
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "cobblemon:fire_stone"
+    }
+  ],
+  "results": [
+    {
+      "chance": 0.75,
+      "id": "cobblemon:water_stone"
+    }
+  ]
+}

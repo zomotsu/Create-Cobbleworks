@@ -1,0 +1,33 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "factoriomon:elite_alloy"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    },
+    "P": {
+      "item": "factoriomon:pink_ball_lid"
+    },
+    "Q": {
+      "item": "create:polished_rose_quartz"
+    },
+    "S": {
+      "item": "minecraft:shulker_shell"
+    }
+  },
+  "pattern": [
+    " QNQ ",
+    " AQA ",
+    "QSPSQ",
+    " AQA ",
+    "  Q  "
+  ],
+  "result": {
+    "id": "factoriomon:master_ball_lid"
+  },
+  "show_notification": false
+}

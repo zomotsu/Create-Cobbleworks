@@ -1,0 +1,42 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "cobblemon:unremarkable_teacup"
+    },
+    {
+      "item": "cobblemon:unremarkable_teacup"
+    },
+    {
+      "item": "cobblemon:unremarkable_teacup"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 250,
+      "tag": "c:milk"
+    }
+  ],
+  "results": [
+    {
+      "components": {
+        "minecraft:custom_model_data": 3,
+        "minecraft:food": {
+          "can_always_eat": true,
+          "nutrition": 0,
+          "saturation": 0,
+          "using_converts_to": {
+            "id": "cobblemon:unremarkable_teacup"
+          }
+        }
+      },
+      "count": 3,
+      "id": "cobblemon:sinister_tea"
+    }
+  ]
+}

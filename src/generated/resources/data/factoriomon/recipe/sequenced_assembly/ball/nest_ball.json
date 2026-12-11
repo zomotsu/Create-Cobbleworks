@@ -1,0 +1,96 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "factoriomon:iron_ball_mechanism"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "factoriomon:unfinished_nest_ball"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_nest_ball"
+        },
+        {
+          "tag": "minecraft:leaves"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_nest_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_nest_ball"
+        },
+        {
+          "item": "factoriomon:green_ball_lid"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_nest_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_nest_ball"
+        },
+        {
+          "type": "neoforge:tag",
+          "amount": 50,
+          "tag": "factoriomon:enamel/yellow"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_nest_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_nest_ball"
+        },
+        {
+          "item": "factoriomon:white_ball_lid"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_nest_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_nest_ball"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_nest_ball"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_nest_ball"
+  }
+}

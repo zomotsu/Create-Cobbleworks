@@ -1,0 +1,18 @@
+{
+  "values": [
+    {
+      "id": "#cobblemon:berries",
+      "required": false
+    },
+    {
+      "id": "#cobblemon:apricorns",
+      "required": false
+    },
+    {
+      "id": "#cobblemon:mint_leaves",
+      "required": false
+    },
+    "cobblemon:big_root",
+    "cobblemon:medicinal_leek"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_new_age"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "useNewAge"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "factoriomon:brass_ball_mechanism"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "factoriomon:unfinished_repeat_ball"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_repeat_ball"
+        },
+        {
+          "item": "factoriomon:red_ball_lid"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_repeat_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_repeat_ball"
+        },
+        {
+          "type": "neoforge:tag",
+          "amount": 50,
+          "tag": "factoriomon:enamel/yellow"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_repeat_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_repeat_ball"
+        },
+        {
+          "item": "factoriomon:black_ball_lid"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_repeat_ball"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_repeat_ball"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_repeat_ball"
+        }
+      ]
+    },
+    {
+      "type": "create_new_age:energising",
+      "energy_needed": 30000,
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_repeat_ball"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_repeat_ball"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_repeat_ball"
+  }
+}

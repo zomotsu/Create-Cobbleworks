@@ -1,0 +1,13 @@
+{
+  "type": "factoriomon:stamping",
+  "ingredients": [
+    {
+      "tag": "c:plates/iron"
+    }
+  ],
+  "results": [
+    {
+      "id": "factoriomon:stamped_iron_blank"
+    }
+  ]
+}

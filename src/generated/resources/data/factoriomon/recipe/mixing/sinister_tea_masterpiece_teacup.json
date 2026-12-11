@@ -1,0 +1,42 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:cooking_mode",
+      "mode": "create"
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "cobblemon:masterpiece_teacup"
+    },
+    {
+      "item": "cobblemon:masterpiece_teacup"
+    },
+    {
+      "item": "cobblemon:masterpiece_teacup"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 250,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "results": [
+    {
+      "components": {
+        "minecraft:custom_model_data": 2,
+        "minecraft:food": {
+          "can_always_eat": true,
+          "nutrition": 0,
+          "saturation": 0,
+          "using_converts_to": {
+            "id": "cobblemon:masterpiece_teacup"
+          }
+        }
+      },
+      "count": 3,
+      "id": "cobblemon:sinister_tea"
+    }
+  ]
+}

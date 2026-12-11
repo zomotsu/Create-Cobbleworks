@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:held_item_mode",
+      "mode": "create"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "factoriomon:cooking_mode",
+        "mode": "create"
+      }
+    }
+  ],
+  "type": "create:mixing",
+  "ingredients": [
+    {
+      "item": "cobblemon:potion"
+    },
+    {
+      "item": "cobblemon:petaya_berry"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 100,
+      "tag": "c:honey"
+    }
+  ],
+  "results": [
+    {
+      "id": "cobblemon:throat_spray"
+    }
+  ]
+}
