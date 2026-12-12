@@ -23,7 +23,7 @@ rather keep Cobblemon's crafting recipes, set `disableCobblemonBallCrafting = fa
 ### Ball production
 - **Lids and blanks.** Apricorns are baked, washed and cut into lids (Mechanical Saw, or Slice & Dice's Slicer).
 - **Copper workshop first.** Early balls (Poké Ball and its simple relatives) need no brass, Deployers or Nether:
-  copper sheet, Saw, Mixer, Basin and Spout are enough.
+  copper ingots, a Stamp Press, a Saw, a Mixer, a Press, a Basin and Spouts are enough.
 - **Mechanisms and sequenced assembly.** Copper, iron and overcharged mechanisms, then a line per ball: Great, Ultra, Quick,
   Timer, Repeat, Dive, Net, Dusk, Luxury, Master and more.
 - **Ball Calibrator.** A kinetic machine with a speed window for each ball tier. Hit the window and the ball is made; miss it

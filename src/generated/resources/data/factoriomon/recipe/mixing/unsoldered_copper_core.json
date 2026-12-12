@@ -5,7 +5,7 @@
       "item": "factoriomon:copper_ball_base"
     },
     {
-      "item": "minecraft:weathered_copper"
+      "tag": "c:storage_blocks/copper"
     },
     {
       "item": "create:shaft"

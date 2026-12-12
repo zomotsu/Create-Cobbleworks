@@ -40,7 +40,8 @@ public final class FmDataGen {
             prov.addTag(FmTags.SULFUR)
                     .addOptionalTag(FmTags.C_SULFUR_DUSTS.location())
                     .addOptional(rl("burnt_additions", "sulphur"));
-            prov.addTag(FmTags.HYDROPHOBIC_AGENTS).addTag(FmTags.SULFUR).add(Items.HONEYCOMB);
+            prov.addTag(FmTags.HYDROPHOBIC_AGENTS).addTag(FmTags.SULFUR)
+                    .add(Items.HONEYCOMB, Items.WEATHERED_COPPER);
             // 0.5.0 (DESIGN.md 18): Cobblemon is required, Mega Showdown optional
             var held = prov.addTag(FmTags.HELD_ITEMS);
             for (String id : HeldItemIds.HELD_ITEMS) {

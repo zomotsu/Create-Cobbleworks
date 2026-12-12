@@ -262,14 +262,16 @@ public final class FmTexts {
         FmLang.both(INFO_COPPER_LINE,
                 "Copper workshop, before brass and the Nether, no Deployer: a Stamp Press stamps a copper ingot into a stamped "
                         + "copper blank, a Mechanical Saw cuts the blank into a copper ball base. An unheated Mixer joins the base, "
-                        + "a block of weathered copper and a shaft into an unsoldered core; on a belt Spouts solder it with 50 mB "
+                        + "a block of copper and a shaft into an unsoldered core; on a belt Spouts solder it with 50 mB "
                         + "of lava and quench it with 250 mB of water, a Press finishes the mechanism. Modern copper balls: a Press "
-                        + "over a Basin with the mechanism and two lids; Great and Park balls: a Spout of sap.",
+                        + "over a Basin with the mechanism and two lids; Great and Park balls: a Spout of sap. Patina Solution comes "
+                        + "later, in the copper ancient ball mechanism.",
                 "Медный цех — до латуни и Незера, без Активаторов: штамп-пресс штампует медный слиток в штампованную медную "
                         + "заготовку, механическая пила режет её в медную основу шара. Смешиватель без нагрева собирает основу, "
-                        + "блок обветренной меди и вал в неспаянное ядро; на конвейере дозаторы паяют его 50 мВ лавы и "
+                        + "блок меди и вал в неспаянное ядро; на конвейере дозаторы паяют его 50 мВ лавы и "
                         + "закаляют 250 мВ воды, пресс доводит механизм. Современные медные шары — пресс над чашей с механизмом "
-                        + "и двумя крышками; Грейтбол и Паркбол — дозатором с соком.");
+                        + "и двумя крышками; Грейтбол и Паркбол — дозатором с соком. Раствор патины нужен позже, для медного "
+                        + "древнего механизма.");
         FmLang.both(INFO_STAMP_PRESS,
                 "A Mechanical Press with the ball stamp in its head: craft a press with a Ball Stamp, or right-click a placed "
                         + "Mechanical Press with the stamp (it keeps its facing). Works like a press over a belt, a Depot or items "

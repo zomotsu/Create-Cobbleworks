@@ -76,9 +76,9 @@ public final class CopperWorkshopGameTests {
         ItemStack base = roll(h, cut);
         check(h, base.is(FmItems.BALL_BASES.get(FmItems.Tier.COPPER).get()), "Saw gave " + base);
 
-        // The unheated Mixer: base, weathered copper, shaft -> unsoldered core
+        // The unheated Mixer: base, copper block, shaft -> unsoldered core
         ItemStack core = basinRun(h, new BlockPos(1, 2, 1), AllRecipeTypes.MIXING.getType(), "factoriomon:mixing/unsoldered_copper_core",
-                List.of(base, new ItemStack(Items.WEATHERED_COPPER), new ItemStack(item("create:shaft"))), List.of());
+                List.of(base, new ItemStack(Items.COPPER_BLOCK), new ItemStack(item("create:shaft"))), List.of());
         check(h, core.is(FmItems.UNSOLDERED_COPPER_CORE.get()), "Mixer gave " + core);
         // The mechanism's assembly starts from the core with a Spout of lava (walked step by step in RecipeGameTests)
         var mechanism = level.getRecipeManager().byKey(net.minecraft.resources.ResourceLocation.parse(

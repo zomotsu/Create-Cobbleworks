@@ -43,6 +43,24 @@
       ]
     },
     {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_ancient_mechanism"
+        },
+        {
+          "type": "neoforge:single",
+          "amount": 250,
+          "fluid": "factoriomon:patina_solution"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_ancient_mechanism"
+        }
+      ]
+    },
+    {
       "type": "create:cutting",
       "ingredients": [
         {

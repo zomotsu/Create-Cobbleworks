@@ -444,10 +444,10 @@ public final class FmRecipeMatrix {
         }
 
         String quartz = "create:polished_rose_quartz";
-        // 0.5.0: the copper mechanism before brass: a dry core in an unheated Mixer (base, weathered copper, shaft), then
+        // 0.5.0: the copper mechanism before brass: a dry core in an unheated Mixer (base, copper block, shaft), then
         // soldered with lava and quenched with water by Spouts and pressed
         put("mixing/unsoldered_copper_core", processing("create:mixing",
-                array(item(fm("copper_ball_base")), item("minecraft:weathered_copper"), item("create:shaft")),
+                array(item(fm("copper_ball_base")), tag("c:storage_blocks/copper"), item("create:shaft")),
                 array(result(fm("unsoldered_copper_core")))));
         mechanism(Mechanism.COPPER, null, fm("unsoldered_copper_core"),
                 Step.spout("minecraft:lava", COPPER_SOLDER_LAVA), Step.spout("minecraft:water", COPPER_QUENCH_WATER), Step.press());
@@ -463,7 +463,8 @@ public final class FmRecipeMatrix {
 
         String wood = fm("apricorn_ball_lid");
         mechanism(Mechanism.COPPER_ANCIENT, null, wood,
-                Step.deploy("#c:plates/copper"), Step.deploy("cobblemon:tumblestone"), Step.saw());
+                Step.deploy("#c:plates/copper"), Step.deploy("cobblemon:tumblestone"),
+                Step.spout(fm("patina_solution"), ANCIENT_PATINA), Step.saw());
         mechanism(Mechanism.IRON_ANCIENT, null, wood,
                 Step.deploy("#c:plates/iron"), Step.deploy(Mechanism.COPPER_ANCIENT.item), Step.saw());
         mechanism(Mechanism.BRASS_ANCIENT, null, wood,
@@ -476,6 +477,8 @@ public final class FmRecipeMatrix {
     /** Lava and water (mB) of the copper mechanism assembly (0.5.0). */
     public static final int COPPER_SOLDER_LAVA = 50;
     public static final int COPPER_QUENCH_WATER = 250;
+    /** Patina Solution (mB) of the copper ancient mechanism; every ancient mechanism contains one. */
+    public static final int ANCIENT_PATINA = 250;
 
     private void blank(String tier, Cond cond, String material) {
         JsonObject o = new JsonObject();
