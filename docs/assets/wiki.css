@@ -129,7 +129,7 @@ h4 { color: var(--brass-hi); font-size: 15px; margin: 18px 0 6px; text-transform
 .steps .mach { color: var(--brass-hi); font-weight: 600; min-width: 140px; }
 .pattern { display: inline-grid; gap: 2px; padding: 6px; background: #c6c6c6; box-shadow: inset 2px 2px 0 #fff, inset -2px -2px 0 #555; vertical-align: middle; }
 .pattern .slot { --s: 34px; }
-.pattern .slot.empty { background: #8b8b8b; }
+.pattern .slot.empty { background: #8b8b8b; padding: 0; }
 
 /* ---------- tables ---------- */
 .tbl { overflow-x: auto; margin: 14px 0; border: 3px solid var(--brass); background: var(--panel2); -webkit-overflow-scrolling: touch; }
