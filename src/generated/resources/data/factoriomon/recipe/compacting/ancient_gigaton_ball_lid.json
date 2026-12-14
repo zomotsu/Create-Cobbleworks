@@ -3,14 +3,14 @@
   "heat_requirement": "heated",
   "ingredients": [
     {
-      "item": "factoriomon:coated_black_ball_lid"
+      "item": "factoriomon:ancient_heavy_ball_lid"
     },
     {
       "tag": "c:storage_blocks/iron"
     },
     {
       "type": "neoforge:single",
-      "amount": 250,
+      "amount": 150,
       "fluid": "factoriomon:obsidian_enamel"
     }
   ],

@@ -53,7 +53,7 @@ import java.util.List;
 @PrefixGameTestTemplate(false)
 public final class CookingGameTests {
     /** Without Mega Showdown; its three soups come on top. 0.7.0: + 9 unheated medicines, 24 vat recipes and the vat. */
-    private static final int CREATE_RECIPES = 154; // 1.0.0: 114 + 9 seasoning steps of the vat + 31 on the Mixer (the dishes, the base of the juice, tea and snack, the Throat Spray); // 0.9.0: 65 + the medicine and endgame recipes of phase 1 that load without addons, + 3 of the Remedy line on the Mixer (final balance)
+    private static final int CREATE_RECIPES = 153; // 1.0.4: - the Superb Remedy from a Remedy; 1.0.0: 114 + 9 seasoning steps of the vat + 31 on the Mixer (the dishes, the base of the juice, tea and snack, the Throat Spray); // 0.9.0: 65 + the medicine and endgame recipes of phase 1 that load without addons, + 3 of the Remedy line on the Mixer (final balance)
     private static final int MEGA_SHOWDOWN_RECIPES = 3;
 
     private CookingGameTests() {
@@ -102,13 +102,13 @@ public final class CookingGameTests {
         for (String id : List.of("cobblemon:remedy", "cobblemon:fine_remedy", "cobblemon:superb_remedy", "cobblemon:superb_remedy_2", "cobblemon:heal_powder")) {
             check(h, manager.byKey(ResourceLocation.parse(id)).isPresent() == !create, id + " in " + FmConfig.cookingMode());
         }
-        for (String id : List.of("fine_remedy", "superb_remedy", "superb_remedy_from_remedy")) {
+        for (String id : List.of("fine_remedy", "superb_remedy")) {
             check(h, manager.byKey(ResourceLocation.parse("factoriomon:mixing/" + id)).isPresent() == create, "Mixer's " + id + " in " + FmConfig.cookingMode());
         }
         check(h, manager.byKey(ResourceLocation.parse("cobblemon:mod_compatibility/create/milling/big_root")).isPresent()
                 && manager.byKey(ResourceLocation.parse("cobblemon:mod_compatibility/create/milling/revival_herb")).isPresent(),
                 "Cobblemon's Create milling of the Big Root and the Revival Herb stays in " + FmConfig.cookingMode());
-        // no other mixing recipe makes the Superb Remedy without water: the only ones are ours, both with 250 mB
+        // no other mixing recipe makes the Superb Remedy without water: the only one is ours, with 250 mB
         if (create) {
             int superb = 0;
             for (RecipeHolder<?> holder : manager.getRecipes()) {
@@ -123,7 +123,7 @@ public final class CookingGameTests {
                             && f.amount() == 250), holder.id() + " has no 250 mB of water");
                 }
             }
-            check(h, superb == 2, "Mixer recipes of the Superb Remedy: " + superb);
+            check(h, superb == 1, "Mixer recipes of the Superb Remedy: " + superb); // 1.0.4: only from the Fine Remedy
         }
         // 0.7.1: Cobblemon's brewing stand is the other half of the same switch: its 27 recipes exist only in POT
         int stand = manager.getAllRecipesFor(CobblemonRecipeTypes.INSTANCE.getBREWING_STAND()).size();

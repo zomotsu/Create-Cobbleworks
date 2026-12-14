@@ -519,7 +519,7 @@ class FmRecipeMatrixTest {
         // final balance: + 3 (the Remedy line on the Mixer: Fine Remedy and the two ways to the Superb Remedy; the Remedy itself is Cobblemon's milling)
         // 1.0.0: - the vat's Throat Spray, + 9 seasoning steps of the vat (aprijuice, tea, snack), + 31 on the Mixer (7 aprijuice, the snack, 6 teas,
         // Ponigiri, Poké Cake, 14 dishes and the Throat Spray)
-        assertEquals(69 + 58 + 3 + 1 - 1 + 9 + 31, cooking.size()); // + the vat stage of the Golden Cap chain
+        assertEquals(69 + 58 + 3 + 1 - 1 + 9 + 31 - 1, cooking.size()); // + the vat stage of the Golden Cap chain; 1.0.4: - the Superb Remedy from a Remedy
         Set<String> ofMegaShowdown = Set.of("factoriomon:apothecary_brewing/max_honey", "factoriomon:apothecary_brewing/max_soup",
                 "factoriomon:apothecary_brewing/sweet_max_soup");
         for (FmRecipeMatrix.Entry e : cooking) {
@@ -1019,10 +1019,42 @@ class FmRecipeMatrixTest {
         in.set(2, first);
         assertNull(basinWinner(poke, List.of(poke, new FmRecipeMatrix.Entry("factoriomon", "compacting/swapped", swapped, List.of()))));
         // A bigger recipe on the same inputs and more wins, as in Create
-        FmRecipeMatrix.Entry heavy = matrix.get("factoriomon:compacting/ancient_heavy_ball_lid").orElseThrow();
-        FmRecipeMatrix.Entry leaden = matrix.get("factoriomon:compacting/ancient_leaden_ball_lid").orElseThrow();
-        assertTrue(basinMatches(heavy, leaden));
-        assertEquals(leaden.id(), basinWinner(leaden, List.of(heavy, leaden)));
+        JsonObject bigger = poke.body().deepCopy();
+        bigger.getAsJsonArray("ingredients").add(J.item("minecraft:iron_nugget"));
+        FmRecipeMatrix.Entry big = new FmRecipeMatrix.Entry("factoriomon", "compacting/bigger", bigger, List.of());
+        assertTrue(basinMatches(poke, big));
+        assertEquals(big.id(), basinWinner(big, List.of(poke, big)));
+    }
+
+    /**
+     * 1.0.4: Create runs the biggest recipe the Basin can run <i>now</i>. A recipe whose inputs (and heat) lie inside another's runs
+     * instead of it whenever the Basin is short of the rest: an iron block that comes late, less enamel than the bigger recipe takes, a
+     * Mixer still waiting for the water. So no Mixer or Press-over-Basin recipe of ours may lie inside another active one (theirs
+     * included), in any scenario. The heavy ancient lid lay inside the leaden and gigaton lids, the Fine Remedy inside the Superb Remedy
+     * made from a Remedy.
+     */
+    @Test
+    void noBasinRecipeLiesInsideAnother() {
+        int checked = 0;
+        for (Scenario s : Scenario.all()) {
+            List<FmRecipeMatrix.Entry> basin = matrix.entries().stream().filter(e -> e.activeIn(s)
+                    && (e.type().equals("create:mixing") || e.type().equals("create:compacting"))).toList();
+            for (FmRecipeMatrix.Entry a : basin) {
+                for (FmRecipeMatrix.Entry b : basin) {
+                    if (a == b || !a.type().equals(b.type()) || heat(a) > heat(b)
+                            || !(a.namespace().equals("factoriomon") || b.namespace().equals("factoriomon"))) {
+                        continue;
+                    }
+                    checked++;
+                    assertFalse(basinMatches(a, b), a.id() + " lies inside " + b.id() + " in " + s);
+                }
+            }
+        }
+        assertTrue(checked > 1000, "pairs " + checked);
+        // the new chain: the leaden and gigaton lids start from the heavy ancient lid
+        for (String lid : List.of("ancient_leaden_ball_lid", "ancient_gigaton_ball_lid")) {
+            assertTrue(FmRecipeMatrix.references(body("factoriomon:compacting/" + lid).get("ingredients")).contains("factoriomon:ancient_heavy_ball_lid"), lid);
+        }
     }
 
     /** The recipe Create runs on exactly the inputs of {@code b} over the heat {@code b} needs; {@code null} on a tie. */
@@ -1856,8 +1888,9 @@ class FmRecipeMatrixTest {
         // + caramel, XS, 7 sweets, Whipped Dream, mochi, brew, 2 Revives; 0.7.0: + 9 unheated medicines, the soups left for the vat
         // 0.9.0: + the 6 EV mochi and the bait (ALL_MODS has Dragons Plus, so the ending, not the Mixer, wraps the Ability Patch)
         // final balance: + 3 of the Remedy line (Fine Remedy and two Superb Remedies)
+        // 1.0.4: - the Superb Remedy from a Remedy (the Fine Remedy lay inside it)
         // 1.0.0: + 31 (7 aprijuice, the snack, 6 teas, Ponigiri, Poké Cake, 14 dishes, the Throat Spray)
-        assertEquals(all.get("create:mixing") + 23 + 7 + 3 + 31, cooking.get("create:mixing"));
+        assertEquals(all.get("create:mixing") + 23 + 7 + 3 + 31 - 1, cooking.get("create:mixing"));
         // 24 + Mega Showdown's three + the Throat Spray (held items vanilla); 0.9.0: + 3 baits, 42 mints, one dormant patch of the pair
         // 1.0.0: the Throat Spray is on the Mixer in every held item mode; + 9 seasoning steps
         assertEquals(27 + 46 + 9, cooking.get(FmRecipeMatrix.VAT_TYPE));
@@ -2505,12 +2538,13 @@ class FmRecipeMatrixTest {
         assertEquals("create:mixing", e.type());
         assertTrue(e.conditions().isEmpty(), "harmless without the tank: no condition");
         JsonArray in = e.body().getAsJsonArray("ingredients");
-        assertEquals(5, in.size());
+        assertEquals(6, in.size());
         for (int i = 0; i < 4; i++) {
             assertEquals("factoriomon:slurry_organics", in.get(i).getAsJsonObject().get("tag").getAsString());
         }
-        assertEquals("minecraft:water", in.get(4).getAsJsonObject().get("fluid").getAsString());
-        assertEquals(250, in.get(4).getAsJsonObject().get("amount").getAsInt());
+        assertEquals("minecraft:bone_meal", in.get(4).getAsJsonObject().get("item").getAsString(), "1.0.4: the separator");
+        assertEquals("minecraft:water", in.get(5).getAsJsonObject().get("fluid").getAsString());
+        assertEquals(250, in.get(5).getAsJsonObject().get("amount").getAsInt());
         JsonObject out = e.body().getAsJsonArray("results").get(0).getAsJsonObject();
         assertEquals("factoriomon:organic_slurry", out.get("id").getAsString());
         assertEquals(250, out.get("amount").getAsInt());
@@ -2780,18 +2814,18 @@ class FmRecipeMatrixTest {
         assertTrue(matrix.get("factoriomon:mixing/remedy").isEmpty());
         assertEquals(FmRecipeMatrix.references(fineJar.get("ingredients")), FmRecipeMatrix.references(body("factoriomon:mixing/fine_remedy").get("ingredients")));
         List<String> superb = new java.util.ArrayList<>(FmRecipeMatrix.references(body("factoriomon:mixing/superb_remedy").get("ingredients")));
-        List<String> superb2 = new java.util.ArrayList<>(FmRecipeMatrix.references(body("factoriomon:mixing/superb_remedy_from_remedy").get("ingredients")));
         assertEquals("fluid:minecraft:water", superb.remove(superb.size() - 1));
-        assertEquals("fluid:minecraft:water", superb2.remove(superb2.size() - 1));
         assertEquals(FmRecipeMatrix.references(superbJar.get("ingredients")), superb);
-        assertEquals(FmRecipeMatrix.references(superb2Jar.get("ingredients")), superb2);
-        for (String id : List.of("fine_remedy", "superb_remedy", "superb_remedy_from_remedy")) {
+        // 1.0.4: the table's second way (superb_remedy_2: a Remedy, a remedy berry and a root) is not on the Mixer: the Fine Remedy lay inside it
+        assertTrue(FmRecipeMatrix.references(superb2Jar.get("ingredients")).contains("cobblemon:remedy"));
+        assertTrue(matrix.get("factoriomon:mixing/superb_remedy_from_remedy").isEmpty());
+        for (String id : List.of("fine_remedy", "superb_remedy")) {
             FmRecipeMatrix.Entry e = matrix.get("factoriomon:mixing/" + id).orElseThrow();
             assertEquals("create:mixing", e.type(), id);
             assertEquals(List.of(Cond.CREATE_COOKING), e.conditions(), id);
             assertFalse(e.body().has("heat_requirement"), id + " needs no heat");
         }
-        for (String id : List.of("superb_remedy", "superb_remedy_from_remedy")) {
+        for (String id : List.of("superb_remedy")) {
             var in = body("factoriomon:mixing/" + id).getAsJsonArray("ingredients");
             JsonObject water = in.get(in.size() - 1).getAsJsonObject();
             assertEquals("minecraft:water", water.get("fluid").getAsString(), id);

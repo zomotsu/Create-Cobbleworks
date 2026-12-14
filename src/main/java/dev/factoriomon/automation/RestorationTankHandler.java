@@ -45,9 +45,9 @@ public record RestorationTankHandler(RestorationTankBlockEntity tank, @Nullable 
             if (!machine.insertOrganicMaterial(one, tank.getLevel())) {
                 return stack;
             }
-            var returnId = NaturalMaterials.getReturnItem(one);
-            if (returnId != null) {
-                storeReturn(new ItemStack(BuiltInRegistries.ITEM.get(returnId)));
+            ItemStack back = returnOf(one);
+            if (!back.isEmpty()) {
+                storeReturn(back);
             }
             tank.getInv().setChanged();
         }
@@ -83,10 +83,13 @@ public record RestorationTankHandler(RestorationTankBlockEntity tank, @Nullable 
                 && accepts(machine, stack.copyWithCount(1));
     }
 
-    /** Cobblemon's hopper check plus the conditions under which {@code insertOrganicMaterial} would refuse. */
+    /**
+     * Cobblemon's hopper check plus the conditions under which {@code insertOrganicMaterial} would refuse. 1.0.4: and room for the
+     * returned item (bottle, bowl) in the eight slots; without it the item was taken and the bottle was lost.
+     */
     private boolean accepts(FossilMultiblockStructure machine, ItemStack one) {
         if (!tank.getInv().canPlaceItemThroughFace(0, one, side) || machine.getTimeRemaining() > 0
-                || machine.getOrganicMaterialInside() >= FULL) {
+                || machine.getOrganicMaterialInside() >= FULL || !hasRoomFor(returnOf(one))) {
             return false;
         }
         Integer value = NaturalMaterials.getContent(one);
@@ -95,6 +98,25 @@ public record RestorationTankHandler(RestorationTankBlockEntity tank, @Nullable 
 
     private NonNullList<ItemStack> returned() {
         return tank.getInv().getItems();
+    }
+
+    /** The item Cobblemon gives back for this organic material ({@code NaturalMaterials.getReturnItem}), or empty. */
+    private static ItemStack returnOf(ItemStack one) {
+        var returnId = NaturalMaterials.getReturnItem(one);
+        return returnId == null ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.get(returnId));
+    }
+
+    /** Whether {@link #storeReturn} has a place for one of {@code item}: an empty slot or a stack of it that is not full. */
+    private boolean hasRoomFor(ItemStack item) {
+        if (item.isEmpty()) {
+            return true;
+        }
+        for (ItemStack s : returned()) {
+            if (s.isEmpty() || ItemStack.isSameItemSameComponents(s, item) && s.getCount() < s.getMaxStackSize()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void storeReturn(ItemStack item) {

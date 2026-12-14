@@ -514,6 +514,34 @@ public final class AutomationGameTests {
         h.succeed();
     }
 
+    /**
+     * 1.0.4: the eight return slots are full of something else, so a honey bottle's glass bottle has nowhere to go: the tank refuses the
+     * bottle (simulated and real), takes no organic material and loses nothing. Once a slot is free it takes it again.
+     */
+    @GameTest(template = "empty")
+    public static void restorationTankRefusesWithoutRoomForTheBottle(GameTestHelper h) {
+        Machine m = fossilMachine(h);
+        IItemHandler handler = items(h, m.tank, Direction.UP);
+        h.assertTrue(handler != null, "no tank handler");
+        var slots = ((RestorationTankBlockEntity) h.getBlockEntity(m.tank)).getInv().getItems();
+        for (int i = 0; i < slots.size(); i++) {
+            slots.set(i, new ItemStack(Items.BOWL, 64));
+        }
+        ItemStack honey = new ItemStack(Items.HONEY_BOTTLE, 2);
+        h.assertTrue(!handler.isItemValid(0, honey), "valid without room for the bottle");
+        h.assertTrue(handler.insertItem(0, honey, true).getCount() == 2, "simulation took a bottle without room");
+        h.assertTrue(handler.insertItem(0, honey, false).getCount() == 2, "took a bottle without room");
+        h.assertTrue(m.structure.getOrganicMaterialInside() == 0, "organic inside " + m.structure.getOrganicMaterialInside());
+        // a full stack of glass bottles is no room either; one bottle short of full is
+        slots.set(3, new ItemStack(Items.GLASS_BOTTLE, 64));
+        h.assertTrue(handler.insertItem(0, honey, false).getCount() == 2, "took a bottle onto 64 glass bottles");
+        slots.set(3, new ItemStack(Items.GLASS_BOTTLE, 63));
+        h.assertTrue(handler.insertItem(0, honey, false).getCount() == 1, "refused with room for one bottle");
+        h.assertTrue(slots.get(3).getCount() == 64, "glass bottles " + slots.get(3));
+        h.assertTrue(m.structure.getOrganicMaterialInside() > 0, "no organic material");
+        h.succeed();
+    }
+
     // Restoration Tank on organic slurry and Forge Energy (0.9.0, PLAN_090 3)
 
     /** The accessor of the mixin reads and writes the private counters of Cobblemon's structure. */

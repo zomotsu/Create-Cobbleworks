@@ -2,6 +2,11 @@ package dev.factoriomon.test;
 
 import com.cobblemon.mod.common.CobblemonBlockEntities;
 import com.cobblemon.mod.common.CobblemonBlocks;
+import com.cobblemon.mod.common.api.pokemon.PokemonProperties;
+import com.cobblemon.mod.common.api.storage.party.PartyStore;
+import com.cobblemon.mod.common.block.entity.HealingMachineBlockEntity;
+import com.cobblemon.mod.common.pokemon.Pokemon;
+import java.util.UUID;
 import dev.factoriomon.automation.HealingPower;
 import dev.factoriomon.config.FmConfig;
 import net.minecraft.core.Direction;
@@ -30,6 +35,26 @@ public final class HealingMachineGameTests {
         boolean powered = HealingPower.enabled();
         h.assertTrue(powered == (FmConfig.on(FmConfig.COMMON.healingMachinePower) && ModList.get().isLoaded("create_new_age")),
                 "enabled() " + powered);
+        h.succeed();
+    }
+
+    /** 1.0.4: a full machine takes the charge for a heal (Cobblemon alone leaves a full machine full); an infinite one does not. */
+    @GameTest(template = "empty")
+    public static void fullMachinePaysForAHeal(GameTestHelper h) {
+        h.setBlock(POS, CobblemonBlocks.HEALING_MACHINE.defaultBlockState());
+        HealingMachineBlockEntity machine = (HealingMachineBlockEntity) h.getBlockEntity(POS);
+        PartyStore party = new PartyStore(UUID.randomUUID());
+        Pokemon pokemon = PokemonProperties.Companion.parse("bulbasaur").create();
+        party.add(pokemon);
+        pokemon.setCurrentHealth(0);
+        float max = machine.getMaxCharge();
+        machine.setHealingCharge(max);
+        machine.activate(UUID.randomUUID(), party);
+        h.assertTrue(Math.abs(machine.getHealingCharge() - (max - 1)) < 1e-4, "charge " + machine.getHealingCharge());
+        machine.setInfinite(true);
+        machine.setHealingCharge(max);
+        machine.activate(UUID.randomUUID(), party);
+        h.assertTrue(machine.getHealingCharge() == max, "infinite machine paid: " + machine.getHealingCharge());
         h.succeed();
     }
 

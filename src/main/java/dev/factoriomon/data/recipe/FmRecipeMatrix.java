@@ -213,12 +213,15 @@ public final class FmRecipeMatrix {
         put("compacting/ancient_heavy_ball_lid", heated(processing("create:compacting",
                 array(item(fm("coated_black_ball_lid")), fluid(fm("obsidian_enamel"), 100)),
                 array(result(fm("ancient_heavy_ball_lid"))))));
+        // 1.0.4: the leaden and gigaton lids start from the heavy ancient lid, not from the coated lid. On the coated lid the heavy
+        // recipe lay inside both: with less than 250 mB of enamel, or the iron block or the fourth nugget arriving late, the Basin made
+        // heavy lids instead
         put("compacting/ancient_leaden_ball_lid", heated(processing("create:compacting",
-                array(item(fm("coated_black_ball_lid")), tag("c:nuggets/iron"), tag("c:nuggets/iron"), tag("c:nuggets/iron"),
+                array(item(fm("ancient_heavy_ball_lid")), tag("c:nuggets/iron"), tag("c:nuggets/iron"), tag("c:nuggets/iron"),
                         tag("c:nuggets/iron"), fluid(fm("obsidian_enamel"), 100)),
                 array(result(fm("ancient_leaden_ball_lid"))))));
         put("compacting/ancient_gigaton_ball_lid", heated(processing("create:compacting",
-                array(item(fm("coated_black_ball_lid")), tag("c:storage_blocks/iron"), fluid(fm("obsidian_enamel"), 250)),
+                array(item(fm("ancient_heavy_ball_lid")), tag("c:storage_blocks/iron"), fluid(fm("obsidian_enamel"), 150)),
                 array(result(fm("ancient_gigaton_ball_lid"))))));
 
         // Elite lids: Mechanical Crafters
@@ -387,9 +390,11 @@ public final class FmRecipeMatrix {
                 array(fluidResult(fm("sky_glaze"), 250))));
         // 0.9.0 (PLAN_090 3.2): four berries, apricorns, mint leaves or roots and water make the slurry the Restoration Tank takes (no
         // heat, no condition: harmless without the tank, and a fertilizer for Slice & Dice's Sprinkler)
+        // 1.0.4: and bone meal. The mixer takes the recipe with the most ingredients, so without it the slurry took any Basin with
+        // four leeks, berries or apricorns and water, and the Medicinal Brew, the caramel or a sap never started there
         put("mixing/organic_slurry", processing("create:mixing",
                 array(tag(NS + ":slurry_organics"), tag(NS + ":slurry_organics"), tag(NS + ":slurry_organics"),
-                        tag(NS + ":slurry_organics"), fluid("minecraft:water", 250)),
+                        tag(NS + ":slurry_organics"), item("minecraft:bone_meal"), fluid("minecraft:water", 250)),
                 array(fluidResult(fm("organic_slurry"), 250))));
         put("mixing/patina_solution", processing("create:mixing",
                 array(item("create:crushed_raw_copper"), item("minecraft:bone_meal"), fluid("minecraft:water", 1000)),
@@ -751,8 +756,8 @@ public final class FmRecipeMatrix {
                 array(tag("c:mushrooms"), item("minecraft:wheat"), fluid("#c:honey", 250)),
                 array(result("cobblemon:poke_bait", 4))));
         // Final balance: the Remedy line of the crafting table (removed in CREATE by RecipeRemovals), with the exact ingredients of
-        // Cobblemon 1.8.4: a Remedy and a remedy berry; the Fine Remedy and an Energy Root, or a Remedy, a remedy berry and an Energy Root.
-        // Unheated. The Superb Remedy takes 250 mB of water in both ways. The first tier (a Big Root alone) is Cobblemon's own Create milling
+        // Cobblemon 1.8.4: a Remedy and a remedy berry; the Fine Remedy and an Energy Root (1.0.4: the second way of the table, a Remedy, a remedy berry and a root, is not on the Mixer).
+        // Unheated. The Superb Remedy takes 250 mB of water. The first tier (a Big Root alone) is Cobblemon's own Create milling
         // (cobblemon:mod_compatibility/create/milling/big_root: a Remedy and, at 75 %, another), which stays. 1.0.1: the Revive now takes a Superb Remedy.
 
 
@@ -762,9 +767,8 @@ public final class FmRecipeMatrix {
         put("mixing/superb_remedy", c, processing("create:mixing",
                 array(item("cobblemon:fine_remedy"), item("cobblemon:energy_root"), fluid("minecraft:water", SUPERB_REMEDY_WATER)),
                 array(result("cobblemon:superb_remedy"))));
-        put("mixing/superb_remedy_from_remedy", c, processing("create:mixing",
-                array(item("cobblemon:remedy"), tag(berries), item("cobblemon:energy_root"), fluid("minecraft:water", SUPERB_REMEDY_WATER)),
-                array(result("cobblemon:superb_remedy"))));
+        // 1.0.4: no Superb Remedy straight from a Remedy: the Fine Remedy lay inside it, so a Mixer still waiting for the root or the water
+        // made Fine Remedies. The line is Remedy → Fine Remedy → Superb Remedy.
         potDishes(c);
     }
 

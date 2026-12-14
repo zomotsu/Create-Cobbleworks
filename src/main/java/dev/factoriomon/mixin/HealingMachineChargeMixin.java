@@ -4,6 +4,7 @@ import com.cobblemon.mod.common.block.entity.HealingMachineBlockEntity;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import dev.factoriomon.automation.HealingPower;
+import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -20,5 +21,18 @@ abstract class HealingMachineChargeMixin {
                     target = "Lcom/cobblemon/mod/common/config/CobblemonConfig;getSecondsToChargeHealingMachine()D"))
     private static double factoriomon$seconds(double original, @Local(argsOnly = true) HealingMachineBlockEntity machine) {
         return HealingPower.seconds(machine, original);
+    }
+
+    /**
+     * 1.0.4: a full machine pays for a heal too. Cobblemon 1.8.4 {@code activate} takes the charge only while
+     * {@code healingCharge != maxCharge}, so a full machine healed for free and stayed full, and with a short recharge it never ran
+     * out. The first read of {@code maxCharge} is that comparison: NaN equals nothing, so the charge is always taken. The clamp that
+     * follows reads the field again and is not touched. An infinite machine stays as in Cobblemon.
+     */
+    @ModifyExpressionValue(method = "activate", remap = false,
+            at = @At(value = "FIELD", opcode = Opcodes.GETFIELD, ordinal = 0, remap = false,
+                    target = "Lcom/cobblemon/mod/common/block/entity/HealingMachineBlockEntity;maxCharge:F"))
+    private float factoriomon$fullMachinePaysToo(float maxCharge) {
+        return ((HealingMachineBlockEntity) (Object) this).getInfinite() ? maxCharge : Float.NaN;
     }
 }
