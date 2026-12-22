@@ -1,0 +1,35 @@
+# Changelog
+
+## 1.1.0
+
+### Pokémon at work
+
+Five new blocks stand against a Cobblemon Pasture and put its Pokémon to work, up to four at each block.
+
+- **Poké Dynamo**: Fighting, Ground, Rock and Steel Pokémon turn a shaft at 32 RPM.
+- **Poké Hearth**: Fire Pokémon heat a Basin, the Apothecary Vat or a steam engine boiler.
+- **Poké Spring**: Water Pokémon fill a tank with water.
+- **Poké Freezer**: Ice Pokémon turn water into ice.
+- **Poké Generator**: Electric Pokémon make Forge Energy and hand it to the machines that touch it.
+- Level, type and base stats decide how strong a crew is. Berries keep it at full strength, and four of one species get a bonus.
+- Crews never change your Pokémon: not their fullness, health, friendship or experience.
+- Goggles, comparators, Display Links and optional Jade tooltips show how a crew is doing.
+
+### Easier for new players
+
+- 17 advancements lead from the first apricorn to the Master Ball. The Pokémon at work have a branch of their own.
+- Parts of the ball lines say in their tooltip what to do with them next (`hints.nextStep`).
+- One plain Poké Ball can be made at the crafting table from four red apricorns and a copper ingot (`recipes.starterPokeBall`).
+- Eleven new Ponder scenes and a Cobbleworks section in the Ponder index.
+
+### Automation
+
+- Mechanical Harvesters pick full-grown Tumblestone and plant one stone back (`automation.harvestTumblestone`).
+- The TM Machine works with Mechanical Arms, funnels and chutes, and Display Links read it (`automation.tmMachines`).
+- A wild Pokémon can be a train conductor: a Ponder scene shows how, and a hint warns you that your own Pokémon goes back into its ball.
+- The Restoration Tank takes Forge Energy from any source, no longer only with Create: New Age.
+- Ice can be milled into snowballs. With `recipes.evolutionStones` on, a Water Stone and blue ice make an Ice Stone.
+
+### Other
+
+- Russian names of Create and Cobblemon blocks now match the ones in the game.

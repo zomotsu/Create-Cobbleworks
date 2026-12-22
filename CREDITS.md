@@ -11,8 +11,8 @@ Create and Cobblemon are required dependencies. Textures live in `src/main/resou
 | 85 | Create: Cobblemon Balls Overhaul by xKcinnay, unchanged (MIT) |
 | 17 | the same project, modified by Zomotsu (MIT) |
 | 11 | Cobblemon, modified by Zomotsu (MPL-2.0) |
-| 22 | original work of Zomotsu (MIT) |
-| **135** | |
+| 34 | original work of Zomotsu (MIT) |
+| **147** | |
 
 ## Create: Cobblemon Balls Overhaul by xKcinnay
 
@@ -228,7 +228,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Original work of Zomotsu (22)
+## Original work of Zomotsu (34)
 
 ### Create-style parts (3)
 
@@ -292,6 +292,24 @@ Written by `tools/CalibratorAssets.java`.
 - `block/fluid/tinted_still.png`
 
 Written by `tools/FluidTextures.java`.
+
+### Pokémon at work (12)
+
+- `block/poke_dynamo/front.png`
+- `block/poke_dynamo/rotor.png`
+- `block/poke_freezer/side.png`
+- `block/poke_freezer/window.png`
+- `block/poke_generator/cap.png`
+- `block/poke_generator/coil.png`
+- `block/poke_generator/side.png`
+- `block/poke_generator/window.png`
+- `block/poke_hearth/side.png`
+- `block/poke_hearth/top.png`
+- `block/poke_spring/side.png`
+- `block/poke_spring/window.png`
+
+Added in 1.1.0, drawn from scratch by `tools/WorkerAssets.java`. The models also use textures of Create and Minecraft by
+reference, without copying them.
 
 The Calibrator's models and the Ponder schematics are original too (`tools/CalibratorAssets.java`,
 `tools/PonderSchematics.java`).

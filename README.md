@@ -15,7 +15,8 @@ Create: Cobbleworks is an independent fan project; it is not affiliated with or 
 
 By default Create: Cobbleworks removes the crafting table recipes of Poké Balls (`recipes.disableCobblemonBallCrafting`), so balls
 are made on the Create lines instead. The lines have many steps and the recipes are the guide. **Install JEI (or EMI)** to
-look them up. Cobblemon balls also show a hint in their tooltip when their crafting recipe is switched off. If you would
+look them up. One plain Poké Ball stays craftable for the start: four red apricorns and a copper ingot
+(`recipes.starterPokeBall`). Cobblemon balls also show a hint in their tooltip when their crafting recipe is switched off. If you would
 rather keep Cobblemon's crafting recipes, set `disableCobblemonBallCrafting = false` in `config/factoriomon-common.toml`.
 
 ## What you get
@@ -31,12 +32,29 @@ rather keep Cobblemon's crafting recipes, set `disableCobblemonBallCrafting = fa
   recipes.
 - **Stamp Press.** A kinetic press that stamps ball blanks for the higher tiers.
 
+### Pokémon at work (new in 1.1.0)
+Place one of these blocks against a Pasture, and up to four of its Pokémon start working there:
+- **Poké Dynamo**: Fighting, Ground, Rock and Steel Pokémon turn a shaft.
+- **Poké Hearth**: Fire Pokémon heat a Basin, the Apothecary Vat or a steam engine boiler.
+- **Poké Spring**: Water Pokémon fill a tank with water.
+- **Poké Freezer**: Ice Pokémon turn water into ice.
+- **Poké Generator**: Electric Pokémon make Forge Energy.
+
+Level, type and base stats decide how strong a crew is, and berries keep it at full strength. Your Pokémon themselves are
+never changed.
+
+### Help for new players
+- **Advancements** lead from the first apricorn to the Master Ball.
+- **Hints** on lids, blanks, mechanisms and scrap say what to do with them next.
+- **Ponder scenes** show the ball lines, the machines and the Pokémon at work.
+
 ### Automation for Cobblemon blocks
-- **Mechanical Harvester** picks ripe apricorns, berries and hearty grains and leaves the plant standing. Apricorn leaves
-  can be kept.
-- **Mechanical Arms, funnels and chutes** work with gilded chests, campfire pots, the fossil machine, the display cases and
-  the restoration tank.
-- **Restoration Tank** takes Organic Slurry from Pipes and Spouts.
+- **Mechanical Harvester** picks ripe apricorns, berries, hearty grains and full-grown Tumblestone and leaves the plant
+  standing. Apricorn leaves can be kept.
+- **Mechanical Arms, funnels and chutes** work with gilded chests, campfire pots, the fossil machine, the display cases,
+  the restoration tank and the TM Machine.
+- **Restoration Tank** takes Organic Slurry from Pipes and Spouts and runs faster on Forge Energy.
+- **Train conductor**: a wild Pokémon in front of the Train Controls drives a train by its schedule.
 - **Healing Machine** can be taken down with a Create Wrench (optional setting).
 - Each part has its own switch in `factoriomon-common.toml`.
 
@@ -72,6 +90,7 @@ These are off by default, so a plain install behaves like Cobblemon:
 | Create: Slice & Dice | The Slicer cuts apricorn lids; the Sprinkler uses our slurry |
 | Cobblemon: Mega Showdown | Its held items and Mega items in held item mode `CREATE` |
 | Brendon's Bottle Caps | The Golden Cap on a sequenced assembly |
+| Jade | Tooltips for the Ball Calibrator, the Apothecary Vat and the Pokémon at work |
 
 Everything works without them: every Poké Ball has a recipe without New Age. Only Mega Showdown's own items need Mega Showdown.
 
@@ -100,3 +119,5 @@ Java 21.
 
 MIT © 2026 Zomotsu, see [`LICENSE`](LICENSE). 85 textures by xKcinnay (MIT) and 17 derived from them, 11 derived from
 Cobblemon (MPL-2.0), the rest by Zomotsu. Details in [`CREDITS.md`](CREDITS.md).
+
+What is new in each version: [`CHANGELOG.md`](CHANGELOG.md).
