@@ -10,6 +10,8 @@ import dev.factoriomon.automation.FeBuffer;
 import dev.factoriomon.automation.HealingPower;
 import dev.factoriomon.registry.FmAttachments;
 import dev.factoriomon.config.FmConfig;
+import dev.factoriomon.content.worker.WorkerCrew;
+import dev.factoriomon.content.worker.WorkerMath;
 import dev.factoriomon.content.calibrator.CalibratorBlockEntity;
 import dev.factoriomon.content.vat.ApothecaryVatBlockEntity;
 import net.minecraft.core.BlockPos;
@@ -55,6 +57,13 @@ public final class DisplayValues {
         var w = window.resolve(FmConfig.calibrator());
         return Component.translatable(FactorioMon.ID + ".goggles.calibrator.window",
                 CalibratorBlockEntity.windowName(window), w.min(), w.max());
+    }
+
+    public static MutableComponent workers(@Nullable BlockEntity be) {
+        return be instanceof WorkerCrew.Site site
+                ? Component.translatable(FactorioMon.ID + (site.job() == WorkerMath.Job.HEATING ? ".display.poke_hearth" : ".display.poke_dynamo"),
+                        site.crew().power(), site.crew().workers().size())
+                : Component.empty();
     }
 
     @Nullable

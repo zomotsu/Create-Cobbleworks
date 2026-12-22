@@ -1,0 +1,320 @@
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.TreeMap;
+
+/**
+ * Models and textures of the Poké Dynamo and the Poké Hearth (1.1.0). The three textures are drawn here from scratch;
+ * the rest is only referenced from Create and Minecraft. JDK only, run from the project root:
+ *
+ *   java tools/WorkerAssets.java
+ */
+public class WorkerAssets {
+    static final Path ASSETS = Path.of("src/main/resources/assets/factoriomon");
+
+    static final int[] RED = {0xFF5E1420, 0xFF8E1F28, 0xFFC23232, 0xFFE4524A, 0xFFF58A76};
+    static final int[] WHITE = {0xFF6F7488, 0xFFA3A8B8, 0xFFCFD3DC, 0xFFEDEFF3, 0xFFFFFFFF};
+    static final int[] STEEL = {0xFF23252B, 0xFF3C3F48, 0xFF575B67, 0xFF7A7F8D, 0xFFA1A6B3};
+    static final int[] ANDESITE = {0xFF55574F, 0xFF6E7168, 0xFF82857B, 0xFF979A8F, 0xFFAFB2A6};
+    static final int[] COPPER = {0xFF5C2A20, 0xFF8A4230, 0xFFB86245, 0xFFDC8A62, 0xFFF6B58C};
+    static final int[] BRICK = {0xFF5B2C25, 0xFF7C3E32, 0xFF97503F, 0xFFAF6550, 0xFFC67F66};
+    static final int MORTAR = 0xFF8C8078, MORTAR_DARK = 0xFF6B615C, SOOT = 0xFF241E20;
+
+    public static void main(String[] args) throws IOException {
+        texture("poke_dynamo/front", dynamoFront());
+        texture("poke_dynamo/rotor", rotor());
+        texture("poke_hearth/side", hearthSide());
+        texture("poke_hearth/top", hearthTop());
+        dynamo();
+        hearth();
+    }
+
+    // ---- textures ----
+
+    static void texture(String name, BufferedImage image) throws IOException {
+        Path file = ASSETS.resolve("textures/block/" + name + ".png");
+        Files.createDirectories(file.getParent());
+        ImageIO.write(image, "png", file.toFile());
+    }
+
+    static BufferedImage image() {
+        return new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+    }
+
+    /** A Poké Ball with its middle at (cx, cy); light from the upper left. */
+    static void ball(BufferedImage im, double cx, double cy, double r, double band) {
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                double dx = x + 0.5 - cx, dy = y + 0.5 - cy, d = Math.hypot(dx, dy);
+                if (d > r) {
+                    continue;
+                }
+                int tone = Math.clamp(Math.round(2.4 - (dx + dy) / r * 1.5), 1, 4);
+                im.setRGB(x, y, d > r - 1 ? STEEL[0] : Math.abs(dy) < band ? STEEL[0] : dy < 0 ? RED[tone] : WHITE[tone]);
+            }
+        }
+    }
+
+    static BufferedImage dynamoFront() {
+        BufferedImage im = image();
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                int speck = Math.floorMod(x * 7 + y * 13 + x * y, 11);
+                im.setRGB(x, y, ANDESITE[speck == 0 ? 1 : speck == 5 ? 3 : 2]);
+            }
+        }
+        ball(im, 8, 8, 6.6, 1);
+        for (int y = 5; y < 11; y++) {
+            for (int x = 5; x < 11; x++) {
+                boolean corner = (x == 5 || x == 10) && (y == 5 || y == 10);
+                boolean hole = x > 5 && x < 10 && y > 5 && y < 10;
+                im.setRGB(x, y, corner ? STEEL[0] : hole ? 0xFF15161A : STEEL[y == 5 || x == 5 ? 4 : 3]);
+            }
+        }
+        return im;
+    }
+
+    /** Left half: copper windings. Right half: a red and white magnet, so that the turning is easy to see. */
+    static BufferedImage rotor() {
+        BufferedImage im = image();
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                int u = x % 8;
+                boolean cap = y == 0 || y >= 11;
+                int edge = u == 0 ? 1 : u >= 6 ? -1 : 0;
+                int color;
+                if (cap) {
+                    color = STEEL[2 + edge];
+                } else if (x < 8) {
+                    color = COPPER[(y % 2 == 0 ? 3 : 1) + (y % 2 == 0 ? edge : 0)];
+                } else {
+                    color = (y < 6 ? RED : WHITE)[2 + edge];
+                }
+                im.setRGB(x, y, color);
+            }
+        }
+        return im;
+    }
+
+    static void bricks(BufferedImage im) {
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                int row = y / 4, col = Math.floorMod(x + (row % 2) * 4, 16);
+                int inY = y % 4, inX = col % 8;
+                int tone = 1 + Math.floorMod(row * 5 + (col / 8) * 3, 3);
+                im.setRGB(x, y, inY == 3 ? MORTAR_DARK : inX == 7 ? MORTAR : BRICK[inY == 0 ? tone + 1 : inY == 2 && inX > 4 ? tone - 1 : tone]);
+            }
+        }
+    }
+
+    static BufferedImage hearthSide() {
+        BufferedImage im = image();
+        bricks(im);
+        // The opening, 3..13 x 4..12, is cut out by the model; only its sooty rim is seen
+        for (int x = 2; x < 14; x++) {
+            im.setRGB(x, 3, mix(im.getRGB(x, 3), SOOT));
+        }
+        for (int y = 4; y < 12; y++) {
+            im.setRGB(2, y, mix(im.getRGB(2, y), SOOT));
+            im.setRGB(13, y, mix(im.getRGB(13, y), SOOT));
+            for (int x = 3; x < 13; x++) {
+                im.setRGB(x, y, SOOT);
+            }
+        }
+        return im;
+    }
+
+    static int mix(int a, int b) {
+        int out = 0xFF;
+        for (int shift = 16; shift >= 0; shift -= 8) {
+            out = out << 8 | (((a >> shift & 255) + (b >> shift & 255)) / 2);
+        }
+        return out;
+    }
+
+    /** An iron grate in a brick rim, a Poké Ball rivet in the middle. */
+    static BufferedImage hearthTop() {
+        BufferedImage im = image();
+        bricks(im);
+        for (int y = 2; y < 14; y++) {
+            for (int x = 2; x < 14; x++) {
+                boolean rim = x == 2 || y == 2 || x == 13 || y == 13;
+                boolean bar = (x - 2) % 3 == 0 || (y - 2) % 4 == 0;
+                im.setRGB(x, y, rim ? STEEL[x == 2 || y == 2 ? 3 : 1] : bar ? STEEL[2] : SOOT);
+            }
+        }
+        ball(im, 8, 8, 3.2, 0.6);
+        im.setRGB(7, 7, WHITE[4]);
+        im.setRGB(8, 7, WHITE[3]);
+        im.setRGB(7, 8, WHITE[3]);
+        im.setRGB(8, 8, WHITE[2]);
+        return im;
+    }
+
+    // ---- models ----
+
+    static final String[] SIDES = {"north", "south", "west", "east", "up", "down"};
+
+    static final class Model {
+        final Map<String, String> textures = new TreeMap<>();
+        final List<String> elements = new ArrayList<>();
+        String extra = "";
+
+        Model texture(String key, String value) {
+            textures.put(key, value);
+            return this;
+        }
+
+        /** A box; {@code tex} is one texture for all sides or six in the order of {@link #SIDES} (null: no face). UVs as the block's own. */
+        Model box(double x0, double y0, double z0, double x1, double y1, double z1, String rotation, String... tex) {
+            StringBuilder faces = new StringBuilder();
+            for (int i = 0; i < 6; i++) {
+                String t = tex.length == 1 ? tex[0] : tex[i];
+                if (t == null) {
+                    continue;
+                }
+                double[] uv = switch (SIDES[i]) {
+                    case "north" -> new double[]{16 - x1, 16 - y1, 16 - x0, 16 - y0};
+                    case "south" -> new double[]{x0, 16 - y1, x1, 16 - y0};
+                    case "west" -> new double[]{z0, 16 - y1, z1, 16 - y0};
+                    case "east" -> new double[]{16 - z1, 16 - y1, 16 - z0, 16 - y0};
+                    case "up" -> new double[]{x0, z0, x1, z1};
+                    default -> new double[]{x0, 16 - z1, x1, 16 - z0};
+                };
+                boolean outer = switch (SIDES[i]) {
+                    case "north" -> z0 == 0;
+                    case "south" -> z1 == 16;
+                    case "west" -> x0 == 0;
+                    case "east" -> x1 == 16;
+                    case "up" -> y1 == 16;
+                    default -> y0 == 0;
+                };
+                face(faces, SIDES[i], uv, 0, t, outer && rotation.isEmpty());
+            }
+            element(x0, y0, z0, x1, y1, z1, rotation, faces);
+            return this;
+        }
+
+        static void face(StringBuilder faces, String side, double[] uv, int turn, String texture, boolean cull) {
+            faces.append(faces.isEmpty() ? "" : ",\n      ").append("\"").append(side).append("\": {\"uv\": ").append(list(uv))
+                    .append(turn == 0 ? "" : ", \"rotation\": " + turn).append(", \"texture\": \"#").append(texture).append("\"")
+                    .append(cull ? ", \"cullface\": \"" + side + "\"" : "").append("}");
+        }
+
+        void element(double x0, double y0, double z0, double x1, double y1, double z1, String rotation, StringBuilder faces) {
+            elements.add("    {\"from\": " + list(x0, y0, z0) + ", \"to\": " + list(x1, y1, z1) + rotation + ", \"faces\": {\n      " + faces + "}}");
+        }
+
+        void write(String name) throws IOException {
+            StringBuilder out = new StringBuilder("{\n  \"credit\": \"Create: Cobbleworks (Zomotsu), generated by tools/WorkerAssets.java\",\n"
+                    + "  \"parent\": \"block/block\",\n" + extra + "  \"textures\": {\n");
+            out.append(String.join(",\n", textures.entrySet().stream().map(e -> "    \"" + e.getKey() + "\": \"" + e.getValue() + "\"").toList()));
+            out.append("\n  },\n  \"elements\": [\n").append(String.join(",\n", elements)).append("\n  ]\n}\n");
+            Path file = ASSETS.resolve("models/block/" + name + ".json");
+            Files.createDirectories(file.getParent());
+            Files.writeString(file, out);
+        }
+    }
+
+    static String list(double... values) {
+        List<String> parts = new ArrayList<>();
+        for (double v : values) {
+            parts.add(v == Math.rint(v) ? Integer.toString((int) v) : String.format(Locale.ROOT, "%s", v));
+        }
+        return "[" + String.join(", ", parts) + "]";
+    }
+
+    /** The body faces north: that is where the shaft comes out. The Pasture may touch any other side. */
+    static Model dynamoBody() {
+        Model m = new Model().texture("casing", "create:block/andesite_casing").texture("inner", "create:block/andesite_block")
+                .texture("front", "factoriomon:block/poke_dynamo/front").texture("particle", "create:block/andesite_casing");
+        m.box(0, 0, 0, 16, 3, 16, "", "casing", "casing", "casing", "casing", "inner", "casing");
+        m.box(0, 13, 0, 16, 16, 16, "", "casing", "casing", "casing", "casing", "casing", "inner");
+        m.box(0, 3, 0, 16, 13, 2, "", "front", "inner", "casing", "casing", null, null);
+        m.box(0, 3, 14, 16, 13, 16, "", "inner", "casing", "casing", "casing", null, null);
+        return m;
+    }
+
+    /** The part that turns, modelled like Create's half shaft: the axis is Z and it comes out in the south. */
+    static void rotorParts(Model m, boolean flipped) {
+        m.texture("rotor", "factoriomon:block/poke_dynamo/rotor").texture("cap", "create:block/industrial_iron_block")
+                .texture("axis", "create:block/axis").texture("axis_top", "create:block/axis_top");
+        for (int turned = 0; turned < 2; turned++) {
+            double u = turned * 8 + 0.5;
+            double[] along = {u, 0, u + 7, 11};
+            StringBuilder faces = new StringBuilder();
+            Model.face(faces, "up", along, 0, "rotor", false);
+            Model.face(faces, "down", along, 0, "rotor", false);
+            Model.face(faces, "east", along, 90, "rotor", false);
+            Model.face(faces, "west", along, 90, "rotor", false);
+            Model.face(faces, "north", new double[]{4, 4, 11, 11}, 0, "cap", false);
+            Model.face(faces, "south", new double[]{4, 4, 11, 11}, 0, "cap", false);
+            // A hair longer, so that the two end caps do not flicker
+            double e = turned * 0.05;
+            m.element(4.5, 4.5, 2.5 - e, 11.5, 11.5, 13.5 + e, turned == 0 ? ""
+                    : ", \"rotation\": {\"origin\": [8, 8, 8], \"axis\": \"z\", \"angle\": 45}", faces);
+        }
+        StringBuilder shaft = new StringBuilder();
+        double from = flipped ? 0 : 13, to = flipped ? 3 : 16;
+        Model.face(shaft, flipped ? "north" : "south", new double[]{6, 6, 10, 10}, 0, "axis_top", false);
+        Model.face(shaft, "east", new double[]{6, 0, 10, 3}, 270, "axis", false);
+        Model.face(shaft, "west", new double[]{6, 0, 10, 3}, 90, "axis", false);
+        Model.face(shaft, "up", new double[]{6, 0, 10, 3}, 180, "axis", false);
+        Model.face(shaft, "down", new double[]{6, 0, 10, 3}, 0, "axis", false);
+        m.element(6, 6, from, 10, 10, to, "", shaft);
+    }
+
+    static void dynamo() throws IOException {
+        dynamoBody().write("poke_dynamo/block");
+        Model rotor = new Model().texture("particle", "create:block/axis");
+        rotorParts(rotor, false);
+        rotor.write("poke_dynamo/rotor");
+        Model item = dynamoBody();
+        rotorParts(item, true);
+        item.write("poke_dynamo/item");
+    }
+
+    static void hearth() throws IOException {
+        hearth("block", "minecraft:block/coal_block", null);
+        hearth("embers", "minecraft:block/magma", null);
+        hearth("lit", "minecraft:block/magma", "minecraft:block/campfire_fire");
+        hearth("seething", "minecraft:block/magma", "minecraft:block/soul_campfire_fire");
+    }
+
+    static void hearth(String name, String bed, String fire) throws IOException {
+        Model m = new Model().texture("side", "factoriomon:block/poke_hearth/side").texture("top", "factoriomon:block/poke_hearth/top")
+                .texture("bed", bed).texture("iron", "create:block/industrial_iron_block").texture("particle", "minecraft:block/bricks")
+                .texture("bottom", "create:block/andesite_casing");
+        m.extra = "  \"render_type\": \"minecraft:cutout\",\n";
+        m.box(0, 0, 0, 16, 4, 16, "", "side", "side", "side", "side", "side", "bottom");
+        m.box(0, 12, 0, 16, 16, 16, "", "side", "side", "side", "side", "top", "side");
+        for (int x = 0; x <= 13; x += 13) {
+            for (int z = 0; z <= 13; z += 13) {
+                m.box(x, 4, z, x + 3, 12, z + 3, "", "side", "side", "side", "side", null, null);
+            }
+        }
+        m.box(3, 4, 3, 13, 5, 13, "", "bed", "bed", "bed", "bed", "bed", null);
+        for (double at : new double[]{5, 7.5, 10}) {
+            m.box(at, 4, 1, at + 1, 12, 2, "", "iron", "iron", "iron", "iron", null, null);
+            m.box(at, 4, 14, at + 1, 12, 15, "", "iron", "iron", "iron", "iron", null, null);
+            m.box(1, 4, at, 2, 12, at + 1, "", "iron", "iron", "iron", "iron", null, null);
+            m.box(14, 4, at, 15, 12, at + 1, "", "iron", "iron", "iron", "iron", null, null);
+        }
+        if (fire != null) {
+            m.texture("fire", fire);
+            for (int angle : new int[]{45, -45}) {
+                StringBuilder faces = new StringBuilder();
+                Model.face(faces, "north", new double[]{0, 0, 16, 16}, 0, "fire", false);
+                Model.face(faces, "south", new double[]{0, 0, 16, 16}, 0, "fire", false);
+                m.element(2, 5, 8, 14, 12, 8, ", \"rotation\": {\"origin\": [8, 8, 8], \"axis\": \"y\", \"angle\": " + angle + "}, \"shade\": false", faces);
+            }
+        }
+        m.write("poke_hearth/" + name);
+    }
+}

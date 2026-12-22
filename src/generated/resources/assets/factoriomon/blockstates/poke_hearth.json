@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "blaze=fading": {
+      "model": "factoriomon:block/poke_hearth/lit"
+    },
+    "blaze=kindled": {
+      "model": "factoriomon:block/poke_hearth/lit"
+    },
+    "blaze=none": {
+      "model": "factoriomon:block/poke_hearth/block"
+    },
+    "blaze=seething": {
+      "model": "factoriomon:block/poke_hearth/seething"
+    },
+    "blaze=smouldering": {
+      "model": "factoriomon:block/poke_hearth/embers"
+    }
+  }
+}

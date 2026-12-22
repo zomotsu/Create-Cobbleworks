@@ -1,0 +1,131 @@
+package dev.factoriomon.content.worker;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
+/** Rules of the Pokémon at work (PLAN_110): what a Pokémon is worth and which block gets it. No game classes. */
+public final class WorkerMath {
+    public static final int RPM = 32;
+
+    /** What a block needs its Pokémon for, with the types that can do it. */
+    public enum Job {
+        /** Poké Dynamo: turns a shaft; judged by Attack. */
+        TURNING(Map.of("fighting", 1.0, "ground", 1.0, "rock", 0.75, "steel", 0.75)),
+        /** Poké Hearth: heats what stands on it; judged by Special Attack. */
+        HEATING(Map.of("fire", 1.0));
+
+        private final Map<String, Double> types;
+
+        Job(Map<String, Double> types) {
+            this.types = types;
+        }
+    }
+
+    public enum Heat {
+        NONE, PASSIVE, HEATED, SUPERHEATED
+    }
+
+    /** Settings of the workers, server config section {@code workers}. */
+    public record Settings(boolean enabled, double suPerLevel, int maxPerDynamo, double hungryMultiplier, double teamworkMultiplier,
+                           int berryMinutes, double favouriteMultiplier, int heatPower, int superheatPower, boolean workWhenOwnerOffline) {
+        public static final Settings DEFAULTS = new Settings(true, 4.0, 4, 0.5, 1.1, 5, 1.5, 800, 1600, true);
+    }
+
+    /**
+     * {@code name} is the translation key of the species; {@code taste} the favourite flavour of its nature, empty for a
+     * neutral one; {@code turning} and {@code heating} are type x stat for the two jobs, 0 when it cannot do it.
+     */
+    public record Candidate(UUID id, String name, int level, String taste, double turning, double heating) {
+        public int power(Job job, Settings settings) {
+            return (int) Math.round(settings.suPerLevel() * level * (job == Job.TURNING ? turning : heating));
+        }
+    }
+
+    private WorkerMath() {
+    }
+
+    /** The best of the Pokémon's types; 0 means it cannot do this job. */
+    public static double typeFactor(Job job, Collection<String> types) {
+        return types.stream().mapToDouble(type -> job.types.getOrDefault(type, 0.0)).max().orElse(0.0);
+    }
+
+    /** Base Attack or Special Attack: 40 and less give 0.75, 130 and more 1.25. */
+    public static double statFactor(int base) {
+        return Math.clamp(0.75 + (base - 40) / 180.0, 0.75, 1.25);
+    }
+
+    public static double factor(Job job, Collection<String> types, int baseStat) {
+        return typeFactor(job, types) * statFactor(baseStat);
+    }
+
+    /**
+     * Crews of all the working blocks around one Pasture, in their order: each takes the strongest Pokémon for its job
+     * that are still free. Every block computes the same on its own, so no Pokémon works twice, not even a Fire and
+     * Fighting one between a dynamo and a hearth.
+     */
+    public static List<List<Candidate>> assign(List<Job> sites, Collection<Candidate> pastured, Settings settings) {
+        List<Candidate> free = new ArrayList<>(pastured);
+        List<List<Candidate>> crews = new ArrayList<>();
+        for (Job job : sites) {
+            List<Candidate> crew = free.stream()
+                    .filter(c -> c.power(job, settings) > 0)
+                    .sorted(Comparator.comparingInt((Candidate c) -> c.power(job, settings)).reversed().thenComparing(Candidate::id))
+                    .limit(settings.maxPerDynamo())
+                    .toList();
+            free.removeAll(crew);
+            crews.add(crew);
+        }
+        return crews;
+    }
+
+    public static boolean isFull(List<Candidate> crew, Settings settings) {
+        return !crew.isEmpty() && crew.size() == settings.maxPerDynamo();
+    }
+
+    /** A full crew (at least two) of one species pulls together. */
+    public static boolean teamwork(List<Candidate> crew, Settings settings) {
+        return crew.size() >= 2 && isFull(crew, settings) && crew.stream().map(Candidate::name).distinct().count() == 1;
+    }
+
+    public static int total(List<Candidate> crew, Job job, boolean fed, Settings settings) {
+        int sum = crew.stream().mapToInt(c -> c.power(job, settings)).sum();
+        return (int) Math.round(sum * (teamwork(crew, settings) ? settings.teamworkMultiplier() : 1.0)
+                * (fed ? 1.0 : settings.hungryMultiplier()));
+    }
+
+    public static Heat heat(int power, Settings settings) {
+        if (power <= 0) {
+            return Heat.NONE;
+        }
+        // Thresholds the wrong way round: superheating never comes before heating
+        return power < settings.heatPower() ? Heat.PASSIVE
+                : power < Math.max(settings.heatPower(), settings.superheatPower()) ? Heat.HEATED : Heat.SUPERHEATED;
+    }
+
+    // Berries
+
+    /** The leading tastes of a berry: its strongest one or two. A berry that tastes of everything is nobody's favourite. */
+    public static Set<String> leadingTastes(Map<String, Integer> flavours) {
+        int max = flavours.isEmpty() ? 0 : Collections.max(flavours.values());
+        Set<String> leading = flavours.entrySet().stream().filter(e -> max > 0 && e.getValue() == max).map(Map.Entry::getKey)
+                .collect(Collectors.toSet());
+        return leading.size() <= 2 ? leading : Set.of();
+    }
+
+    /** Share of the crew whose nature likes one of these tastes, 0 to 1. */
+    public static double liking(List<Candidate> crew, Set<String> tastes) {
+        return crew.isEmpty() ? 0 : crew.stream().filter(c -> tastes.contains(c.taste())).count() / (double) crew.size();
+    }
+
+    /** Worker-ticks in one berry: it feeds one Pokémon for that long, longer the more of the crew like it. */
+    public static int berryTicks(double liking, Settings settings) {
+        return (int) Math.round(settings.berryMinutes() * 60 * 20 * (1 + (settings.favouriteMultiplier() - 1) * liking));
+    }
+}

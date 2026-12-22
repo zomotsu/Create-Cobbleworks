@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "factoriomon:block/poke_dynamo/block",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "factoriomon:block/poke_dynamo/block"
+    },
+    "facing=south": {
+      "model": "factoriomon:block/poke_dynamo/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "factoriomon:block/poke_dynamo/block",
+      "y": 270
+    }
+  }
+}

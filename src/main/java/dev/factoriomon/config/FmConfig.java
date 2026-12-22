@@ -3,6 +3,7 @@ package dev.factoriomon.config;
 import dev.factoriomon.FactorioMon;
 import dev.factoriomon.content.calibrator.CalibrationMath;
 import dev.factoriomon.content.vat.VatMath;
+import dev.factoriomon.content.worker.WorkerMath;
 import dev.factoriomon.data.FmLang;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
@@ -19,7 +20,7 @@ import java.util.Map;
  * NeoForge loads COMMON configs at mod construction.</li>
  * <li>{@code config/factoriomon-server.toml} is the base; {@code <world>/serverconfig/factoriomon-server.toml}, if it exists, overrides it
  * (NeoForge 21.1: {@code ServerLifecycleHooks.handleServerAboutToStart} calls {@code ConfigTracker.loadConfigs(SERVER, FMLPaths.CONFIGDIR, <world>/serverconfig)}).
- * All 59 keys are synchronised to clients for goggles and JEI. Numbers read on the fly by the Calibrator.
+ * All 69 keys are synchronised to clients for goggles and JEI. Numbers read on the fly by the Calibrator.
  * NeoForge loads SERVER configs in {@code ServerLifecycleHooks.handleServerAboutToStart}, after the world's
  * first datapack load, and {@code ModConfigSpec.ConfigValue.get()} throws before that. Hence the split.</li>
  * </ul>
@@ -448,6 +449,35 @@ public final class FmConfig {
             restorationBuffer = integer(b, "restorationTank.buffer", RestorationSettings.DEFAULTS.buffer(), 1000, 10_000_000,
                     "Buffer, FE", "Буфер, FE", "The tank stores this much energy.", "Бак хранит столько энергии.");
             b.pop();
+
+            // 1.1.0 (PLAN_110 6): Pokémon of a Pasture at work; read on the fly
+            WorkerMath.Settings w = WorkerMath.Settings.DEFAULTS;
+            section(b, "workers", "Pokémon at work", "Покемоны-рабочие",
+                    "The Poké Dynamo and the Poké Hearth. Read on the fly, no reload needed.", "Поке-динамо и Поке-очаг. Читаются на лету, перезагрузка не нужна.");
+            workersEnabled = flag(b, "workers.enabled", w.enabled(), "Pokémon work", "Покемоны работают",
+                    "Off: Poké Dynamos stand still and Poké Hearths are cold.", "Выключено: Поке-динамо стоят, Поке-очаги холодные.");
+            workersSuPerLevel = number(b, "workers.suPerLevel", w.suPerLevel(), 0.1, 100.0, "Power per level", "Сила за уровень",
+                    "SU per level (heat power for the hearth), before type and stat. A Water Wheel gives 256 SU.",
+                    "SU за уровень (для очага — сила нагрева), до множителей типа и характеристики. Водяное колесо даёт 256 SU.");
+            workersMaxPerDynamo = integer(b, "workers.maxPerDynamo", w.maxPerDynamo(), 1, 16, "Workers per block", "Рабочих на блок",
+                    "At most this many Pokémon work at one dynamo or hearth.", "Не больше стольких покемонов работает у одного динамо или очага.");
+            workersHungryMultiplier = number(b, "workers.hungryMultiplier", w.hungryMultiplier(), 0.0, 1.0, "Power without berries", "Сила без ягод",
+                    "Share of the power a hungry crew gives. 1: berries are not needed.", "Доля силы голодной бригады. 1: ягоды не нужны.");
+            workersTeamworkMultiplier = number(b, "workers.teamworkMultiplier", w.teamworkMultiplier(), 1.0, 4.0, "Teamwork", "Слаженность",
+                    "Power multiplier of a full crew of one species. 1: no bonus.", "Множитель силы полной бригады одного вида. 1: без бонуса.");
+            workersBerryMinutes = integer(b, "workers.berryMinutes", w.berryMinutes(), 1, 1440, "Minutes per berry", "Минут на ягоду",
+                    "One berry feeds one Pokémon for this long, only while the shaft turns.", "Столько одна ягода кормит одного покемона, только пока вал крутится.");
+            workersFavouriteMultiplier = number(b, "workers.favouriteMultiplier", w.favouriteMultiplier(), 1.0, 10.0, "Favourite berries", "Любимые ягоды",
+                    "A berry the whole crew likes by nature feeds this many times longer. 1: taste does not matter.",
+                    "Ягода, которую по характеру любит вся бригада, кормит во столько раз дольше. 1: вкус не важен.");
+            workersHeatPower = integer(b, "workers.heatPower", w.heatPower(), 1, 1_000_000, "Hearth: power to heat", "Очаг: сила для нагрева",
+                    "From this power the Poké Hearth heats like a lit Blaze Burner; below it only passively.",
+                    "С этой силы Поке-очаг греет как горящая горелка Блейза, ниже — только пассивно.");
+            workersSuperheatPower = integer(b, "workers.superheatPower", w.superheatPower(), 1, 1_000_000, "Hearth: power to superheat", "Очаг: сила для перегрева",
+                    "From this power the Poké Hearth heats like a seething Blaze Burner.", "С этой силы Поке-очаг греет как раскалённая горелка Блейза.");
+            workersOffline = flag(b, "workers.workWhenOwnerOffline", w.workWhenOwnerOffline(), "Work while the owner is offline", "Работать без владельца",
+                    "Off: Pokémon stop working when their owner leaves the server.", "Выключено: покемоны не работают, когда владельца нет на сервере.");
+            b.pop();
         }
 
         public final ModConfigSpec.EnumValue<VatPowerSource> vatPowerSource;
@@ -465,6 +495,28 @@ public final class FmConfig {
         public final ModConfigSpec.IntValue restorationMaxSpeedup;
         public final ModConfigSpec.IntValue restorationMaxReceive;
         public final ModConfigSpec.IntValue restorationBuffer;
+        /** 1.1.0: Pokémon at work. */
+        public final ModConfigSpec.BooleanValue workersEnabled;
+        public final ModConfigSpec.DoubleValue workersSuPerLevel;
+        public final ModConfigSpec.IntValue workersMaxPerDynamo;
+        public final ModConfigSpec.DoubleValue workersHungryMultiplier;
+        public final ModConfigSpec.DoubleValue workersTeamworkMultiplier;
+        public final ModConfigSpec.IntValue workersBerryMinutes;
+        public final ModConfigSpec.DoubleValue workersFavouriteMultiplier;
+        public final ModConfigSpec.IntValue workersHeatPower;
+        public final ModConfigSpec.IntValue workersSuperheatPower;
+        public final ModConfigSpec.BooleanValue workersOffline;
+    }
+
+    /** Current settings of the Pokémon at work; the defaults before the server config is loaded (as {@link #healing()}). */
+    public static WorkerMath.Settings workers() {
+        if (!SERVER_SPEC.isLoaded()) {
+            return WorkerMath.Settings.DEFAULTS;
+        }
+        Server s = SERVER;
+        return new WorkerMath.Settings(s.workersEnabled.get(), s.workersSuPerLevel.get(), s.workersMaxPerDynamo.get(),
+                s.workersHungryMultiplier.get(), s.workersTeamworkMultiplier.get(), s.workersBerryMinutes.get(),
+                s.workersFavouriteMultiplier.get(), s.workersHeatPower.get(), s.workersSuperheatPower.get(), s.workersOffline.get());
     }
 
     /** Settings of the Restoration Tank (0.9.0, PLAN_090 3.2). */

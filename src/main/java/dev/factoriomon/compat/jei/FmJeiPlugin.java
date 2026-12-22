@@ -95,6 +95,8 @@ public final class FmJeiPlugin implements IModPlugin {
         info(registration, FmBlocks.BALL_CALIBRATOR.asStack(), FmTexts.INFO_CALIBRATOR);
         info(registration, FmItems.PRECISION_CALIBRATION_DIE.asStack(), FmTexts.INFO_DIE);
         info(registration, FmBlocks.STAMP_PRESS.asStack(), FmTexts.INFO_STAMP_PRESS);
+        info(registration, FmBlocks.POKE_DYNAMO.asStack(), FmTexts.INFO_POKE_DYNAMO);
+        info(registration, FmBlocks.POKE_HEARTH.asStack(), FmTexts.INFO_POKE_HEARTH);
         if (view.showCreateCooking()) { // 0.7.1: not a trace of the vat in mode POT, not even an info page
             info(registration, FmBlocks.APOTHECARY_VAT.asStack(),
                     dev.factoriomon.config.VatPowerSource.newAgeActive() ? FmTexts.INFO_APOTHECARY_VAT : FmTexts.INFO_APOTHECARY_VAT_BURNER);

@@ -125,6 +125,13 @@ public final class FmRecipeMatrix {
         put("crafting/ball_calibrator", shaped(fm("ball_calibrator"), 1,
                 new String[]{"PGP", "WCW", "PSP"}, "P", "#c:plates/copper", "G", "minecraft:glass", "W", "create:cogwheel",
                 "C", "create:andesite_casing", "S", "create:shaft"));
+        // 1.1.0 (PLAN_110 2): the Poké Dynamo needs neither brass nor the Nether
+        put("crafting/poke_dynamo", shaped(fm("poke_dynamo"), 1,
+                new String[]{"LSL", "WCW", "PPP"}, "L", "minecraft:leather", "S", "create:shaft", "W", "create:cogwheel",
+                "C", "create:andesite_casing", "P", "cobblemon:apricorn_planks"));
+        put("crafting/poke_hearth", shaped(fm("poke_hearth"), 1,
+                new String[]{"III", "BFB", "BCB"}, "I", "minecraft:iron_bars", "B", "minecraft:bricks", "F", "minecraft:campfire",
+                "C", "create:andesite_casing"));
         // 0.6.0: the Stamp Press is a Mechanical Press with the stamp built in: on a crafting table, or a stamp applied to a
         // placed press by hand (Create's item application keeps the block's facing and drops nothing else)
         JsonObject stampPress = new JsonObject();

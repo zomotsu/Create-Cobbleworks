@@ -32,11 +32,16 @@ public final class FmPonderPlugin implements PonderPlugin {
         helper.forComponents(FmBlocks.APOTHECARY_VAT.getId())
                 .addStoryBoard(FmTexts.PONDER_APOTHECARY_VAT.id(), VatScenes::apothecaryVat)
                 .addStoryBoard(FmTexts.PONDER_VAT_LOGISTICS.id(), VatScenes::logistics);
+        helper.forComponents(FmBlocks.POKE_DYNAMO.getId())
+                .addStoryBoard(FmTexts.PONDER_POKE_DYNAMO.id(), WorkerScenes::dynamo);
+        helper.forComponents(FmBlocks.POKE_HEARTH.getId())
+                .addStoryBoard(FmTexts.PONDER_POKE_HEARTH.id(), WorkerScenes::hearth);
     }
 
     @Override
     public void registerTags(PonderTagRegistrationHelper<ResourceLocation> helper) {
         helper.addToTag(AllCreatePonderTags.KINETIC_APPLIANCES).add(FmBlocks.BALL_CALIBRATOR.getId())
                 .add(FmBlocks.STAMP_PRESS.getId());
+        helper.addToTag(AllCreatePonderTags.KINETIC_SOURCES).add(FmBlocks.POKE_DYNAMO.getId());
     }
 }

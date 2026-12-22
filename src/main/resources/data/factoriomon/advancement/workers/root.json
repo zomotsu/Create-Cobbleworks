@@ -1,0 +1,44 @@
+{
+  "display": {
+    "icon": {
+      "id": "factoriomon:poke_dynamo"
+    },
+    "title": {
+      "translate": "factoriomon.advancement.workers.root"
+    },
+    "description": {
+      "translate": "factoriomon.advancement.workers.root.description"
+    },
+    "background": "create:textures/block/andesite_casing.png",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "dynamo": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "factoriomon:poke_dynamo"
+          }
+        ]
+      }
+    },
+    "hearth": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "factoriomon:poke_hearth"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "dynamo",
+      "hearth"
+    ]
+  ]
+}

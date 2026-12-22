@@ -71,7 +71,7 @@ public final class FmGameTests {
     /** DESIGN.md 2.3, the apricorn caramel of 0.4.0 and the organic slurry of 0.9.0. */
     private static final int FLUIDS = 17; // 0.9.0: + the organic slurry
     /** Block items: the Ball Calibrator, the Stamp Press (0.6.0) and the Apothecary Vat (0.7.0). */
-    private static final int BLOCKS = 3;
+    private static final int BLOCKS = 5;
 
     // Registration
 

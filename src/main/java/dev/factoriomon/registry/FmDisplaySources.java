@@ -13,6 +13,7 @@ import dev.factoriomon.display.PastureSource;
 import dev.factoriomon.display.RestorationSource;
 import dev.factoriomon.display.VatProgressSource;
 import dev.factoriomon.display.VatStatusSource;
+import dev.factoriomon.display.WorkersSource;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -29,6 +30,7 @@ public final class FmDisplaySources {
     public static final DeferredHolder<DisplaySource, CalibratorStatusSource> CALIBRATOR_STATUS = SOURCES.register("calibrator_status", CalibratorStatusSource::new);
     public static final DeferredHolder<DisplaySource, VatProgressSource> VAT_PROGRESS = SOURCES.register("apothecary_vat_progress", VatProgressSource::new);
     public static final DeferredHolder<DisplaySource, VatStatusSource> VAT_STATUS = SOURCES.register("apothecary_vat_status", VatStatusSource::new);
+    public static final DeferredHolder<DisplaySource, WorkersSource> WORKERS = SOURCES.register("workers", WorkersSource::new);
     public static final DeferredHolder<DisplaySource, HealingChargeSource> HEALING_CHARGE = SOURCES.register("healing_machine_charge", HealingChargeSource::new);
     public static final DeferredHolder<DisplaySource, HealingPowerSource> HEALING_POWER = SOURCES.register("healing_machine_power", HealingPowerSource::new);
     public static final DeferredHolder<DisplaySource, RestorationSource> RESTORATION = SOURCES.register("restoration_tank_progress", RestorationSource::new);
@@ -47,6 +49,8 @@ public final class FmDisplaySources {
         DisplaySource.BY_BLOCK_ENTITY.add(FmBlocks.CALIBRATOR_BE.get(), CALIBRATOR_STATUS.get());
         DisplaySource.BY_BLOCK_ENTITY.add(FmBlocks.APOTHECARY_VAT_BE.get(), VAT_PROGRESS.get());
         DisplaySource.BY_BLOCK_ENTITY.add(FmBlocks.APOTHECARY_VAT_BE.get(), VAT_STATUS.get());
+        DisplaySource.BY_BLOCK_ENTITY.add(FmBlocks.POKE_DYNAMO_BE.get(), WORKERS.get());
+        DisplaySource.BY_BLOCK_ENTITY.add(FmBlocks.POKE_HEARTH_BE.get(), WORKERS.get());
         DisplaySource.BY_BLOCK_ENTITY.add(CobblemonBlockEntities.HEALING_MACHINE, HEALING_CHARGE.get());
         DisplaySource.BY_BLOCK_ENTITY.add(CobblemonBlockEntities.HEALING_MACHINE, HEALING_POWER.get());
         DisplaySource.BY_BLOCK_ENTITY.add(CobblemonBlockEntities.RESTORATION_TANK, RESTORATION.get());

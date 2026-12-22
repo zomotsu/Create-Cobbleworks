@@ -67,6 +67,18 @@ public class PonderSchematics {
                     "west", "true", "up", "false", "down", "false", "waterlogged", "false");
         }
         vat.write("apothecary_vat");
+
+        // 1.1.0, WorkerScenes: a Pasture at (3,1,2) facing the viewer; beside it the dynamo with a shaft and a fan, or
+        // the hearth with a Basin on it.
+        Schematic dynamo = pasture();
+        dynamo.put(2, 1, 2, "factoriomon:poke_dynamo", "facing", "west");
+        dynamo.put(1, 1, 2, "create:shaft", "axis", "x", "waterlogged", "false");
+        dynamo.put(0, 1, 2, "create:encased_fan", "facing", "west");
+        dynamo.write("poke_dynamo");
+        Schematic hearth = pasture();
+        hearth.put(2, 1, 2, "factoriomon:poke_hearth", "blaze", "none");
+        hearth.put(2, 2, 2, "create:basin", "facing", "down");
+        hearth.write("poke_hearth");
     }
 
     private static void plate(Schematic s) {
@@ -75,6 +87,14 @@ public class PonderSchematics {
                 s.put(x, 0, z, (x + z) % 2 == 0 ? "minecraft:white_concrete" : "minecraft:snow_block");
             }
         }
+    }
+
+    private static Schematic pasture() {
+        Schematic s = new Schematic(5, 4, 5);
+        plate(s);
+        s.put(3, 1, 2, "cobblemon:pasture", "facing", "north", "part", "bottom", "on", "true", "waterlogged", "false");
+        s.put(3, 2, 2, "cobblemon:pasture", "facing", "north", "part", "top", "on", "true", "waterlogged", "false");
+        return s;
     }
 
     private static Schematic base() {

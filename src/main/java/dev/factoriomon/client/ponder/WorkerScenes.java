@@ -1,0 +1,179 @@
+package dev.factoriomon.client.ponder;
+
+import com.cobblemon.mod.common.CobblemonEntities;
+import com.cobblemon.mod.common.CobblemonItems;
+import com.cobblemon.mod.common.api.pokemon.PokemonSpecies;
+import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
+import com.cobblemon.mod.common.pokemon.Pokemon;
+import com.cobblemon.mod.common.pokemon.Species;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
+import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
+import dev.factoriomon.content.worker.WorkerMath;
+import dev.factoriomon.data.FmTexts;
+import dev.factoriomon.registry.FmBlocks;
+import net.createmod.catnip.math.Pointing;
+import net.createmod.ponder.api.PonderPalette;
+import net.createmod.ponder.api.scene.SceneBuilder;
+import net.createmod.ponder.api.scene.SceneBuildingUtil;
+import net.createmod.ponder.api.scene.Selection;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * 1.1.0: the Poké Dynamo and the Poké Hearth. In both schematics the Pasture is at (3,1,2) and the block at (2,1,2);
+ * the Pokémon stand in front of them.
+ */
+public final class WorkerScenes {
+    private static final Vec3[] PLACES = {new Vec3(3.5, 1, 1), new Vec3(1.9, 1, 0.8), new Vec3(4.3, 1, 0.5), new Vec3(2.7, 1, 0.3)};
+
+    private WorkerScenes() {
+    }
+
+    public static void dynamo(SceneBuilder builder, SceneBuildingUtil util) {
+        FmTexts.Scene texts = FmTexts.PONDER_POKE_DYNAMO;
+        int[] next = {0};
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        BlockPos dynamo = util.grid().at(2, 1, 2);
+        Selection kinetic = util.select().fromTo(0, 1, 2, 2, 1, 2);
+        begin(scene, util, texts);
+        scene.world().showSection(util.select().fromTo(0, 1, 2, 1, 1, 2), Direction.EAST);
+        scene.idle(10);
+        Vec3 front = util.vector().blockSurface(dynamo, Direction.NORTH);
+        Vec3 top = util.vector().topOf(dynamo);
+        scene.overlay().showText(90).attachKeyFrame().text(texts.text(next[0]++)).pointAt(front).placeNearTarget();
+        scene.idle(100);
+
+        // 1. A worker turns the shaft
+        pokemon(scene, "machop", 0);
+        scene.idle(10);
+        scene.world().setKineticSpeed(kinetic, WorkerMath.RPM);
+        scene.effects().indicateSuccess(dynamo);
+        scene.overlay().showText(100).attachKeyFrame().colored(PonderPalette.GREEN).text(texts.text(next[0]++)).pointAt(PLACES[0].add(0, 0.6, 0)).placeNearTarget();
+        scene.idle(110);
+        scene.overlay().showText(90).text(texts.text(next[0]++)).pointAt(util.vector().blockSurface(util.grid().at(0, 1, 2), Direction.NORTH)).placeNearTarget();
+        scene.idle(100);
+
+        // 2. Berries
+        scene.overlay().showText(100).attachKeyFrame().text(texts.text(next[0]++)).pointAt(top).placeNearTarget();
+        scene.idle(10);
+        scene.overlay().showControls(top, Pointing.DOWN, 50).rightClick().withItem(new ItemStack(CobblemonItems.ORAN_BERRY));
+        scene.idle(100);
+        scene.overlay().showText(90).text(texts.text(next[0]++)).pointAt(top).placeNearTarget();
+        scene.idle(10);
+        scene.overlay().showControls(top, Pointing.DOWN, 50).rightClick().withItem(new ItemStack(CobblemonItems.CHERI_BERRY));
+        scene.idle(90);
+
+        // 3. A full crew
+        for (int i = 1; i < PLACES.length; i++) {
+            pokemon(scene, "machop", i);
+            scene.idle(5);
+        }
+        scene.overlay().showText(90).attachKeyFrame().colored(PonderPalette.GREEN).text(texts.text(next[0]++)).pointAt(PLACES[3].add(0, 0.6, 0)).placeNearTarget();
+        scene.idle(100);
+
+        // 4. Direction and redstone
+        scene.overlay().showText(90).attachKeyFrame().text(texts.text(next[0]++)).pointAt(top).placeNearTarget();
+        scene.idle(40);
+        scene.world().setKineticSpeed(kinetic, -WorkerMath.RPM);
+        scene.idle(60);
+        scene.overlay().showText(70).colored(PonderPalette.RED).text(texts.text(next[0]++)).pointAt(front).placeNearTarget();
+        scene.effects().indicateRedstone(dynamo);
+        scene.world().setKineticSpeed(kinetic, 0);
+        scene.idle(80);
+    }
+
+    public static void hearth(SceneBuilder builder, SceneBuildingUtil util) {
+        FmTexts.Scene texts = FmTexts.PONDER_POKE_HEARTH;
+        int[] next = {0};
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        BlockPos hearth = util.grid().at(2, 1, 2);
+        BlockPos above = hearth.above();
+        begin(scene, util, texts);
+        scene.world().showSection(util.select().position(above), Direction.DOWN);
+        scene.idle(10);
+        Vec3 front = util.vector().blockSurface(hearth, Direction.NORTH);
+        Vec3 heated = util.vector().blockSurface(above, Direction.WEST);
+        scene.overlay().showText(90).attachKeyFrame().text(texts.text(next[0]++)).pointAt(front).placeNearTarget();
+        scene.idle(100);
+        scene.overlay().showText(100).text(texts.text(next[0]++)).pointAt(heated).placeNearTarget();
+        scene.idle(35);
+        scene.world().setBlock(above, FmBlocks.APOTHECARY_VAT.getDefaultState(), true);
+        scene.idle(35);
+        scene.world().setBlock(above, AllBlocks.FLUID_TANK.getDefaultState(), true);
+        scene.idle(40);
+
+        // Embers, fire, blue fire
+        pokemon(scene, "charmander", 0);
+        scene.idle(10);
+        scene.world().setBlock(hearth, heat(HeatLevel.SMOULDERING), false);
+        scene.overlay().showText(80).attachKeyFrame().text(texts.text(next[0]++)).pointAt(front).placeNearTarget();
+        scene.idle(90);
+        pokemon(scene, "charmander", 1);
+        pokemon(scene, "charmander", 3);
+        scene.idle(10);
+        scene.world().setBlock(hearth, heat(HeatLevel.KINDLED), false);
+        scene.effects().indicateSuccess(hearth);
+        scene.overlay().showText(90).colored(PonderPalette.FAST).text(texts.text(next[0]++)).pointAt(front).placeNearTarget();
+        scene.idle(100);
+        pokemon(scene, "charmander", 2);
+        scene.idle(10);
+        scene.world().setBlock(hearth, heat(HeatLevel.SEETHING), false);
+        scene.overlay().showText(90).colored(PonderPalette.BLUE).text(texts.text(next[0]++)).pointAt(front).placeNearTarget();
+        scene.idle(100);
+
+        scene.overlay().showText(90).attachKeyFrame().text(texts.text(next[0]++)).pointAt(front).placeNearTarget();
+        scene.idle(10);
+        scene.overlay().showControls(front, Pointing.RIGHT, 50).rightClick().withItem(new ItemStack(CobblemonItems.ORAN_BERRY));
+        scene.idle(90);
+        scene.overlay().showText(70).colored(PonderPalette.RED).text(texts.text(next[0]++)).pointAt(front).placeNearTarget();
+        scene.effects().indicateRedstone(hearth);
+        scene.world().setBlock(hearth, heat(HeatLevel.NONE), false);
+        scene.idle(80);
+    }
+
+    private static void begin(CreateSceneBuilder scene, SceneBuildingUtil util, FmTexts.Scene texts) {
+        scene.title(texts.id(), texts.titleEn());
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(3, 1, 2, 3, 2, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+    }
+
+    private static BlockState heat(HeatLevel level) {
+        return FmBlocks.POKE_HEARTH.getDefaultState().setValue(BlazeBurnerBlock.HEAT_LEVEL, level);
+    }
+
+    /** A Pokémon that only stands there, looking at the viewer. */
+    private static void pokemon(CreateSceneBuilder scene, String name, int place) {
+        scene.world().createEntity(level -> {
+            Pokemon pokemon = new Pokemon();
+            Species species = PokemonSpecies.getByName(name);
+            if (species != null) {
+                pokemon.setSpecies(species);
+            }
+            PokemonEntity entity = new PokemonEntity(level, pokemon, CobblemonEntities.POKEMON);
+            Vec3 pos = PLACES[place];
+            entity.setPosRaw(pos.x, pos.y, pos.z);
+            entity.xo = pos.x;
+            entity.yo = pos.y;
+            entity.zo = pos.z;
+            float yaw = 150 + place * 15;
+            entity.setYRot(yaw);
+            entity.yRotO = yaw;
+            entity.setYBodyRot(yaw);
+            entity.yBodyRotO = yaw;
+            entity.setYHeadRot(yaw);
+            entity.yHeadRotO = yaw;
+            entity.setNoGravity(true);
+            return entity;
+        });
+    }
+}

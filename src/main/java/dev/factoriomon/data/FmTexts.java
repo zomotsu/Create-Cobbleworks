@@ -21,6 +21,9 @@ public final class FmTexts {
     public static final String INFO_COPPER_LINE = key("jei.info.copper_line");
     /** 0.6.0. */
     public static final String INFO_STAMP_PRESS = key("jei.info.stamp_press");
+    /** 1.1.0. */
+    public static final String INFO_POKE_HEARTH = key("jei.info.poke_hearth");
+    public static final String INFO_POKE_DYNAMO = key("jei.info.poke_dynamo");
     public static final String INFO_BAKED_APRICORN = key("jei.info.baked_apricorn");
     /** 0.7.0. */
     public static final String INFO_APOTHECARY_VAT = key("jei.info.apothecary_vat");
@@ -107,6 +110,41 @@ public final class FmTexts {
             "It only stamps: no ordinary pressing recipes, and it does nothing over a Basin",
             "Он только штампует: обычных рецептов пресса не делает и над чашей не работает");
 
+    /** 1.1.0: the Pokémon at work (WorkerScenes). */
+    public static final Scene PONDER_POKE_DYNAMO = scene("poke_dynamo", "Pokémon Turn the Shaft", "Покемоны крутят вал",
+            "Place the Poké Dynamo against a Pasture. The shaft comes out of its front, where the Poké Ball is",
+            "Поставьте Поке-динамо вплотную к пастбищу. Вал выходит спереди, из покебола",
+            "Fighting and Ground Pokémon tied to the Pasture turn it, Rock and Steel ones a little weaker. Up to four work at one dynamo",
+            "Его крутят привязанные к пастбищу боевые и земляные покемоны, каменные и стальные чуть слабее. У одного динамо работает до четырёх",
+            "The speed is always 32 RPM. A higher level and a higher base Attack give more stress capacity",
+            "Скорость всегда 32 об/мин. Чем выше уровень и базовая атака, тем больше запас нагрузки",
+            "Give them berries by hand, with a funnel or a Mechanical Arm. A hungry crew works at half strength",
+            "Давайте ягоды рукой, шлюзом или механической рукой. Голодная бригада работает вполсилы",
+            "A berry that suits their nature lasts longer. The goggles show who likes which taste",
+            "Ягоды по характеру хватает дольше. Инженерные очки показывают, кто какой вкус любит",
+            "Four Pokémon of one species pull together and get a bonus",
+            "Четверо одного вида работают слаженно и получают бонус",
+            "The slot on top changes the direction",
+            "Направление вращения меняется на верхней грани",
+            "A redstone signal gives the crew a break",
+            "Сигнал редстоуна отправляет бригаду на перерыв");
+
+    public static final Scene PONDER_POKE_HEARTH = scene("poke_hearth", "Fire Pokémon Keep It Hot", "Огненные покемоны греют",
+            "Place the Poké Hearth against a Pasture. Fire Pokémon tied to it keep the fire going",
+            "Поставьте Поке-очаг вплотную к пастбищу. Огонь поддерживают привязанные к нему огненные покемоны",
+            "It heats what stands on it: a Basin, the Apothecary Vat or the boiler of a Steam Engine",
+            "Он греет то, что стоит сверху: чашу, аптечный чан или котёл паровой машины",
+            "A weak crew only keeps embers: passive heat",
+            "Слабая бригада лишь держит угли тлеющими: это пассивный нагрев",
+            "A stronger one heats like a lit Blaze Burner. Level and base Special Attack count",
+            "Бригада посильнее греет как горящая горелка Блейза. Важны уровень и базовая спец. атака",
+            "A full crew of high level Pokémon superheats it",
+            "Полная бригада покемонов высокого уровня раскаляет его до предела",
+            "Berries work as in the Poké Dynamo: a hungry crew has half the power",
+            "Ягоды работают как у Поке-динамо: у голодной бригады половина силы",
+            "A redstone signal puts the fire out",
+            "Сигнал редстоуна гасит огонь");
+
     /** 0.7.1: the Apothecary Vat, nine texts in the order the scene shows them (VatScenes). */
     public static final Scene PONDER_APOTHECARY_VAT = scene("apothecary_vat", "Brewing in the Apothecary Vat", "Варка в аптечном чане",
             "Place the Apothecary Vat and turn the shaft on its top. It works from 32 RPM; a faster shaft shortens the brew, up to twice as fast at 256 RPM",
@@ -140,7 +178,7 @@ public final class FmTexts {
             "Дисплейная связь на чане показывает статус, ход варки и воду, так что датчик может дождаться результата");
 
     public static final List<Scene> PONDER_SCENES = List.of(PONDER_BASICS, PONDER_LEVERS, PONDER_SCRAP_LOOP, PONDER_STAMP_PRESS,
-            PONDER_APOTHECARY_VAT, PONDER_VAT_LOGISTICS);
+            PONDER_APOTHECARY_VAT, PONDER_VAT_LOGISTICS, PONDER_POKE_DYNAMO, PONDER_POKE_HEARTH);
 
     private FmTexts() {
     }
@@ -312,6 +350,55 @@ public final class FmTexts {
         sp("idle", "Waiting", "Ожидание");
         sp("hint.no_basin", "Works on a belt or a depot, not over a basin", "Работает над лентой или депо, не над бассейном");
 
+        // 1.1.0 (PLAN_110): the Poké Dynamo
+        FmLang.both(key("goggles.workers.dynamo"), "Poké Dynamo:", "Поке-динамо:");
+        FmLang.both(key("goggles.workers.no_pasture"), "Place it against a Pasture", "Поставьте вплотную к пастбищу");
+        FmLang.both(key("goggles.workers.no_workers"), "No free Fighting, Ground, Rock or Steel Pokémon in the Pasture", "В пастбище нет свободных боевых, земляных, каменных или стальных покемонов");
+        FmLang.both(key("goggles.workers.powered"), "Stopped by redstone", "Остановлено редстоуном");
+        FmLang.both(key("goggles.workers.disabled"), "Switched off in the config", "Отключено в настройках");
+        FmLang.both(key("goggles.workers.fed"), "Fed, berries left: %1$s", "Сыты, ягод в запасе: %1$s");
+        FmLang.both(key("goggles.workers.hungry"), "Hungry: %1$s %% of the power. Add berries", "Голодны: %1$s %% силы. Добавьте ягод");
+        FmLang.both(key("goggles.workers.teamwork"), "Teamwork, one species: +%1$s %%", "Слаженная бригада одного вида: +%1$s %%");
+        FmLang.both(key("display.poke_dynamo"), "%1$s SU, workers: %2$s", "%1$s SU, рабочих: %2$s");
+        FmLang.both(key("display.poke_hearth"), "Heat power %1$s, workers: %2$s", "Сила нагрева %1$s, рабочих: %2$s");
+        FmLang.both(key("goggles.workers.hearth"), "Poké Hearth:", "Поке-очаг:");
+        FmLang.both(key("goggles.workers.no_fire_workers"), "No free Fire Pokémon in the Pasture", "В пастбище нет свободных огненных покемонов");
+        FmLang.both(key("goggles.workers.worker_heat"), "%1$s, Lv. %2$s: heat power %3$s", "%1$s, ур. %2$s: сила нагрева %3$s");
+        FmLang.both(key("goggles.workers.likes"), "Favourite taste: %1$s", "Любимый вкус: %1$s");
+        FmLang.both(key("goggles.workers.heat.passive"), "Embers: heats passively", "Тлеет: пассивный нагрев");
+        FmLang.both(key("goggles.workers.heat.heated"), "Heats like a lit Blaze Burner", "Греет как горящая горелка");
+        FmLang.both(key("goggles.workers.heat.superheated"), "Heats like a seething Blaze Burner", "Греет как раскалённая горелка");
+        FmLang.both(key("goggles.workers.heat.next"), "Power %1$s, next level from %2$s", "Сила %1$s, следующая ступень с %2$s");
+        FmLang.both(key("advancement.workers.root"), "Pokémon on the Payroll", "Покемоны на зарплате");
+        FmLang.both(key("advancement.workers.root.description"), "Get a Poké Dynamo or a Poké Hearth", "Получите Поке-динамо или Поке-очаг");
+        FmLang.both(key("advancement.workers.full_crew"), "Four in Harness", "Четверо в упряжке");
+        FmLang.both(key("advancement.workers.full_crew.description"), "Give one of your blocks a full crew of Pokémon", "Соберите у своего блока полную бригаду покемонов");
+        FmLang.both(key("advancement.workers.teamwork"), "One of a Kind", "Одного поля ягоды");
+        FmLang.both(key("advancement.workers.teamwork.description"), "Give a block a full crew of one species", "Соберите полную бригаду из одного вида");
+        FmLang.both(key("advancement.workers.favourite"), "Employee Benefits", "Соцпакет");
+        FmLang.both(key("advancement.workers.favourite.description"), "Feed a crew a berry that somebody in it loves by nature", "Дайте бригаде ягоду, которую кто-то в ней любит по характеру");
+        FmLang.both(key("advancement.workers.hot_shift"), "Hot Shift", "Горячая смена");
+        FmLang.both(key("advancement.workers.hot_shift.description"), "Superheat a Poké Hearth", "Раскалите Поке-очаг до предела");
+        FmLang.both(INFO_POKE_HEARTH,
+                "Place it against a Pasture and under a boiler, a Basin or the Apothecary Vat: up to four Fire Pokémon heat it. Level and "
+                        + "base Special Attack decide the heat: a crew of about level 45 heats like a lit Blaze Burner, about level 90 like a "
+                        + "seething one, a weaker one only passively. Berries work as in the Poké Dynamo; a hungry crew has half the power.",
+                "Поставьте вплотную к пастбищу и под котёл, чашу или Аптечный чан: до четырёх огненных покемонов греют его. Уровень и "
+                        + "базовая спец. атака решают силу: бригада примерно 45 уровня греет как горящая горелка Блейза, примерно 90 — как "
+                        + "раскалённая, слабее — только пассивно. Ягоды работают как у Поке-динамо; у голодной бригады половина силы.");
+        FmLang.both(INFO_POKE_DYNAMO,
+                "Place it against a Pasture: up to four Fighting, Ground, Rock or Steel Pokémon from it turn the shaft at 32 RPM. "
+                        + "Level, type and base Attack decide how much stress they carry. Berries (by hand, funnel or Mechanical Arm) "
+                        + "keep them at full strength, a hungry crew works at half. Four of one species get a "
+                        + "teamwork bonus, a berry that suits their nature lasts longer. A redstone "
+                        + "signal stops it; a comparator reads the berries.",
+                "Поставьте вплотную к пастбищу: до четырёх боевых, земляных, каменных или стальных покемонов оттуда крутят вал на "
+                        + "32 об/мин. Уровень, тип и базовая атака решают, какую нагрузку они потянут. Ягоды (рукой, воронкой или "
+                        + "Механической рукой) держат их в полной силе, голодная бригада работает вполсилы. Четверо одного вида получают "
+                        + "бонус слаженности, ягода по характеру кормит дольше. Сигнал редстоуна останавливает; компаратор показывает запас ягод.");
+        FmLang.both(key("goggles.workers.worker"), "%1$s, Lv. %2$s: %3$s SU", "%1$s, ур. %2$s: %3$s SU");
+        FmLang.both(key("goggles.workers.total"), "Total: %1$s SU", "Всего: %1$s SU");
+
         // 0.7.0: the Apothecary Vat (DESIGN.md 22)
         v("title", "Apothecary Vat:", "Аптечный чан:");
         v("status.idle", "Empty", "Пусто");
@@ -385,6 +472,7 @@ public final class FmTexts {
                 {"calibrator_status", "Ball Calibrator: status", "Калибратор шаров: состояние"},
                 {"apothecary_vat_progress", "Apothecary Vat: progress", "Аптечный чан: ход варки"},
                 {"apothecary_vat_status", "Apothecary Vat: status", "Аптечный чан: состояние"},
+                {"workers", "Pokémon at work", "Покемоны-рабочие"},
                 {"healing_machine_charge", "Healing Machine: charge", "Лечебная машина: заряд"},
                 {"healing_machine_power", "Healing Machine: power", "Лечебная машина: питание"},
                 {"restoration_tank_progress", "Restoration Tank: progress", "Бак восстановления: ход"},

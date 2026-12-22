@@ -1,9 +1,11 @@
 package dev.factoriomon.registry;
 
+import com.simibubi.create.api.boiler.BoilerHeater;
 import com.simibubi.create.api.registry.CreateRegistries;
 import com.simibubi.create.api.stress.BlockStressValues;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPointType;
 import com.simibubi.create.content.processing.AssemblyOperatorBlockItem;
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.data.SharedProperties;
 import com.simibubi.create.foundation.data.TagGen;
@@ -14,6 +16,7 @@ import com.tterrag.registrate.util.entry.BlockEntry;
 import dev.factoriomon.FactorioMon;
 import dev.factoriomon.client.CalibratorRenderer;
 import dev.factoriomon.client.CalibratorVisual;
+import dev.factoriomon.client.PokeDynamoRenderer;
 import dev.factoriomon.client.StampPressRenderer;
 import dev.factoriomon.client.StampPressVisual;
 import dev.factoriomon.client.ApothecaryVatRenderer;
@@ -22,6 +25,11 @@ import dev.factoriomon.content.vat.ApothecaryVatArmPoint;
 import dev.factoriomon.content.vat.ApothecaryVatBlock;
 import dev.factoriomon.content.vat.ApothecaryVatBlockEntity;
 import dev.factoriomon.content.vat.VatMath;
+import dev.factoriomon.content.worker.PokeDynamoBlock;
+import dev.factoriomon.content.worker.PokeDynamoBlockEntity;
+import dev.factoriomon.content.worker.PokeHearthBlock;
+import dev.factoriomon.content.worker.PokeHearthBlockEntity;
+import dev.factoriomon.content.worker.WorkerArmPoint;
 import dev.factoriomon.config.FmConfig;
 import dev.factoriomon.content.calibrator.CalibratorArmPoint;
 import dev.factoriomon.content.calibrator.CalibratorBlock;
@@ -114,15 +122,64 @@ public final class FmBlocks {
             .renderer(() -> ApothecaryVatRenderer::new)
             .register();
 
+    /** 1.1.0 (PLAN_110): Pokémon of a Pasture turn the shaft. */
+    public static final BlockEntry<PokeDynamoBlock> POKE_DYNAMO = R.block("poke_dynamo", PokeDynamoBlock::new)
+            .initialProperties(SharedProperties::stone)
+            .properties(p -> p.mapColor(MapColor.PODZOL).noOcclusion())
+            .transform(TagGen.axeOrPickaxe())
+            .blockstate((c, p) -> p.getVariantBuilder(c.getEntry()).forAllStates(state -> ConfiguredModel.builder()
+                    .modelFile(p.models().getExistingFile(FactorioMon.id("block/poke_dynamo/block")))
+                    .rotationY(((int) state.getValue(PokeDynamoBlock.HORIZONTAL_FACING).toYRot() + 180) % 360)
+                    .build()))
+            .lang("Poké Dynamo")
+            .item()
+            .model((c, p) -> p.withExistingParent(c.getName(), FactorioMon.id("block/poke_dynamo/item")))
+            .build()
+            .register();
+
+    public static final BlockEntityEntry<PokeDynamoBlockEntity> POKE_DYNAMO_BE = R
+            .blockEntity("poke_dynamo", PokeDynamoBlockEntity::new)
+            .validBlocks(POKE_DYNAMO)
+            .renderer(() -> PokeDynamoRenderer::new)
+            .register();
+
+    /** 1.1.0 (PLAN_110 14): Fire Pokémon of a Pasture heat a boiler, a Basin or the Apothecary Vat above. */
+    public static final BlockEntry<PokeHearthBlock> POKE_HEARTH = R.block("poke_hearth", PokeHearthBlock::new)
+            .initialProperties(SharedProperties::stone)
+            .properties(p -> p.mapColor(MapColor.COLOR_RED).lightLevel(PokeHearthBlock::light).noOcclusion())
+            .transform(TagGen.pickaxeOnly())
+            .blockstate((c, p) -> p.getVariantBuilder(c.getEntry()).forAllStates(state -> ConfiguredModel.builder()
+                    .modelFile(p.models().getExistingFile(FactorioMon.id("block/poke_hearth/" + switch (state.getValue(BlazeBurnerBlock.HEAT_LEVEL)) {
+                        case NONE -> "block";
+                        case SMOULDERING -> "embers";
+                        case FADING, KINDLED -> "lit";
+                        case SEETHING -> "seething";
+                    })))
+                    .build()))
+            .onRegister(block -> BoilerHeater.REGISTRY.register(block, BoilerHeater.BLAZE_BURNER))
+            .lang("Poké Hearth")
+            .item()
+            .model((c, p) -> p.withExistingParent(c.getName(), FactorioMon.id("block/poke_hearth/lit")))
+            .build()
+            .register();
+
+    public static final BlockEntityEntry<PokeHearthBlockEntity> POKE_HEARTH_BE = R
+            .blockEntity("poke_hearth", PokeHearthBlockEntity::new)
+            .validBlocks(POKE_HEARTH)
+            .register();
+
     private static final DeferredRegister<ArmInteractionPointType> ARM_POINTS =
             DeferredRegister.create(CreateRegistries.ARM_INTERACTION_POINT_TYPE, FactorioMon.ID);
 
     static {
         ARM_POINTS.register("ball_calibrator", CalibratorArmPoint.Type::new);
         ARM_POINTS.register("apothecary_vat", ApothecaryVatArmPoint.Type::new);
+        ARM_POINTS.register("workers", WorkerArmPoint.Type::new);
         FmLang.ru("block." + FactorioMon.ID + ".ball_calibrator", "Калибратор шаров");
         FmLang.ru("block." + FactorioMon.ID + ".stamp_press", "Штамп-пресс");
         FmLang.ru("block." + FactorioMon.ID + ".apothecary_vat", "Аптечный чан");
+        FmLang.ru("block." + FactorioMon.ID + ".poke_dynamo", "Поке-динамо");
+        FmLang.ru("block." + FactorioMon.ID + ".poke_hearth", "Поке-очаг");
     }
 
     private FmBlocks() {
@@ -136,6 +193,8 @@ public final class FmBlocks {
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CALIBRATOR_BE.get(), CalibratorBlockEntity::itemCapability);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, CALIBRATOR_BE.get(), CalibratorBlockEntity::fluidCapability);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, POKE_DYNAMO_BE.get(), (be, side) -> be.crew().automation());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, POKE_HEARTH_BE.get(), (be, side) -> be.crew().automation());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, APOTHECARY_VAT_BE.get(), ApothecaryVatBlockEntity::itemCapability);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, APOTHECARY_VAT_BE.get(), ApothecaryVatBlockEntity::fluidCapability);
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, APOTHECARY_VAT_BE.get(), ApothecaryVatBlockEntity::energyCapability);

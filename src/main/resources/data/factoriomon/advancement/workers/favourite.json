@@ -1,0 +1,20 @@
+{
+  "parent": "factoriomon:workers/root",
+  "display": {
+    "icon": {
+      "id": "cobblemon:oran_berry"
+    },
+    "title": {
+      "translate": "factoriomon.advancement.workers.favourite"
+    },
+    "description": {
+      "translate": "factoriomon.advancement.workers.favourite.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

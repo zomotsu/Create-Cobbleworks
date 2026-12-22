@@ -21,6 +21,9 @@ public final class FmPartials {
      */
     public static final PartialModel STAMP_PRESS_HEAD = PartialModel.of(FactorioMon.id("block/stamp_press/head"));
 
+    /** 1.1.0: the rotor of the Poké Dynamo with its shaft, pointing south like Create's half shaft. */
+    public static final PartialModel POKE_DYNAMO_ROTOR = PartialModel.of(FactorioMon.id("block/poke_dynamo/rotor"));
+
     private FmPartials() {
     }
 
