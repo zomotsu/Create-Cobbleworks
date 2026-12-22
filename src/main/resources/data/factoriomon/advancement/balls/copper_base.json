@@ -1,0 +1,32 @@
+{
+  "parent": "factoriomon:balls/stamp_press",
+  "display": {
+    "icon": {
+      "id": "factoriomon:copper_ball_base"
+    },
+    "title": {
+      "translate": "factoriomon.advancement.balls.copper_base"
+    },
+    "description": {
+      "translate": "factoriomon.advancement.balls.copper_base.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "factoriomon:copper_ball_base",
+              "factoriomon:unsoldered_copper_core",
+              "factoriomon:copper_ball_mechanism"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

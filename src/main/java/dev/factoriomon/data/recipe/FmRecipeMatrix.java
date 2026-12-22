@@ -119,6 +119,9 @@ public final class FmRecipeMatrix {
     private void tooling() {
         put("crafting/ball_stamp", shaped(fm("ball_stamp"), 1,
                 new String[]{" I ", "IAI", " I "}, "I", "#c:ingots/iron", "A", "create:andesite_alloy"));
+        // 1.1.0: one ball, not Cobblemon's four: enough to start a world, and the line stays the better deal
+        put("crafting/starter_poke_ball", Cond.STARTER_BALL, shaped(cob("poke_ball"), 1,
+                new String[]{" A ", "ACA", " A "}, "A", cob("red_apricorn"), "C", "#cobblemon:tier_1_poke_ball_materials"));
         put("crafting/precision_calibration_die", shaped(fm("precision_calibration_die"), 1,
                 new String[]{"QBQ", "BMB", "QBQ"}, "Q", "create:polished_rose_quartz", "B", "#c:plates/brass",
                 "M", "create:precision_mechanism"));

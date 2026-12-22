@@ -100,6 +100,9 @@ public class CalibratorBlockEntity extends KineticBlockEntity {
     private boolean heavy;
     private int lightTicks;
     private boolean syncNeeded;
+    /** 1.1.0: who placed or last used it, for the advancements. */
+    @Nullable
+    private java.util.UUID operator;
     @Nullable
     private RecipeHolder<CalibratingRecipe> cached;
 
@@ -261,6 +264,10 @@ public class CalibratorBlockEntity extends KineticBlockEntity {
         result.setCount(recipe.yieldAt(levers, settings));
         insertOutput(result);
         playSound(false);
+        if (operator != null && level instanceof ServerLevel server
+                && server.getServer().getPlayerList().getPlayer(operator) instanceof net.minecraft.server.level.ServerPlayer player) {
+            dev.factoriomon.content.FmAdvancements.calibrated(player, result);
+        }
     }
 
     private void insertOutput(ItemStack stack) {
@@ -311,7 +318,17 @@ public class CalibratorBlockEntity extends KineticBlockEntity {
 
     // Player interaction
 
+    /** Remembers a real player; Deployers and other fake players do not take the place of one. */
+    public void usedBy(@Nullable net.minecraft.world.entity.LivingEntity entity) {
+        if (entity instanceof net.minecraft.server.level.ServerPlayer player
+                && !(player instanceof net.neoforged.neoforge.common.util.FakePlayer)) {
+            operator = player.getUUID();
+            setChanged();
+        }
+    }
+
     ItemInteractionResult use(Player player, InteractionHand hand, ItemStack held) {
+        usedBy(player);
         if (held.is(FmItems.PRECISION_CALIBRATION_DIE.get())) {
             if (!die.isEmpty()) {
                 return ItemInteractionResult.FAIL;
@@ -485,6 +502,9 @@ public class CalibratorBlockEntity extends KineticBlockEntity {
         tag.putBoolean("Destroying", destroying);
         tag.putBoolean("Heavy", heavy);
         tag.putInt("LightTicks", lightTicks);
+        if (operator != null && !clientPacket) {
+            tag.putUUID("Operator", operator);
+        }
         super.write(tag, registries, clientPacket);
     }
 
@@ -500,6 +520,9 @@ public class CalibratorBlockEntity extends KineticBlockEntity {
         destroying = tag.getBoolean("Destroying");
         heavy = tag.getBoolean("Heavy");
         lightTicks = tag.getInt("LightTicks");
+        if (!clientPacket) {
+            operator = tag.hasUUID("Operator") ? tag.getUUID("Operator") : null;
+        }
         super.read(tag, registries, clientPacket);
     }
 

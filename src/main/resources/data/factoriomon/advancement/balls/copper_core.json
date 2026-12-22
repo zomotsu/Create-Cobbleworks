@@ -1,0 +1,31 @@
+{
+  "parent": "factoriomon:balls/copper_base",
+  "display": {
+    "icon": {
+      "id": "factoriomon:unsoldered_copper_core"
+    },
+    "title": {
+      "translate": "factoriomon.advancement.balls.copper_core"
+    },
+    "description": {
+      "translate": "factoriomon.advancement.balls.copper_core.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "factoriomon:unsoldered_copper_core",
+              "factoriomon:copper_ball_mechanism"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

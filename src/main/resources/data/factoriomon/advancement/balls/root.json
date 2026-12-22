@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "cobblemon:red_apricorn"
+    },
+    "title": {
+      "translate": "factoriomon.advancement.balls.root"
+    },
+    "description": {
+      "translate": "factoriomon.advancement.balls.root.description"
+    },
+    "background": "create:textures/block/andesite_casing.png",
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#cobblemon:apricorns"
+          }
+        ]
+      }
+    }
+  }
+}

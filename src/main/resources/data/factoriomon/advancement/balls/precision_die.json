@@ -1,0 +1,28 @@
+{
+  "parent": "factoriomon:balls/first_ball",
+  "display": {
+    "icon": {
+      "id": "factoriomon:precision_calibration_die"
+    },
+    "title": {
+      "translate": "factoriomon.advancement.balls.precision_die"
+    },
+    "description": {
+      "translate": "factoriomon.advancement.balls.precision_die.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "factoriomon:precision_calibration_die"
+          }
+        ]
+      }
+    }
+  }
+}

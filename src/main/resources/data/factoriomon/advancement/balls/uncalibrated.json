@@ -1,0 +1,36 @@
+{
+  "parent": "factoriomon:balls/copper_mechanism",
+  "display": {
+    "icon": {
+      "id": "factoriomon:unfinished_poke_ball"
+    },
+    "title": {
+      "translate": "factoriomon.advancement.balls.uncalibrated"
+    },
+    "description": {
+      "translate": "factoriomon.advancement.balls.uncalibrated.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "factoriomon:unfinished_poke_ball",
+              "factoriomon:unfinished_azure_ball",
+              "factoriomon:unfinished_citrine_ball",
+              "factoriomon:unfinished_premier_ball",
+              "factoriomon:unfinished_roseate_ball",
+              "factoriomon:unfinished_slate_ball",
+              "factoriomon:unfinished_verdant_ball"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

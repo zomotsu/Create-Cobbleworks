@@ -1,5 +1,6 @@
 package dev.factoriomon.client;
 
+import dev.factoriomon.FactorioMon;
 import dev.factoriomon.client.ponder.FmPonderPlugin;
 import dev.factoriomon.cooking.CobblemonPots;
 import dev.factoriomon.data.FmTexts;
@@ -32,6 +33,7 @@ public final class FmClient {
         modBus.addListener(FMLClientSetupEvent.class, event -> PonderIndex.addPlugin(new FmPonderPlugin()));
         NeoForge.EVENT_BUS.addListener(FmClient::potTooltip);
         NeoForge.EVENT_BUS.addListener(FmClient::ballTooltip);
+        NeoForge.EVENT_BUS.addListener(StepHints::tooltip);
     }
 
     /**
@@ -51,7 +53,9 @@ public final class FmClient {
         var recipes = level.getRecipeManager();
         var pokeBall = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("cobblemon", "poke_ball");
         if (recipes.byKey(pokeBall).isEmpty() && recipes.byKey(id).isEmpty()) {
-            event.getToolTip().add(Component.translatable(FmTexts.TOOLTIP_BALL_LINES).withStyle(ChatFormatting.GRAY));
+            boolean starter = id.equals(pokeBall) && recipes.byKey(FactorioMon.id("crafting/starter_poke_ball")).isPresent();
+            event.getToolTip().add(Component.translatable(starter ? FmTexts.TOOLTIP_STARTER_BALL : FmTexts.TOOLTIP_BALL_LINES)
+                    .withStyle(ChatFormatting.GRAY));
         }
     }
 

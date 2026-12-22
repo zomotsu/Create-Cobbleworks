@@ -1,0 +1,38 @@
+{
+  "parent": "factoriomon:balls/washed_apricorn",
+  "display": {
+    "icon": {
+      "id": "factoriomon:blank_ball_lid"
+    },
+    "title": {
+      "translate": "factoriomon.advancement.balls.blank_lid"
+    },
+    "description": {
+      "translate": "factoriomon.advancement.balls.blank_lid.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "factoriomon:blank_ball_lid",
+              "factoriomon:wet_ball_lid",
+              "factoriomon:red_ball_lid",
+              "factoriomon:blue_ball_lid",
+              "factoriomon:yellow_ball_lid",
+              "factoriomon:green_ball_lid",
+              "factoriomon:pink_ball_lid",
+              "factoriomon:white_ball_lid",
+              "factoriomon:black_ball_lid"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

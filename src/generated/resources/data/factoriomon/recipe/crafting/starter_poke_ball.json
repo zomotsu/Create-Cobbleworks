@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:config",
+      "flag": "disableCobblemonBallCrafting"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "starterPokeBall"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "cobblemon:red_apricorn"
+    },
+    "C": {
+      "tag": "cobblemon:tier_1_poke_ball_materials"
+    }
+  },
+  "pattern": [
+    " A ",
+    "ACA",
+    " A "
+  ],
+  "result": {
+    "id": "cobblemon:poke_ball"
+  }
+}

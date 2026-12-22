@@ -1,0 +1,28 @@
+{
+  "parent": "factoriomon:balls/iron_mechanism",
+  "display": {
+    "icon": {
+      "id": "factoriomon:brass_ball_mechanism"
+    },
+    "title": {
+      "translate": "factoriomon.advancement.balls.overcharged_mechanism"
+    },
+    "description": {
+      "translate": "factoriomon.advancement.balls.overcharged_mechanism.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "factoriomon:brass_ball_mechanism"
+          }
+        ]
+      }
+    }
+  }
+}

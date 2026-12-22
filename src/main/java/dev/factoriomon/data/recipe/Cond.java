@@ -51,6 +51,11 @@ public enum Cond {
     CREATE_MACHINES(null, "createMachines", false),
     /** Cobblemon's own crafting recipes of balls exist only when {@code disableCobblemonBallCrafting} is off. */
     COBBLEMON_CRAFTING(null, "disableCobblemonBallCrafting", true),
+    /**
+     * 1.1.0: our starter recipe of the plain Poké Ball on the crafting table (one ball, not Cobblemon's four), only while
+     * {@code disableCobblemonBallCrafting} is on and {@code starterPokeBall} too: never next to Cobblemon's own recipe.
+     */
+    STARTER_BALL(null, "starterPokeBall", false),
     /** The Saw cuts raw (unwashed) apricorns into blank lids only when {@code cutRawApricorns} is on (0.3.0). */
     RAW_APRICORN_CUTTING(null, "cutRawApricorns", false),
     /**
@@ -112,6 +117,11 @@ public enum Cond {
             list.add(this == NO_CREATE_COOKING ? not(o) : o);
             return list;
         }
+        if (this == STARTER_BALL) {
+            list.add(config(COBBLEMON_CRAFTING.flag));
+            list.add(config(flag));
+            return list;
+        }
         if (modId == null) {
             list.add(negated ? not(config(flag)) : config(flag));
             return list;
@@ -157,6 +167,7 @@ public enum Cond {
             case EVOLUTION_STONES -> "evolution_stones";
             case CREATE_MACHINES -> "create_machines";
             case COBBLEMON_CRAFTING -> "cobblemon_crafting";
+            case STARTER_BALL -> "starter_ball";
             case RAW_APRICORN_CUTTING -> "raw_apricorns";
             case CREATE_COOKING -> "create_cooking";
             case NO_CREATE_COOKING -> "no_create_cooking";
@@ -181,6 +192,7 @@ public enum Cond {
             case EVOLUTION_STONES -> s.evolutionStones();
             case CREATE_MACHINES -> s.createMachines();
             case COBBLEMON_CRAFTING -> s.disableCobblemonCrafting();
+            case STARTER_BALL -> s.disableCobblemonCrafting() && s.starterBall();
             case RAW_APRICORN_CUTTING -> s.cutRawApricorns();
             case CREATE_COOKING, NO_CREATE_COOKING -> s.createCooking();
             case HELD_CREATE, HELD_VANILLA -> s.heldItemCreate();
@@ -200,7 +212,18 @@ public enum Cond {
                            boolean createCooking, boolean heldItemCreate, boolean megaShowdown, boolean zamega,
                            boolean dragonsPlusEnding, boolean evolutionStones, boolean createMachines,
                            boolean dragonsPlusColoring, boolean sliceAndDice, boolean bottleCaps, boolean bottleCapsRemint,
-                           boolean teraRecycling, boolean bottleCapsSilver) {
+                           boolean teraRecycling, boolean bottleCapsSilver, boolean starterBall) {
+        /** Without a word on the starter Poké Ball (1.1.0): on, its default. */
+        public Scenario(boolean newAge, boolean dragonsPlus, boolean disableCobblemonCrafting, boolean cutRawApricorns,
+                        boolean createCooking, boolean heldItemCreate, boolean megaShowdown, boolean zamega,
+                        boolean dragonsPlusEnding, boolean evolutionStones, boolean createMachines,
+                        boolean dragonsPlusColoring, boolean sliceAndDice, boolean bottleCaps, boolean bottleCapsRemint,
+                        boolean teraRecycling, boolean bottleCapsSilver) {
+            this(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, megaShowdown,
+                    zamega, dragonsPlusEnding, evolutionStones, createMachines, dragonsPlusColoring, sliceAndDice, bottleCaps,
+                    bottleCapsRemint, teraRecycling, bottleCapsSilver, true);
+        }
+
         /** Without a word on the silver caps flag (final balance): off. */
         public Scenario(boolean newAge, boolean dragonsPlus, boolean disableCobblemonCrafting, boolean cutRawApricorns,
                         boolean createCooking, boolean heldItemCreate, boolean megaShowdown, boolean zamega,
@@ -286,55 +309,55 @@ public enum Cond {
         }
 
         public Scenario withCreateCooking(boolean on) {
-            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, on, heldItemCreate, megaShowdown, zamega, dragonsPlusEnding, evolutionStones, createMachines, dragonsPlusColoring, sliceAndDice, bottleCaps, bottleCapsRemint, teraRecycling, bottleCapsSilver);
+            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, on, heldItemCreate, megaShowdown, zamega, dragonsPlusEnding, evolutionStones, createMachines, dragonsPlusColoring, sliceAndDice, bottleCaps, bottleCapsRemint, teraRecycling, bottleCapsSilver, starterBall);
         }
 
         public Scenario withHeldItemCreate(boolean on) {
-            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, on, megaShowdown, zamega, dragonsPlusEnding, evolutionStones, createMachines, dragonsPlusColoring, sliceAndDice, bottleCaps, bottleCapsRemint, teraRecycling, bottleCapsSilver);
+            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, on, megaShowdown, zamega, dragonsPlusEnding, evolutionStones, createMachines, dragonsPlusColoring, sliceAndDice, bottleCaps, bottleCapsRemint, teraRecycling, bottleCapsSilver, starterBall);
         }
 
         public Scenario withMegaShowdown(boolean on) {
-            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, on, on, dragonsPlusEnding, evolutionStones, createMachines, dragonsPlusColoring, sliceAndDice, bottleCaps, bottleCapsRemint, teraRecycling, bottleCapsSilver);
+            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, on, on, dragonsPlusEnding, evolutionStones, createMachines, dragonsPlusColoring, sliceAndDice, bottleCaps, bottleCapsRemint, teraRecycling, bottleCapsSilver, starterBall);
         }
 
         public Scenario withZamega(boolean on) {
-            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, megaShowdown, on, dragonsPlusEnding, evolutionStones, createMachines, dragonsPlusColoring, sliceAndDice, bottleCaps, bottleCapsRemint, teraRecycling, bottleCapsSilver);
+            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, megaShowdown, on, dragonsPlusEnding, evolutionStones, createMachines, dragonsPlusColoring, sliceAndDice, bottleCaps, bottleCapsRemint, teraRecycling, bottleCapsSilver, starterBall);
         }
 
         public Scenario withDragonsPlusEnding(boolean on) {
-            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, megaShowdown, zamega, on, evolutionStones, createMachines, dragonsPlusColoring, sliceAndDice, bottleCaps, bottleCapsRemint, teraRecycling, bottleCapsSilver);
+            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, megaShowdown, zamega, on, evolutionStones, createMachines, dragonsPlusColoring, sliceAndDice, bottleCaps, bottleCapsRemint, teraRecycling, bottleCapsSilver, starterBall);
         }
 
         public Scenario withEvolutionStones(boolean on) {
-            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, megaShowdown, zamega, dragonsPlusEnding, on, createMachines, dragonsPlusColoring, sliceAndDice, bottleCaps, bottleCapsRemint, teraRecycling, bottleCapsSilver);
+            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, megaShowdown, zamega, dragonsPlusEnding, on, createMachines, dragonsPlusColoring, sliceAndDice, bottleCaps, bottleCapsRemint, teraRecycling, bottleCapsSilver, starterBall);
         }
 
         public Scenario withCreateMachines(boolean on) {
-            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, megaShowdown, zamega, dragonsPlusEnding, evolutionStones, on, dragonsPlusColoring, sliceAndDice, bottleCaps, bottleCapsRemint, teraRecycling, bottleCapsSilver);
+            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, megaShowdown, zamega, dragonsPlusEnding, evolutionStones, on, dragonsPlusColoring, sliceAndDice, bottleCaps, bottleCapsRemint, teraRecycling, bottleCapsSilver, starterBall);
         }
 
         public Scenario withDragonsPlusColoring(boolean on) {
-            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, megaShowdown, zamega, dragonsPlusEnding, evolutionStones, createMachines, on, sliceAndDice, bottleCaps, bottleCapsRemint, teraRecycling, bottleCapsSilver);
+            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, megaShowdown, zamega, dragonsPlusEnding, evolutionStones, createMachines, on, sliceAndDice, bottleCaps, bottleCapsRemint, teraRecycling, bottleCapsSilver, starterBall);
         }
 
         public Scenario withSliceAndDice(boolean on) {
-            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, megaShowdown, zamega, dragonsPlusEnding, evolutionStones, createMachines, dragonsPlusColoring, on, bottleCaps, bottleCapsRemint, teraRecycling, bottleCapsSilver);
+            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, megaShowdown, zamega, dragonsPlusEnding, evolutionStones, createMachines, dragonsPlusColoring, on, bottleCaps, bottleCapsRemint, teraRecycling, bottleCapsSilver, starterBall);
         }
 
         public Scenario withBottleCaps(boolean on) {
-            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, megaShowdown, zamega, dragonsPlusEnding, evolutionStones, createMachines, dragonsPlusColoring, sliceAndDice, on, bottleCapsRemint, teraRecycling, bottleCapsSilver);
+            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, megaShowdown, zamega, dragonsPlusEnding, evolutionStones, createMachines, dragonsPlusColoring, sliceAndDice, on, bottleCapsRemint, teraRecycling, bottleCapsSilver, starterBall);
         }
 
         public Scenario withBottleCapsRemint(boolean on) {
-            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, megaShowdown, zamega, dragonsPlusEnding, evolutionStones, createMachines, dragonsPlusColoring, sliceAndDice, bottleCaps, on, teraRecycling, bottleCapsSilver);
+            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, megaShowdown, zamega, dragonsPlusEnding, evolutionStones, createMachines, dragonsPlusColoring, sliceAndDice, bottleCaps, on, teraRecycling, bottleCapsSilver, starterBall);
         }
 
         public Scenario withBottleCapsSilver(boolean on) {
-            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, megaShowdown, zamega, dragonsPlusEnding, evolutionStones, createMachines, dragonsPlusColoring, sliceAndDice, bottleCaps, bottleCapsRemint, teraRecycling, on);
+            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, megaShowdown, zamega, dragonsPlusEnding, evolutionStones, createMachines, dragonsPlusColoring, sliceAndDice, bottleCaps, bottleCapsRemint, teraRecycling, on, starterBall);
         }
 
         public Scenario withTeraRecycling(boolean on) {
-            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, megaShowdown, zamega, dragonsPlusEnding, evolutionStones, createMachines, dragonsPlusColoring, sliceAndDice, bottleCaps, bottleCapsRemint, on, bottleCapsSilver);
+            return new Scenario(newAge, dragonsPlus, disableCobblemonCrafting, cutRawApricorns, createCooking, heldItemCreate, megaShowdown, zamega, dragonsPlusEnding, evolutionStones, createMachines, dragonsPlusColoring, sliceAndDice, bottleCaps, bottleCapsRemint, on, bottleCapsSilver, starterBall);
         }
 
         public Predicate<List<Cond>> active() {

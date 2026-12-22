@@ -1,0 +1,21 @@
+{
+  "parent": "factoriomon:balls/overcharged_mechanism",
+  "display": {
+    "icon": {
+      "id": "cobblemon:master_ball"
+    },
+    "title": {
+      "translate": "factoriomon.advancement.balls.master_ball"
+    },
+    "description": {
+      "translate": "factoriomon.advancement.balls.master_ball.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

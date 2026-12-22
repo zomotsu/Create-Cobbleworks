@@ -1,0 +1,28 @@
+{
+  "parent": "factoriomon:balls/root",
+  "display": {
+    "icon": {
+      "id": "factoriomon:stamp_press"
+    },
+    "title": {
+      "translate": "factoriomon.advancement.balls.stamp_press"
+    },
+    "description": {
+      "translate": "factoriomon.advancement.balls.stamp_press.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "factoriomon:stamp_press"
+          }
+        ]
+      }
+    }
+  }
+}

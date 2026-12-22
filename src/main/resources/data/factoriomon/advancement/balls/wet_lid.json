@@ -1,0 +1,37 @@
+{
+  "parent": "factoriomon:balls/blank_lid",
+  "display": {
+    "icon": {
+      "id": "factoriomon:red_apricorn_sap_bucket"
+    },
+    "title": {
+      "translate": "factoriomon.advancement.balls.wet_lid"
+    },
+    "description": {
+      "translate": "factoriomon.advancement.balls.wet_lid.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "factoriomon:wet_ball_lid",
+              "factoriomon:red_ball_lid",
+              "factoriomon:blue_ball_lid",
+              "factoriomon:yellow_ball_lid",
+              "factoriomon:green_ball_lid",
+              "factoriomon:pink_ball_lid",
+              "factoriomon:white_ball_lid",
+              "factoriomon:black_ball_lid"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

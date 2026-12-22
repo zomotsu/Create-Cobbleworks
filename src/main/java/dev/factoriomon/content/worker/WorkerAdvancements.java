@@ -1,11 +1,10 @@
 package dev.factoriomon.content.worker;
 
-import dev.factoriomon.FactorioMon;
+import dev.factoriomon.content.FmAdvancements;
 import dev.factoriomon.content.worker.WorkerMath.Candidate;
 import dev.factoriomon.content.worker.WorkerMath.Heat;
 import dev.factoriomon.content.worker.WorkerMath.Job;
 import dev.factoriomon.content.worker.WorkerMath.Settings;
-import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.List;
@@ -38,9 +37,6 @@ public final class WorkerAdvancements {
     }
 
     public static void award(ServerPlayer player, String name) {
-        AdvancementHolder advancement = player.server.getAdvancements().get(FactorioMon.id("workers/" + name));
-        if (advancement != null && !player.getAdvancements().getOrStartProgress(advancement).isDone()) {
-            player.getAdvancements().award(advancement, "done");
-        }
+        FmAdvancements.award(player, "workers/" + name);
     }
 }

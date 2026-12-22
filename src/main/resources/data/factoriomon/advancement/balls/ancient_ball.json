@@ -1,0 +1,21 @@
+{
+  "parent": "factoriomon:balls/first_ball",
+  "display": {
+    "icon": {
+      "id": "cobblemon:ancient_poke_ball"
+    },
+    "title": {
+      "translate": "factoriomon.advancement.balls.ancient_ball"
+    },
+    "description": {
+      "translate": "factoriomon.advancement.balls.ancient_ball.description"
+    },
+    "frame": "task",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -164,6 +164,54 @@ public final class RecipeGameTests {
         h.succeed();
     }
 
+    // The path of a new player (1.1.0, PLAN_110 18)
+
+    @GameTest(template = "empty")
+    public static void starterPokeBallIsOneBallNextToNoOtherRecipe(GameTestHelper h) {
+        var manager = h.getLevel().getRecipeManager();
+        boolean on = FmConfig.COMMON.disableCobblemonBallCrafting.get() && FmConfig.COMMON.starterPokeBall.get();
+        var recipe = manager.byKey(dev.factoriomon.FactorioMon.id("crafting/starter_poke_ball"));
+        check(h, recipe.isPresent() == on, "starter recipe present: " + recipe.isPresent());
+        if (on) {
+            ItemStack ball = recipe.get().value().getResultItem(h.getLevel().registryAccess());
+            check(h, ball.getCount() == 1 && BuiltInRegistries.ITEM.getKey(ball.getItem()).toString().equals("cobblemon:poke_ball"), "starter gives " + ball);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void ballAdvancementsFormOneTreeWithRealItems(GameTestHelper h) {
+        var advancements = h.getLevel().getServer().getAdvancements();
+        List<String> wrong = new ArrayList<>();
+        int balls = 0;
+        for (var holder : advancements.getAllAdvancements()) {
+            if (!holder.id().getNamespace().equals("factoriomon") || holder.id().getPath().startsWith("recipes/")) {
+                continue;
+            }
+            balls += holder.id().getPath().startsWith("balls/") ? 1 : 0;
+            var node = advancements.tree().get(holder);
+            if (node == null || !node.root().holder().id().equals(dev.factoriomon.FactorioMon.id("balls/root"))) {
+                wrong.add(holder.id() + " is not on the tab");
+            }
+            holder.value().criteria().forEach((name, criterion) -> {
+                if (criterion.triggerInstance() instanceof net.minecraft.advancements.critereon.InventoryChangeTrigger.TriggerInstance t
+                        && t.items().stream().anyMatch(p -> p.items().isEmpty() || p.items().get().size() == 0)) {
+                    wrong.add(holder.id() + " asks for nothing");
+                }
+            });
+        }
+        check(h, balls == 17, "ball advancements: " + balls);
+        for (String ball : List.of("poke_ball", "ancient_poke_ball", "master_ball")) {
+            for (String name : dev.factoriomon.content.FmAdvancements.of(ball)) {
+                if (advancements.get(dev.factoriomon.FactorioMon.id(name)) == null) {
+                    wrong.add("no " + name);
+                }
+            }
+        }
+        check(h, wrong.isEmpty(), "advancements: " + first(wrong));
+        h.succeed();
+    }
+
     // References
 
     @GameTest(template = "empty")
@@ -577,7 +625,8 @@ public final class RecipeGameTests {
                 ModList.get().isLoaded("brendons_bottlecaps") && c.bottleCapsGolden.get(),
                 ModList.get().isLoaded("brendons_bottlecaps") && c.bottleCapsRemint.get(),
                 ModList.get().isLoaded("mega_showdown") && c.teraShardRecycling.get(),
-                ModList.get().isLoaded("brendons_bottlecaps") && c.bottleCapsSilver.get());
+                ModList.get().isLoaded("brendons_bottlecaps") && c.bottleCapsSilver.get(),
+                c.starterPokeBall.get());
     }
 
     private static void compareConditions(Cond.Scenario scenario, List<String> wrong) {

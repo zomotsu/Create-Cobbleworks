@@ -37,6 +37,8 @@ public final class FmTexts {
     public static final String INFO_CARAMEL = key("jei.info.caramel");
     public static final String TOOLTIP_POT_OFF = key("tooltip.campfire_pot_off");
     public static final String TOOLTIP_BALL_LINES = key("tooltip.ball_production_lines");
+    /** 1.1.0: the plain Poké Ball, while our starter recipe is on. */
+    public static final String TOOLTIP_STARTER_BALL = key("tooltip.starter_poke_ball");
 
     /** Ponder scene: id, English and Russian title, then its texts in order of appearance. */
     public record Scene(String id, String titleEn, String titleRu, List<String[]> texts) {
@@ -424,6 +426,85 @@ public final class FmTexts {
         FmLang.both(TOOLTIP_BALL_LINES,
                 "Made on Create production lines, not at the crafting table. See the recipes in JEI or EMI.",
                 "Делается на линиях Create, а не на верстаке. Рецепты смотрите в JEI или EMI.");
+
+        // 1.1.0 (PLAN_110 18): the path of a new player, data/factoriomon/advancement/balls
+        FmLang.both(key("advancement.balls.root"), "Ball Works", "Завод покеболов");
+        FmLang.both(key("advancement.balls.root.description"), "Pick an apricorn. It becomes both the lid of a ball and the paint on it",
+                "Сорвите априкорн. Из него выйдет и крышка шара, и краска для неё");
+        FmLang.both(key("advancement.balls.washed_apricorn"), "Nothing Goes to Waste", "Безотходное производство");
+        FmLang.both(key("advancement.balls.washed_apricorn.description"), "Mix an apricorn with water. The sap is your paint, the Washed Apricorn will be the lid",
+                "Смешайте априкорн с водой в смешивателе. Сок станет краской, а мытый априкорн — крышкой");
+        FmLang.both(key("advancement.balls.blank_lid"), "Half the Job", "Полдела");
+        FmLang.both(key("advancement.balls.blank_lid.description"), "Saw a Washed Apricorn into Blank Ball Lids",
+                "Распилите мытый априкорн механической пилой на пустые крышки");
+        FmLang.both(key("advancement.balls.wet_lid"), "Wet Paint", "Осторожно, окрашено");
+        FmLang.both(key("advancement.balls.wet_lid.description"), "Coat a blank lid with apricorn sap under a Spout",
+                "Покройте пустую крышку априсоком под дозатором");
+        FmLang.both(key("advancement.balls.lid"), "Trial by Fire", "Боевое крещение");
+        FmLang.both(key("advancement.balls.lid.description"), "Fire a wet lid on a campfire or in the hot air of an Encased Fan. A Poké Ball needs a red lid and a white one",
+                "Обожгите сырую крышку на костре или в горячем потоке вентилятора. Покеболу нужны красная и белая");
+        FmLang.both(key("advancement.balls.stamp_press"), "A Good Impression", "Хорошее впечатление");
+        FmLang.both(key("advancement.balls.stamp_press.description"), "Fit a Mechanical Press with a Ball Stamp to get a Stamp Press",
+                "Вставьте штамп основы шара в механический пресс — получится штамп-пресс");
+        FmLang.both(key("advancement.balls.copper_base"), "Stamped and Sawn", "Штамп и пила");
+        FmLang.both(key("advancement.balls.copper_base.description"), "Stamp a copper ingot, then saw the blank into a Copper Ball Base",
+                "Отштампуйте медный слиток и распилите заготовку в медную основу шара");
+        FmLang.both(key("advancement.balls.copper_core"), "Heart of Copper", "Медное сердце");
+        FmLang.both(key("advancement.balls.copper_core.description"), "Mix the base with a block of copper and a shaft",
+                "Смешайте основу с блоком меди и валом");
+        FmLang.both(key("advancement.balls.copper_mechanism"), "Click!", "Щёлк!");
+        FmLang.both(key("advancement.balls.copper_mechanism.description"), "Solder the core with lava, quench it with water and press it, all on one belt",
+                "Спаяйте ядро лавой, остудите водой и прижмите прессом — всё на одном конвейере");
+        FmLang.both(key("advancement.balls.uncalibrated"), "Almost a Ball", "Почти шар");
+        FmLang.both(key("advancement.balls.uncalibrated.description"), "Press a copper mechanism and two coloured lids together over a Basin",
+                "Соедините медный механизм и две цветные крышки прессом над чашей");
+        FmLang.both(key("advancement.balls.calibrator"), "Fine Tuning", "Тонкая настройка");
+        FmLang.both(key("advancement.balls.calibrator.description"), "Get a Ball Calibrator and bring a shaft to its back or from below",
+                "Получите Калибратор шаров и подведите к нему вал сзади или снизу");
+        FmLang.both(key("advancement.balls.first_ball"), "The First of Many", "Первый из многих");
+        FmLang.both(key("advancement.balls.first_ball.description"), "Calibrate a ball. Its speed window is in JEI and in the Engineer's Goggles",
+                "Откалибруйте шар. Нужные обороты показывают JEI и инженерные очки");
+        FmLang.both(key("advancement.balls.precision_die"), "No Room for Error", "Без права на ошибку");
+        FmLang.both(key("advancement.balls.precision_die.description"), "Make a Precision Calibration Die and click a Calibrator with it: less scrap, more balls",
+                "Сделайте прецизионную оснастку и вставьте её в Калибратор: меньше брака, больше шаров");
+        FmLang.both(key("advancement.balls.ancient_ball"), "The Old Ways", "По старинке");
+        FmLang.both(key("advancement.balls.ancient_ball.description"), "Calibrate an ancient ball. Mind the speed: too fast and it shatters",
+                "Откалибруйте древний шар. Не разгоняйтесь: от лишних оборотов он расколется");
+        FmLang.both(key("advancement.balls.iron_mechanism"), "Iron Discipline", "Железная дисциплина");
+        FmLang.both(key("advancement.balls.iron_mechanism.description"), "Move on to iron: assemble an Iron Ball Mechanism",
+                "Перейдите на железо: соберите железный механизм шара");
+        FmLang.both(key("advancement.balls.overcharged_mechanism"), "High Voltage", "Высокое напряжение");
+        FmLang.both(key("advancement.balls.overcharged_mechanism.description"), "Assemble an Overcharged Ball Mechanism",
+                "Соберите заряженный механизм шара");
+        FmLang.both(key("advancement.balls.master_ball"), "Production Never Fails", "Производство без промаха");
+        FmLang.both(key("advancement.balls.master_ball.description"), "Calibrate a Master Ball",
+                "Откалибруйте мастербол");
+
+        // 1.1.0: "Next: …" on parts (client/StepHints)
+        FmLang.both(key("hint"), "Next: %s", "Дальше: %s");
+        FmLang.both(key("hint.washed_apricorn"), "saw it into blank lids", "распилить на пустые крышки");
+        FmLang.both(key("hint.blank_lid"), "coat it with apricorn sap under a Spout", "покрыть априсоком под дозатором");
+        FmLang.both(key("hint.wet_lid"), "see its recipes in JEI: most coats are fired on a campfire or in hot fan air", "обжечь на костре или в горячем потоке вентилятора; для особых покрытий смотрите JEI");
+        FmLang.both(key("hint.lid"), "join two with a copper mechanism in a Basin under a Press, or put them on better mechanisms with a Deployer", "соединить две с медным механизмом в чаше под прессом или ставить на механизмы получше автономным активатором");
+        FmLang.both(key("hint.wooden_lid"), "coat it with apricorn sap, or put it on an ancient mechanism with a Deployer", "покрыть априсоком или поставить на древний механизм автономным активатором");
+        FmLang.both(key("hint.coated_lid"), "put it on an ancient mechanism with a Deployer", "поставить на древний механизм автономным активатором");
+        FmLang.both(key("hint.special_lid"), "put it on a mechanism with a Deployer", "поставить на механизм автономным активатором");
+        FmLang.both(key("hint.copper_blank"), "saw it into a ball base", "распилить в основу шара");
+        FmLang.both(key("hint.blank"), "press it into a ball base", "прижать прессом в основу шара");
+        FmLang.both(key("hint.copper_base"), "mix it with a block of copper and a shaft", "смешать с блоком меди и валом");
+        FmLang.both(key("hint.base"), "assemble a mechanism from it on a belt", "собрать из неё механизм на конвейере");
+        FmLang.both(key("hint.copper_core"), "on a belt: lava, then water from Spouts, then a Press", "на конвейере: лава и вода из дозаторов, затем пресс");
+        FmLang.both(key("hint.copper_mechanism"), "press it with two coloured lids over a Basin", "соединить с двумя цветными крышками прессом над чашей");
+        FmLang.both(key("hint.mechanism"), "assemble a ball from it on a belt", "собрать из него шар на конвейере");
+        FmLang.both(key("hint.ancient_mechanism"), "assemble an ancient ball from it on a belt", "собрать из него древний шар на конвейере");
+        FmLang.both(key("hint.uncalibrated"), "put it into a Ball Calibrator", "положить в Калибратор шаров");
+        FmLang.both(key("hint.ball_stamp"), "right-click a Mechanical Press with it", "нажать ПКМ по механическому прессу");
+        FmLang.both(key("hint.die"), "right-click a Ball Calibrator with it", "нажать ПКМ по Калибратору шаров");
+        FmLang.both(key("hint.scrap"), "crush it to get most of the metal back", "раздробить: вернётся большая часть металла");
+        FmLang.both(key("hint.ancient_scrap"), "crush or mill it to get materials back", "раздробить или перемолоть: вернётся часть сырья");
+        FmLang.both(TOOLTIP_STARTER_BALL,
+                "The crafting table makes one at a time. A Create production line gets far more out of each apricorn: see JEI or EMI.",
+                "На верстаке выходит по одному. Линия Create получает с априкорна намного больше: смотрите JEI или EMI.");
 
         // 0.9.0 (PLAN_090 6.2): goggles of the Stamp Press
         sp("title", "Stamp Press:", "Штамп-пресс:");

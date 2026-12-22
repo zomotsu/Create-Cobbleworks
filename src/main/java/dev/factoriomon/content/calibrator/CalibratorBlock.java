@@ -98,6 +98,13 @@ public class CalibratorBlock extends HorizontalKineticBlock implements IBE<Calib
         return state.cycle(BOTTOM_SHAFT);
     }
 
+    /** 1.1.0: whoever places it gets the advancements of its balls. */
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @org.jetbrains.annotations.Nullable net.minecraft.world.entity.LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        withBlockEntityDo(level, pos, be -> be.usedBy(placer));
+    }
+
     // Interaction
 
     @Override

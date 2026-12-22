@@ -1,0 +1,28 @@
+{
+  "parent": "factoriomon:balls/uncalibrated",
+  "display": {
+    "icon": {
+      "id": "factoriomon:ball_calibrator"
+    },
+    "title": {
+      "translate": "factoriomon.advancement.balls.calibrator"
+    },
+    "description": {
+      "translate": "factoriomon.advancement.balls.calibrator.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "factoriomon:ball_calibrator"
+          }
+        ]
+      }
+    }
+  }
+}

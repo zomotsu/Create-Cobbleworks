@@ -53,6 +53,10 @@ public final class FmConfig {
 
     public static final class Common {
         public final ModConfigSpec.BooleanValue disableCobblemonBallCrafting;
+        /** 1.1.0: one plain Poké Ball at the crafting table while Cobblemon's own recipes are off. */
+        public final ModConfigSpec.BooleanValue starterPokeBall;
+        /** 1.1.0: "Next: …" in the tooltips of parts. */
+        public final ModConfigSpec.BooleanValue nextStepHints;
         public final ModConfigSpec.BooleanValue useNewAge;
         public final ModConfigSpec.BooleanValue useDragonsPlusFreezing;
         public final ModConfigSpec.BooleanValue useDragonsPlusEnding;
@@ -111,6 +115,12 @@ public final class FmConfig {
                     "Replace Cobblemon's crafting table recipes of Poké Balls", "Убрать верстачные рецепты покеболов Cobblemon",
                     "Cobblemon's own crafting recipes of the 46 balls are replaced by conditional copies that exist only when this is off.",
                     "Рецепты 46 шаров Cobblemon на верстаке заменяются копиями, которые есть, только когда опция выключена.");
+            starterPokeBall = flag(b, "recipes.starterPokeBall", true,
+                    "Starter Poké Ball at the crafting table", "Стартовый покебол на верстаке",
+                    "Four red apricorns and a copper ingot make one plain Poké Ball, so a new world can start without machines. "
+                            + "The production line gives far more balls per apricorn. Works only while Cobblemon's own recipes are replaced.",
+                    "Четыре красных априкорна и медный слиток дают один обычный покебол, чтобы начать мир без машин. "
+                            + "Линия даёт намного больше шаров с априкорна. Работает, только пока рецепты Cobblemon убраны.");
             useNewAge = flag(b, "recipes.useNewAge", true,
                     "Use Create: New Age steps when it is installed", "Шаги Create: New Age, если он установлен",
                     "Off: recipes without the Energiser and without overcharged gold, as if New Age were missing.",
@@ -228,9 +238,17 @@ public final class FmConfig {
             b.pop();
             for (var value : List.of(disableCobblemonBallCrafting, useNewAge, useDragonsPlusFreezing, cutRawApricorns,
                     useDragonsPlusEnding, evolutionStones, createMachines, useDragonsPlusColoring, sliceAndDiceCutting,
-                    bottleCapsGolden, bottleCapsRemint, bottleCapsSilver, teraShardRecycling)) {
+                    bottleCapsGolden, bottleCapsRemint, bottleCapsSilver, teraShardRecycling, starterPokeBall)) {
                 flags.put(value.getPath().get(value.getPath().size() - 1), value);
             }
+
+            section(b, "hints", "Hints", "Подсказки",
+                    "Help for new players.", "Помощь новичкам.");
+            nextStepHints = flag(b, "hints.nextStep", true,
+                    "Parts say what to do with them next", "Детали подсказывают следующий шаг",
+                    "A line in the tooltip of lids, blanks, mechanisms, uncalibrated balls and scrap. Read on the client.",
+                    "Строка в подсказке крышек, заготовок, механизмов, неоткалиброванных шаров и брака. Читается на клиенте.");
+            b.pop();
 
             // 0.2.0 (DESIGN_0_2.md): Create machines with Cobblemon blocks. Read at use, not cached.
             section(b, "automation", "Create and Cobblemon blocks", "Create и блоки Cobblemon",
