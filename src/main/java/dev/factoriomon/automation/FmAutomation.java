@@ -62,6 +62,7 @@ public final class FmAutomation {
         STORAGE.register(modBus);
         LOOT_MODIFIERS.register(modBus);
         HealingMachineWrench.register();
+        TrainConductors.register();
         modBus.addListener(FmAutomation::registerCapabilities);
         modBus.addListener(FmAutomation::commonSetup);
     }

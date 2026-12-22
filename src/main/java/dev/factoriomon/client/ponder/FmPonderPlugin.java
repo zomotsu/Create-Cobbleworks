@@ -2,6 +2,7 @@ package dev.factoriomon.client.ponder;
 
 import com.cobblemon.mod.common.CobblemonItems;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
 import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
 import dev.factoriomon.FactorioMon;
 import dev.factoriomon.automation.FmAutomation;
@@ -59,6 +60,7 @@ public final class FmPonderPlugin implements PonderPlugin {
                         FmFluids.ORGANIC_SLURRY.getBucket().orElseThrow().builtInRegistryHolder().key().location())
                 .addStoryBoard(FmTexts.PONDER_MACHINES.id(), CobblemonScenes::machines);
         helper.forComponents(cobblemon("tm_machine"), cobblemon("blank_tm")).addStoryBoard(FmTexts.PONDER_TM_MACHINE.id(), CobblemonScenes::tmMachine);
+        helper.forComponents(AllItems.SCHEDULE.getId(), AllBlocks.TRAIN_CONTROLS.getId()).addStoryBoard(FmTexts.PONDER_TRAIN_CONDUCTOR.id(), WorkerScenes::conductor);
         // 0.7.1: the vat. Not in a Ponder tag: the scene is reached from the block, and the block is hidden in mode POT.
         helper.forComponents(FmBlocks.APOTHECARY_VAT.getId())
                 .addStoryBoard(FmTexts.PONDER_APOTHECARY_VAT.id(), VatScenes::apothecaryVat)
@@ -90,7 +92,8 @@ public final class FmPonderPlugin implements PonderPlugin {
         tag.add(FmBlocks.BALL_CALIBRATOR.getId()).add(FmBlocks.STAMP_PRESS.getId()).add(FmItems.BLANK_BALL_LID.getId())
                 .add(FmBlocks.POKE_DYNAMO.getId()).add(FmBlocks.POKE_HEARTH.getId()).add(FmBlocks.POKE_SPRING.getId()).add(FmBlocks.POKE_FREEZER.getId())
                 .add(FmBlocks.POKE_GENERATOR.getId())
-                .add(cobblemon("pasture")).add(cobblemon("red_apricorn")).add(cobblemon("gilded_chest")).add(cobblemon("restoration_tank")).add(cobblemon("tm_machine"));
+                .add(cobblemon("pasture")).add(cobblemon("red_apricorn")).add(cobblemon("gilded_chest")).add(cobblemon("restoration_tank")).add(cobblemon("tm_machine"))
+                .add(AllItems.SCHEDULE.getId());
         if (FmConfig.COMMON.cookingMode.get() == CookingMode.CREATE) { // hidden in mode POT
             tag.add(FmBlocks.APOTHECARY_VAT.getId());
         }

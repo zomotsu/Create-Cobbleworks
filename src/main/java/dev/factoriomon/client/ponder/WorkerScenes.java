@@ -9,6 +9,7 @@ import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.cobblemon.mod.common.pokemon.Species;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
@@ -19,6 +20,9 @@ import dev.factoriomon.data.FmTexts;
 import dev.factoriomon.registry.FmBlocks;
 import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.PonderPalette;
+import net.createmod.ponder.api.element.ElementLink;
+import net.createmod.ponder.api.element.EntityElement;
+import net.createmod.ponder.api.element.WorldSectionElement;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.createmod.ponder.api.scene.Selection;
@@ -301,6 +305,55 @@ public final class WorkerScenes {
         scene.idle(100);
     }
 
+    /** A train of one bogey on tracks along x; it drives two blocks towards +x. */
+    public static void conductor(SceneBuilder builder, SceneBuildingUtil util) {
+        FmTexts.Scene texts = FmTexts.PONDER_TRAIN_CONDUCTOR;
+        int[] next = {0};
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title(texts.id(), texts.titleEn());
+        scene.configureBasePlate(0, 0, 7);
+        scene.scaleSceneView(.75f);
+        scene.setSceneOffsetY(-1.5f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(10);
+        BlockPos bogey = util.grid().at(2, 2, 3);
+        BlockPos seat = util.grid().at(2, 4, 3);
+        BlockPos controls = util.grid().at(3, 4, 3);
+        scene.world().showSection(util.select().fromTo(0, 1, 3, 6, 1, 3), Direction.DOWN);
+        scene.idle(10);
+        ElementLink<WorldSectionElement> train = scene.world().showIndependentSection(util.select().fromTo(1, 2, 3, 3, 4, 3), Direction.DOWN);
+        scene.idle(15);
+        scene.overlay().showText(80).attachKeyFrame().text(texts.text(next[0]++)).pointAt(util.vector().blockSurface(controls, Direction.WEST)).placeNearTarget();
+        scene.idle(90);
+
+        Vec3 place = new Vec3(2.5, 4.45, 3.5);
+        ElementLink<EntityElement> pikachu = pokemon(scene, "pikachu", place, 270);
+        scene.effects().indicateSuccess(seat);
+        scene.overlay().showControls(util.vector().topOf(seat).add(0, .6, 0), Pointing.DOWN, 70).rightClick().withItem(new ItemStack(Items.LEAD));
+        scene.overlay().showText(90).attachKeyFrame().text(texts.text(next[0]++)).pointAt(util.vector().blockSurface(seat, Direction.WEST)).placeNearTarget();
+        scene.idle(100);
+
+        scene.overlay().showControls(util.vector().topOf(seat).add(0, .6, 0), Pointing.DOWN, 50).rightClick().withItem(AllItems.SCHEDULE.asStack());
+        scene.overlay().showText(90).attachKeyFrame().text(texts.text(next[0]++)).pointAt(util.vector().blockSurface(seat, Direction.WEST)).placeNearTarget();
+        scene.idle(60);
+        int ticks = 40;
+        scene.world().moveSection(train, util.vector().of(2, 0, 0), ticks);
+        scene.world().animateBogey(bogey, -2, ticks);
+        for (int i = 1; i <= ticks; i++) {
+            double x = place.x + 2d * i / ticks;
+            scene.world().modifyEntity(pikachu, entity -> {
+                entity.xo = entity.getX();
+                entity.xOld = entity.getX();
+                entity.setPosRaw(x, place.y, place.z);
+            });
+            scene.idle(1);
+        }
+        scene.world().modifyEntity(pikachu, entity -> entity.xo = entity.xOld = entity.getX());
+        scene.idle(15);
+        scene.overlay().showText(110).attachKeyFrame().colored(PonderPalette.GREEN).text(texts.text(next[0]++)).pointAt(place.add(2, .4, 0)).placeNearTarget();
+        scene.idle(120);
+    }
+
     private static void fill(CreateSceneBuilder scene, BlockPos pos, int ticks) {
         for (int i = 0; i < ticks; i += 5) {
             scene.world().modifyBlockEntity(pos, WorkerTankBlockEntity.class,
@@ -329,8 +382,8 @@ public final class WorkerScenes {
     }
 
     /** A Pokémon that only stands there, looking at the viewer. */
-    private static void pokemon(CreateSceneBuilder scene, String name, Vec3 pos, float yaw) {
-        scene.world().createEntity(level -> {
+    private static ElementLink<EntityElement> pokemon(CreateSceneBuilder scene, String name, Vec3 pos, float yaw) {
+        return scene.world().createEntity(level -> {
             Pokemon pokemon = new Pokemon();
             Species species = PokemonSpecies.getByName(name);
             if (species != null) {

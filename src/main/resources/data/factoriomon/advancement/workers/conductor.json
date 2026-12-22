@@ -1,0 +1,20 @@
+{
+  "parent": "factoriomon:workers/root",
+  "display": {
+    "icon": {
+      "id": "create:schedule"
+    },
+    "title": {
+      "translate": "factoriomon.advancement.workers.conductor"
+    },
+    "description": {
+      "translate": "factoriomon.advancement.workers.conductor.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

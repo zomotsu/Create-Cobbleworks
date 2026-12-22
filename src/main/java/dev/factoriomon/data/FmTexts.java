@@ -231,6 +231,16 @@ public final class FmTexts {
             "A Display Link shows what is being printed and what is missing",
             "Передатчик информации показывает, что печатается и чего не хватает");
 
+    public static final Scene PONDER_TRAIN_CONDUCTOR = scene("train_conductor", "A Pokémon as the Train Conductor", "Покемон-машинист",
+            "A wild Pokémon can drive a train. It sits in front of the Train Controls",
+            "Дикий покемон может вести поезд. Он сидит перед контроллером поезда",
+            "Bring it on a Lead, right-click the seat, then assemble the train at a station",
+            "Приведите его на поводке, нажмите ПКМ по сиденью, а потом соберите поезд на станции",
+            "Give it a Train Schedule, and the train sets off. An empty hand takes the schedule back",
+            "Вручите ему расписание, и поезд отправится. Пустой рукой расписание забирают",
+            "A wild conductor stays on the train even when you are far away. A Pokémon of your own goes back into its Poké Ball",
+            "Дикий машинист остаётся в поезде, даже когда вы далеко. Ваш собственный покемон вернётся в шар");
+
     public static final Scene PONDER_MACHINES = scene("cobblemon_machines", "Feeding the Machines of Cobblemon", "Питание машин Cobblemon",
             "Organic Slurry is mixed in a Basin from water, Bone Meal and berries, apricorns or other plants",
             "Питательная пульпа смешивается в чаше из воды, костной муки и ягод, априкорнов или других растений",
@@ -291,7 +301,7 @@ public final class FmTexts {
 
     public static final List<Scene> PONDER_SCENES = List.of(PONDER_BASICS, PONDER_LEVERS, PONDER_SCRAP_LOOP, PONDER_STAMP_PRESS,
             PONDER_APOTHECARY_VAT, PONDER_VAT_LOGISTICS, PONDER_POKE_DYNAMO, PONDER_POKE_HEARTH, PONDER_POKE_WATER, PONDER_POKE_GENERATOR,
-            PONDER_BALL_LINE, PONDER_HARVEST, PONDER_LOGISTICS, PONDER_MACHINES, PONDER_TM_MACHINE, PONDER_POKE_FARM);
+            PONDER_BALL_LINE, PONDER_HARVEST, PONDER_LOGISTICS, PONDER_MACHINES, PONDER_TM_MACHINE, PONDER_TRAIN_CONDUCTOR, PONDER_POKE_FARM);
 
     private FmTexts() {
     }
@@ -592,6 +602,9 @@ public final class FmTexts {
         FmLang.both(key("advancement.workers.first_ice.description"), "Let Ice Pokémon make the first block of ice in your Poké Freezer", "Пусть ледяные покемоны сделают первый лёд в вашем Поке-морозильнике");
         FmLang.both(key("advancement.workers.live_wire"), "Live Wire", "Под напряжением");
         FmLang.both(key("advancement.workers.live_wire.description"), "Power a machine with the energy of Electric Pokémon from your Poké Generator", "Запитайте машину энергией электрических покемонов из вашего Поке-генератора");
+        FmLang.both(key("advancement.workers.conductor"), "All Aboard!", "По вагонам!");
+        FmLang.both(key("advancement.workers.conductor.description"), "Give a Train Schedule to a wild Pokémon that sits in front of the Train Controls", "Вручите расписание поезда дикому покемону, который сидит перед контроллером поезда");
+        FmLang.both(key("hint.train_owned"), "%1$s will go back into its Poké Ball. Only a wild Pokémon stays on a train", "%1$s вернётся в свой шар. В поезде остаётся только дикий покемон");
         FmLang.both(key("advancement.workers.full_steam"), "Full Steam Ahead", "На всех парах");
         FmLang.both(key("advancement.workers.full_steam.description"), "Run a steam engine on the heat of a Poké Hearth, with a Poké Spring working at the same Pasture",
                 "Запустите паровую машину на тепле Поке-очага, пока у того же пастбища работает Поке-родник");

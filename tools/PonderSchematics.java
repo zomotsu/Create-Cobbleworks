@@ -196,6 +196,23 @@ public class PonderSchematics {
         farm.put(3, 1, 1, "create:andesite_funnel", "extracting", "false", "facing", "north", "powered", "false");
         farm.put(5, 1, 1, "create:andesite_funnel", "extracting", "false", "facing", "north", "powered", "false");
         farm.write("poke_farm");
+        conductor();
+    }
+
+    /** A train of one bogey that a Pokémon drives: track along x, the train at x 1 to 3. */
+    private static void conductor() throws IOException {
+        Schematic train = new Schematic(7, 5, 7);
+        plate(train, 7);
+        for (int x = 0; x < 7; x++) {
+            train.put(x, 1, 3, "create:track", "shape", "xo", "turn", "false", "waterlogged", "false");
+        }
+        train.put(2, 2, 3, "create:small_bogey", "axis", "x", "waterlogged", "false");
+        for (int x = 1; x <= 3; x++) {
+            train.put(x, 3, 3, "create:railway_casing");
+        }
+        train.put(2, 4, 3, "create:red_seat", "waterlogged", "false");
+        train.put(3, 4, 3, "create:controls", "facing", "west", "open", "true", "virtual", "false", "waterlogged", "false");
+        train.write("train_conductor");
     }
 
     private static Map<String, Object> point(String type, int x, int y, int z, String mode) {
