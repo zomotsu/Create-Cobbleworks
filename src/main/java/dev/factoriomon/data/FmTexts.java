@@ -159,6 +159,75 @@ public final class FmTexts {
             "Both want berries, and both rest on a redstone signal, as the Poké Dynamo does",
             "Обоим нужны ягоды, и оба отдыхают по сигналу редстоуна, как и Поке-динамо");
 
+    // 1.1.0: what the mod does without a block of its own: the way of a ball, crops, logistics, machines, a whole farm
+    public static final Scene PONDER_BALL_LINE = scene("ball_line", "From Apricorn to Poké Ball", "От априкорна до покебола",
+            "A Mechanical Mixer makes 1500 mB of sap from an apricorn and 1000 mB of water. The washed apricorn is left over",
+            "Механический смешиватель делает из априкорна и 1000 мВ воды 1500 мВ априсока. Остаётся промытый априкорн",
+            "A Mechanical Saw cuts the washed apricorn into two blank lids",
+            "Механическая пила режет промытый априкорн на две пустые крышки",
+            "A Spout coats each lid with 100 mB of sap. A Poké Ball needs a red one and a white one",
+            "Дозатор покрывает каждую крышку 100 мВ априсока. Для покебола нужны красная и белая",
+            "Fire the wet lids on a campfire, or in the stream of a fan blowing through fire or lava. A furnace does not take them",
+            "Обожгите сырые крышки на костре или в потоке вентилятора за огнём или лавой. Печь их не берёт",
+            "The middle of the ball is a copper mechanism. It starts with a copper ingot under a Stamp Press; JEI shows every step",
+            "Середина шара — медный механизм. Он начинается с медного слитка под штамп-прессом; все шаги показывает JEI",
+            "A Mechanical Press over a Basin joins the mechanism and both lids into an uncalibrated ball",
+            "Механический пресс над чашей соединяет механизм и обе крышки в неоткалиброванный шар",
+            "The Ball Calibrator finishes it: from two to four Poké Balls out of one",
+            "Калибратор шаров завершает дело: из одного выходит от двух до четырёх покеболов",
+            "Other balls go the same way with their own lids and mechanisms",
+            "Остальные шары проходят тот же путь со своими крышками и механизмами");
+
+    public static final Scene PONDER_HARVEST = scene("cobblemon_harvest", "Harvesting Cobblemon Crops", "Сбор урожая Cobblemon",
+            "Mechanical Harvesters on a moving contraption pick the crops of Cobblemon",
+            "Механические комбайны на движущейся конструкции собирают урожай Cobblemon",
+            "They take only ripe apricorns. The apricorn stays on the tree and grows again, and the leaves are spared",
+            "Априкорны они берут только спелые. Априкорн остаётся на дереве и растёт заново, листья не срезаются",
+            "Of ripe Hearty Grains the top half is reaped, the bottom half grows again. Unripe ones are left alone",
+            "У спелых сытных злаков срезается верхняя половина, нижняя растёт заново. Незрелые не трогаются",
+            "The harvest goes into a chest on the contraption. A gilded chest works too",
+            "Урожай складывается в сундук на конструкции. Подходит и позолоченный сундук",
+            "Ripe berries and Revival Herbs are harvested too: a bush goes back to flowering, a herb regrows from the start",
+            "Собираются и спелые ягоды, и оживляющая зелень: куст возвращается к цветению, зелень отрастает с нуля");
+
+    public static final Scene PONDER_LOGISTICS = scene("cobblemon_logistics", "Moving Items Between Cobblemon Blocks", "Предметы и блоки Cobblemon",
+            "Funnels and chutes fill a gilded chest from any side but the bottom",
+            "Шлюзы и жёлобы наполняют позолоченный сундук с любой стороны, кроме низа",
+            "They empty it only from below",
+            "Забирают они из него только снизу",
+            "A Mechanical Arm reaches into the whole chest",
+            "Механическая рука достаёт до всего сундука",
+            "Ingredients go into the campfire pot, seasonings only from above. Only the finished dish comes out",
+            "В котелок кладутся ингредиенты, приправы — только сверху. Наружу выходит только готовое блюдо",
+            "The Fossil Analyzer takes fossils one at a time",
+            "Анализатор окаменелостей берёт окаменелости по одной");
+
+    public static final Scene PONDER_MACHINES = scene("cobblemon_machines", "Feeding the Machines of Cobblemon", "Питание машин Cobblemon",
+            "Organic Slurry is mixed in a Basin from water, Bone Meal and berries, apricorns or other plants",
+            "Питательная пульпа смешивается в чаше из воды, костной муки и ягод, априкорнов или других растений",
+            "The Restoration Tank takes it from pipes and Spouts instead of single items. By default 3200 mB fill it up",
+            "Восстанавливающий резервуар берёт её из труб и дозаторов вместо отдельных предметов. По умолчанию полный резервуар — 3200 мВ",
+            "With Create: New Age the tank also takes energy (FE) and works faster",
+            "С Create: New Age резервуар берёт ещё и энергию (FE) и работает быстрее",
+            "The Healing Machine can charge from energy too. This is off by default: turn it on in the settings of the mod",
+            "Лечебная машина тоже может заряжаться от энергии. По умолчанию это выключено: включите в настройках мода",
+            "A Display Link reads the charge, the progress of the tank and the number of Pokémon in a Pasture",
+            "Передатчик информации считывает заряд, ход работы резервуара и число покемонов на пастбище");
+
+    public static final Scene PONDER_POKE_FARM = scene("poke_farm", "A Steam Engine Run by Pokémon", "Паровая машина на покемонах",
+            "One Pasture can serve several blocks: here a Poké Hearth under a boiler and a Poké Spring",
+            "Одно пастбище обслуживает несколько блоков: здесь Поке-очаг под котлом и Поке-родник",
+            "Both live on berries. Pick them with Mechanical Harvesters and bring them to the funnels",
+            "Оба работают на ягодах. Собирайте их механическими комбайнами и подводите к шлюзам",
+            "Water Pokémon fill the spring, and a Mechanical Pump lifts the water into the boiler",
+            "Водные покемоны наполняют родник, а механическая помпа поднимает воду в котёл",
+            "Fire Pokémon heat it. A crew that burns like a Blaze Burner gives one level of the boiler",
+            "Огненные покемоны греют его. Бригада, которая греет как горящая горелка Блейза, даёт один уровень котла",
+            "Each level also needs four tanks and 10 mB of water per tick. A crew of about level 50 brings water for four levels",
+            "Каждому уровню нужны ещё четыре бака и 10 мВ воды в тик. Бригада примерно 50 уровня даёт воду на четыре уровня",
+            "One level carries up to 16384 SU, far more than a Poké Dynamo",
+            "Один уровень тянет до 16384 SU, намного больше, чем Поке-динамо");
+
     /** 0.7.1: the Apothecary Vat, nine texts in the order the scene shows them (VatScenes). */
     public static final Scene PONDER_APOTHECARY_VAT = scene("apothecary_vat", "Brewing in the Apothecary Vat", "Варка в аптечном чане",
             "Place the Apothecary Vat and turn the shaft on its top. It works from 32 RPM; a faster shaft shortens the brew, up to twice as fast at 256 RPM",
@@ -192,7 +261,8 @@ public final class FmTexts {
             "Дисплейная связь на чане показывает статус, ход варки и воду, так что датчик может дождаться результата");
 
     public static final List<Scene> PONDER_SCENES = List.of(PONDER_BASICS, PONDER_LEVERS, PONDER_SCRAP_LOOP, PONDER_STAMP_PRESS,
-            PONDER_APOTHECARY_VAT, PONDER_VAT_LOGISTICS, PONDER_POKE_DYNAMO, PONDER_POKE_HEARTH, PONDER_POKE_WATER);
+            PONDER_APOTHECARY_VAT, PONDER_VAT_LOGISTICS, PONDER_POKE_DYNAMO, PONDER_POKE_HEARTH, PONDER_POKE_WATER,
+            PONDER_BALL_LINE, PONDER_HARVEST, PONDER_LOGISTICS, PONDER_MACHINES, PONDER_POKE_FARM);
 
     private FmTexts() {
     }

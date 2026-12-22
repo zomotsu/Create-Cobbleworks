@@ -1,14 +1,23 @@
 package dev.factoriomon.client.ponder;
 
+import com.cobblemon.mod.common.CobblemonItems;
+import com.simibubi.create.AllBlocks;
 import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
 import dev.factoriomon.FactorioMon;
+import dev.factoriomon.automation.FmAutomation;
+import dev.factoriomon.content.LidColor;
 import dev.factoriomon.data.FmTexts;
 import dev.factoriomon.registry.FmBlocks;
+import dev.factoriomon.registry.FmFluids;
 import dev.factoriomon.registry.FmItems;
 import net.createmod.ponder.api.registration.PonderPlugin;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.createmod.ponder.api.registration.PonderTagRegistrationHelper;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Ponder scenes of the Ball Calibrator (DESIGN.md 3.7) since 0.6.0 of the Stamp Press (also on the Ball Stamp) and since 0.7.1 of the Apothecary Vat. Schematics: {@code assets/factoriomon/ponder/*.nbt},
@@ -28,6 +37,22 @@ public final class FmPonderPlugin implements PonderPlugin {
                 .addStoryBoard(FmTexts.PONDER_SCRAP_LOOP.id(), CalibratorScenes::scrapLoop);
         helper.forComponents(FmBlocks.STAMP_PRESS.getId(), FmItems.BALL_STAMP.getId())
                 .addStoryBoard(FmTexts.PONDER_STAMP_PRESS.id(), StampPressScenes::stampPress);
+        // 1.1.0: the way of a ball, from every part of it; after the Calibrator's own scenes
+        helper.forComponents(FmBlocks.BALL_CALIBRATOR.getId(), FmBlocks.STAMP_PRESS.getId(), FmItems.BLANK_BALL_LID.getId(), FmItems.WASHED_APRICORN.getId(),
+                        FmItems.LIDS.get(LidColor.RED).getId(), FmItems.LIDS.get(LidColor.WHITE).getId(), FmItems.MECHANISMS.get(FmItems.Tier.COPPER).getId(),
+                        FactorioMon.id("wet_ball_lid"), FactorioMon.id("unfinished_poke_ball"), cobblemon("poke_ball"))
+                .addStoryBoard(FmTexts.PONDER_BALL_LINE.id(), ProductionScenes::ballLine);
+        helper.forComponents(AllBlocks.MECHANICAL_HARVESTER.getId(), cobblemon("red_apricorn"), cobblemon("yellow_apricorn"), cobblemon("green_apricorn"),
+                        cobblemon("blue_apricorn"), cobblemon("pink_apricorn"), cobblemon("black_apricorn"), cobblemon("white_apricorn"),
+                        cobblemon("oran_berry"), cobblemon("hearty_grains"), cobblemon("revival_herb"))
+                .addStoryBoard(FmTexts.PONDER_HARVEST.id(), CobblemonScenes::harvest);
+        List<ResourceLocation> logistics = new ArrayList<>(List.of(cobblemon("fossil_analyzer")));
+        FmAutomation.gildedChests().forEach(chest -> logistics.add(BuiltInRegistries.BLOCK.getKey(chest)));
+        CobblemonItems.INSTANCE.getCampfire_pots().forEach(pot -> logistics.add(BuiltInRegistries.ITEM.getKey(pot)));
+        helper.forComponents(logistics).addStoryBoard(FmTexts.PONDER_LOGISTICS.id(), CobblemonScenes::logistics);
+        helper.forComponents(cobblemon("restoration_tank"), cobblemon("fossil_analyzer"), cobblemon("monitor"), cobblemon("healing_machine"),
+                        FmFluids.ORGANIC_SLURRY.getBucket().orElseThrow().builtInRegistryHolder().key().location())
+                .addStoryBoard(FmTexts.PONDER_MACHINES.id(), CobblemonScenes::machines);
         // 0.7.1: the vat. Not in a Ponder tag: the scene is reached from the block, and the block is hidden in mode POT.
         helper.forComponents(FmBlocks.APOTHECARY_VAT.getId())
                 .addStoryBoard(FmTexts.PONDER_APOTHECARY_VAT.id(), VatScenes::apothecaryVat)
@@ -38,6 +63,12 @@ public final class FmPonderPlugin implements PonderPlugin {
                 .addStoryBoard(FmTexts.PONDER_POKE_HEARTH.id(), WorkerScenes::hearth);
         helper.forComponents(FmBlocks.POKE_SPRING.getId(), FmBlocks.POKE_FREEZER.getId())
                 .addStoryBoard(FmTexts.PONDER_POKE_WATER.id(), WorkerScenes::water);
+        helper.forComponents(FmBlocks.POKE_HEARTH.getId(), FmBlocks.POKE_SPRING.getId(), FmBlocks.POKE_DYNAMO.getId(), cobblemon("pasture"))
+                .addStoryBoard(FmTexts.PONDER_POKE_FARM.id(), WorkerScenes::farm);
+    }
+
+    private static ResourceLocation cobblemon(String path) {
+        return ResourceLocation.fromNamespaceAndPath("cobblemon", path);
     }
 
     @Override

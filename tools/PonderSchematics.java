@@ -84,11 +84,107 @@ public class PonderSchematics {
         water.put(2, 2, 2, "create:fluid_tank", "bottom", "true", "shape", "window", "top", "true");
         water.put(4, 1, 2, "factoriomon:poke_freezer");
         water.write("poke_water");
+
+        // 1.1.0, ProductionScenes: two rows of stations, seven blocks apart from left to right as the viewer sees them
+        Schematic line = new Schematic(7, 5, 7);
+        plate(line, 7);
+        line.put(5, 1, 5, "create:basin", "facing", "down");
+        line.put(5, 3, 5, "create:mechanical_mixer");
+        line.put(3, 1, 5, "create:mechanical_saw", "axis_along_first", "false", "facing", "up", "flipped", "false");
+        line.put(1, 1, 5, "create:depot");
+        line.put(1, 3, 5, "create:spout");
+        line.put(5, 1, 1, "minecraft:campfire", "facing", "north", "lit", "true", "signal_fire", "false", "waterlogged", "false");
+        line.put(3, 1, 1, "create:basin", "facing", "down");
+        line.put(3, 3, 1, "create:mechanical_press", "facing", "north");
+        line.put(1, 1, 1, "factoriomon:ball_calibrator", "bottom_shaft", "false", "facing", "north");
+        line.write("ball_line");
+
+        // CobblemonScenes: crops in front, the harvesters behind them move towards the viewer
+        Schematic harvest = new Schematic(5, 4, 5);
+        plate(harvest);
+        for (int z = 0; z <= 2; z++) {
+            harvest.put(1, 0, z, "minecraft:farmland", "moisture", "7");
+            harvest.put(1, 1, z, "cobblemon:hearty_grains", "age", z == 0 ? "3" : "6", "half", "lower");
+            if (z > 0) {
+                harvest.put(1, 2, z, "cobblemon:hearty_grains", "age", "6", "half", "upper");
+            }
+            harvest.put(4, 1, z, "cobblemon:apricorn_log", "axis", "y");
+            harvest.put(4, 2, z, "cobblemon:apricorn_leaves", "distance", "1", "persistent", "true", "waterlogged", "false");
+            harvest.put(3, 2, z, "cobblemon:red_apricorn", "age", z == 0 ? "1" : "3", "facing", "east");
+        }
+        harvest.put(1, 2, 3, "create:mechanical_harvester", "facing", "north");
+        harvest.put(3, 2, 3, "create:mechanical_harvester", "facing", "north");
+        for (int x = 1; x <= 3; x++) {
+            harvest.put(x, 2, 4, "create:andesite_casing");
+        }
+        harvest.put(2, 3, 4, "cobblemon:gilded_chest", "facing", "north");
+        harvest.write("cobblemon_harvest");
+
+        Schematic logistics = new Schematic(5, 4, 5);
+        plate(logistics);
+        logistics.put(2, 1, 2, "create:mechanical_arm", "ceiling", "false");
+        logistics.nbt(2, 1, 2, Map.of("id", "create:mechanical_arm", "Phase", "SEARCH_INPUTS", "InteractionPoints", List.of(
+                point("gilded_chest", 2, 1, 0, "TAKE"), point("campfire_pot", -2, 0, 0, "DEPOSIT"), point("fossil_analyzer", 0, 0, -2, "DEPOSIT"))));
+        logistics.put(2, 1, 3, "create:cogwheel", "axis", "y", "waterlogged", "false");
+        logistics.put(2, 1, 4, "create:cogwheel", "axis", "y", "waterlogged", "false");
+        logistics.put(2, 2, 4, "create:creative_motor", "facing", "down");
+        logistics.put(4, 1, 2, "create:chute", "facing", "down", "shape", "normal", "waterlogged", "false");
+        logistics.put(4, 2, 2, "cobblemon:gilded_chest", "facing", "north");
+        logistics.put(4, 3, 2, "create:andesite_funnel", "extracting", "false", "facing", "up", "powered", "false");
+        logistics.put(0, 1, 2, "cobblemon:campfire", "facing", "north");
+        logistics.put(2, 1, 0, "cobblemon:fossil_analyzer", "facing", "south", "on", "false");
+        logistics.write("cobblemon_logistics");
+
+        Schematic machines = new Schematic(5, 4, 5);
+        plate(machines);
+        machines.put(3, 1, 2, "cobblemon:restoration_tank", "facing", "south", "on", "false", "part", "bottom", "triggered", "false");
+        machines.put(3, 2, 2, "cobblemon:restoration_tank", "facing", "south", "on", "false", "part", "top", "triggered", "false");
+        machines.put(2, 1, 2, "cobblemon:fossil_analyzer", "facing", "south", "on", "false");
+        machines.put(2, 2, 2, "cobblemon:monitor", "facing", "south", "screen", "off");
+        machines.put(4, 1, 2, "create:fluid_pipe", "north", "false", "south", "true", "east", "false", "west", "true",
+                "up", "false", "down", "false", "waterlogged", "false");
+        machines.put(4, 1, 3, "create:mechanical_pump", "facing", "north", "waterlogged", "false");
+        machines.put(4, 1, 4, "create:basin", "facing", "down");
+        machines.put(0, 1, 2, "cobblemon:healing_machine", "charge", "0", "facing", "north", "natural", "false");
+        machines.put(0, 1, 3, "create:display_link", "facing", "south", "powered", "false");
+        machines.write("cobblemon_machines");
+
+        // WorkerScenes: the Pasture between a hearth under a boiler and a spring whose water a pump lifts into it
+        Schematic farm = new Schematic(6, 7, 6);
+        plate(farm, 6);
+        farm.put(4, 1, 2, "cobblemon:pasture", "facing", "north", "part", "bottom", "on", "true", "waterlogged", "false");
+        farm.put(4, 2, 2, "cobblemon:pasture", "facing", "north", "part", "top", "on", "true", "waterlogged", "false");
+        farm.put(3, 1, 2, "factoriomon:poke_hearth", "blaze", "none");
+        farm.put(5, 1, 2, "factoriomon:poke_spring");
+        for (int y = 2; y <= 5; y++) {
+            farm.put(3, y, 2, "create:fluid_tank", "bottom", String.valueOf(y == 2), "shape", "window", "top", String.valueOf(y == 5));
+        }
+        farm.put(5, 2, 2, "create:mechanical_pump", "facing", "up", "waterlogged", "false");
+        farm.put(5, 2, 3, "create:cogwheel", "axis", "y", "waterlogged", "false");
+        farm.put(5, 1, 3, "create:creative_motor", "facing", "up");
+        farm.put(5, 3, 2, "create:fluid_pipe", "north", "false", "south", "false", "east", "false", "west", "true",
+                "up", "false", "down", "true", "waterlogged", "false");
+        farm.put(4, 3, 2, "create:fluid_pipe", "north", "false", "south", "false", "east", "true", "west", "true",
+                "up", "false", "down", "false", "waterlogged", "false");
+        farm.put(2, 4, 2, "create:steam_engine", "face", "wall", "facing", "west", "waterlogged", "false");
+        farm.put(0, 4, 2, "create:powered_shaft", "axis", "z", "waterlogged", "false");
+        farm.put(0, 4, 3, "create:shaft", "axis", "z", "waterlogged", "false");
+        farm.put(3, 1, 1, "create:andesite_funnel", "extracting", "false", "facing", "north", "powered", "false");
+        farm.put(5, 1, 1, "create:andesite_funnel", "extracting", "false", "facing", "north", "powered", "false");
+        farm.write("poke_farm");
+    }
+
+    private static Map<String, Object> point(String type, int x, int y, int z, String mode) {
+        return Map.of("Type", "factoriomon:" + type, "Pos", Map.of("X", x, "Y", y, "Z", z), "Mode", mode);
     }
 
     private static void plate(Schematic s) {
-        for (int x = 0; x < 5; x++) {
-            for (int z = 0; z < 5; z++) {
+        plate(s, 5);
+    }
+
+    private static void plate(Schematic s, int size) {
+        for (int x = 0; x < size; x++) {
+            for (int z = 0; z < size; z++) {
                 s.put(x, 0, z, (x + z) % 2 == 0 ? "minecraft:white_concrete" : "minecraft:snow_block");
             }
         }
@@ -121,6 +217,7 @@ public class PonderSchematics {
         final int sx, sy, sz;
         final List<State> palette = new ArrayList<>();
         final Map<String, Block> blocks = new LinkedHashMap<>();
+        final Map<String, Map<String, Object>> nbt = new LinkedHashMap<>();
 
         Schematic(int sx, int sy, int sz) {
             this.sx = sx;
@@ -142,6 +239,11 @@ public class PonderSchematics {
             blocks.put(x + "," + y + "," + z, new Block(x, y, z, index));
         }
 
+        /** Block entity data, for the few that a scene cannot set up on its own. */
+        void nbt(int x, int y, int z, Map<String, Object> tag) {
+            nbt.put(x + "," + y + "," + z, tag);
+        }
+
         void write(String name) throws IOException {
             Path file = OUT.resolve(name + ".nbt");
             try (DataOutputStream out = new DataOutputStream(new GZIPOutputStream(new FileOutputStream(file.toFile())))) {
@@ -158,6 +260,12 @@ public class PonderSchematics {
                     out.writeByte(3);
                     out.writeUTF("state");
                     out.writeInt(b.state);
+                    Map<String, Object> tag = nbt.get(b.x + "," + b.y + "," + b.z);
+                    if (tag != null) {
+                        out.writeByte(10);
+                        out.writeUTF("nbt");
+                        payload(out, tag);
+                    }
                     out.writeByte(0);
                 }
 
@@ -185,6 +293,33 @@ public class PonderSchematics {
                 out.writeByte(0);
             }
             System.out.println("wrote " + file + " (" + blocks.size() + " blocks, " + palette.size() + " states)");
+        }
+
+        private static int type(Object value) {
+            return value instanceof Integer ? 3 : value instanceof String ? 8 : value instanceof List ? 9 : 10;
+        }
+
+        private static void payload(DataOutputStream out, Object value) throws IOException {
+            switch (value) {
+                case Integer i -> out.writeInt(i);
+                case String s -> out.writeUTF(s);
+                case List<?> list -> {
+                    out.writeByte(type(list.getFirst()));
+                    out.writeInt(list.size());
+                    for (Object o : list) {
+                        payload(out, o);
+                    }
+                }
+                case Map<?, ?> map -> {
+                    for (Object key : map.keySet().stream().sorted().toList()) { // always the same file
+                        out.writeByte(type(map.get(key)));
+                        out.writeUTF((String) key);
+                        payload(out, map.get(key));
+                    }
+                    out.writeByte(0);
+                }
+                default -> throw new IllegalArgumentException(String.valueOf(value));
+            }
         }
 
         private static void listHeader(DataOutputStream out, String name, int type, int size) throws IOException {

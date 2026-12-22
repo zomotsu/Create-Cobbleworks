@@ -187,6 +187,76 @@ public final class WorkerScenes {
         scene.idle(100);
     }
 
+    /** A 6x6 plate: the Pasture at (4,1,2), hearth and boiler on its right hand (3,1..5,2), spring on its left (5,1,2). */
+    public static void farm(SceneBuilder builder, SceneBuildingUtil util) {
+        FmTexts.Scene texts = FmTexts.PONDER_POKE_FARM;
+        int[] next = {0};
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        BlockPos hearth = util.grid().at(3, 1, 2);
+        BlockPos spring = util.grid().at(5, 1, 2);
+        BlockPos boiler = util.grid().at(3, 2, 2);
+        BlockPos engine = util.grid().at(2, 4, 2);
+        Selection shafts = util.select().fromTo(0, 4, 2, 0, 4, 3);
+        scene.title(texts.id(), texts.titleEn());
+        scene.configureBasePlate(0, 0, 6);
+        scene.scaleSceneView(0.75f);
+        scene.setSceneOffsetY(-0.5f);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(4, 1, 2, 4, 2, 2), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(util.select().position(hearth), Direction.EAST);
+        scene.world().showSection(util.select().position(spring), Direction.WEST);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(3, 2, 2, 3, 5, 2), Direction.DOWN);
+        scene.idle(10);
+        Vec3 hearthFront = util.vector().blockSurface(hearth, Direction.NORTH);
+        Vec3 springFront = util.vector().blockSurface(spring, Direction.NORTH);
+        scene.overlay().showText(90).attachKeyFrame().text(texts.text(next[0]++)).pointAt(util.vector().blockSurface(util.grid().at(4, 1, 2), Direction.NORTH)).placeNearTarget();
+        scene.idle(100);
+
+        // Berries
+        scene.world().showSection(util.select().position(3, 1, 1).add(util.select().position(5, 1, 1)), Direction.SOUTH);
+        scene.idle(10);
+        scene.overlay().showText(90).attachKeyFrame().text(texts.text(next[0]++)).pointAt(util.vector().blockSurface(util.grid().at(3, 1, 1), Direction.NORTH)).placeNearTarget();
+        scene.overlay().showControls(util.vector().centerOf(3, 1, 0), Pointing.DOWN, 60).withItem(new ItemStack(CobblemonItems.ORAN_BERRY));
+        scene.idle(100);
+
+        // Water
+        pokemon(scene, "squirtle", new Vec3(4.4, 1, 0.5), 190);
+        fill(scene, spring, 40);
+        scene.world().showSection(util.select().fromTo(4, 3, 2, 5, 3, 2).add(util.select().position(5, 2, 2)), Direction.DOWN);
+        scene.world().showSection(util.select().fromTo(5, 1, 3, 5, 2, 3), Direction.NORTH);
+        scene.world().setKineticSpeed(util.select().fromTo(5, 1, 3, 5, 2, 3), 32);
+        scene.world().setKineticSpeed(util.select().position(5, 2, 2), -32);
+        scene.idle(10);
+        scene.overlay().showText(90).attachKeyFrame().colored(PonderPalette.BLUE).text(texts.text(next[0]++)).pointAt(springFront).placeNearTarget();
+        for (int i = 0; i < 16; i++) {
+            scene.world().modifyBlockEntity(boiler, FluidTankBlockEntity.class,
+                    be -> be.getTankInventory().fill(new FluidStack(Fluids.WATER, 1000), FluidAction.EXECUTE));
+            scene.idle(5);
+        }
+        scene.idle(20);
+
+        // Fire
+        pokemon(scene, "charmander", new Vec3(2.4, 1, 0.9), 165);
+        pokemon(scene, "charmander", new Vec3(1.5, 1, 1.6), 150);
+        pokemon(scene, "charmander", new Vec3(1.4, 1, 0.4), 160);
+        scene.idle(10);
+        scene.world().setBlock(hearth, heat(HeatLevel.KINDLED), false);
+        scene.effects().indicateSuccess(hearth);
+        scene.overlay().showText(100).attachKeyFrame().colored(PonderPalette.FAST).text(texts.text(next[0]++)).pointAt(hearthFront).placeNearTarget();
+        scene.idle(110);
+        scene.overlay().showText(120).text(texts.text(next[0]++)).pointAt(util.vector().blockSurface(boiler.above(), Direction.WEST)).placeNearTarget();
+        scene.idle(130);
+        scene.world().showSection(util.select().position(engine), Direction.EAST);
+        scene.world().showSection(shafts, Direction.EAST);
+        scene.idle(10);
+        scene.world().setKineticSpeed(shafts, 64);
+        scene.overlay().showText(90).attachKeyFrame().colored(PonderPalette.GREEN).text(texts.text(next[0]++)).pointAt(util.vector().blockSurface(engine, Direction.WEST)).placeNearTarget();
+        scene.idle(100);
+    }
+
     private static void fill(CreateSceneBuilder scene, BlockPos pos, int ticks) {
         for (int i = 0; i < ticks; i += 5) {
             scene.world().modifyBlockEntity(pos, WorkerTankBlockEntity.class,
@@ -210,8 +280,12 @@ public final class WorkerScenes {
         return FmBlocks.POKE_HEARTH.getDefaultState().setValue(BlazeBurnerBlock.HEAT_LEVEL, level);
     }
 
-    /** A Pokémon that only stands there, looking at the viewer. */
     private static void pokemon(CreateSceneBuilder scene, String name, int place) {
+        pokemon(scene, name, PLACES[place], 150 + place * 15);
+    }
+
+    /** A Pokémon that only stands there, looking at the viewer. */
+    private static void pokemon(CreateSceneBuilder scene, String name, Vec3 pos, float yaw) {
         scene.world().createEntity(level -> {
             Pokemon pokemon = new Pokemon();
             Species species = PokemonSpecies.getByName(name);
@@ -219,12 +293,10 @@ public final class WorkerScenes {
                 pokemon.setSpecies(species);
             }
             PokemonEntity entity = new PokemonEntity(level, pokemon, CobblemonEntities.POKEMON);
-            Vec3 pos = PLACES[place];
             entity.setPosRaw(pos.x, pos.y, pos.z);
             entity.xo = pos.x;
             entity.yo = pos.y;
             entity.zo = pos.z;
-            float yaw = 150 + place * 15;
             entity.setYRot(yaw);
             entity.yRotO = yaw;
             entity.setYBodyRot(yaw);

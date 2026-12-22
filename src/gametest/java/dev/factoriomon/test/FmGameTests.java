@@ -155,8 +155,9 @@ public final class FmGameTests {
         needed.add("factoriomon.window.copper_fine");
         needed.add("factoriomon.jei.info.wind_gusts");
         needed.add("factoriomon.window.custom");
-        for (dev.factoriomon.data.FmTexts.Scene scene : java.util.List.of(dev.factoriomon.data.FmTexts.PONDER_BASICS,
-                dev.factoriomon.data.FmTexts.PONDER_LEVERS, dev.factoriomon.data.FmTexts.PONDER_SCRAP_LOOP)) {
+        for (dev.factoriomon.data.FmTexts.Scene scene : dev.factoriomon.data.FmTexts.PONDER_SCENES) {
+            check(h, java.nio.file.Files.exists(net.neoforged.fml.ModList.get().getModFileById("factoriomon").getFile()
+                    .findResource("assets/factoriomon/ponder/" + scene.id() + ".nbt")), "no schematic: " + scene.id());
             needed.add("factoriomon.ponder." + scene.id() + ".header");
             for (int i = 1; i <= scene.texts().size(); i++) {
                 needed.add("factoriomon.ponder." + scene.id() + ".text_" + i);
