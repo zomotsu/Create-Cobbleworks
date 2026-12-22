@@ -203,7 +203,9 @@ public final class FmTexts {
             "The harvest goes into a chest on the contraption. A gilded chest works too",
             "Урожай складывается в сундук на конструкции. Подходит и позолоченный сундук",
             "Ripe berries and Revival Herbs are harvested too: a bush goes back to flowering, a herb regrows from the start",
-            "Собираются и спелые ягоды, и оживляющая зелень: куст возвращается к цветению, зелень отрастает с нуля");
+            "Собираются и спелые ягоды, и оживляющая зелень: куст возвращается к цветению, зелень отрастает с нуля",
+            "Tumblestone clusters are picked too. One stone is planted back and grows again beside lava or a magma block",
+            "Собираются и друзы кувыркамня. Один камень сажается обратно и снова растёт рядом с лавой или блоком магмы");
 
     public static final Scene PONDER_LOGISTICS = scene("cobblemon_logistics", "Moving Items Between Cobblemon Blocks", "Предметы и блоки Cobblemon",
             "Funnels and chutes fill a gilded chest from any side but the bottom",

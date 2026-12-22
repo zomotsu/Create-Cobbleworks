@@ -119,6 +119,8 @@ public class PonderSchematics {
             harvest.put(4, 2, z, "cobblemon:apricorn_leaves", "distance", "1", "persistent", "true", "waterlogged", "false");
             harvest.put(3, 2, z, "cobblemon:red_apricorn", "age", z == 0 ? "1" : "3", "facing", "east");
         }
+        harvest.put(0, 1, 0, "minecraft:magma_block");
+        harvest.put(0, 2, 0, "cobblemon:tumblestone_cluster", "facing", "up", "waterlogged", "false");
         harvest.put(1, 2, 3, "create:mechanical_harvester", "facing", "north");
         harvest.put(3, 2, 3, "create:mechanical_harvester", "facing", "north");
         for (int x = 1; x <= 3; x++) {

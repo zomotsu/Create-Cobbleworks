@@ -7,10 +7,14 @@ import com.cobblemon.mod.common.block.ApricornBlock;
 import com.cobblemon.mod.common.block.BerryBlock;
 import com.cobblemon.mod.common.block.HeartyGrainsBlock;
 import com.cobblemon.mod.common.block.RevivalHerbBlock;
+import com.cobblemon.mod.common.block.TumblestoneBlock;
 import com.cobblemon.mod.common.block.entity.BerryBlockEntity;
+import com.cobblemon.mod.common.item.TumblestoneItem;
 import com.simibubi.create.AllTags;
+import com.simibubi.create.content.contraptions.actors.harvester.HarvesterBlock;
 import dev.factoriomon.config.FmConfig;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -49,6 +53,8 @@ import java.util.function.Consumer;
  * seed), and back to age 0 <b>with the mutation cleared</b>: Create's own cut keeps {@code mutation}, so a mutated bush
  * would regrow mutated for ever without new mulch. Unripe herbs are left alone. Mint, leek and vivichoke are plain
  * {@code CropBlock}s that Create already picks.</li>
+ * <li>Tumblestone (1.1.0, four blocks from bud to cluster, all three colours): the cluster gives its loot minus one stone, which
+ * is planted back as a small bud facing the same way. Buds are left alone. Create itself ignores these blocks and stops at them.</li>
  * </ul>
  * Cobblemon's harvest events need a player and are not fired, as with its own shears and dispensers.
  */
@@ -100,17 +106,43 @@ public final class CobbleHarvest {
             }
             return true;
         }
+        if (block instanceof TumblestoneBlock stone && FmConfig.on(FmConfig.COMMON.harvestTumblestone)) {
+            if (stone.getStage() == TumblestoneBlock.MAX_STAGE) {
+                harvestTumblestone(server, pos, state, sink);
+            }
+            return true;
+        }
         return false;
     }
 
     /**
-     * Apricorns of any age while the flag is on (only the ripe ones are picked): a moving harvester may enter them
+     * Apricorns and tumblestone of any age while their flags are on (only the ripe ones are picked): a moving harvester may enter them
      * although they have a collision box (Create's {@code isValidOther}, asked when it checks contraption collisions),
      * and a contraption being assembled leaves them in place, as Create does with crops without a collision box
      * ({@code FmAutomation}, Create's movement checks).
      */
     public static boolean passesThrough(BlockState state) {
-        return state.getBlock() instanceof ApricornBlock && FmConfig.on(FmConfig.COMMON.harvestApricorns);
+        return state.getBlock() instanceof ApricornBlock && FmConfig.on(FmConfig.COMMON.harvestApricorns)
+                || state.getBlock() instanceof TumblestoneBlock && FmConfig.on(FmConfig.COMMON.harvestTumblestone);
+    }
+
+    /**
+     * Whether an assembling contraption leaves the block in place. Tumblestone only beside a harvester: anywhere else it may be a
+     * decoration of the contraption, which travels with it as in Create.
+     */
+    public static boolean staysPut(BlockState state, Level level, BlockPos pos) {
+        if (!passesThrough(state)) {
+            return false;
+        }
+        if (state.getBlock() instanceof ApricornBlock) {
+            return true;
+        }
+        for (Direction side : Direction.values()) {
+            if (level.getBlockState(pos.relative(side)).getBlock() instanceof HarvesterBlock) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static void harvestApricorn(ServerLevel level, BlockPos pos, BlockState state, Consumer<ItemStack> sink) {
@@ -131,6 +163,31 @@ public final class CobbleHarvest {
         level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(reset));
         effects(level, pos, state, null);
         drops.forEach(sink);
+    }
+
+    /** The cluster: loot minus the stone planted back, a small bud on the same face. */
+    private static void harvestTumblestone(ServerLevel level, BlockPos pos, BlockState state, Consumer<ItemStack> sink) {
+        for (TumblestoneItem stone : List.of(CobblemonItems.TUMBLESTONE, CobblemonItems.SKY_TUMBLESTONE, CobblemonItems.BLACK_TUMBLESTONE)) {
+            if (!growsInto(stone.getBlock(), state.getBlock())) {
+                continue;
+            }
+            List<ItemStack> drops = new ArrayList<>(Block.getDrops(state, level, pos, null));
+            subtractOne(drops, stone);
+            BlockState bud = copyProperty(state, copyProperty(state, stone.getBlock().defaultBlockState(), "facing"), "waterlogged");
+            level.setBlock(pos, bud, Block.UPDATE_ALL);
+            level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(bud));
+            effects(level, pos, state, null);
+            drops.forEach(sink);
+            return;
+        }
+    }
+
+    private static boolean growsInto(Block bud, Block cluster) {
+        Block stage = bud;
+        while (stage instanceof TumblestoneBlock stone && stage != cluster) {
+            stage = stone.getNextStage();
+        }
+        return stage == cluster;
     }
 
     /** Takes one item of the given kind out of the drops (the replanting); the stack that held it shrinks. */

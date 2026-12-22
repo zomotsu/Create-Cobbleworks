@@ -48,7 +48,8 @@ public final class FmPonderPlugin implements PonderPlugin {
                 .addStoryBoard(FmTexts.PONDER_BALL_LINE.id(), ProductionScenes::ballLine);
         helper.forComponents(AllBlocks.MECHANICAL_HARVESTER.getId(), cobblemon("red_apricorn"), cobblemon("yellow_apricorn"), cobblemon("green_apricorn"),
                         cobblemon("blue_apricorn"), cobblemon("pink_apricorn"), cobblemon("black_apricorn"), cobblemon("white_apricorn"),
-                        cobblemon("oran_berry"), cobblemon("hearty_grains"), cobblemon("revival_herb"))
+                        cobblemon("oran_berry"), cobblemon("hearty_grains"), cobblemon("revival_herb"),
+                        cobblemon("tumblestone"), cobblemon("sky_tumblestone"), cobblemon("black_tumblestone"))
                 .addStoryBoard(FmTexts.PONDER_HARVEST.id(), CobblemonScenes::harvest);
         List<ResourceLocation> logistics = new ArrayList<>(List.of(cobblemon("fossil_analyzer")));
         FmAutomation.gildedChests().forEach(chest -> logistics.add(BuiltInRegistries.BLOCK.getKey(chest)));

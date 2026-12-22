@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * (contraption storage first, as Create's config says).</li>
  * <li>{@code isValidOther}: also asked by {@code ContraptionCollider} whether a harvester may move into a block that
  * has a collision box. Apricorns have one, so pistons, bearings and pulleys stopped in front of every apricorn and
- * never reached it. They may pass now; whether one is picked is still decided by {@link CobbleHarvest}.</li>
+ * never reached it. They may pass now, and tumblestone (1.1.0) too; whether one is picked is still decided by {@link CobbleHarvest}.</li>
  * </ul>
  */
 @Mixin(value = HarvesterMovementBehaviour.class, remap = false)

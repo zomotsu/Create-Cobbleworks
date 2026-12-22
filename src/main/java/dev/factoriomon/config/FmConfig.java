@@ -88,6 +88,7 @@ public final class FmConfig {
         public final ModConfigSpec.BooleanValue harvestBerries;
         public final ModConfigSpec.BooleanValue harvestHeartyGrains;
         public final ModConfigSpec.BooleanValue harvestRevivalHerbs;
+        public final ModConfigSpec.BooleanValue harvestTumblestone;
         public final ModConfigSpec.BooleanValue cobblemonDisplaySources;
         public final ModConfigSpec.BooleanValue gildedChests;
         public final ModConfigSpec.BooleanValue campfirePots;
@@ -274,6 +275,10 @@ public final class FmConfig {
                     "Harvesters cut ripe Revival Herbs", "Комбайн срезает спелую траву оживления",
                     "Only ripe ones; the herb regrows from age 0 and loses its mutation (a new mulch is needed). Off: Create cuts it its own way and the mutation stays.",
                     "Только спелую; трава отрастает с нуля и теряет мутацию (нужен новый мульч). Выключено: режет Create по-своему, и мутация остаётся.");
+            harvestTumblestone = flag(b, "automation.harvestTumblestone", true,
+                    "Harvesters pick Tumblestone", "Комбайн собирает кувыркамень",
+                    "Only full-grown clusters of any colour; one stone is planted back and grows again beside lava or a magma block. Off: harvesters stop in front of it, as in Create.",
+                    "Только выросшие друзы любого цвета; один камень сажается обратно и снова растёт рядом с лавой или блоком магмы. Выключено: комбайн упирается в него, как в Create.");
             gildedChests = flag(b, "automation.gildedChests", true,
                     "Gilded chests work with Create", "Позолоченные сундуки работают с Create",
                     "Funnels and chutes put in from any side but the bottom and take out only from below, as Cobblemon "

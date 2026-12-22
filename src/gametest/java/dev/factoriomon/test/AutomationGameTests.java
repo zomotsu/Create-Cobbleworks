@@ -1,12 +1,14 @@
 package dev.factoriomon.test;
 
 import com.cobblemon.mod.common.CobblemonBlocks;
+import com.cobblemon.mod.common.CobblemonItems;
 import com.cobblemon.mod.common.api.cooking.Seasonings;
 import com.cobblemon.mod.common.api.fossil.NaturalMaterials;
 import com.cobblemon.mod.common.block.BerryBlock;
 import com.cobblemon.mod.common.block.HeartyGrainsBlock;
 import com.cobblemon.mod.common.block.RestorationTankBlock;
 import com.cobblemon.mod.common.block.RevivalHerbBlock;
+import com.cobblemon.mod.common.block.TumblestoneBlock;
 import com.cobblemon.mod.common.block.campfirepot.CampfireBlock;
 import com.cobblemon.mod.common.block.entity.BerryBlockEntity;
 import com.cobblemon.mod.common.block.entity.CampfireBlockEntity;
@@ -55,6 +57,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.LeavesBlock;
@@ -233,6 +236,47 @@ public final class AutomationGameTests {
         h.succeed();
     }
 
+    private static BlockPos tumblestone(GameTestHelper h, BlockPos pos, Block stage) {
+        h.setBlock(pos.below(), Blocks.MAGMA_BLOCK);
+        h.setBlock(pos, stage.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP));
+        return pos;
+    }
+
+    /** Every colour: the cluster gives its four stones less the one planted back, on the same face and in the same water. */
+    @GameTest(template = "empty")
+    public static void tumblestoneIsPickedAndReplanted(GameTestHelper h) {
+        Block[][] colours = {{CobblemonBlocks.TUMBLESTONE_CLUSTER, CobblemonBlocks.SMALL_BUDDING_TUMBLESTONE},
+                {CobblemonBlocks.SKY_TUMBLESTONE_CLUSTER, CobblemonBlocks.SMALL_BUDDING_SKY_TUMBLESTONE},
+                {CobblemonBlocks.BLACK_TUMBLESTONE_CLUSTER, CobblemonBlocks.SMALL_BUDDING_BLACK_TUMBLESTONE}};
+        var items = List.of(CobblemonItems.TUMBLESTONE, CobblemonItems.SKY_TUMBLESTONE, CobblemonItems.BLACK_TUMBLESTONE);
+        BlockPos pos = new BlockPos(2, 2, 2);
+        h.setBlock(pos.west(), Blocks.MAGMA_BLOCK);
+        for (int i = 0; i < colours.length; i++) {
+            h.setBlock(pos, colours[i][0].defaultBlockState().setValue(BlockStateProperties.FACING, Direction.EAST).setValue(BlockStateProperties.WATERLOGGED, true));
+            List<ItemStack> drops = new ArrayList<>();
+            h.assertTrue(CobbleHarvest.visit(h.getLevel(), h.absolutePos(pos), drops::add), "cluster not handled");
+            BlockState after = h.getBlockState(pos);
+            h.assertTrue(after.is(colours[i][1]) && after.getValue(BlockStateProperties.FACING) == Direction.EAST && after.getValue(BlockStateProperties.WATERLOGGED), "left " + after);
+            var item = items.get(i);
+            int got = drops.stream().filter(s -> s.is(item)).mapToInt(ItemStack::getCount).sum();
+            h.assertTrue(got == 3 && drops.stream().allMatch(s -> s.isEmpty() || s.is(item)), "drops " + drops);
+            drops.clear();
+            h.assertTrue(CobbleHarvest.visit(h.getLevel(), h.absolutePos(pos), drops::add) && drops.isEmpty() && h.getBlockState(pos) == after, "the bud was touched: " + drops);
+        }
+        h.succeed();
+    }
+
+    /** A contraption leaves tumblestone in front of a harvester where it grows, but takes a decoration along. */
+    @GameTest(template = "empty")
+    public static void tumblestoneStaysPutOnlyBesideAHarvester(GameTestHelper h) {
+        BlockPos pos = tumblestone(h, new BlockPos(2, 2, 2), CobblemonBlocks.LARGE_BUDDING_TUMBLESTONE);
+        BlockState state = h.getBlockState(pos);
+        h.assertTrue(BlockMovementChecks.isMovementNecessary(state, h.getLevel(), h.absolutePos(pos)), "a decoration is left behind");
+        h.setBlock(pos.east(), AllBlocks.MECHANICAL_HARVESTER.getDefaultState());
+        h.assertFalse(BlockMovementChecks.isMovementNecessary(state, h.getLevel(), h.absolutePos(pos)), "taken off the magma block");
+        h.succeed();
+    }
+
     // The mixin
 
     @GameTest(template = "empty")
@@ -261,13 +305,14 @@ public final class AutomationGameTests {
     public static void flagsOffRestoreCreateAndCobblemon(GameTestHelper h) {
         var c = FmConfig.COMMON;
         List<ModConfigSpec.BooleanValue> flags = List.of(c.harvestApricorns, c.keepApricornLeaves, c.harvestBerries,
-                c.harvestHeartyGrains, c.harvestRevivalHerbs, c.gildedChests, c.campfirePots, c.fossilMachines, c.displayCases);
+                c.harvestHeartyGrains, c.harvestRevivalHerbs, c.harvestTumblestone, c.gildedChests, c.campfirePots, c.fossilMachines, c.displayCases);
         flags.forEach(f -> f.set(false));
         try {
             BlockPos apricorn = apricorn(h, new BlockPos(1, 2, 1), CobbleHarvest.APRICORN_RIPE);
             BlockPos berry = berry(h, new BlockPos(3, 2, 1), CobbleHarvest.BERRY_RIPE, "cobblemon:oran_berry");
             BlockPos grains = grains(h, new BlockPos(5, 1, 1), CobbleHarvest.GRAINS_RIPE);
-            for (BlockPos pos : List.of(apricorn, apricorn.north(), berry, grains)) {
+            BlockPos stone = tumblestone(h, new BlockPos(5, 2, 3), CobblemonBlocks.TUMBLESTONE_CLUSTER);
+            for (BlockPos pos : List.of(apricorn, apricorn.north(), berry, grains, stone)) {
                 h.assertFalse(CobbleHarvest.visit(h.getLevel(), h.absolutePos(pos), s -> {
                 }), "flag off but handled at " + pos);
             }
@@ -276,6 +321,7 @@ public final class AutomationGameTests {
                     "flag off but harvester passes apricorns");
             h.assertTrue(BlockMovementChecks.isMovementNecessary(h.getBlockState(apricorn), h.getLevel(), h.absolutePos(apricorn)),
                     "flag off but contraptions leave apricorns");
+            h.assertFalse(harvester.isValidOther(h.getLevel(), h.absolutePos(stone), h.getBlockState(stone)), "flag off but harvester passes tumblestone");
 
             BlockPos chest = new BlockPos(1, 2, 4);
             h.setBlock(chest, CobblemonBlocks.GILDED_CHEST);
@@ -710,6 +756,12 @@ public final class AutomationGameTests {
         h.setBlock(new BlockPos(8, y, 1), AllBlocks.MECHANICAL_HARVESTER.getDefaultState()
                 .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
 
+        // On the other side of the chest: a bud and a cluster of tumblestone, both with a collision box
+        h.setBlock(new BlockPos(8, y, 3), AllBlocks.MECHANICAL_HARVESTER.getDefaultState()
+                .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH));
+        BlockPos bud = tumblestone(h, new BlockPos(9, y, 3), CobblemonBlocks.MEDIUM_BUDDING_TUMBLESTONE);
+        BlockPos cluster = tumblestone(h, new BlockPos(12, y, 3), CobblemonBlocks.TUMBLESTONE_CLUSTER);
+
         BlockPos ripeApricorn = apricorn(h, new BlockPos(9, y, 1), CobbleHarvest.APRICORN_RIPE);
         BlockPos greenApricorn = apricorn(h, new BlockPos(10, y, 1), 1);
         BlockPos ripeBerry = berry(h, new BlockPos(11, y, 1), CobbleHarvest.BERRY_RIPE, "cobblemon:oran_berry", "cobblemon:oran_berry", "cobblemon:pecha_berry");
@@ -743,6 +795,10 @@ public final class AutomationGameTests {
                     && countIn(inside, BuiltInRegistries.ITEM.get(cobblemon("pecha_berry"))) == 1, "berries: " + got);
             h.assertTrue(countIn(inside, Items.WHEAT) >= 1, "no wheat: " + got);
             h.assertTrue(countIn(inside, BuiltInRegistries.ITEM.get(cobblemon("hearty_grains"))) >= 2, "no hearty grains: " + got);
+
+            h.assertTrue(countIn(inside, CobblemonItems.TUMBLESTONE) == 3, "tumblestone: " + got);
+            h.assertTrue(h.getBlockState(cluster).getBlock() instanceof TumblestoneBlock stone && stone.getStage() < TumblestoneBlock.MAX_STAGE, "cluster: " + h.getBlockState(cluster));
+            h.assertTrue(h.getBlockState(bud).getBlock() instanceof TumblestoneBlock, "bud: " + h.getBlockState(bud));
 
             h.assertBlockProperty(ripeApricorn, BlockStateProperties.AGE_3, 0);
             h.assertBlockProperty(greenApricorn, BlockStateProperties.AGE_3, 1);

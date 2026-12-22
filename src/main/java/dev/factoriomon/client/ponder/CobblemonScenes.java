@@ -95,6 +95,17 @@ public final class CobblemonScenes {
         scene.idle(50);
         scene.overlay().showControls(ground, Pointing.DOWN, 45).withItem(new ItemStack(CobblemonItems.REVIVAL_HERB));
         scene.idle(60);
+
+        // Tumblestone on a magma block, off the way of the machine
+        BlockPos magma = util.grid().at(0, 1, 0);
+        BlockPos stone = magma.above();
+        scene.world().showSection(util.select().fromTo(magma, stone), Direction.DOWN);
+        scene.idle(15);
+        scene.overlay().showText(120).attachKeyFrame().text(texts.text(next[0]++)).pointAt(util.vector().centerOf(stone)).placeNearTarget();
+        scene.idle(30);
+        scene.world().setBlock(stone, CobblemonBlocks.SMALL_BUDDING_TUMBLESTONE.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP), true);
+        scene.overlay().showControls(util.vector().topOf(stone), Pointing.DOWN, 45).withItem(new ItemStack(CobblemonItems.TUMBLESTONE));
+        scene.idle(100);
     }
 
     private static void spin(CreateSceneBuilder scene, BlockPos low, BlockPos high, float speed) {

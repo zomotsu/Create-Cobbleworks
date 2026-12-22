@@ -85,9 +85,9 @@ public final class FmAutomation {
                     dev.factoriomon.registry.FmBlocks.APOTHECARY_VAT.get(), VatUnpackingHandler.INSTANCE);
             // Create leaves crops without a collision box where they are when a contraption assembles; apricorns have
             // one, so a harvester turned sideways took the apricorn in front of it into the contraption, off its
-            // leaves. With the flag on they count as such crops (DESIGN_0_2.md, section 2).
+            // leaves. With the flag on they count as such crops (DESIGN_0_2.md, section 2). 1.1.0: so does tumblestone beside a harvester.
             BlockMovementChecks.registerMovementNecessaryCheck((state, level, pos) ->
-                    CobbleHarvest.passesThrough(state) ? BlockMovementChecks.CheckResult.FAIL : BlockMovementChecks.CheckResult.PASS);
+                    CobbleHarvest.staysPut(state, level, pos) ? BlockMovementChecks.CheckResult.FAIL : BlockMovementChecks.CheckResult.PASS);
         });
     }
 
