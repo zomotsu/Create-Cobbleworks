@@ -5,7 +5,10 @@ import dev.factoriomon.content.worker.WorkerMath.Job;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
@@ -53,6 +56,18 @@ public class PokeSpringBlockEntity extends WorkerTankBlockEntity {
             }
         }
         super.work();
+    }
+
+    @Override
+    protected void effects(RandomSource random) {
+        if (isWorking()) {
+            if (random.nextInt(8) == 0) {
+                particle(ParticleTypes.FALLING_WATER, random, 0.5, 0);
+            }
+            if (random.nextInt(100) == 0) {
+                sound(SoundEvents.POINTED_DRIPSTONE_DRIP_WATER_INTO_CAULDRON, random, 0.5f);
+            }
+        }
     }
 
     @Override

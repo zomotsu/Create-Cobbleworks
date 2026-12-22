@@ -131,12 +131,12 @@ public final class FmConfig {
                     "On: crushing wheels make stones from every stone ore of Cobblemon and Mega Showdown (1.5 stones on average) and fans, "
                             + "a Mixer and the Energiser turn one stone into another. Off: stones come only from the ores, as in Cobblemon.",
                     "Включено: дробильные колёса делают камни из всех руд камней Cobblemon и Mega Showdown (в среднем 1,5 камня), "
-                            + "а вентиляторы, смеситель и электризатор превращают один камень в другой. Выключено: камни только из руд, как в Cobblemon.");
+                            + "а вентиляторы, смешиватель и электризатор превращают один камень в другой. Выключено: камни только из руд, как в Cobblemon.");
             createMachines = flag(b, "recipes.createMachines", false,
                     "Cobblemon machines on Create", "Машины Cobblemon на Create",
                     "On: the PC, Healing Machine, Fossil Analyzer, Monitor and Restoration Tank are pressed in a Basin and their crafting table "
                             + "recipes are removed. Off: the crafting table, as in Cobblemon.",
-                    "Включено: ПК, лечебная машина, анализатор окаменелостей, монитор и бак восстановления прессуются в чаше, их верстачные "
+                    "Включено: ПК, лечебная машина, анализатор окаменелостей, монитор и восстанавливающий резервуар прессуются в чаше, их верстачные "
                             + "рецепты убираются. Выключено: верстак, как в Cobblemon.");
             cutRawApricorns = flag(b, "recipes.cutRawApricorns", true,
                     "Saw raw apricorns into blank lids", "Распил сырых априкорнов в пустые крышки",
@@ -269,7 +269,7 @@ public final class FmConfig {
             fossilMachines = flag(b, "automation.fossilMachines", true,
                     "Fossil machines work with Create", "Машина окаменелостей работает с Create",
                     "Fossils into the analyzer and organic material into the tank one at a time; returned items come out of the tank.",
-                    "Окаменелости в анализатор и органика в бак по одной; из бака выходят возвращаемые предметы.");
+                    "Окаменелости в анализатор и органика в резервуар по одной; из резервуара выходят возвращаемые предметы.");
             displayCases = flag(b, "automation.displayCases", true,
                     "Display cases work with funnels", "Витрины работают со шлюзами",
                     "One item in, taken out from below.", "Один предмет внутрь, забирается снизу.");
@@ -284,16 +284,16 @@ public final class FmConfig {
                             + "healingMachine); без питания она всё равно заряжается сама, за healingMachine.emergencySeconds "
                             + "(по умолчанию 120 с). Выключено или без New Age: родная зарядка Cobblemon без изменений.");
             restorationTankSlurry = flag(b, "automation.restorationTankSlurry", true,
-                    "Restoration Tank takes organic slurry", "Бак восстановления принимает питательную пульпу",
+                    "Restoration Tank takes organic slurry", "Восстанавливающий резервуар принимает питательную пульпу",
                     "Pipes and Spouts can fill the tank with Organic Slurry (25 mB per point of organic material, whole points only, "
                             + "not while it runs). Off: only items, as in Cobblemon.",
-                    "Трубы и носики могут заливать в бак питательную пульпу (25 мВ на очко органики, только целыми очками, "
+                    "Трубы и дозаторы могут заливать в резервуар питательную пульпу (25 мВ на очко органики, только целыми очками, "
                             + "не во время работы). Выключено: только предметы, как в Cobblemon.");
             restorationTankPower = flag(b, "automation.restorationTankPower", true,
-                    "Restoration Tank runs on Forge Energy", "Бак восстановления работает на Forge Energy",
+                    "Restoration Tank runs on Forge Energy", "Восстанавливающий резервуар работает на Forge Energy",
                     "With Create: New Age: the tank takes energy and finishes faster while its buffer lasts (see the restorationTank "
                             + "settings); every stage of the restoration still shows. Off, or without New Age: the speed of Cobblemon.",
-                    "С Create: New Age: бак берёт энергию и работает быстрее, пока хватает буфера (см. настройки restorationTank); "
+                    "С Create: New Age: резервуар берёт энергию и работает быстрее, пока хватает буфера (см. настройки restorationTank); "
                             + "каждая стадия восстановления по-прежнему видна. Выключено или без New Age: скорость Cobblemon.");
             healingMachineRequiresWrench = flag(b, "automation.healingMachineRequiresWrench", false,
                     "Healing Machine only by Create Wrench", "Лечебная машина только ключом Create",
@@ -306,7 +306,7 @@ public final class FmConfig {
             cobblemonDisplaySources = flag(b, "automation.cobblemonDisplaySources", true,
                     "Display Links read Cobblemon machines", "Табло Create читают машины Cobblemon",
                     "Healing Machine charge, Restoration Tank progress and Pasture count. Off: these sources show nothing.",
-                    "Заряд лечебной машины, ход бака восстановления и число покемонов на пастбище. Выключено: эти источники пусты.");
+                    "Заряд лечебной машины, ход восстанавливающего резервуара и число покемонов на пастбище. Выключено: эти источники пусты.");
             b.pop();
         }
 
@@ -428,7 +428,7 @@ public final class FmConfig {
             b.pop();
 
             // 0.9.0 (PLAN_090 3.2): the Restoration Tank on slurry and Forge Energy; read on the fly
-            section(b, "restorationTank", "Restoration Tank", "Бак восстановления",
+            section(b, "restorationTank", "Restoration Tank", "Восстанавливающий резервуар",
                     "With automation.restorationTankSlurry and restorationTankPower. Read on the fly, no reload needed.",
                     "С automation.restorationTankSlurry и restorationTankPower. Читаются на лету, перезагрузка не нужна.");
             restorationSlurryPerPoint = integer(b, "restorationTank.slurryPerPoint", RestorationSettings.DEFAULTS.slurryPerPoint(), 1, 1000,

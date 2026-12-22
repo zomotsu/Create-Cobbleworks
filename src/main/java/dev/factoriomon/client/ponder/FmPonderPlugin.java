@@ -5,6 +5,8 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
 import dev.factoriomon.FactorioMon;
 import dev.factoriomon.automation.FmAutomation;
+import dev.factoriomon.config.CookingMode;
+import dev.factoriomon.config.FmConfig;
 import dev.factoriomon.content.LidColor;
 import dev.factoriomon.data.FmTexts;
 import dev.factoriomon.registry.FmBlocks;
@@ -24,6 +26,8 @@ import java.util.List;
  * written by {@code tools/PonderSchematics.java}. Registered with {@code PonderIndex.addPlugin} from the client setup.
  */
 public final class FmPonderPlugin implements PonderPlugin {
+    public static final ResourceLocation COBBLEWORKS = FactorioMon.id("cobbleworks");
+
     @Override
     public String getModId() {
         return FactorioMon.ID;
@@ -75,6 +79,16 @@ public final class FmPonderPlugin implements PonderPlugin {
     public void registerTags(PonderTagRegistrationHelper<ResourceLocation> helper) {
         helper.addToTag(AllCreatePonderTags.KINETIC_APPLIANCES).add(FmBlocks.BALL_CALIBRATOR.getId())
                 .add(FmBlocks.STAMP_PRESS.getId());
+        // 1.1.0: everything with a scene of ours in one place of the Ponder index; Cobblemon's blocks stand for the scenes about them
+        helper.registerTag(COBBLEWORKS).addToIndex().item(FmBlocks.BALL_CALIBRATOR.get(), true, false)
+                .title("Create: Cobbleworks").description("Poké Ball production, Pokémon at work, and Create together with the blocks of Cobblemon").register();
+        var tag = helper.addToTag(COBBLEWORKS);
+        tag.add(FmBlocks.BALL_CALIBRATOR.getId()).add(FmBlocks.STAMP_PRESS.getId()).add(FmItems.BLANK_BALL_LID.getId())
+                .add(FmBlocks.POKE_DYNAMO.getId()).add(FmBlocks.POKE_HEARTH.getId()).add(FmBlocks.POKE_SPRING.getId()).add(FmBlocks.POKE_FREEZER.getId())
+                .add(cobblemon("pasture")).add(cobblemon("red_apricorn")).add(cobblemon("gilded_chest")).add(cobblemon("restoration_tank"));
+        if (FmConfig.COMMON.cookingMode.get() == CookingMode.CREATE) { // hidden in mode POT
+            tag.add(FmBlocks.APOTHECARY_VAT.getId());
+        }
         helper.addToTag(AllCreatePonderTags.KINETIC_SOURCES).add(FmBlocks.POKE_DYNAMO.getId());
     }
 }

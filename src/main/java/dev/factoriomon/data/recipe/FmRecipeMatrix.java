@@ -135,6 +135,9 @@ public final class FmRecipeMatrix {
         put("crafting/poke_freezer", shaped(fm("poke_freezer"), 1,
                 new String[]{"ISI", "GTG", "IAI"}, "I", "create:iron_sheet", "S", "minecraft:snow_block", "G", "minecraft:glass",
                 "T", "create:fluid_tank", "A", "create:andesite_casing"));
+        // Ice of the freezer as snowballs: Casteliacone, snow blocks for the next freezer
+        put("milling/snowball_from_ice", time(processing("create:milling", array(item("minecraft:ice")),
+                array(result("minecraft:snowball", 4, 1f))), 100));
         put("crafting/poke_hearth", shaped(fm("poke_hearth"), 1,
                 new String[]{"III", "BFB", "BCB"}, "I", "minecraft:iron_bars", "B", "minecraft:bricks", "F", "minecraft:campfire",
                 "C", "create:andesite_casing"));
@@ -312,6 +315,9 @@ public final class FmRecipeMatrix {
                 array(item("cobblemon:water_stone"), tag("minecraft:leaves"), tag("minecraft:leaves"), tag("minecraft:leaves"),
                         tag("minecraft:leaves")),
                 array(result("cobblemon:leaf_stone"))));
+        // 1.1.0: work for the Poké Freezer; needs no Dragons Plus and never fails, but blue ice is 81 blocks of ice
+        put("mixing/evolution_stone/ice_stone", List.of(Cond.EVOLUTION_STONES), processing("create:mixing",
+                array(item("cobblemon:water_stone"), item("minecraft:blue_ice")), array(result("cobblemon:ice_stone"))));
         put("mixing/evolution_stone/shiny_stone", List.of(Cond.EVOLUTION_STONES), superheated(processing("create:mixing",
                 array(item("cobblemon:moon_stone"), item("minecraft:amethyst_shard"), item("minecraft:amethyst_shard"),
                         item("minecraft:glowstone_dust")),

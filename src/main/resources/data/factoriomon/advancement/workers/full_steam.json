@@ -1,0 +1,20 @@
+{
+  "parent": "factoriomon:workers/root",
+  "display": {
+    "icon": {
+      "id": "create:steam_engine"
+    },
+    "title": {
+      "translate": "factoriomon.advancement.workers.full_steam"
+    },
+    "description": {
+      "translate": "factoriomon.advancement.workers.full_steam.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

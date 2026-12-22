@@ -258,7 +258,7 @@ public final class FmTexts {
             "A package that mixes two recipes, or holds an item no recipe takes, is refused: it stays at the Packager and nothing is lost",
             "Посылка, смешивающая два рецепта или содержащая лишний предмет, отклоняется: она остаётся у упаковщика, и ничего не теряется",
             "A Display Link on the vat shows its status, progress and water, so the Factory Gauge can wait for the result",
-            "Дисплейная связь на чане показывает статус, ход варки и воду, так что датчик может дождаться результата");
+            "Передатчик информации на чане показывает статус, ход варки и воду, так что датчик может дождаться результата");
 
     public static final List<Scene> PONDER_SCENES = List.of(PONDER_BASICS, PONDER_LEVERS, PONDER_SCRAP_LOOP, PONDER_STAMP_PRESS,
             PONDER_APOTHECARY_VAT, PONDER_VAT_LOGISTICS, PONDER_POKE_DYNAMO, PONDER_POKE_HEARTH, PONDER_POKE_WATER,
@@ -475,6 +475,14 @@ public final class FmTexts {
         FmLang.both(key("advancement.workers.favourite.description"), "Feed a crew a berry that somebody in it loves by nature", "Дайте бригаде ягоду, которую кто-то в ней любит по характеру");
         FmLang.both(key("advancement.workers.hot_shift"), "Hot Shift", "Горячая смена");
         FmLang.both(key("advancement.workers.hot_shift.description"), "Superheat a Poké Hearth", "Раскалите Поке-очаг до предела");
+        FmLang.both(key("advancement.workers.first_ice"), "Cold Shift", "Холодная смена");
+        FmLang.both(key("advancement.workers.first_ice.description"), "Let Ice Pokémon make the first block of ice in your Poké Freezer", "Пусть ледяные покемоны сделают первый лёд в вашем Поке-морозильнике");
+        FmLang.both(key("advancement.workers.full_steam"), "Full Steam Ahead", "На всех парах");
+        FmLang.both(key("advancement.workers.full_steam.description"), "Run a steam engine on the heat of a Poké Hearth, with a Poké Spring working at the same Pasture",
+                "Запустите паровую машину на тепле Поке-очага, пока у того же пастбища работает Поке-родник");
+        FmLang.both(key("ponder.tag.cobbleworks"), "Create: Cobbleworks", "Create: Cobbleworks");
+        FmLang.both(key("ponder.tag.cobbleworks.description"), "Poké Ball production, Pokémon at work, and Create together with the blocks of Cobblemon",
+                "Производство покеболов, работа для покемонов и блоки Cobblemon вместе с Create");
         FmLang.both(INFO_POKE_SPRING,
                 "Place it against a Pasture: up to four Water Pokémon fill its tank. A crew of about level 50 gives about 40 mB per tick. It "
                         + "hands the water to a tank standing on it; pipes and buckets take it from any side. Berries work as in the Poké Dynamo.",
@@ -482,9 +490,9 @@ public final class FmTexts {
                         + "тик. Баку, стоящему сверху, он отдаёт воду сам, трубы и вёдра берут её с любой стороны. Ягоды работают как у Поке-динамо.");
         FmLang.both(INFO_POKE_FREEZER,
                 "Place it against a Pasture and bring water: up to four Ice Pokémon turn every 1000 mB into a block of ice, a crew of about "
-                        + "level 50 in about 5 seconds. Take the ice with an empty hand or a funnel. Berries work as in the Poké Dynamo.",
+                        + "level 50 in about 5 seconds. Take the ice with an empty hand or a funnel. A Millstone grinds it into snowballs. Berries work as in the Poké Dynamo.",
                 "Поставьте вплотную к пастбищу и подведите воду: до четырёх ледяных покемонов превращают каждые 1000 мВ в блок льда, бригада "
-                        + "примерно 50 уровня — около 5 секунд. Лёд забирайте пустой рукой или шлюзом. Ягоды работают как у Поке-динамо.");
+                        + "примерно 50 уровня — около 5 секунд. Лёд забирайте пустой рукой или шлюзом. Жёрнов мелет его в снежки. Ягоды работают как у Поке-динамо.");
         FmLang.both(INFO_POKE_HEARTH,
                 "Place it against a Pasture and under a boiler, a Basin or the Apothecary Vat: up to four Fire Pokémon heat it. Level and "
                         + "base Special Attack decide the heat: a crew of about level 45 heats like a lit Blaze Burner, about level 90 like a "
@@ -581,7 +589,7 @@ public final class FmTexts {
                 {"workers", "Pokémon at work", "Покемоны-рабочие"},
                 {"healing_machine_charge", "Healing Machine: charge", "Лечебная машина: заряд"},
                 {"healing_machine_power", "Healing Machine: power", "Лечебная машина: питание"},
-                {"restoration_tank_progress", "Restoration Tank: progress", "Бак восстановления: ход"},
+                {"restoration_tank_progress", "Restoration Tank: progress", "Восстанавливающий резервуар: ход"},
                 {"pasture_count", "Pasture: Pokémon", "Пастбище: покемоны"}}) {
             FmLang.both(key("display_source." + s[0]), s[1], s[2]);
         }

@@ -6,8 +6,12 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -72,10 +76,24 @@ public class PokeFreezerBlockEntity extends WorkerTankBlockEntity {
                 progress--;
                 tank.drain(WATER_PER_ICE, FluidAction.EXECUTE);
                 ice.insertItem(0, new ItemStack(Items.ICE), false);
+                level.playSound(null, worldPosition, SoundEvents.GLASS_PLACE, SoundSource.BLOCKS, 0.25f, 1.4f);
+                crew().award(WorkerAdvancements.FIRST_ICE);
             }
             progress = Math.min(progress, 1);
         }
         super.work();
+    }
+
+    @Override
+    protected void effects(RandomSource random) {
+        if (isWorking()) {
+            if (random.nextInt(8) == 0) {
+                particle(ParticleTypes.SNOWFLAKE, random, 0.5, -0.02);
+            }
+            if (random.nextInt(100) == 0) {
+                sound(SoundEvents.SNOW_STEP, random, 0.4f);
+            }
+        }
     }
 
     /** An empty hand takes the ice. */

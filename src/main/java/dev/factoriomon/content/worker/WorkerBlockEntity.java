@@ -7,8 +7,12 @@ import dev.factoriomon.content.worker.WorkerMath.Job;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -64,10 +68,36 @@ public abstract class WorkerBlockEntity extends SmartBlockEntity implements Work
     @Override
     public void tick() {
         super.tick();
-        if (level != null && !level.isClientSide) {
+        if (level == null) {
+            return;
+        }
+        if (level.isClientSide) {
+            effects(level.random);
+        } else {
             crew.tick();
             work();
         }
+    }
+
+    /** Every tick on the client: particles and sounds that tell a working block from a resting one. */
+    protected abstract void effects(RandomSource random);
+
+    /** Whether the crew has both the strength and something to do; also right on the client. */
+    protected boolean isWorking() {
+        return crew.power() > 0 && isBusy();
+    }
+
+    /** In front of a random side window, {@code low} to {@code low + 0.3} high. */
+    protected void particle(ParticleOptions particle, RandomSource random, double low, double speedY) {
+        boolean alongX = random.nextBoolean();
+        double out = random.nextBoolean() ? 1.04 : -0.04;
+        double along = 0.25 + random.nextDouble() * 0.5;
+        level.addParticle(particle, worldPosition.getX() + (alongX ? along : out), worldPosition.getY() + low + random.nextDouble() * 0.3,
+                worldPosition.getZ() + (alongX ? out : along), 0, speedY, 0);
+    }
+
+    protected void sound(SoundEvent sound, RandomSource random, float volume) {
+        level.playLocalSound(worldPosition, sound, SoundSource.BLOCKS, volume, 0.8f + random.nextFloat() * 0.4f, false);
     }
 
     /** Every tick on the server, after the crew. */

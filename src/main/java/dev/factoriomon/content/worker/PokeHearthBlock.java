@@ -5,8 +5,6 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import dev.factoriomon.registry.FmBlocks;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -43,20 +41,6 @@ public class PokeHearthBlock extends WorkerBlock<PokeHearthBlockEntity> {
         if (!level.isClientSide && level.getBlockEntity(pos.above()) instanceof BasinBlockEntity basin) {
             basin.notifyChangeOfContents();
         }
-    }
-
-    @Override
-    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        HeatLevel heat = state.getValue(BlazeBurnerBlock.HEAT_LEVEL);
-        if (!heat.isAtLeast(HeatLevel.SMOULDERING) || random.nextInt(heat.isAtLeast(HeatLevel.KINDLED) ? 2 : 6) != 0) {
-            return;
-        }
-        // In front of a random side window
-        boolean alongX = random.nextBoolean();
-        double out = random.nextBoolean() ? 1.02 : -0.02;
-        double along = 0.25 + random.nextDouble() * 0.5;
-        level.addParticle(heat == HeatLevel.SEETHING ? ParticleTypes.SOUL_FIRE_FLAME : heat == HeatLevel.KINDLED ? ParticleTypes.FLAME : ParticleTypes.SMOKE,
-                pos.getX() + (alongX ? along : out), pos.getY() + 0.3 + random.nextDouble() * 0.3, pos.getZ() + (alongX ? out : along), 0, 0.01, 0);
     }
 
     @Override

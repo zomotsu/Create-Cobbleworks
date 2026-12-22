@@ -71,6 +71,10 @@ public final class WorkerCrew {
 
         /** The workers or their strength changed; server only. */
         void onCrewChanged();
+
+        /** Asked every two seconds while the player who placed the block is online. */
+        default void checkAdvancements() {
+        }
     }
 
     private final SmartBlockEntity be;
@@ -149,10 +153,40 @@ public final class WorkerCrew {
             be.setChanged();
             site.onCrewChanged();
         }
-        ServerPlayer player = placer == null ? null : level.getServer().getPlayerList().getPlayer(placer);
+        ServerPlayer player = placer();
         if (player != null) {
             WorkerAdvancements.check(player, site.job(), workers, power(), settings);
+            site.checkAdvancements();
         }
+    }
+
+    /** Who placed the block, if online. */
+    @Nullable
+    private ServerPlayer placer() {
+        return placer == null ? null : be.getLevel().getServer().getPlayerList().getPlayer(placer);
+    }
+
+    public void award(String advancement) {
+        ServerPlayer player = placer();
+        if (player != null) {
+            WorkerAdvancements.award(player, advancement);
+        }
+    }
+
+    /** Whether a crew with that job works at the same Pasture. */
+    public boolean worksBeside(Job job) {
+        PokemonPastureBlockEntity pasture = pasture();
+        if (pasture == null) {
+            return false;
+        }
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            BlockPos pos = pasture.getBlockPos().relative(side);
+            if (be.getLevel().isLoaded(pos) && be.getLevel().getBlockEntity(pos) instanceof Site other && other.job() == job
+                    && other.crew().power() > 0 && other.crew().pasture() == pasture) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private boolean isPowered() {
@@ -308,8 +342,8 @@ public final class WorkerCrew {
         BlockPos pos = be.getBlockPos();
         level.sendParticles(liking > 0 ? ParticleTypes.HEART : ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5,
                 liking > 0 ? 1 + (int) Math.round(liking * 3) : 2, 0.3, 0.1, 0.3, 0);
-        if (liking > 0 && placer != null && level.getServer().getPlayerList().getPlayer(placer) instanceof ServerPlayer player) {
-            WorkerAdvancements.award(player, WorkerAdvancements.FAVOURITE);
+        if (liking > 0) {
+            award(WorkerAdvancements.FAVOURITE);
         }
     }
 

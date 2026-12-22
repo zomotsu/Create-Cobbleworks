@@ -1,12 +1,17 @@
 package dev.factoriomon.content.worker;
 
+import com.simibubi.create.content.fluids.tank.BoilerData;
+import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import dev.factoriomon.config.FmConfig;
 import dev.factoriomon.content.worker.WorkerMath.Job;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -40,6 +45,36 @@ public class PokeHearthBlockEntity extends WorkerBlockEntity {
             level.setBlockAndUpdate(worldPosition, getBlockState().setValue(BlazeBurnerBlock.HEAT_LEVEL, heat));
         }
         super.onCrewChanged();
+    }
+
+    @Override
+    protected void effects(RandomSource random) {
+        HeatLevel heat = getBlockState().getValue(BlazeBurnerBlock.HEAT_LEVEL);
+        if (!heat.isAtLeast(HeatLevel.SMOULDERING)) {
+            return;
+        }
+        boolean burning = heat.isAtLeast(HeatLevel.KINDLED);
+        if (random.nextInt(burning ? 8 : 20) == 0) {
+            particle(heat == HeatLevel.SEETHING ? ParticleTypes.SOUL_FIRE_FLAME : burning ? ParticleTypes.FLAME : ParticleTypes.SMOKE, random, 0.3, 0.01);
+        }
+        if (burning && random.nextInt(60) == 0) {
+            particle(ParticleTypes.LAVA, random, 0.3, 0);
+        }
+        if (burning && random.nextInt(80) == 0) {
+            sound(SoundEvents.CAMPFIRE_CRACKLE, random, 0.6f);
+        }
+    }
+
+    /** An engine runs on this heat while a spring works at the same Pasture. */
+    @Override
+    public void checkAdvancements() {
+        if (crew().power() > 0 && level.getBlockEntity(worldPosition.above()) instanceof FluidTankBlockEntity tank && tank.getControllerBE() != null) {
+            BoilerData boiler = tank.getControllerBE().boiler;
+            if (boiler.attachedEngines > 0 && boiler.getMaxHeatLevelForWaterSupply() > 0 && (boiler.activeHeat > 0 || boiler.passiveHeat)
+                    && crew().worksBeside(Job.WATERING)) {
+                crew().award(WorkerAdvancements.FULL_STEAM);
+            }
+        }
     }
 
     @Override

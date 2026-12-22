@@ -2422,7 +2422,7 @@ class FmRecipeMatrixTest {
 
     @Test
     void evolutionStonesOffMeansNoStoneRecipes() {
-        assertEquals(41, stoneEntries().size(), "23 ore crushing + 10 meteorid + 4 fans + 4 paid");
+        assertEquals(42, stoneEntries().size(), "23 ore crushing + 10 meteorid + 4 fans + 5 paid");
         for (Scenario s : Scenario.all()) {
             if (!s.evolutionStones()) {
                 assertTrue(stoneEntries().stream().noneMatch(e -> e.activeIn(s)), s.toString());

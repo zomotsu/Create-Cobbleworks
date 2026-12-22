@@ -172,7 +172,8 @@ public final class PokeHearthGameTests {
     public static void advancementsAreLoaded(GameTestHelper h) {
         var advancements = h.getLevel().getServer().getAdvancements();
         h.assertTrue(advancements.get(FactorioMon.id("workers/root")) != null, "no root");
-        for (String name : new String[]{WorkerAdvancements.FULL_CREW, WorkerAdvancements.TEAMWORK, WorkerAdvancements.FAVOURITE, WorkerAdvancements.HOT_SHIFT}) {
+        for (String name : new String[]{WorkerAdvancements.FULL_CREW, WorkerAdvancements.TEAMWORK, WorkerAdvancements.FAVOURITE, WorkerAdvancements.HOT_SHIFT,
+                WorkerAdvancements.FIRST_ICE, WorkerAdvancements.FULL_STEAM}) {
             var advancement = advancements.get(FactorioMon.id("workers/" + name));
             h.assertTrue(advancement != null && advancement.value().criteria().containsKey("done"), "advancement " + name);
         }

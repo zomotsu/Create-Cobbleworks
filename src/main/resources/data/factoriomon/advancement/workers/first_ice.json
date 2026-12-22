@@ -1,0 +1,20 @@
+{
+  "parent": "factoriomon:workers/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:ice"
+    },
+    "title": {
+      "translate": "factoriomon.advancement.workers.first_ice"
+    },
+    "description": {
+      "translate": "factoriomon.advancement.workers.first_ice.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
