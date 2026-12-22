@@ -11,6 +11,8 @@ import dev.factoriomon.display.HealingChargeSource;
 import dev.factoriomon.display.HealingPowerSource;
 import dev.factoriomon.display.PastureSource;
 import dev.factoriomon.display.RestorationSource;
+import dev.factoriomon.display.TmMachineProgressSource;
+import dev.factoriomon.display.TmMachineStatusSource;
 import dev.factoriomon.display.VatProgressSource;
 import dev.factoriomon.display.VatStatusSource;
 import dev.factoriomon.display.WorkersSource;
@@ -36,6 +38,9 @@ public final class FmDisplaySources {
     public static final DeferredHolder<DisplaySource, RestorationSource> RESTORATION = SOURCES.register("restoration_tank_progress", RestorationSource::new);
     public static final DeferredHolder<DisplaySource, PastureSource> PASTURE = SOURCES.register("pasture_count", PastureSource::new);
 
+    public static final DeferredHolder<DisplaySource, TmMachineProgressSource> TM_PROGRESS = SOURCES.register("tm_machine_progress", TmMachineProgressSource::new);
+    public static final DeferredHolder<DisplaySource, TmMachineStatusSource> TM_STATUS = SOURCES.register("tm_machine_status", TmMachineStatusSource::new);
+
     private FmDisplaySources() {
     }
 
@@ -57,6 +62,8 @@ public final class FmDisplaySources {
         DisplaySource.BY_BLOCK_ENTITY.add(CobblemonBlockEntities.HEALING_MACHINE, HEALING_CHARGE.get());
         DisplaySource.BY_BLOCK_ENTITY.add(CobblemonBlockEntities.HEALING_MACHINE, HEALING_POWER.get());
         DisplaySource.BY_BLOCK_ENTITY.add(CobblemonBlockEntities.RESTORATION_TANK, RESTORATION.get());
+        DisplaySource.BY_BLOCK_ENTITY.add(CobblemonBlockEntities.TM_MACHINE, TM_STATUS.get());
+        DisplaySource.BY_BLOCK_ENTITY.add(CobblemonBlockEntities.TM_MACHINE, TM_PROGRESS.get());
         DisplaySource.BY_BLOCK.add(CobblemonBlocks.PASTURE, PASTURE.get());
     }
 }

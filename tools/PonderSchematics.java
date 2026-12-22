@@ -144,6 +144,21 @@ public class PonderSchematics {
         logistics.put(2, 1, 0, "cobblemon:fossil_analyzer", "facing", "south", "on", "false");
         logistics.write("cobblemon_logistics");
 
+        Schematic tm = new Schematic(5, 4, 5);
+        plate(tm);
+        tm.put(1, 1, 2, "cobblemon:tm_machine", "active", "false", "dispensed", "false", "empty", "true", "facing", "north", "open", "false", "waterlogged", "false");
+        tm.put(1, 1, 3, "minecraft:lever", "face", "floor", "facing", "north", "powered", "false");
+        tm.put(1, 1, 1, "create:andesite_funnel", "extracting", "true", "facing", "north", "powered", "false");
+        tm.put(0, 1, 2, "create:display_link", "facing", "west", "powered", "false");
+        tm.put(3, 1, 2, "create:mechanical_arm", "ceiling", "false");
+        tm.nbt(3, 1, 2, Map.of("id", "create:mechanical_arm", "Phase", "SEARCH_INPUTS", "InteractionPoints", List.of(
+                Map.of("Type", "create:depot", "Pos", Map.of("X", 0, "Y", 0, "Z", -2), "Mode", "TAKE"), point("tm_machine", -2, 0, 0, "DEPOSIT"))));
+        tm.put(3, 1, 3, "create:cogwheel", "axis", "y", "waterlogged", "false");
+        tm.put(3, 1, 4, "create:cogwheel", "axis", "y", "waterlogged", "false");
+        tm.put(3, 2, 4, "create:creative_motor", "facing", "down");
+        tm.put(3, 1, 0, "create:depot");
+        tm.write("tm_machine");
+
         Schematic machines = new Schematic(5, 4, 5);
         plate(machines);
         machines.put(3, 1, 2, "cobblemon:restoration_tank", "facing", "south", "on", "false", "part", "bottom", "triggered", "false");

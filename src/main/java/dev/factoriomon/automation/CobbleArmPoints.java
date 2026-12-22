@@ -3,6 +3,7 @@ package dev.factoriomon.automation;
 import com.cobblemon.mod.common.block.FossilAnalyzerBlock;
 import com.cobblemon.mod.common.block.RestorationTankBlock;
 import com.cobblemon.mod.common.block.campfirepot.CampfireBlock;
+import com.cobblemon.mod.common.block.tmmachine.TMMachineBlock;
 import com.simibubi.create.content.kinetics.mechanicalArm.AllArmInteractionPointTypes;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmBlockEntity;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPoint;
@@ -79,6 +80,19 @@ public final class CobbleArmPoints {
         @Override
         public ArmInteractionPoint createPoint(Level level, BlockPos pos, BlockState state) {
             return new ArmInteractionPoint(this, level, pos, state);
+        }
+    }
+
+    /** TM Machine (1.1.0): Blank TMs and ingredients in, finished TMs out ({@link TmMachineHandler}). */
+    public static final class TmMachine extends ArmInteractionPointType {
+        @Override
+        public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
+            return FmConfig.on(FmConfig.COMMON.tmMachines) && state.getBlock() instanceof TMMachineBlock;
+        }
+
+        @Override
+        public ArmInteractionPoint createPoint(Level level, BlockPos pos, BlockState state) {
+            return new TopPoint(this, level, pos, state, .75);
         }
     }
 

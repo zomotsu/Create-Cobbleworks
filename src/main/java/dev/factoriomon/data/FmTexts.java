@@ -219,6 +219,18 @@ public final class FmTexts {
             "The Fossil Analyzer takes fossils one at a time",
             "Анализатор окаменелостей берёт окаменелости по одной");
 
+    public static final Scene PONDER_TM_MACHINE = scene("tm_machine", "Printing TMs with Create", "Печать ТМ с помощью Create",
+            "Choose a move in the TM Machine once, by hand. It remembers the move",
+            "Приём в ТМ станке выбирается один раз, вручную. Станок его запоминает",
+            "With a redstone signal the machine prints one TM after another. Machines can load it only while the signal is on",
+            "С сигналом редстоуна станок печатает ТМ одну за другой. Загружать его механизмами можно, только пока сигнал включён",
+            "A Mechanical Arm brings Blank TMs and the ingredients of the move. Funnels and chutes can do it too",
+            "Механическая рука приносит пустые ТМ и ингредиенты приёма. Подойдут и шлюзы с жёлобами",
+            "Take finished TMs out with a funnel, a chute or another arm",
+            "Готовые ТМ забирайте шлюзом, жёлобом или второй рукой",
+            "A Display Link shows what is being printed and what is missing",
+            "Передатчик информации показывает, что печатается и чего не хватает");
+
     public static final Scene PONDER_MACHINES = scene("cobblemon_machines", "Feeding the Machines of Cobblemon", "Питание машин Cobblemon",
             "Organic Slurry is mixed in a Basin from water, Bone Meal and berries, apricorns or other plants",
             "Питательная пульпа смешивается в чаше из воды, костной муки и ягод, априкорнов или других растений",
@@ -279,7 +291,7 @@ public final class FmTexts {
 
     public static final List<Scene> PONDER_SCENES = List.of(PONDER_BASICS, PONDER_LEVERS, PONDER_SCRAP_LOOP, PONDER_STAMP_PRESS,
             PONDER_APOTHECARY_VAT, PONDER_VAT_LOGISTICS, PONDER_POKE_DYNAMO, PONDER_POKE_HEARTH, PONDER_POKE_WATER, PONDER_POKE_GENERATOR,
-            PONDER_BALL_LINE, PONDER_HARVEST, PONDER_LOGISTICS, PONDER_MACHINES, PONDER_POKE_FARM);
+            PONDER_BALL_LINE, PONDER_HARVEST, PONDER_LOGISTICS, PONDER_MACHINES, PONDER_TM_MACHINE, PONDER_POKE_FARM);
 
     private FmTexts() {
     }
@@ -700,12 +712,19 @@ public final class FmTexts {
                 {"healing_machine_charge", "Healing Machine: charge", "Лечебная машина: заряд"},
                 {"healing_machine_power", "Healing Machine: power", "Лечебная машина: питание"},
                 {"restoration_tank_progress", "Restoration Tank: progress", "Восстанавливающий резервуар: ход"},
+                {"tm_machine_status", "TM Machine: status", "ТМ станок: состояние"},
+                {"tm_machine_progress", "TM Machine: progress", "ТМ станок: ход печати"},
                 {"pasture_count", "Pasture: Pokémon", "Пастбище: покемоны"}}) {
             FmLang.both(key("display_source." + s[0]), s[1], s[2]);
         }
         FmLang.both(key("display.healing_power.powered"), "⚡ %1$s FE/t · charge %2$s/%3$s", "⚡ %1$s FE/т · заряд %2$s/%3$s");
         FmLang.both(key("display.healing_power.emergency"), "Passive mode · %1$s s per full charge", "Пассивный режим · %1$s с на полный заряд");
         FmLang.both(key("display.healing_power.buffer"), "Buffer %1$s FE, no intake", "Буфер %1$s FE, питания нет");
+        FmLang.both(key("display.tm_machine.no_move"), "No move chosen", "Приём не выбран");
+        FmLang.both(key("display.tm_machine.printing"), "Printing: %1$s", "Печатает: %1$s");
+        FmLang.both(key("display.tm_machine.full"), "Take out the TM: %1$s", "Заберите ТМ: %1$s");
+        FmLang.both(key("display.tm_machine.missing"), "Needs: %2$s ×%3$s · %1$s", "Нужно: %2$s ×%3$s · %1$s");
+        FmLang.both(key("display.tm_machine.ready"), "No redstone signal: %1$s", "Нет сигнала: %1$s");
         FmLang.both(key("display.calibrator.idle"), "Waiting", "Ожидает");
         FmLang.both(key("display.calibrator.no_die"), "No die", "Нет штампа");
         FmLang.both(key("display.calibrator.overspeed"), "Overspeed!", "Перекрутка!");

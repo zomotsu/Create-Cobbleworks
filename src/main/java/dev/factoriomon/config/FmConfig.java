@@ -94,6 +94,8 @@ public final class FmConfig {
         public final ModConfigSpec.BooleanValue campfirePots;
         public final ModConfigSpec.BooleanValue fossilMachines;
         public final ModConfigSpec.BooleanValue displayCases;
+        /** 1.1.0: the TM Machine takes and gives items through funnels, chutes and Mechanical Arms. */
+        public final ModConfigSpec.BooleanValue tmMachines;
         /** 0.9.0: Healing Machine takes Forge Energy (with Create: New Age) and charges in seconds instead of minutes. */
         public final ModConfigSpec.BooleanValue healingMachinePower;
         /** 0.9.0: the Restoration Tank takes organic slurry through pipes (a fluid capability); off: only items, as in 0.8.0. */
@@ -296,6 +298,10 @@ public final class FmConfig {
             displayCases = flag(b, "automation.displayCases", true,
                     "Display cases work with funnels", "Витрины работают со шлюзами",
                     "One item in, taken out from below.", "Один предмет внутрь, забирается снизу.");
+            tmMachines = flag(b, "automation.tmMachines", true,
+                    "TM Machines work with Create", "ТМ станок работает с Create",
+                    "Blank TMs and the ingredients of the chosen move go in, finished TMs come out: funnels, chutes, Mechanical Arms. The machine takes items only while it prints or has a redstone signal, as with a hopper.",
+                    "Пустые ТМ и ингредиенты выбранного приёма кладутся внутрь, готовые ТМ забираются: шлюзы, жёлобы, механические руки. Станок принимает предметы, только пока печатает или получает сигнал редстоуна, как и от воронки.");
             healingMachinePower = flag(b, "automation.healingMachinePower", false,
                     "Healing Machine runs on Forge Energy", "Лечебная машина работает на Forge Energy",
                     "Off by default, so installing Create: New Age changes nothing about the Healing Machine. On, with Create: New Age: the "
@@ -328,8 +334,8 @@ public final class FmConfig {
                             + "Читается на лету, перезапуск не нужен. Выключено: дроп Cobblemon.");
             cobblemonDisplaySources = flag(b, "automation.cobblemonDisplaySources", true,
                     "Display Links read Cobblemon machines", "Табло Create читают машины Cobblemon",
-                    "Healing Machine charge, Restoration Tank progress and Pasture count. Off: these sources show nothing.",
-                    "Заряд лечебной машины, ход восстанавливающего резервуара и число покемонов на пастбище. Выключено: эти источники пусты.");
+                    "Healing Machine charge, Restoration Tank progress, TM Machine work and Pasture count. Off: these sources show nothing.",
+                    "Заряд лечебной машины, ход восстанавливающего резервуара, работа ТМ станка и число покемонов на пастбище. Выключено: эти источники пусты.");
             b.pop();
         }
 

@@ -898,7 +898,7 @@ public final class AutomationGameTests {
      * A Mechanical Arm; with {@code rpm} also a cogwheel south of it (the arm's base is a cog) on a creative motor,
      * turning from the next tick.
      */
-    private static ArmBlockEntity placeArm(GameTestHelper h, BlockPos pos, int rpm) {
+    static ArmBlockEntity placeArm(GameTestHelper h, BlockPos pos, int rpm) {
         h.setBlock(pos, AllBlocks.MECHANICAL_ARM.getDefaultState());
         if (rpm != 0) {
             BlockPos cog = pos.south();
@@ -911,7 +911,7 @@ public final class AutomationGameTests {
     }
 
     /** Gives the arm its targets as Create stores them after a player picks them with the arm item. */
-    private static void setArmPoints(GameTestHelper h, ArmBlockEntity arm, ArmInteractionPoint... points) {
+    static void setArmPoints(GameTestHelper h, ArmBlockEntity arm, ArmInteractionPoint... points) {
         var registries = h.getLevel().registryAccess();
         CompoundTag tag = arm.saveWithoutMetadata(registries);
         ListTag list = new ListTag();

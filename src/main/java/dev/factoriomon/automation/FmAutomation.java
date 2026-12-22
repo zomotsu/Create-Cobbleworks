@@ -51,6 +51,7 @@ public final class FmAutomation {
         ARM_POINTS.register("campfire_pot", CobbleArmPoints.CampfirePot::new);
         ARM_POINTS.register("fossil_analyzer", CobbleArmPoints.FossilAnalyzer::new);
         ARM_POINTS.register("restoration_tank", CobbleArmPoints.RestorationTank::new);
+        ARM_POINTS.register("tm_machine", CobbleArmPoints.TmMachine::new);
     }
 
     private FmAutomation() {
@@ -120,6 +121,10 @@ public final class FmAutomation {
         if (!event.isBlockRegistered(items, CobblemonBlocks.FOSSIL_ANALYZER)) {
             event.registerBlockEntity(items, CobblemonBlockEntities.FOSSIL_ANALYZER, (analyzer, side) ->
                     FmConfig.on(FmConfig.COMMON.fossilMachines) ? new FossilAnalyzerHandler(analyzer, side) : null);
+        }
+        if (!event.isBlockRegistered(items, CobblemonBlocks.TM_MACHINE)) {
+            event.registerBlockEntity(items, CobblemonBlockEntities.TM_MACHINE, (machine, side) ->
+                    FmConfig.on(FmConfig.COMMON.tmMachines) ? new TmMachineHandler(machine) : null);
         }
         // 0.9.0: the Healing Machine takes Forge Energy (receive only) with Create: New Age; null otherwise, as without us
         var energy = Capabilities.EnergyStorage.BLOCK;

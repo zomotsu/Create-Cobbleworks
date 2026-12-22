@@ -2,6 +2,7 @@ package dev.factoriomon.client.ponder;
 
 import com.cobblemon.mod.common.CobblemonBlocks;
 import com.cobblemon.mod.common.CobblemonItems;
+import com.cobblemon.mod.common.block.tmmachine.TMMachineBlock;
 import com.cobblemon.mod.common.block.HealingMachineBlock;
 import com.cobblemon.mod.common.block.HeartyGrainsBlock;
 import com.cobblemon.mod.common.block.MonitorBlock;
@@ -179,6 +180,78 @@ public final class CobblemonScenes {
     }
 
     // Machines
+
+    /** The TM Machine at (1,1,2) with a lever, a funnel and a Display Link; the arm at (3,1,2) takes from a depot. */
+    public static void tmMachine(SceneBuilder builder, SceneBuildingUtil util) {
+        FmTexts.Scene texts = FmTexts.PONDER_TM_MACHINE;
+        int[] next = {0};
+        CreateSceneBuilder scene = begin(builder, util, texts);
+        BlockPos machine = util.grid().at(1, 1, 2);
+        BlockPos lever = util.grid().at(1, 1, 3);
+        BlockPos arm = util.grid().at(3, 1, 2);
+        BlockPos depot = util.grid().at(3, 1, 0);
+        BlockPos funnel = util.grid().at(1, 1, 1);
+        BlockPos link = util.grid().at(0, 1, 2);
+        ItemStack blank = new ItemStack(CobblemonItems.BLANK_TM);
+        Vec3 top = util.vector().topOf(machine);
+
+        scene.world().showSection(util.select().position(machine), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(80).attachKeyFrame().text(texts.text(next[0]++)).pointAt(top).placeNearTarget();
+        scene.overlay().showControls(top, Pointing.DOWN, 50).rightClick();
+        scene.idle(90);
+        scene.world().showSection(util.select().position(lever), Direction.NORTH);
+        scene.idle(10);
+        scene.world().toggleRedstonePower(util.select().position(lever));
+        scene.effects().indicateRedstone(lever);
+        scene.overlay().showText(110).attachKeyFrame().colored(PonderPalette.RED).text(texts.text(next[0]++)).pointAt(util.vector().centerOf(lever)).placeNearTarget();
+        scene.idle(120);
+
+        // The arm
+        Selection cogs = util.select().fromTo(3, 1, 3, 3, 2, 4);
+        scene.world().showSection(cogs.add(util.select().position(arm)), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().position(3, 1, 3), -32);
+        scene.world().setKineticSpeed(util.select().fromTo(3, 1, 4, 3, 2, 4), 32);
+        scene.world().setKineticSpeed(util.select().position(arm), 32);
+        scene.world().showSection(util.select().position(depot), Direction.DOWN);
+        scene.idle(10);
+        scene.world().createItemOnBeltLike(depot, Direction.UP, blank);
+        scene.idle(10);
+        scene.overlay().showText(110).attachKeyFrame().text(texts.text(next[0]++)).pointAt(util.vector().blockSurface(arm, Direction.WEST)).independent(20);
+        scene.world().instructArm(arm, Phase.MOVE_TO_INPUT, ItemStack.EMPTY, 0);
+        scene.idle(25);
+        scene.world().removeItemsFromBelt(depot);
+        scene.world().instructArm(arm, Phase.SEARCH_OUTPUTS, blank, -1);
+        scene.idle(20);
+        scene.world().instructArm(arm, Phase.MOVE_TO_OUTPUT, blank, 0);
+        scene.idle(25);
+        scene.world().instructArm(arm, Phase.SEARCH_INPUTS, ItemStack.EMPTY, -1);
+        tm(scene, machine, false, true, false);
+        scene.idle(60);
+
+        // Out
+        tm(scene, machine, true, false, true);
+        scene.effects().indicateSuccess(machine);
+        scene.world().showSection(util.select().position(funnel), Direction.SOUTH);
+        scene.idle(10);
+        scene.overlay().showText(80).attachKeyFrame().colored(PonderPalette.GREEN).text(texts.text(next[0]++)).pointAt(util.vector().centerOf(funnel)).placeNearTarget();
+        scene.idle(10);
+        scene.world().flapFunnel(funnel, true);
+        tm(scene, machine, true, false, false);
+        scene.world().createItemEntity(util.vector().centerOf(funnel).add(0, -.2, -.3), Vec3.ZERO, new ItemStack(CobblemonItems.TECHNICAL_MACHINE));
+        scene.idle(80);
+
+        scene.world().showSection(util.select().position(link), Direction.EAST);
+        scene.idle(10);
+        scene.world().flashDisplayLink(link);
+        scene.overlay().showText(80).attachKeyFrame().text(texts.text(next[0]++)).pointAt(util.vector().centerOf(link)).placeNearTarget();
+        scene.idle(90);
+    }
+
+    private static void tm(CreateSceneBuilder scene, BlockPos machine, boolean empty, boolean active, boolean dispensed) {
+        scene.world().modifyBlock(machine, s -> s.setValue(TMMachineBlock.Companion.getEMPTY(), empty)
+                .setValue(TMMachineBlock.Companion.getACTIVE(), active).setValue(TMMachineBlock.Companion.getDISPENSED(), dispensed), false);
+    }
 
     public static void machines(SceneBuilder builder, SceneBuildingUtil util) {
         FmTexts.Scene texts = FmTexts.PONDER_MACHINES;

@@ -1,9 +1,16 @@
 package dev.factoriomon.display;
 
+import com.cobblemon.mod.common.CobblemonItems;
+import com.cobblemon.mod.common.api.moves.MoveTemplate;
+import com.cobblemon.mod.common.api.moves.Moves;
+import com.cobblemon.mod.common.api.tms.TechnicalMachine;
+import com.cobblemon.mod.common.api.tms.TechnicalMachineRecipe;
+import com.cobblemon.mod.common.api.tms.TechnicalMachines;
 import com.cobblemon.mod.common.block.PastureBlock;
 import com.cobblemon.mod.common.block.entity.HealingMachineBlockEntity;
 import com.cobblemon.mod.common.block.entity.PokemonPastureBlockEntity;
 import com.cobblemon.mod.common.block.entity.RestorationTankBlockEntity;
+import com.cobblemon.mod.common.block.entity.TMMachineBlockEntity;
 import com.cobblemon.mod.common.block.multiblock.FossilMultiblockStructure;
 import dev.factoriomon.FactorioMon;
 import dev.factoriomon.automation.FeBuffer;
@@ -16,9 +23,13 @@ import dev.factoriomon.content.vat.ApothecaryVatBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.List;
+
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -139,6 +150,44 @@ public final class DisplayValues {
             return Math.min(1f, structure.getOrganicMaterialInside() / (float) FossilMultiblockStructure.MATERIAL_TO_START);
         }
         return Math.max(0f, Math.min(1f, 1f - structure.getTimeRemaining() / (float) FossilMultiblockStructure.TIME_TO_TAKE));
+    }
+
+    @Nullable
+    public static Float tmMachineProgress(@Nullable BlockEntity be) {
+        return cobblemonOn() && be instanceof TMMachineBlockEntity machine && machine.getBurnActive()
+                ? Math.min(1f, machine.getBurnProgress() / (float) TMMachineBlockEntity.BURN_TOTAL_TIME) : null;
+    }
+
+    /** 1.1.0: what the TM Machine prints, or the first thing it waits for: a move, room for the TM, an item, a signal. */
+    public static MutableComponent tmMachineStatus(@Nullable BlockEntity be) {
+        if (!cobblemonOn() || !(be instanceof TMMachineBlockEntity machine) || machine.getLevel() == null) {
+            return Component.empty();
+        }
+        String key = FactorioMon.ID + ".display.tm_machine.";
+        MoveTemplate move = machine.getActiveMove() == null ? null : Moves.getByName(machine.getActiveMove());
+        TechnicalMachine tm = move == null ? null : TechnicalMachines.INSTANCE.getMoveToTM().get(move);
+        if (tm == null) {
+            return Component.translatable(key + "no_move");
+        }
+        if (machine.getBurnActive()) {
+            return Component.translatable(key + "printing", tm.translatedMoveName());
+        }
+        if (machine.isOutputBlocked()) {
+            return Component.translatable(key + "full", tm.translatedMoveName());
+        }
+        if (!machine.getItem(1).is(CobblemonItems.BLANK_TM)) {
+            return Component.translatable(key + "missing", tm.translatedMoveName(), CobblemonItems.BLANK_TM.getDescription(), 1);
+        }
+        List<TechnicalMachineRecipe> recipe = tm.getClampedRecipe(3);
+        for (int i = 0; recipe != null && i < recipe.size(); i++) {
+            ItemStack inside = machine.getItem(2 + i);
+            int has = recipe.get(i).getIngredient().test(inside) ? inside.getCount() : 0;
+            ItemStack[] fits = recipe.get(i).getIngredient().getItems();
+            if (has < recipe.get(i).getCount() && fits.length > 0) {
+                return Component.translatable(key + "missing", tm.translatedMoveName(), fits[0].getHoverName(), recipe.get(i).getCount() - has);
+            }
+        }
+        return Component.translatable(key + "ready", tm.translatedMoveName());
     }
 
     /** The pasture block entity lives in the bottom half; a source pointing at the top half reads the one below. */

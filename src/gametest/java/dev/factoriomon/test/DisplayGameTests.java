@@ -51,6 +51,7 @@ public final class DisplayGameTests {
                 List.of(FmDisplaySources.VAT_PROGRESS.get(), FmDisplaySources.VAT_STATUS.get()));
         check(h, DisplaySource.BY_BLOCK_ENTITY.get(CobblemonBlockEntities.HEALING_MACHINE), List.of(FmDisplaySources.HEALING_CHARGE.get(), FmDisplaySources.HEALING_POWER.get()));
         check(h, DisplaySource.BY_BLOCK_ENTITY.get(CobblemonBlockEntities.RESTORATION_TANK), List.of(FmDisplaySources.RESTORATION.get()));
+        check(h, DisplaySource.BY_BLOCK_ENTITY.get(CobblemonBlockEntities.TM_MACHINE), List.of(FmDisplaySources.TM_STATUS.get(), FmDisplaySources.TM_PROGRESS.get()));
         check(h, DisplaySource.BY_BLOCK.get(CobblemonBlocks.PASTURE), List.of(FmDisplaySources.PASTURE.get()));
         h.succeed();
     }
