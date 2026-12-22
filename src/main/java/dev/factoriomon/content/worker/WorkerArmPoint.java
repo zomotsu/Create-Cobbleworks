@@ -16,7 +16,7 @@ public final class WorkerArmPoint {
     public static final class Type extends ArmInteractionPointType {
         @Override
         public boolean canCreatePoint(Level level, BlockPos pos, BlockState state) {
-            return FmBlocks.POKE_DYNAMO.has(state) || FmBlocks.POKE_HEARTH.has(state);
+            return FmBlocks.POKE_DYNAMO.has(state) || state.getBlock() instanceof WorkerBlock<?>;
         }
 
         @Override

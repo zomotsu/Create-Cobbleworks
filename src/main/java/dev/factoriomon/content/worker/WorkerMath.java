@@ -5,6 +5,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -17,14 +18,28 @@ public final class WorkerMath {
     /** What a block needs its Pokémon for, with the types that can do it. */
     public enum Job {
         /** Poké Dynamo: turns a shaft; judged by Attack. */
-        TURNING(Map.of("fighting", 1.0, "ground", 1.0, "rock", 0.75, "steel", 0.75)),
-        /** Poké Hearth: heats what stands on it; judged by Special Attack. */
-        HEATING(Map.of("fire", 1.0));
+        TURNING(true, Map.of("fighting", 1.0, "ground", 1.0, "rock", 0.75, "steel", 0.75)),
+        /** Poké Hearth: heats what stands on it. The rest is judged by Special Attack. */
+        HEATING(false, Map.of("fire", 1.0)),
+        /** Poké Spring: fills a tank with water. */
+        WATERING(false, Map.of("water", 1.0)),
+        /** Poké Freezer: turns water into ice. */
+        FREEZING(false, Map.of("ice", 1.0));
 
+        private final boolean physical;
         private final Map<String, Double> types;
 
-        Job(Map<String, Double> types) {
+        Job(boolean physical, Map<String, Double> types) {
+            this.physical = physical;
             this.types = types;
+        }
+
+        public boolean isPhysical() {
+            return physical;
+        }
+
+        public String id() {
+            return name().toLowerCase(Locale.ROOT);
         }
     }
 
@@ -34,17 +49,17 @@ public final class WorkerMath {
 
     /** Settings of the workers, server config section {@code workers}. */
     public record Settings(boolean enabled, double suPerLevel, int maxPerDynamo, double hungryMultiplier, double teamworkMultiplier,
-                           int berryMinutes, double favouriteMultiplier, int heatPower, int superheatPower, boolean workWhenOwnerOffline) {
-        public static final Settings DEFAULTS = new Settings(true, 4.0, 4, 0.5, 1.1, 5, 1.5, 800, 1600, true);
+                           int berryMinutes, double favouriteMultiplier, int heatPower, int superheatPower, double waterPower, int icePower, boolean workWhenOwnerOffline) {
+        public static final Settings DEFAULTS = new Settings(true, 4.0, 4, 0.5, 1.1, 5, 1.5, 800, 1600, 20, 4000, true);
     }
 
     /**
      * {@code name} is the translation key of the species; {@code taste} the favourite flavour of its nature, empty for a
-     * neutral one; {@code turning} and {@code heating} are type x stat for the two jobs, 0 when it cannot do it.
+     * neutral one; {@code skills} are type x stat for the jobs it can do.
      */
-    public record Candidate(UUID id, String name, int level, String taste, double turning, double heating) {
+    public record Candidate(UUID id, String name, int level, String taste, Map<Job, Double> skills) {
         public int power(Job job, Settings settings) {
-            return (int) Math.round(settings.suPerLevel() * level * (job == Job.TURNING ? turning : heating));
+            return (int) Math.round(settings.suPerLevel() * level * skills.getOrDefault(job, 0.0));
         }
     }
 
@@ -107,6 +122,16 @@ public final class WorkerMath {
         // Thresholds the wrong way round: superheating never comes before heating
         return power < settings.heatPower() ? Heat.PASSIVE
                 : power < Math.max(settings.heatPower(), settings.superheatPower()) ? Heat.HEATED : Heat.SUPERHEATED;
+    }
+
+    /** Millibuckets of water per tick. */
+    public static double waterPerTick(int power, Settings settings) {
+        return power / settings.waterPower();
+    }
+
+    /** Blocks of ice per tick. */
+    public static double icePerTick(int power, Settings settings) {
+        return power / (settings.icePower() * 20.0);
     }
 
     // Berries

@@ -17,6 +17,8 @@ import dev.factoriomon.FactorioMon;
 import dev.factoriomon.client.CalibratorRenderer;
 import dev.factoriomon.client.CalibratorVisual;
 import dev.factoriomon.client.PokeDynamoRenderer;
+import dev.factoriomon.client.PokeDynamoVisual;
+import dev.factoriomon.client.WorkerTankRenderer;
 import dev.factoriomon.client.StampPressRenderer;
 import dev.factoriomon.client.StampPressVisual;
 import dev.factoriomon.client.ApothecaryVatRenderer;
@@ -28,7 +30,11 @@ import dev.factoriomon.content.vat.VatMath;
 import dev.factoriomon.content.worker.PokeDynamoBlock;
 import dev.factoriomon.content.worker.PokeDynamoBlockEntity;
 import dev.factoriomon.content.worker.PokeHearthBlock;
+import dev.factoriomon.content.worker.PokeFreezerBlock;
+import dev.factoriomon.content.worker.PokeFreezerBlockEntity;
 import dev.factoriomon.content.worker.PokeHearthBlockEntity;
+import dev.factoriomon.content.worker.PokeSpringBlock;
+import dev.factoriomon.content.worker.PokeSpringBlockEntity;
 import dev.factoriomon.content.worker.WorkerArmPoint;
 import dev.factoriomon.config.FmConfig;
 import dev.factoriomon.content.calibrator.CalibratorArmPoint;
@@ -139,6 +145,7 @@ public final class FmBlocks {
 
     public static final BlockEntityEntry<PokeDynamoBlockEntity> POKE_DYNAMO_BE = R
             .blockEntity("poke_dynamo", PokeDynamoBlockEntity::new)
+            .visual(() -> PokeDynamoVisual::new, false)
             .validBlocks(POKE_DYNAMO)
             .renderer(() -> PokeDynamoRenderer::new)
             .register();
@@ -168,6 +175,42 @@ public final class FmBlocks {
             .validBlocks(POKE_HEARTH)
             .register();
 
+    /** 1.1.0 (PLAN_110 15): Water Pokémon fill its tank. */
+    public static final BlockEntry<PokeSpringBlock> POKE_SPRING = R.block("poke_spring", PokeSpringBlock::new)
+            .initialProperties(SharedProperties::stone)
+            .properties(p -> p.mapColor(MapColor.COLOR_ORANGE).noOcclusion())
+            .transform(TagGen.pickaxeOnly())
+            .blockstate((c, p) -> p.simpleBlock(c.getEntry(), p.models().getExistingFile(FactorioMon.id("block/poke_spring/block"))))
+            .lang("Poké Spring")
+            .item()
+            .model((c, p) -> p.withExistingParent(c.getName(), FactorioMon.id("block/poke_spring/block")))
+            .build()
+            .register();
+
+    public static final BlockEntityEntry<PokeSpringBlockEntity> POKE_SPRING_BE = R
+            .blockEntity("poke_spring", PokeSpringBlockEntity::new)
+            .validBlocks(POKE_SPRING)
+            .renderer(() -> WorkerTankRenderer::new)
+            .register();
+
+    /** 1.1.0 (PLAN_110 15): Ice Pokémon turn water into ice. */
+    public static final BlockEntry<PokeFreezerBlock> POKE_FREEZER = R.block("poke_freezer", PokeFreezerBlock::new)
+            .initialProperties(SharedProperties::stone)
+            .properties(p -> p.mapColor(MapColor.ICE).noOcclusion())
+            .transform(TagGen.pickaxeOnly())
+            .blockstate((c, p) -> p.simpleBlock(c.getEntry(), p.models().getExistingFile(FactorioMon.id("block/poke_freezer/block"))))
+            .lang("Poké Freezer")
+            .item()
+            .model((c, p) -> p.withExistingParent(c.getName(), FactorioMon.id("block/poke_freezer/block")))
+            .build()
+            .register();
+
+    public static final BlockEntityEntry<PokeFreezerBlockEntity> POKE_FREEZER_BE = R
+            .blockEntity("poke_freezer", PokeFreezerBlockEntity::new)
+            .validBlocks(POKE_FREEZER)
+            .renderer(() -> WorkerTankRenderer::new)
+            .register();
+
     private static final DeferredRegister<ArmInteractionPointType> ARM_POINTS =
             DeferredRegister.create(CreateRegistries.ARM_INTERACTION_POINT_TYPE, FactorioMon.ID);
 
@@ -180,6 +223,8 @@ public final class FmBlocks {
         FmLang.ru("block." + FactorioMon.ID + ".apothecary_vat", "Аптечный чан");
         FmLang.ru("block." + FactorioMon.ID + ".poke_dynamo", "Поке-динамо");
         FmLang.ru("block." + FactorioMon.ID + ".poke_hearth", "Поке-очаг");
+        FmLang.ru("block." + FactorioMon.ID + ".poke_spring", "Поке-родник");
+        FmLang.ru("block." + FactorioMon.ID + ".poke_freezer", "Поке-морозильник");
     }
 
     private FmBlocks() {
@@ -194,7 +239,11 @@ public final class FmBlocks {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CALIBRATOR_BE.get(), CalibratorBlockEntity::itemCapability);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, CALIBRATOR_BE.get(), CalibratorBlockEntity::fluidCapability);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, POKE_DYNAMO_BE.get(), (be, side) -> be.crew().automation());
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, POKE_HEARTH_BE.get(), (be, side) -> be.crew().automation());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, POKE_HEARTH_BE.get(), PokeHearthBlockEntity::itemCapability);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, POKE_SPRING_BE.get(), PokeSpringBlockEntity::itemCapability);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, POKE_FREEZER_BE.get(), PokeFreezerBlockEntity::itemCapability);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, POKE_SPRING_BE.get(), (be, side) -> be.tank());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, POKE_FREEZER_BE.get(), (be, side) -> be.tank());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, APOTHECARY_VAT_BE.get(), ApothecaryVatBlockEntity::itemCapability);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, APOTHECARY_VAT_BE.get(), ApothecaryVatBlockEntity::fluidCapability);
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, APOTHECARY_VAT_BE.get(), ApothecaryVatBlockEntity::energyCapability);

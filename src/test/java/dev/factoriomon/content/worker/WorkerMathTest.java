@@ -21,14 +21,16 @@ class WorkerMathTest {
 
     private static final List<Job> FOUR = Collections.nCopies(4, Job.TURNING);
 
+    private static final Map<Job, Double> TURNS = Map.of(Job.TURNING, 1.0);
+
     private static int stress(int level, List<String> types, int attack) {
-        return new Candidate(new UUID(0, 0), "x", level, "", WorkerMath.factor(Job.TURNING, types, attack), 0).power(Job.TURNING, S);
+        return new Candidate(new UUID(0, 0), "x", level, "", Map.of(Job.TURNING, WorkerMath.factor(Job.TURNING, types, attack))).power(Job.TURNING, S);
     }
 
     private static List<Candidate> crew(String... names) {
         List<Candidate> crew = new ArrayList<>();
         for (String name : names) {
-            crew.add(new Candidate(new UUID(1, crew.size()), name, 50, "", 1.0, 0)); // 200 SU each
+            crew.add(new Candidate(new UUID(1, crew.size()), name, 50, "", TURNS)); // 200 SU each
         }
         return crew;
     }
@@ -41,7 +43,7 @@ class WorkerMathTest {
         assertEquals(440, WorkerMath.total(crew("a", "a", "a", "a"), Job.TURNING, false, S));
         assertEquals(600, WorkerMath.total(crew("a", "a", "a"), Job.TURNING, true, S)); // not a full crew
         assertEquals(0, WorkerMath.total(List.of(), Job.TURNING, true, S));
-        WorkerMath.Settings solo = new WorkerMath.Settings(true, 4, 1, 0.5, 1.1, 5, 1.5, 800, 1600, true);
+        WorkerMath.Settings solo = new WorkerMath.Settings(true, 4, 1, 0.5, 1.1, 5, 1.5, 800, 1600, 20, 4000, true);
         assertEquals(200, WorkerMath.total(crew("a"), Job.TURNING, true, solo)); // one Pokémon is not a team
     }
 
@@ -73,9 +75,9 @@ class WorkerMathTest {
     void dynamosNeverShareAWorker() {
         List<Candidate> all = new ArrayList<>();
         for (int i = 0; i < 10; i++) {
-            all.add(new Candidate(new UUID(0, i), "p" + i, 50, "", i < 5 ? 1.0 : 0.5, 0));
+            all.add(new Candidate(new UUID(0, i), "p" + i, 50, "", Map.of(Job.TURNING, i < 5 ? 1.0 : 0.5)));
         }
-        all.add(new Candidate(new UUID(0, 99), "lazy", 50, "", 0, 0));
+        all.add(new Candidate(new UUID(0, 99), "lazy", 50, "", Map.of()));
         HashSet<UUID> seen = new HashSet<>();
         int[] sizes = new int[4];
         for (int d = 0; d < 4; d++) {
@@ -91,8 +93,8 @@ class WorkerMathTest {
 
     @Test
     void oneWorkerForTwoJobs() {
-        Candidate blaziken = new Candidate(new UUID(0, 1), "blaziken", 50, "", 1.2, 1.1);
-        Candidate machop = new Candidate(new UUID(0, 2), "machop", 20, "", 1.0, 0);
+        Candidate blaziken = new Candidate(new UUID(0, 1), "blaziken", 50, "", Map.of(Job.TURNING, 1.2, Job.HEATING, 1.1));
+        Candidate machop = new Candidate(new UUID(0, 2), "machop", 20, "", TURNS);
         List<List<Candidate>> crews = WorkerMath.assign(List.of(Job.HEATING, Job.TURNING), List.of(machop, blaziken), S);
         assertEquals(List.of(List.of(blaziken), List.of(machop)), crews);
         assertEquals(List.of(), WorkerMath.assign(List.of(Job.TURNING, Job.HEATING), List.of(machop, blaziken), S).get(1));
@@ -102,7 +104,7 @@ class WorkerMathTest {
     void heatLevels() {
         assertEquals(List.of(Heat.NONE, Heat.PASSIVE, Heat.PASSIVE, Heat.HEATED, Heat.HEATED, Heat.SUPERHEATED),
                 List.of(0, 1, 799, 800, 1599, 1600).stream().map(p -> WorkerMath.heat(p, S)).toList());
-        WorkerMath.Settings crossed = new WorkerMath.Settings(true, 4, 4, 0.5, 1.1, 5, 1.5, 1000, 500, true);
+        WorkerMath.Settings crossed = new WorkerMath.Settings(true, 4, 4, 0.5, 1.1, 5, 1.5, 1000, 500, 20, 4000, true);
         assertEquals(Heat.PASSIVE, WorkerMath.heat(700, crossed));
     }
 
@@ -113,10 +115,19 @@ class WorkerMathTest {
         assertEquals(Set.of(), WorkerMath.leadingTastes(Map.of("spicy", 10, "sweet", 10, "dry", 10)));
         assertEquals(Set.of(), WorkerMath.leadingTastes(Map.of("spicy", 0)));
         assertEquals(Set.of(), WorkerMath.leadingTastes(Map.of()));
-        List<Candidate> crew = List.of(new Candidate(new UUID(0, 1), "a", 50, "spicy", 1, 0), new Candidate(new UUID(0, 2), "a", 50, "", 1, 0));
+        List<Candidate> crew = List.of(new Candidate(new UUID(0, 1), "a", 50, "spicy", TURNS), new Candidate(new UUID(0, 2), "a", 50, "", TURNS));
         assertEquals(0.5, WorkerMath.liking(crew, Set.of("spicy")));
         assertEquals(6000, WorkerMath.berryTicks(0, S));
         assertEquals(7500, WorkerMath.berryTicks(0.5, S));
         assertEquals(9000, WorkerMath.berryTicks(1, S));
+    }
+
+    @Test
+    void waterAndIce() {
+        assertEquals(40, WorkerMath.waterPerTick(800, S));
+        assertEquals(0.01, WorkerMath.icePerTick(800, S), 1e-9); // one in five seconds
+        assertEquals(1.0, WorkerMath.typeFactor(Job.WATERING, List.of("water", "ice")));
+        assertEquals(1.0, WorkerMath.typeFactor(Job.FREEZING, List.of("water", "ice")));
+        assertEquals(0, WorkerMath.typeFactor(Job.FREEZING, List.of("water")));
     }
 }

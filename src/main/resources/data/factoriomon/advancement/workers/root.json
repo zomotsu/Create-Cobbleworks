@@ -33,12 +33,34 @@
           }
         ]
       }
+    },
+    "spring": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "factoriomon:poke_spring"
+          }
+        ]
+      }
+    },
+    "freezer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "factoriomon:poke_freezer"
+          }
+        ]
+      }
     }
   },
   "requirements": [
     [
       "dynamo",
-      "hearth"
+      "hearth",
+      "spring",
+      "freezer"
     ]
   ]
 }

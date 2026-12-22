@@ -11,7 +11,6 @@ import dev.factoriomon.automation.HealingPower;
 import dev.factoriomon.registry.FmAttachments;
 import dev.factoriomon.config.FmConfig;
 import dev.factoriomon.content.worker.WorkerCrew;
-import dev.factoriomon.content.worker.WorkerMath;
 import dev.factoriomon.content.calibrator.CalibratorBlockEntity;
 import dev.factoriomon.content.vat.ApothecaryVatBlockEntity;
 import net.minecraft.core.BlockPos;
@@ -61,7 +60,7 @@ public final class DisplayValues {
 
     public static MutableComponent workers(@Nullable BlockEntity be) {
         return be instanceof WorkerCrew.Site site
-                ? Component.translatable(FactorioMon.ID + (site.job() == WorkerMath.Job.HEATING ? ".display.poke_hearth" : ".display.poke_dynamo"),
+                ? Component.translatable(FactorioMon.ID + ".display.workers." + site.job().id(),
                         site.crew().power(), site.crew().workers().size())
                 : Component.empty();
     }

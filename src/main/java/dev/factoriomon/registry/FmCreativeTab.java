@@ -32,6 +32,8 @@ public final class FmCreativeTab {
                 output.accept(FmBlocks.APOTHECARY_VAT.get());
                 output.accept(FmBlocks.POKE_DYNAMO.get());
                 output.accept(FmBlocks.POKE_HEARTH.get());
+                output.accept(FmBlocks.POKE_SPRING.get());
+                output.accept(FmBlocks.POKE_FREEZER.get());
                 for (ItemEntry<? extends Item> entry : FmItems.inTabOrder()) {
                     if (entry == FmItems.WET_BALL_LID) {
                         // Only coated variants: a wet lid without the component has no use.

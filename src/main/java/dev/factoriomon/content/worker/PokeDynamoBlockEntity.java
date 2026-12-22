@@ -129,7 +129,7 @@ public class PokeDynamoBlockEntity extends GeneratingKineticBlockEntity implemen
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        WorkerCrew.lang("dynamo").forGoggles(tooltip);
+        WorkerCrew.lang("title.turning").forGoggles(tooltip);
         if (crew.addToTooltip(tooltip)) {
             WorkerCrew.lang("total", totalStress()).style(ChatFormatting.AQUA).forGoggles(tooltip, 1);
         }

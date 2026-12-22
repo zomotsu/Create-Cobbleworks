@@ -40,6 +40,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -47,7 +48,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * The Pokémon that work at one block, and their berries (PLAN_110). Shared by the Poké Dynamo and the Poké Hearth. Reads
+ * The Pokémon that work at one block, and their berries (PLAN_110). Shared by all of them. Reads
  * the Pasture next to the block every two seconds. It only reads the Pokémon and never changes them: berries go into the
  * block's own store, not into the Pokémon's fullness.
  */
@@ -82,6 +83,9 @@ public final class WorkerCrew {
     /** Worker-ticks left of the berry being eaten. */
     private int foodTicks;
     private boolean fed;
+    private static final int UNKNOWN = -2;
+    /** The answer of {@link #bestBerry}, asked every tick; forgotten when the berries or the crew change. */
+    private int bestSlot = UNKNOWN;
     /** Who placed the block: gets the advancements. */
     @Nullable
     private UUID placer;
@@ -94,11 +98,12 @@ public final class WorkerCrew {
 
         @Override
         protected void onContentsChanged(int slot) {
+            bestSlot = UNKNOWN;
             be.notifyUpdate();
         }
     };
     /** Funnels, chutes and arms only put berries in. */
-    private final IItemHandler automation = new ItemHandlerInsertOnly(feed);
+    private final IItemHandler automation = new WorkerItems(feed, null);
 
     public <T extends SmartBlockEntity & Site> WorkerCrew(T be) {
         this.be = be;
@@ -140,6 +145,7 @@ public final class WorkerCrew {
         List<Candidate> crew = pasture == null ? List.of() : share(pasture, settings);
         if (!crew.equals(workers)) {
             workers = crew;
+            bestSlot = UNKNOWN;
             be.setChanged();
             site.onCrewChanged();
         }
@@ -219,9 +225,15 @@ public final class WorkerCrew {
         String name = pokemon.getSpecies().getTranslatedName().getContents() instanceof TranslatableContents text
                 ? text.getKey() : pokemon.getSpecies().getName();
         Flavour taste = pokemon.getNature().getFavouriteFlavour();
-        return new Candidate(pokemon.getUuid(), name, pokemon.getLevel(), taste == null ? "" : taste.getSerializedName().toLowerCase(java.util.Locale.ROOT),
-                WorkerMath.factor(Job.TURNING, types, stats.getOrDefault(Stats.ATTACK, 0)),
-                WorkerMath.factor(Job.HEATING, types, stats.getOrDefault(Stats.SPECIAL_ATTACK, 0)));
+        Map<Job, Double> skills = new EnumMap<>(Job.class);
+        for (Job job : Job.values()) {
+            double skill = WorkerMath.factor(job, types, stats.getOrDefault(job.isPhysical() ? Stats.ATTACK : Stats.SPECIAL_ATTACK, 0));
+            if (skill > 0) {
+                skills.put(job, skill);
+            }
+        }
+        return new Candidate(pokemon.getUuid(), name, pokemon.getLevel(),
+                taste == null ? "" : taste.getSerializedName().toLowerCase(java.util.Locale.ROOT), skills);
     }
 
     // Berries
@@ -267,6 +279,13 @@ public final class WorkerCrew {
 
     /** The slot whose berry the crew likes most, the first one of equals; -1 when there is none. */
     private int bestBerry() {
+        if (bestSlot == UNKNOWN) {
+            bestSlot = findBestBerry();
+        }
+        return bestSlot;
+    }
+
+    private int findBestBerry() {
         int best = -1;
         double bestLiking = -1;
         for (int slot = 0; slot < feed.getSlots(); slot++) {
@@ -359,8 +378,9 @@ public final class WorkerCrew {
             entry.putString("Name", worker.name());
             entry.putInt("Level", worker.level());
             entry.putString("Taste", worker.taste());
-            entry.putDouble("Turning", worker.turning());
-            entry.putDouble("Heating", worker.heating());
+            CompoundTag skills = new CompoundTag();
+            worker.skills().forEach((job, skill) -> skills.putDouble(job.id(), skill));
+            entry.put("Skills", skills);
             list.add(entry);
         }
         tag.put("Workers", list);
@@ -377,11 +397,17 @@ public final class WorkerCrew {
         for (Tag entry : tag.getList("Workers", Tag.TAG_COMPOUND)) {
             CompoundTag worker = (CompoundTag) entry;
             if (worker.hasUUID("Id")) {
-                crew.add(new Candidate(worker.getUUID("Id"), worker.getString("Name"), worker.getInt("Level"), worker.getString("Taste"),
-                        worker.getDouble("Turning"), worker.getDouble("Heating")));
+                Map<Job, Double> skills = new EnumMap<>(Job.class);
+                for (Job job : Job.values()) {
+                    if (worker.getCompound("Skills").contains(job.id())) {
+                        skills.put(job, worker.getCompound("Skills").getDouble(job.id()));
+                    }
+                }
+                crew.add(new Candidate(worker.getUUID("Id"), worker.getString("Name"), worker.getInt("Level"), worker.getString("Taste"), skills));
             }
         }
         workers = List.copyOf(crew);
+        bestSlot = UNKNOWN;
         crew.forEach(worker -> known.put(worker.id(), worker));
         feed.deserializeNBT(registries, tag.getCompound("Feed"));
         foodTicks = tag.getInt("FoodTicks");
@@ -395,13 +421,12 @@ public final class WorkerCrew {
     public boolean addToTooltip(List<Component> tooltip) {
         Settings settings = FmConfig.workers();
         if (workers.isEmpty()) {
-            String reason = !settings.enabled() ? "disabled" : isPowered() ? "powered" : pasture() == null ? "no_pasture"
-                    : site.job() == Job.HEATING ? "no_fire_workers" : "no_workers";
+            String reason = !settings.enabled() ? "disabled" : isPowered() ? "powered" : pasture() == null ? "no_pasture" : "nobody." + site.job().id();
             lang(reason).style(ChatFormatting.GOLD).forGoggles(tooltip, 1);
             return false;
         }
         for (Candidate worker : workers) {
-            lang(site.job() == Job.HEATING ? "worker_heat" : "worker", Component.translatable(worker.name()), worker.level(), worker.power(site.job(), settings))
+            lang(site.job() == Job.TURNING ? "worker" : "worker_power", Component.translatable(worker.name()), worker.level(), worker.power(site.job(), settings))
                     .style(ChatFormatting.GRAY).forGoggles(tooltip, 1);
             if (!worker.taste().isEmpty()) {
                 lang("likes", Component.translatable("cobblemon.seasoning_flavor." + worker.taste())).style(ChatFormatting.DARK_GRAY).forGoggles(tooltip, 2);

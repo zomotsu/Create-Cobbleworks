@@ -36,6 +36,8 @@ public final class FmPonderPlugin implements PonderPlugin {
                 .addStoryBoard(FmTexts.PONDER_POKE_DYNAMO.id(), WorkerScenes::dynamo);
         helper.forComponents(FmBlocks.POKE_HEARTH.getId())
                 .addStoryBoard(FmTexts.PONDER_POKE_HEARTH.id(), WorkerScenes::hearth);
+        helper.forComponents(FmBlocks.POKE_SPRING.getId(), FmBlocks.POKE_FREEZER.getId())
+                .addStoryBoard(FmTexts.PONDER_POKE_WATER.id(), WorkerScenes::water);
     }
 
     @Override

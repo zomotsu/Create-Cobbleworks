@@ -10,6 +10,7 @@ import dev.factoriomon.FactorioMon;
 import dev.factoriomon.compat.cobblemon.CobblemonSeasoning;
 import dev.factoriomon.config.FmConfig;
 import dev.factoriomon.config.VatPowerSource;
+import dev.factoriomon.registry.FmBlocks;
 import dev.factoriomon.registry.FmRecipes;
 import net.createmod.catnip.lang.LangBuilder;
 import net.minecraft.ChatFormatting;
@@ -244,7 +245,8 @@ public class ApothecaryVatBlockEntity extends KineticBlockEntity {
 
         Status next = check(source);
         boolean canRun = next == null;
-        int heatTier = source.usesHeat() ? heatTier() : 0;
+        // Fire Pokémon heat the vat with any power source: the Poké Hearth is made for it
+        int heatTier = source.usesHeat() || FmBlocks.POKE_HEARTH.has(level.getBlockState(worldPosition.below())) ? heatTier() : 0;
         if (source.usesEnergy()) {
             governor.tick(received, energy.stored, canRun, thresholds);
         }

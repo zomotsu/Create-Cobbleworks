@@ -50,7 +50,7 @@
       "west": {"uv": [8.5, 0, 15.5, 11], "rotation": 90, "texture": "#rotor"},
       "north": {"uv": [4, 4, 11, 11], "texture": "#cap"},
       "south": {"uv": [4, 4, 11, 11], "texture": "#cap"}}},
-    {"from": [6, 6, 0], "to": [10, 10, 3], "faces": {
+    {"from": [6, 6, -0.02], "to": [10, 10, 3], "faces": {
       "north": {"uv": [6, 6, 10, 10], "texture": "#axis_top"},
       "east": {"uv": [6, 0, 10, 3], "rotation": 270, "texture": "#axis"},
       "west": {"uv": [6, 0, 10, 3], "rotation": 90, "texture": "#axis"},

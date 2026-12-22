@@ -80,6 +80,14 @@ config="${mod_id}.mixins.json"
     ordering="AFTER"
     side="BOTH"
 
+# Jade (1.1.0): shows the goggle texts of our machines when looked at.
+[[dependencies.${mod_id}]]
+    modId="jade"
+    type="optional"
+    versionRange="[15.0,)"
+    ordering="NONE"
+    side="CLIENT"
+
 # Create: Cobbleworks replaces Create Cobblemon Balls Overhaul: both together give duplicate ball recipes.
 [[dependencies.${mod_id}]]
     modId="createmonballsoverhaul"

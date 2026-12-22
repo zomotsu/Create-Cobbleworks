@@ -115,6 +115,12 @@ dependencies {
         localRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
     }
 
+    // Jade (1.1.0): compat/jade shows the goggle texts of our machines; the mod works without it.
+    compileOnly("maven.modrinth:jade:${jade_version}") { transitive = false }
+    if (project.dev_with_jade.toBoolean()) {
+        localRuntime("maven.modrinth:jade:${jade_version}") { transitive = false }
+    }
+
     // Create: New Age is referenced only by id (stage 3 writes recipe JSON itself); the API jar is kept for reference.
     compileOnly("maven.modrinth:create-new-age:${new_age_version}") { transitive = false }
     if (project.dev_with_new_age.toBoolean()) {
@@ -307,7 +313,7 @@ var verifyReleaseJar = tasks.register('verifyReleaseJar') {
         ['create', 'cobblemon'].each { dep ->
             if (!(toml =~ /(?s)modId="${dep}"\s+type="required"/)) errors << "mods.toml: ${dep} is not required"
         }
-        ['create_new_age', 'create_dragons_plus', 'jei', 'mega_showdown', 'zamega', 'sliceanddice', 'brendons_bottlecaps'].each { dep ->
+        ['create_new_age', 'create_dragons_plus', 'jei', 'jade', 'mega_showdown', 'zamega', 'sliceanddice', 'brendons_bottlecaps'].each { dep ->
             if (!(toml =~ /(?s)modId="${dep}"\s+type="optional"/)) errors << "mods.toml: ${dep} is not optional"
         }
         if (!(toml =~ /(?s)modId="neoforge"\s+type="required"\s+versionRange="\[21\.1\.267,\)"/)) errors << "mods.toml: neoforge range is not [21.1.267,)"
@@ -345,7 +351,7 @@ var verifyReleaseJar = tasks.register('verifyReleaseJar') {
         }
         if (!(toml =~ /(?s)\[\[mixins]]\s+config="${modId}\.mixins\.json"/)) errors << "mods.toml: ${mixinConfig} is not declared"
         int recipes = entries.keySet().count { it.startsWith('data/') && it.contains('/recipe/') && it.endsWith('.json') }
-        if (recipes != 973) errors << "recipe files: ${recipes}, 1.1.0: 973 = 971 + the Poké Dynamo and the Poké Hearth; 1.0.4: 971 = 972 - the Superb Remedy from a Remedy; 1.0.0: 972 = 933 + 39 (9 seasoning steps of the vat + 31 Mixer recipes of the pot dishes - the vat Throat Spray); 0.9.0 golden cap chain: 933 = 928 - 1 old golden assembly + 6 of the four-stage chain (crafter, vat, Mixer twin of mode POT, assembly, ending, Mixer); final balance: 928 = 913 + 3 Remedy line on the Mixer (Fine Remedy, two Superb Remedies) + 12 silver cap assemblies (6 caps with and without New Age); 913 = 825 + 58 medicine/endgame + 1 slurry + 1 coloring + 28 compat (1 golden cap, 6 remint, 3 slicing, 18 tera recycling); phases 1-4 had 885 (883 = 825 + 58: Revive, EV mochi, bait, mints, seasoned baits, Ability Patch chain; + 1 organic slurry + 1 red card coloring; phases 1-2 had 883: Revive, EV mochi, bait, mints, seasoned baits, Ability Patch chain; 0.8.0: 825 = 0.8.0: 825 = 775 (0.7.0) + 4 Dragons Plus + 41 evolution stones + 5 machines; 0.7.0: 775 = 740 (0.6.2) + 9 unheated medicines + 24 vat recipes + the vat + the Throat Spray; earlier: 0.6.1: 631, 0.6.0: 630, 0.5.0: 624)"
+        if (recipes != 975) errors << "recipe files: ${recipes}, 1.1.0: 975 = 971 + the Poké Dynamo, Hearth, Spring and Freezer; 1.0.4: 971 = 972 - the Superb Remedy from a Remedy; 1.0.0: 972 = 933 + 39 (9 seasoning steps of the vat + 31 Mixer recipes of the pot dishes - the vat Throat Spray); 0.9.0 golden cap chain: 933 = 928 - 1 old golden assembly + 6 of the four-stage chain (crafter, vat, Mixer twin of mode POT, assembly, ending, Mixer); final balance: 928 = 913 + 3 Remedy line on the Mixer (Fine Remedy, two Superb Remedies) + 12 silver cap assemblies (6 caps with and without New Age); 913 = 825 + 58 medicine/endgame + 1 slurry + 1 coloring + 28 compat (1 golden cap, 6 remint, 3 slicing, 18 tera recycling); phases 1-4 had 885 (883 = 825 + 58: Revive, EV mochi, bait, mints, seasoned baits, Ability Patch chain; + 1 organic slurry + 1 red card coloring; phases 1-2 had 883: Revive, EV mochi, bait, mints, seasoned baits, Ability Patch chain; 0.8.0: 825 = 0.8.0: 825 = 775 (0.7.0) + 4 Dragons Plus + 41 evolution stones + 5 machines; 0.7.0: 775 = 740 (0.6.2) + 9 unheated medicines + 24 vat recipes + the vat + the Throat Spray; earlier: 0.6.1: 631, 0.6.0: 630, 0.5.0: 624)"
         int cooking = entries.keySet().count { it.startsWith("data/${modId}/recipe/") && it.endsWith(".json")
                 && json(it)."neoforge:conditions"?.any { c -> c.type == "${modId}:cooking_mode" } }
         if (cooking != 169) errors << "cooking mode recipes: ${cooking}, expected 169 (1.0.4: - the Superb Remedy from a Remedy; 1.0.0: 131 - the vat Throat Spray + 9 seasoning steps + 31 Mixer recipes + the Throat Spray on the Mixer; golden cap chain: + the vat stage; final balance: 127 + 3 of the Remedy line; 0.9.0 phases 1-2: 69 + 58; 0.4.0: 30, + the brew and three soups; 0.7.0: + 9 medicines, 24 vat recipes, the vat and the Throat Spray)"
@@ -379,7 +385,7 @@ var verifyReleaseJar = tasks.register('verifyReleaseJar') {
         ['dev/factoriomon/automation/VatUnpackingHandler.class', "assets/${modId}/ponder/vat_logistics.nbt"].each { n ->
             if (!entries.containsKey(n as String)) errors << "missing ${n}"
         }
-        if (textures.size() != 139) errors << "textures: ${textures.size()}, expected 139 (1.1.0: + 4 of the Poké Dynamo and Hearth; 0.9.0 polish draws five)"
+        if (textures.size() != 143) errors << "textures: ${textures.size()}, expected 143 (1.1.0: + 8 of the Poké Dynamo, Hearth, Spring and Freezer; 0.9.0 polish draws five)"
         ['create_mode/held_items', 'create_mode/mega_items', 'create_mode/held_item_exchange_inputs'].each { t ->
             if (!entries.containsKey("data/${modId}/tags/item/${t}.json" as String)) errors << "missing tag ${t}"
         }

@@ -7,10 +7,12 @@ import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.cobblemon.mod.common.pokemon.Species;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 import dev.factoriomon.content.worker.WorkerMath;
+import dev.factoriomon.content.worker.WorkerTankBlockEntity;
 import dev.factoriomon.data.FmTexts;
 import dev.factoriomon.registry.FmBlocks;
 import net.createmod.catnip.math.Pointing;
@@ -21,11 +23,15 @@ import net.createmod.ponder.api.scene.Selection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
 /**
- * 1.1.0: the Poké Dynamo and the Poké Hearth. In both schematics the Pasture is at (3,1,2) and the block at (2,1,2);
+ * 1.1.0: the blocks Pokémon work at. In all schematics the Pasture is at (3,1,2) and the block at (2,1,2);
  * the Pokémon stand in front of them.
  */
 public final class WorkerScenes {
@@ -134,6 +140,59 @@ public final class WorkerScenes {
         scene.effects().indicateRedstone(hearth);
         scene.world().setBlock(hearth, heat(HeatLevel.NONE), false);
         scene.idle(80);
+    }
+
+    public static void water(SceneBuilder builder, SceneBuildingUtil util) {
+        FmTexts.Scene texts = FmTexts.PONDER_POKE_WATER;
+        int[] next = {0};
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        BlockPos spring = util.grid().at(2, 1, 2);
+        BlockPos freezer = util.grid().at(4, 1, 2);
+        begin(scene, util, texts);
+        Vec3 springFront = util.vector().blockSurface(spring, Direction.NORTH);
+        Vec3 freezerFront = util.vector().blockSurface(freezer, Direction.NORTH);
+
+        // The spring
+        pokemon(scene, "squirtle", 1);
+        scene.overlay().showText(90).attachKeyFrame().text(texts.text(next[0]++)).pointAt(springFront).placeNearTarget();
+        fill(scene, spring, 80);
+        scene.idle(20);
+        scene.world().showSection(util.select().position(spring.above()), Direction.DOWN);
+        scene.idle(10);
+        scene.overlay().showText(90).attachKeyFrame().colored(PonderPalette.BLUE).text(texts.text(next[0]++))
+                .pointAt(util.vector().blockSurface(spring.above(), Direction.WEST)).placeNearTarget();
+        for (int i = 0; i < 16; i++) {
+            scene.world().modifyBlockEntity(spring.above(), FluidTankBlockEntity.class,
+                    be -> be.getTankInventory().fill(new FluidStack(Fluids.WATER, 400), FluidAction.EXECUTE));
+            scene.idle(5);
+        }
+        scene.idle(20);
+
+        // The freezer
+        scene.world().showSection(util.select().position(freezer), Direction.DOWN);
+        scene.idle(10);
+        scene.world().modifyBlockEntity(freezer, WorkerTankBlockEntity.class, be -> be.tank().fill(new FluidStack(Fluids.WATER, 4000), FluidAction.EXECUTE));
+        pokemon(scene, "vanillite", 2);
+        scene.overlay().showText(100).attachKeyFrame().text(texts.text(next[0]++)).pointAt(freezerFront).placeNearTarget();
+        for (int i = 0; i < 2; i++) {
+            scene.idle(50);
+            scene.world().modifyBlockEntity(freezer, WorkerTankBlockEntity.class, be -> be.tank().drain(1000, FluidAction.EXECUTE));
+        }
+        scene.idle(10);
+        scene.overlay().showText(70).colored(PonderPalette.GREEN).text(texts.text(next[0]++)).pointAt(freezerFront).placeNearTarget();
+        scene.idle(10);
+        scene.overlay().showControls(freezerFront, Pointing.RIGHT, 50).rightClick().withItem(new ItemStack(Items.ICE));
+        scene.idle(70);
+        scene.overlay().showText(90).attachKeyFrame().text(texts.text(next[0]++)).pointAt(springFront).placeNearTarget();
+        scene.idle(100);
+    }
+
+    private static void fill(CreateSceneBuilder scene, BlockPos pos, int ticks) {
+        for (int i = 0; i < ticks; i += 5) {
+            scene.world().modifyBlockEntity(pos, WorkerTankBlockEntity.class,
+                    be -> be.tank().fill(new FluidStack(Fluids.WATER, WorkerTankBlockEntity.CAPACITY * 5 / ticks), FluidAction.EXECUTE));
+            scene.idle(5);
+        }
     }
 
     private static void begin(CreateSceneBuilder scene, SceneBuildingUtil util, FmTexts.Scene texts) {

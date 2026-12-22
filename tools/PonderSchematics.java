@@ -79,6 +79,11 @@ public class PonderSchematics {
         hearth.put(2, 1, 2, "factoriomon:poke_hearth", "blaze", "none");
         hearth.put(2, 2, 2, "create:basin", "facing", "down");
         hearth.write("poke_hearth");
+        Schematic water = pasture();
+        water.put(2, 1, 2, "factoriomon:poke_spring");
+        water.put(2, 2, 2, "create:fluid_tank", "bottom", "true", "shape", "window", "top", "true");
+        water.put(4, 1, 2, "factoriomon:poke_freezer");
+        water.write("poke_water");
     }
 
     private static void plate(Schematic s) {

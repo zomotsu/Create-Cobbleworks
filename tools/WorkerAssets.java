@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.TreeMap;
 
 /**
- * Models and textures of the Poké Dynamo and the Poké Hearth (1.1.0). The three textures are drawn here from scratch;
+ * Models and textures of the Poké Dynamo, Hearth, Spring and Freezer (1.1.0). The textures are drawn here from scratch;
  * the rest is only referenced from Create and Minecraft. JDK only, run from the project root:
  *
  *   java tools/WorkerAssets.java
@@ -31,8 +31,14 @@ public class WorkerAssets {
         texture("poke_dynamo/rotor", rotor());
         texture("poke_hearth/side", hearthSide());
         texture("poke_hearth/top", hearthTop());
+        texture("poke_spring/side", frame(COPPER));
+        texture("poke_spring/window", window(DROP, WATER));
+        texture("poke_freezer/side", frame(FROST));
+        texture("poke_freezer/window", window(FLAKE, SNOW));
         dynamo();
         hearth();
+        tank("poke_spring", null);
+        tank("poke_freezer", "minecraft:block/packed_ice");
     }
 
     // ---- textures ----
@@ -157,6 +163,66 @@ public class WorkerAssets {
         return im;
     }
 
+    static final int[] FROST = {0xFF2E3B52, 0xFF4B6080, 0xFF6F8CAD, 0xFF9DB9D2, 0xFFD2E5F2};
+    static final int[] WATER = {0xFF1C3F8F, 0xFF2F66C8, 0xFF5B9BEC, 0xFFA9D3FF};
+    static final int[] SNOW = {0xFF5F86B5, 0xFF9CC4E6, 0xFFD5EBFA, 0xFFFFFFFF};
+    /** Emblems on the glass; 0 to 3 are tones. */
+    static final String[] DROP = {
+            "...00...",
+            "...21...",
+            "..0210..",
+            "..3221..",
+            ".032110.",
+            ".032110.",
+            ".021110.",
+            "..0000.."};
+    static final String[] FLAKE = {
+            "...33...",
+            ".2.32.2.",
+            "..2312..",
+            "33331111",
+            "33322111",
+            "..2312..",
+            ".2.32.2.",
+            "...21..."};
+
+    /** A riveted metal frame; the model cuts the window out of it. */
+    static BufferedImage frame(int[] metal) {
+        BufferedImage im = image();
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                int edge = Math.min(Math.min(x, y), Math.min(15 - x, 15 - y));
+                boolean lit = x == edge || y == edge;
+                int tone = edge == 0 ? (lit ? 3 : 1) : edge == 1 ? 2 : edge == 2 ? (lit ? 1 : 3) : 2;
+                im.setRGB(x, y, metal[tone]);
+            }
+        }
+        for (int[] rivet : new int[][]{{1, 1}, {14, 1}, {1, 14}, {14, 14}, {7, 1}, {8, 14}}) {
+            im.setRGB(rivet[0], rivet[1], metal[4]);
+        }
+        for (int[] corner : new int[][]{{0, 0}, {15, 0}, {0, 15}, {15, 15}}) {
+            im.setRGB(corner[0], corner[1], metal[0]);
+        }
+        return im;
+    }
+
+    /** Clear glass with two glints and the emblem in the middle. */
+    static BufferedImage window(String[] emblem, int[] tones) {
+        BufferedImage im = image();
+        for (int[] glint : new int[][]{{3, 5}, {4, 4}, {5, 3}, {12, 11}, {11, 12}}) {
+            im.setRGB(glint[0], glint[1], 0xFFE9F7FF);
+        }
+        for (int y = 0; y < 8; y++) {
+            for (int x = 0; x < 8; x++) {
+                char c = emblem[y].charAt(x);
+                if (c != '.') {
+                    im.setRGB(x + 4, y + 4, tones[c - '0']);
+                }
+            }
+        }
+        return im;
+    }
+
     // ---- models ----
 
     static final String[] SIDES = {"north", "south", "west", "east", "up", "down"};
@@ -261,7 +327,8 @@ public class WorkerAssets {
                     : ", \"rotation\": {\"origin\": [8, 8, 8], \"axis\": \"z\", \"angle\": 45}", faces);
         }
         StringBuilder shaft = new StringBuilder();
-        double from = flipped ? 0 : 13, to = flipped ? 3 : 16;
+        // Its end stands a hair out of the front plate
+        double from = flipped ? -0.02 : 13, to = flipped ? 3 : 16.02;
         Model.face(shaft, flipped ? "north" : "south", new double[]{6, 6, 10, 10}, 0, "axis_top", false);
         Model.face(shaft, "east", new double[]{6, 0, 10, 3}, 270, "axis", false);
         Model.face(shaft, "west", new double[]{6, 0, 10, 3}, 90, "axis", false);
@@ -278,6 +345,32 @@ public class WorkerAssets {
         Model item = dynamoBody();
         rotorParts(item, true);
         item.write("poke_dynamo/item");
+    }
+
+    /** A framed glass tank; {@code lid} null leaves it open at the top. The water is drawn by WorkerTankRenderer. */
+    static void tank(String id, String lid) throws IOException {
+        Model m = new Model().texture("side", "factoriomon:block/" + id + "/side").texture("window", "factoriomon:block/" + id + "/window")
+                .texture("bottom", "create:block/andesite_casing").texture("particle", "factoriomon:block/" + id + "/side");
+        m.extra = "  \"render_type\": \"minecraft:cutout\",\n";
+        m.box(0, 0, 0, 16, 3, 16, "", "side", "side", "side", "side", "side", "bottom");
+        for (int x = 0; x <= 13; x += 13) {
+            for (int z = 0; z <= 13; z += 13) {
+                m.box(x, 3, z, x + 3, 13, z + 3, "", "side", "side", "side", "side", null, null);
+            }
+        }
+        m.box(0, 13, 0, 16, 16, 3, "", "side", "side", "side", "side", "side", "side");
+        m.box(0, 13, 13, 16, 16, 16, "", "side", "side", "side", "side", "side", "side");
+        m.box(0, 13, 3, 3, 16, 13, "", null, null, "side", "side", "side", "side");
+        m.box(13, 13, 3, 16, 16, 13, "", null, null, "side", "side", "side", "side");
+        m.box(3, 3, 1, 13, 13, 1, "", "window", null, null, null, null, null);
+        m.box(3, 3, 15, 13, 13, 15, "", null, "window", null, null, null, null);
+        m.box(1, 3, 3, 1, 13, 13, "", null, null, "window", null, null, null);
+        m.box(15, 3, 3, 15, 13, 13, "", null, null, null, "window", null, null);
+        if (lid != null) {
+            m.texture("lid", lid);
+            m.box(3, 14, 3, 13, 15, 13, "", null, null, null, null, "lid", "lid");
+        }
+        m.write(id + "/block");
     }
 
     static void hearth() throws IOException {
