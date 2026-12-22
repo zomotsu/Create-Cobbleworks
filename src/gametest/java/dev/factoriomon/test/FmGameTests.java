@@ -70,8 +70,8 @@ public final class FmGameTests {
     private static final int HIDDEN_ITEMS = 5;
     /** DESIGN.md 2.3, the apricorn caramel of 0.4.0 and the organic slurry of 0.9.0. */
     private static final int FLUIDS = 17; // 0.9.0: + the organic slurry
-    /** Block items: the Ball Calibrator, the Stamp Press (0.6.0) and the Apothecary Vat (0.7.0). */
-    private static final int BLOCKS = 7;
+    /** Block items: the Ball Calibrator, the Stamp Press (0.6.0), the Apothecary Vat (0.7.0) and the five blocks Pokémon work at (1.1.0). */
+    private static final int BLOCKS = 8;
 
     // Registration
 

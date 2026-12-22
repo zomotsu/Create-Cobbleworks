@@ -7,21 +7,20 @@ import dev.factoriomon.mixin.FossilStructureAccessor;
 import dev.factoriomon.registry.FmAttachments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import org.jetbrains.annotations.Nullable;
 
 /**
  * The Restoration Tank on Forge Energy (0.9.0, PLAN_090 3.2). The energy buffer lives on the block entity of the base of the
- * tank (the same for every part of the multiblock). Without Create: New Age or with {@code automation.restorationTankPower}
- * off nothing is touched and the tank counts down as in Cobblemon.
+ * tank (the same for every part of the multiblock). 1.1.0: Create: New Age is not needed any more, the Poké Generator
+ * makes energy too. Without energy or with {@code automation.restorationTankPower} off nothing is touched and the tank counts down as in Cobblemon.
  */
 public final class RestorationPower {
     private RestorationPower() {
     }
 
     public static boolean enabled() {
-        return FmConfig.on(FmConfig.COMMON.restorationTankPower) && ModList.get().isLoaded("create_new_age");
+        return FmConfig.on(FmConfig.COMMON.restorationTankPower);
     }
 
     /** The block entity of the base of the tank this part belongs to, or {@code null} (not assembled, not loaded). */

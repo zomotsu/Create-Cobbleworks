@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.TreeMap;
 
 /**
- * Models and textures of the Poké Dynamo, Hearth, Spring and Freezer (1.1.0). The textures are drawn here from scratch;
+ * Models and textures of the Poké Dynamo, Hearth, Spring, Freezer and Generator (1.1.0). The textures are drawn here from scratch;
  * the rest is only referenced from Create and Minecraft. JDK only, run from the project root:
  *
  *   java tools/WorkerAssets.java
@@ -35,10 +35,15 @@ public class WorkerAssets {
         texture("poke_spring/window", window(DROP, WATER));
         texture("poke_freezer/side", frame(FROST));
         texture("poke_freezer/window", window(FLAKE, SNOW));
+        texture("poke_generator/side", frame(GOLD));
+        texture("poke_generator/window", window(BOLT, SPARK));
+        texture("poke_generator/coil", coil());
+        texture("poke_generator/cap", generatorCap());
         dynamo();
         hearth();
         tank("poke_spring", null);
         tank("poke_freezer", "minecraft:block/packed_ice");
+        generator();
     }
 
     // ---- textures ----
@@ -185,6 +190,46 @@ public class WorkerAssets {
             "..2312..",
             ".2.32.2.",
             "...21..."};
+
+    static final int[] GOLD = {0xFF5F3F12, 0xFF946619, 0xFFC8942C, 0xFFE8BE55, 0xFFFBE59A};
+    static final int[] SPARK = {0xFFC27A08, 0xFFF2B418, 0xFFFFDE4A, 0xFFFFF8C0};
+    static final String[] BOLT = {
+            "....332.",
+            "...332..",
+            "..332...",
+            ".333222.",
+            "...221..",
+            "..221...",
+            ".211....",
+            ".10....."};
+
+    /** Copper wire wound round a core; the ends are steel. */
+    static BufferedImage coil() {
+        BufferedImage im = image();
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                int light = x < 6 ? 1 : x > 10 ? -1 : 0;
+                im.setRGB(x, y, y < 4 || y > 11 ? STEEL[2 + light] : COPPER[y % 2 == 0 ? 3 + light : 1]);
+            }
+        }
+        return im;
+    }
+
+    /** The lid: steel in a golden rim, a Poké Ball in the middle. */
+    static BufferedImage generatorCap() {
+        BufferedImage im = frame(GOLD);
+        for (int y = 3; y < 13; y++) {
+            for (int x = 3; x < 13; x++) {
+                im.setRGB(x, y, STEEL[x == 3 || y == 3 ? 1 : (x + y) % 5 == 0 ? 3 : 2]);
+            }
+        }
+        ball(im, 8, 8, 4.2, 0.6);
+        im.setRGB(7, 7, WHITE[4]);
+        im.setRGB(8, 7, WHITE[3]);
+        im.setRGB(7, 8, WHITE[3]);
+        im.setRGB(8, 8, WHITE[2]);
+        return im;
+    }
 
     /** A riveted metal frame; the model cuts the window out of it. */
     static BufferedImage frame(int[] metal) {
@@ -349,6 +394,23 @@ public class WorkerAssets {
 
     /** A framed glass tank; {@code lid} null leaves it open at the top. The water is drawn by WorkerTankRenderer. */
     static void tank(String id, String lid) throws IOException {
+        Model m = tankFrame(id);
+        if (lid != null) {
+            m.texture("lid", lid);
+            m.box(3, 14, 3, 13, 15, 13, "", null, null, null, null, "lid", "lid");
+        }
+        m.write(id + "/block");
+    }
+
+    /** The frame of the tanks with a coil inside and a solid lid. */
+    static void generator() throws IOException {
+        Model m = tankFrame("poke_generator").texture("coil", "factoriomon:block/poke_generator/coil").texture("cap", "factoriomon:block/poke_generator/cap");
+        m.box(5, 3, 5, 11, 13, 11, "", "coil", "coil", "coil", "coil", null, null);
+        m.box(3, 13, 3, 13, 16, 13, "", null, null, null, null, "cap", "side");
+        m.write("poke_generator/block");
+    }
+
+    static Model tankFrame(String id) {
         Model m = new Model().texture("side", "factoriomon:block/" + id + "/side").texture("window", "factoriomon:block/" + id + "/window")
                 .texture("bottom", "create:block/andesite_casing").texture("particle", "factoriomon:block/" + id + "/side");
         m.extra = "  \"render_type\": \"minecraft:cutout\",\n";
@@ -366,11 +428,7 @@ public class WorkerAssets {
         m.box(3, 3, 15, 13, 13, 15, "", null, "window", null, null, null, null);
         m.box(1, 3, 3, 1, 13, 13, "", null, null, "window", null, null, null);
         m.box(15, 3, 3, 15, 13, 13, "", null, null, null, "window", null, null);
-        if (lid != null) {
-            m.texture("lid", lid);
-            m.box(3, 14, 3, 13, 15, 13, "", null, null, null, null, "lid", "lid");
-        }
-        m.write(id + "/block");
+        return m;
     }
 
     static void hearth() throws IOException {

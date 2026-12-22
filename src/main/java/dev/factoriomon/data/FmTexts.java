@@ -23,6 +23,7 @@ public final class FmTexts {
     public static final String INFO_STAMP_PRESS = key("jei.info.stamp_press");
     /** 1.1.0. */
     public static final String INFO_POKE_SPRING = key("jei.info.poke_spring");
+    public static final String INFO_POKE_GENERATOR = key("jei.info.poke_generator");
     public static final String INFO_POKE_FREEZER = key("jei.info.poke_freezer");
     public static final String INFO_POKE_HEARTH = key("jei.info.poke_hearth");
     public static final String INFO_POKE_DYNAMO = key("jei.info.poke_dynamo");
@@ -161,6 +162,18 @@ public final class FmTexts {
             "Both want berries, and both rest on a redstone signal, as the Poké Dynamo does",
             "Обоим нужны ягоды, и оба отдыхают по сигналу редстоуна, как и Поке-динамо");
 
+    public static final Scene PONDER_POKE_GENERATOR = scene("poke_generator", "Energy from Pokémon", "Энергия от покемонов",
+            "Electric Pokémon tied to a Pasture charge a Poké Generator placed against it",
+            "Привязанные к пастбищу электрические покемоны заряжают Поке-генератор, поставленный вплотную",
+            "It hands the energy (FE) to every machine and connector that touches it",
+            "Он сам отдаёт энергию (FE) всем машинам и коннекторам, которые его касаются",
+            "A Restoration Tank with energy brings a fossil back to life faster",
+            "С энергией восстанавливающий резервуар оживляет окаменелость быстрее",
+            "Machines of Create: New Age and other mods that run on FE take it too",
+            "Машины Create: New Age и других модов, работающие на FE, тоже её берут",
+            "Berries keep the crew at full power. A full generator rests and eats nothing",
+            "Ягоды держат бригаду в полной силе. Заполненный генератор отдыхает и ягод не тратит");
+
     // 1.1.0: what the mod does without a block of its own: the way of a ball, crops, logistics, machines, a whole farm
     public static final Scene PONDER_BALL_LINE = scene("ball_line", "From Apricorn to Poké Ball", "От априкорна до покебола",
             "A Mechanical Mixer makes 1500 mB of sap from an apricorn and 1000 mB of water. The washed apricorn is left over",
@@ -209,8 +222,8 @@ public final class FmTexts {
             "Питательная пульпа смешивается в чаше из воды, костной муки и ягод, априкорнов или других растений",
             "The Restoration Tank takes it from pipes and Spouts instead of single items. By default 3200 mB fill it up",
             "Восстанавливающий резервуар берёт её из труб и дозаторов вместо отдельных предметов. По умолчанию полный резервуар — 3200 мВ",
-            "With Create: New Age the tank also takes energy (FE) and works faster",
-            "С Create: New Age резервуар берёт ещё и энергию (FE) и работает быстрее",
+            "The tank also takes energy (FE), for example from a Poké Generator, and works faster",
+            "Резервуар берёт ещё и энергию (FE), например от Поке-генератора, и работает быстрее",
             "The Healing Machine can charge from energy too. This is off by default: turn it on in the settings of the mod",
             "Лечебная машина тоже может заряжаться от энергии. По умолчанию это выключено: включите в настройках мода",
             "A Display Link reads the charge, the progress of the tank and the number of Pokémon in a Pasture",
@@ -263,7 +276,7 @@ public final class FmTexts {
             "Передатчик информации на чане показывает статус, ход варки и воду, так что датчик может дождаться результата");
 
     public static final List<Scene> PONDER_SCENES = List.of(PONDER_BASICS, PONDER_LEVERS, PONDER_SCRAP_LOOP, PONDER_STAMP_PRESS,
-            PONDER_APOTHECARY_VAT, PONDER_VAT_LOGISTICS, PONDER_POKE_DYNAMO, PONDER_POKE_HEARTH, PONDER_POKE_WATER,
+            PONDER_APOTHECARY_VAT, PONDER_VAT_LOGISTICS, PONDER_POKE_DYNAMO, PONDER_POKE_HEARTH, PONDER_POKE_WATER, PONDER_POKE_GENERATOR,
             PONDER_BALL_LINE, PONDER_HARVEST, PONDER_LOGISTICS, PONDER_MACHINES, PONDER_POKE_FARM);
 
     private FmTexts() {
@@ -536,6 +549,11 @@ public final class FmTexts {
         FmLang.both(key("goggles.workers.title.freezing"), "Poké Freezer:", "Поке-морозильник:");
         FmLang.both(key("goggles.workers.nobody.watering"), "No free Water Pokémon in the Pasture", "В пастбище нет свободных водных покемонов");
         FmLang.both(key("goggles.workers.nobody.freezing"), "No free Ice Pokémon in the Pasture", "В пастбище нет свободных ледяных покемонов");
+        FmLang.both(key("goggles.workers.title.charging"), "Poké Generator:", "Поке-генератор:");
+        FmLang.both(key("goggles.workers.nobody.charging"), "No free Electric Pokémon in the Pasture", "В пастбище нет свободных электрических покемонов");
+        FmLang.both(key("goggles.workers.energy"), "Energy: %1$s / %2$s FE", "Энергия: %1$s / %2$s FE");
+        FmLang.both(key("goggles.workers.energy_rate"), "Makes %1$s FE per tick", "Даёт %1$s FE в тик");
+        FmLang.both(key("display.workers.charging"), "Electric power %1$s, workers: %2$s", "Сила тока %1$s, рабочих: %2$s");
         FmLang.both(key("goggles.workers.water"), "Water: %1$s / %2$s mB", "Вода: %1$s / %2$s мВ");
         FmLang.both(key("goggles.workers.water_rate"), "Makes %1$s mB per tick", "Даёт %1$s мВ в тик");
         FmLang.both(key("goggles.workers.ice"), "Ice ready: %1$s", "Готового льда: %1$s");
@@ -558,6 +576,8 @@ public final class FmTexts {
         FmLang.both(key("advancement.workers.hot_shift.description"), "Superheat a Poké Hearth", "Раскалите Поке-очаг до предела");
         FmLang.both(key("advancement.workers.first_ice"), "Cold Shift", "Холодная смена");
         FmLang.both(key("advancement.workers.first_ice.description"), "Let Ice Pokémon make the first block of ice in your Poké Freezer", "Пусть ледяные покемоны сделают первый лёд в вашем Поке-морозильнике");
+        FmLang.both(key("advancement.workers.live_wire"), "Live Wire", "Под напряжением");
+        FmLang.both(key("advancement.workers.live_wire.description"), "Power a machine with the energy of Electric Pokémon from your Poké Generator", "Запитайте машину энергией электрических покемонов из вашего Поке-генератора");
         FmLang.both(key("advancement.workers.full_steam"), "Full Steam Ahead", "На всех парах");
         FmLang.both(key("advancement.workers.full_steam.description"), "Run a steam engine on the heat of a Poké Hearth, with a Poké Spring working at the same Pasture",
                 "Запустите паровую машину на тепле Поке-очага, пока у того же пастбища работает Поке-родник");
@@ -569,6 +589,13 @@ public final class FmTexts {
                         + "hands the water to a tank standing on it; pipes and buckets take it from any side. Berries work as in the Poké Dynamo.",
                 "Поставьте вплотную к пастбищу: до четырёх водных покемонов наполняют его бак. Бригада примерно 50 уровня даёт около 40 мВ в "
                         + "тик. Баку, стоящему сверху, он отдаёт воду сам, трубы и вёдра берут её с любой стороны. Ягоды работают как у Поке-динамо.");
+        FmLang.both(INFO_POKE_GENERATOR,
+                "Place it against a Pasture: up to four Electric Pokémon make energy (FE), a crew of about level 50 about 40 FE per tick. It hands "
+                        + "the energy to every machine and connector that touches it: a Restoration Tank works faster with it, and so do machines of "
+                        + "Create: New Age and other mods that run on FE. Berries work as in the Poké Dynamo.",
+                "Поставьте вплотную к пастбищу: до четырёх электрических покемонов вырабатывают энергию (FE), бригада примерно 50 уровня — около "
+                        + "40 FE в тик. Он сам отдаёт её всем машинам и коннекторам, которые его касаются: восстанавливающий резервуар с ней работает "
+                        + "быстрее, берут её и машины Create: New Age и других модов на FE. Ягоды работают как у Поке-динамо.");
         FmLang.both(INFO_POKE_FREEZER,
                 "Place it against a Pasture and bring water: up to four Ice Pokémon turn every 1000 mB into a block of ice, a crew of about "
                         + "level 50 in about 5 seconds. Take the ice with an empty hand or a funnel. A Millstone grinds it into snowballs. Berries work as in the Poké Dynamo.",

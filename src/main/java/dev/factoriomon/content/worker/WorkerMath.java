@@ -24,7 +24,9 @@ public final class WorkerMath {
         /** Poké Spring: fills a tank with water. */
         WATERING(false, Map.of("water", 1.0)),
         /** Poké Freezer: turns water into ice. */
-        FREEZING(false, Map.of("ice", 1.0));
+        FREEZING(false, Map.of("ice", 1.0)),
+        /** Poké Generator: makes Forge Energy. */
+        CHARGING(false, Map.of("electric", 1.0));
 
         private final boolean physical;
         private final Map<String, Double> types;
@@ -49,8 +51,9 @@ public final class WorkerMath {
 
     /** Settings of the workers, server config section {@code workers}. */
     public record Settings(boolean enabled, double suPerLevel, int maxPerDynamo, double hungryMultiplier, double teamworkMultiplier,
-                           int berryMinutes, double favouriteMultiplier, int heatPower, int superheatPower, double waterPower, int icePower, boolean workWhenOwnerOffline) {
-        public static final Settings DEFAULTS = new Settings(true, 4.0, 4, 0.5, 1.1, 5, 1.5, 800, 1600, 20, 4000, true);
+                           int berryMinutes, double favouriteMultiplier, int heatPower, int superheatPower, double waterPower, int icePower,
+                           double energyPower, boolean workWhenOwnerOffline) {
+        public static final Settings DEFAULTS = new Settings(true, 4.0, 4, 0.5, 1.1, 5, 1.5, 800, 1600, 20, 4000, 20, true);
     }
 
     /**
@@ -132,6 +135,11 @@ public final class WorkerMath {
     /** Blocks of ice per tick. */
     public static double icePerTick(int power, Settings settings) {
         return power / (settings.icePower() * 20.0);
+    }
+
+    /** Forge Energy per tick. */
+    public static double energyPerTick(int power, Settings settings) {
+        return power / settings.energyPower();
     }
 
     // Berries

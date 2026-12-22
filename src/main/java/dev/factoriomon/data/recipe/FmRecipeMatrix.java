@@ -135,6 +135,9 @@ public final class FmRecipeMatrix {
         put("crafting/poke_spring", shaped(fm("poke_spring"), 1,
                 new String[]{"CGC", "GTG", "CAC"}, "C", "create:copper_sheet", "G", "minecraft:glass", "T", "create:fluid_tank",
                 "A", "create:andesite_casing"));
+        put("crafting/poke_generator", shaped(fm("poke_generator"), 1,
+                new String[]{"GRG", "CEC", "GAG"}, "G", "create:golden_sheet", "R", "minecraft:lightning_rod", "C", "minecraft:copper_block",
+                "E", "create:electron_tube", "A", "create:andesite_casing"));
         put("crafting/poke_freezer", shaped(fm("poke_freezer"), 1,
                 new String[]{"ISI", "GTG", "IAI"}, "I", "create:iron_sheet", "S", "minecraft:snow_block", "G", "minecraft:glass",
                 "T", "create:fluid_tank", "A", "create:andesite_casing"));

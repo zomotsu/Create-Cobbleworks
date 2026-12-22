@@ -53,6 +53,16 @@
           }
         ]
       }
+    },
+    "generator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "factoriomon:poke_generator"
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -60,7 +70,8 @@
       "dynamo",
       "hearth",
       "spring",
-      "freezer"
+      "freezer",
+      "generator"
     ]
   ]
 }

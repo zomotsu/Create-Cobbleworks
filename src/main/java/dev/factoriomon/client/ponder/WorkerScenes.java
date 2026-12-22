@@ -1,8 +1,10 @@
 package dev.factoriomon.client.ponder;
 
+import com.cobblemon.mod.common.CobblemonBlocks;
 import com.cobblemon.mod.common.CobblemonEntities;
 import com.cobblemon.mod.common.CobblemonItems;
 import com.cobblemon.mod.common.api.pokemon.PokemonSpecies;
+import com.cobblemon.mod.common.block.MonitorBlock;
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.cobblemon.mod.common.pokemon.Species;
@@ -25,6 +27,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -184,6 +187,47 @@ public final class WorkerScenes {
         scene.overlay().showControls(freezerFront, Pointing.RIGHT, 50).rightClick().withItem(new ItemStack(Items.ICE));
         scene.idle(70);
         scene.overlay().showText(90).attachKeyFrame().text(texts.text(next[0]++)).pointAt(springFront).placeNearTarget();
+        scene.idle(100);
+    }
+
+    /** The generator beside a Restoration Tank at (1,1,2) with its monitor at (0,2,2). */
+    public static void generator(SceneBuilder builder, SceneBuildingUtil util) {
+        FmTexts.Scene texts = FmTexts.PONDER_POKE_GENERATOR;
+        int[] next = {0};
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        BlockPos generator = util.grid().at(2, 1, 2);
+        BlockPos tank = util.grid().at(1, 1, 2);
+        BlockPos monitor = util.grid().at(0, 2, 2);
+        begin(scene, util, texts);
+        Vec3 front = util.vector().blockSurface(generator, Direction.NORTH);
+        Vec3 tankFront = util.vector().blockSurface(tank, Direction.NORTH);
+
+        pokemon(scene, "pikachu", 0);
+        pokemon(scene, "pikachu", 2);
+        scene.idle(10);
+        scene.effects().indicateSuccess(generator);
+        scene.overlay().showText(100).attachKeyFrame().colored(PonderPalette.GREEN).text(texts.text(next[0]++)).pointAt(front).placeNearTarget();
+        scene.idle(110);
+        scene.overlay().showText(90).text(texts.text(next[0]++)).pointAt(front).placeNearTarget();
+        scene.idle(100);
+
+        // A fossil comes back to life
+        scene.world().showSection(util.select().fromTo(0, 1, 2, 1, 2, 2), Direction.EAST);
+        scene.idle(10);
+        scene.overlay().showText(110).attachKeyFrame().colored(PonderPalette.FAST).text(texts.text(next[0]++)).pointAt(tankFront).placeNearTarget();
+        for (MonitorBlock.MonitorScreen screen : new MonitorBlock.MonitorScreen[]{MonitorBlock.MonitorScreen.BLUE_PROGRESS_1,
+                MonitorBlock.MonitorScreen.BLUE_PROGRESS_3, MonitorBlock.MonitorScreen.BLUE_PROGRESS_5,
+                MonitorBlock.MonitorScreen.BLUE_PROGRESS_7, MonitorBlock.MonitorScreen.GREEN_PROGRESS_9}) {
+            scene.world().setBlock(monitor, CobblemonBlocks.MONITOR.defaultBlockState()
+                    .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH).setValue(MonitorBlock.Companion.getSCREEN(), screen), false);
+            scene.idle(20);
+        }
+        scene.effects().indicateSuccess(tank);
+        scene.idle(25);
+        scene.overlay().showText(90).text(texts.text(next[0]++)).pointAt(front).placeNearTarget();
+        scene.idle(100);
+        scene.overlay().showText(90).attachKeyFrame().text(texts.text(next[0]++)).pointAt(front).placeNearTarget();
+        scene.overlay().showControls(util.vector().topOf(generator), Pointing.DOWN, 50).rightClick().withItem(new ItemStack(CobblemonItems.ORAN_BERRY));
         scene.idle(100);
     }
 

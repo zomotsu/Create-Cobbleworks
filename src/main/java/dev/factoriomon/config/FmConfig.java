@@ -97,7 +97,7 @@ public final class FmConfig {
         public final ModConfigSpec.BooleanValue healingMachinePower;
         /** 0.9.0: the Restoration Tank takes organic slurry through pipes (a fluid capability); off: only items, as in 0.8.0. */
         public final ModConfigSpec.BooleanValue restorationTankSlurry;
-        /** 0.9.0: the Restoration Tank takes Forge Energy (with Create: New Age) and finishes sooner. */
+        /** 0.9.0: the Restoration Tank takes Forge Energy and finishes sooner; since 1.1.0 without Create: New Age too. */
         public final ModConfigSpec.BooleanValue restorationTankPower;
         /**
          * 0.9.0 (final balance): only the Healing Machine ({@code cobblemon:healing_machine}, never the PC) gives its item when it is
@@ -309,10 +309,10 @@ public final class FmConfig {
                             + "не во время работы). Выключено: только предметы, как в Cobblemon.");
             restorationTankPower = flag(b, "automation.restorationTankPower", true,
                     "Restoration Tank runs on Forge Energy", "Восстанавливающий резервуар работает на Forge Energy",
-                    "With Create: New Age: the tank takes energy and finishes faster while its buffer lasts (see the restorationTank "
-                            + "settings); every stage of the restoration still shows. Off, or without New Age: the speed of Cobblemon.",
-                    "С Create: New Age: резервуар берёт энергию и работает быстрее, пока хватает буфера (см. настройки restorationTank); "
-                            + "каждая стадия восстановления по-прежнему видна. Выключено или без New Age: скорость Cobblemon.");
+                    "The tank takes energy, from Poké Generators, Create: New Age or other mods, and finishes faster while its buffer lasts (see the restorationTank "
+                            + "settings); every stage of the restoration still shows. Off, or without energy: the speed of Cobblemon.",
+                    "Резервуар берёт энергию от Поке-генераторов, Create: New Age или других модов и работает быстрее, пока хватает буфера (см. настройки restorationTank); "
+                            + "каждая стадия восстановления по-прежнему видна. Выключено или без энергии: скорость Cobblemon.");
             healingMachineRequiresWrench = flag(b, "automation.healingMachineRequiresWrench", false,
                     "Healing Machine only by Create Wrench", "Лечебная машина только ключом Create",
                     "On: a Healing Machine broken with a pickaxe, a hand, a drill or an explosion drops nothing; Shift + right click with a Create "
@@ -497,6 +497,8 @@ public final class FmConfig {
                     "Power the Poké Spring needs for 1 mB of water per tick.", "Сколько силы нужно Поке-роднику на 1 мВ воды в тик.");
             workersIcePower = integer(b, "workers.icePower", w.icePower(), 1, 1_000_000, "Freezer: power per ice", "Морозильник: сила на лёд",
                     "Power the Poké Freezer needs for one block of ice per second.", "Сколько силы нужно Поке-морозильнику на один лёд в секунду.");
+            workersEnergyPower = number(b, "workers.energyPower", w.energyPower(), 0.1, 100_000.0, "Generator: power per FE", "Генератор: сила на FE",
+                    "Power the Poké Generator needs for 1 FE per tick.", "Сколько силы нужно Поке-генератору на 1 FE в тик.");
             workersOffline = flag(b, "workers.workWhenOwnerOffline", w.workWhenOwnerOffline(), "Work while the owner is offline", "Работать без владельца",
                     "Off: Pokémon stop working when their owner leaves the server.", "Выключено: покемоны не работают, когда владельца нет на сервере.");
             b.pop();
@@ -529,6 +531,7 @@ public final class FmConfig {
         public final ModConfigSpec.IntValue workersSuperheatPower;
         public final ModConfigSpec.DoubleValue workersWaterPower;
         public final ModConfigSpec.IntValue workersIcePower;
+        public final ModConfigSpec.DoubleValue workersEnergyPower;
         public final ModConfigSpec.BooleanValue workersOffline;
     }
 
@@ -541,7 +544,7 @@ public final class FmConfig {
         return new WorkerMath.Settings(s.workersEnabled.get(), s.workersSuPerLevel.get(), s.workersMaxPerDynamo.get(),
                 s.workersHungryMultiplier.get(), s.workersTeamworkMultiplier.get(), s.workersBerryMinutes.get(),
                 s.workersFavouriteMultiplier.get(), s.workersHeatPower.get(), s.workersSuperheatPower.get(),
-                s.workersWaterPower.get(), s.workersIcePower.get(), s.workersOffline.get());
+                s.workersWaterPower.get(), s.workersIcePower.get(), s.workersEnergyPower.get(), s.workersOffline.get());
     }
 
     /** Settings of the Restoration Tank (0.9.0, PLAN_090 3.2). */

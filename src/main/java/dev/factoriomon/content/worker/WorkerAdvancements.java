@@ -19,6 +19,7 @@ public final class WorkerAdvancements {
     public static final String FAVOURITE = "favourite";
     public static final String HOT_SHIFT = "hot_shift";
     public static final String FIRST_ICE = "first_ice";
+    public static final String LIVE_WIRE = "live_wire";
     public static final String FULL_STEAM = "full_steam";
 
     private WorkerAdvancements() {

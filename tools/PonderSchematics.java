@@ -84,6 +84,13 @@ public class PonderSchematics {
         water.put(2, 2, 2, "create:fluid_tank", "bottom", "true", "shape", "window", "top", "true");
         water.put(4, 1, 2, "factoriomon:poke_freezer");
         water.write("poke_water");
+        Schematic generator = pasture();
+        generator.put(2, 1, 2, "factoriomon:poke_generator");
+        generator.put(1, 1, 2, "cobblemon:restoration_tank", "facing", "south", "on", "false", "part", "bottom", "triggered", "false");
+        generator.put(1, 2, 2, "cobblemon:restoration_tank", "facing", "south", "on", "false", "part", "top", "triggered", "false");
+        generator.put(0, 1, 2, "cobblemon:fossil_analyzer", "facing", "south", "on", "false");
+        generator.put(0, 2, 2, "cobblemon:monitor", "facing", "south", "screen", "off");
+        generator.write("poke_generator");
 
         // 1.1.0, ProductionScenes: two rows of stations, seven blocks apart from left to right as the viewer sees them
         Schematic line = new Schematic(7, 5, 7);

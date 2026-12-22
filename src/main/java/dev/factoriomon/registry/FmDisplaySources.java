@@ -52,6 +52,7 @@ public final class FmDisplaySources {
         DisplaySource.BY_BLOCK_ENTITY.add(FmBlocks.POKE_DYNAMO_BE.get(), WORKERS.get());
         DisplaySource.BY_BLOCK_ENTITY.add(FmBlocks.POKE_HEARTH_BE.get(), WORKERS.get());
         DisplaySource.BY_BLOCK_ENTITY.add(FmBlocks.POKE_SPRING_BE.get(), WORKERS.get());
+        DisplaySource.BY_BLOCK_ENTITY.add(FmBlocks.POKE_GENERATOR_BE.get(), WORKERS.get());
         DisplaySource.BY_BLOCK_ENTITY.add(FmBlocks.POKE_FREEZER_BE.get(), WORKERS.get());
         DisplaySource.BY_BLOCK_ENTITY.add(CobblemonBlockEntities.HEALING_MACHINE, HEALING_CHARGE.get());
         DisplaySource.BY_BLOCK_ENTITY.add(CobblemonBlockEntities.HEALING_MACHINE, HEALING_POWER.get());

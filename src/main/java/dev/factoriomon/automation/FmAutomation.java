@@ -135,7 +135,7 @@ public final class FmAutomation {
             event.registerBlockEntity(items, CobblemonBlockEntities.RESTORATION_TANK, (tank, side) ->
                     FmConfig.on(FmConfig.COMMON.fossilMachines) ? new RestorationTankHandler(tank, side) : null);
         }
-        // 0.9.0: the Restoration Tank takes organic slurry (any part of the multiblock) and, with Create: New Age, Forge Energy
+        // 0.9.0: the Restoration Tank takes organic slurry (any part of the multiblock) and Forge Energy
         var fluids = Capabilities.FluidHandler.BLOCK;
         if (!event.isBlockRegistered(fluids, CobblemonBlocks.RESTORATION_TANK)) {
             // By block, not by block entity type: the top part carries a plain FossilMultiblockEntity (the Monitor's type, which is not

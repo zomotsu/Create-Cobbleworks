@@ -37,7 +37,6 @@ import dev.factoriomon.automation.RestorationPower;
 import dev.factoriomon.mixin.FossilStructureAccessor;
 import dev.factoriomon.registry.FmAttachments;
 import dev.factoriomon.registry.FmFluids;
-import net.neoforged.fml.ModList;
 import dev.factoriomon.config.FmConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -628,15 +627,15 @@ public final class AutomationGameTests {
     }
 
     /**
-     * With Create: New Age and a charged buffer the countdown goes faster, and every stage of Cobblemon (a multiple of 1800)
+     * With a charged buffer the countdown goes faster, and every stage of Cobblemon (a multiple of 1800)
      * is still landed on, in order: the loop does what Cobblemon's ticker does after our call (one tick down).
      */
     @GameTest(template = "empty")
     public static void powerKeepsStages(GameTestHelper h) {
         Machine m = fossilMachine(h);
-        if (!ModList.get().isLoaded("create_new_age") || !RestorationPower.enabled()) {
+        if (!RestorationPower.enabled()) {
             h.assertTrue(h.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK, h.absolutePos(m.tank), null) == null,
-                    "energy capability without New Age or with the flag off");
+                    "energy capability with the flag off");
             h.succeed();
             return;
         }
@@ -816,11 +815,11 @@ public final class AutomationGameTests {
         return lower;
     }
 
-    private record Machine(BlockPos analyzer, BlockPos tank, FossilMultiblockStructure structure) {
+    record Machine(BlockPos analyzer, BlockPos tank, FossilMultiblockStructure structure) {
     }
 
     /** Analyzer, monitor on top of it, restoration tank (two halves) east of it, formed as Cobblemon does on placement. */
-    private static Machine fossilMachine(GameTestHelper h) {
+    static Machine fossilMachine(GameTestHelper h) {
         BlockPos analyzer = new BlockPos(2, 2, 2);
         BlockPos tank = analyzer.east();
         h.setBlock(analyzer, CobblemonBlocks.FOSSIL_ANALYZER);

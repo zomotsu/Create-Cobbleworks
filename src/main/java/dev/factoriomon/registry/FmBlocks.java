@@ -29,6 +29,8 @@ import dev.factoriomon.content.vat.ApothecaryVatBlockEntity;
 import dev.factoriomon.content.vat.VatMath;
 import dev.factoriomon.content.worker.PokeDynamoBlock;
 import dev.factoriomon.content.worker.PokeDynamoBlockEntity;
+import dev.factoriomon.content.worker.PokeGeneratorBlock;
+import dev.factoriomon.content.worker.PokeGeneratorBlockEntity;
 import dev.factoriomon.content.worker.PokeHearthBlock;
 import dev.factoriomon.content.worker.PokeFreezerBlock;
 import dev.factoriomon.content.worker.PokeFreezerBlockEntity;
@@ -193,6 +195,23 @@ public final class FmBlocks {
             .renderer(() -> WorkerTankRenderer::new)
             .register();
 
+    /** 1.1.0 (PLAN_110 18): Electric Pokémon make Forge Energy. */
+    public static final BlockEntry<PokeGeneratorBlock> POKE_GENERATOR = R.block("poke_generator", PokeGeneratorBlock::new)
+            .initialProperties(SharedProperties::stone)
+            .properties(p -> p.mapColor(MapColor.COLOR_YELLOW).noOcclusion())
+            .transform(TagGen.pickaxeOnly())
+            .blockstate((c, p) -> p.simpleBlock(c.getEntry(), p.models().getExistingFile(FactorioMon.id("block/poke_generator/block"))))
+            .lang("Poké Generator")
+            .item()
+            .model((c, p) -> p.withExistingParent(c.getName(), FactorioMon.id("block/poke_generator/block")))
+            .build()
+            .register();
+
+    public static final BlockEntityEntry<PokeGeneratorBlockEntity> POKE_GENERATOR_BE = R
+            .blockEntity("poke_generator", PokeGeneratorBlockEntity::new)
+            .validBlocks(POKE_GENERATOR)
+            .register();
+
     /** 1.1.0 (PLAN_110 15): Ice Pokémon turn water into ice. */
     public static final BlockEntry<PokeFreezerBlock> POKE_FREEZER = R.block("poke_freezer", PokeFreezerBlock::new)
             .initialProperties(SharedProperties::stone)
@@ -224,6 +243,7 @@ public final class FmBlocks {
         FmLang.ru("block." + FactorioMon.ID + ".poke_dynamo", "Поке-динамо");
         FmLang.ru("block." + FactorioMon.ID + ".poke_hearth", "Поке-очаг");
         FmLang.ru("block." + FactorioMon.ID + ".poke_spring", "Поке-родник");
+        FmLang.ru("block." + FactorioMon.ID + ".poke_generator", "Поке-генератор");
         FmLang.ru("block." + FactorioMon.ID + ".poke_freezer", "Поке-морозильник");
     }
 
@@ -242,6 +262,8 @@ public final class FmBlocks {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, POKE_HEARTH_BE.get(), PokeHearthBlockEntity::itemCapability);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, POKE_SPRING_BE.get(), PokeSpringBlockEntity::itemCapability);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, POKE_FREEZER_BE.get(), PokeFreezerBlockEntity::itemCapability);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, POKE_GENERATOR_BE.get(), PokeGeneratorBlockEntity::itemCapability);
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, POKE_GENERATOR_BE.get(), PokeGeneratorBlockEntity::energyCapability);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, POKE_SPRING_BE.get(), (be, side) -> be.tank());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, POKE_FREEZER_BE.get(), (be, side) -> be.tank());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, APOTHECARY_VAT_BE.get(), ApothecaryVatBlockEntity::itemCapability);

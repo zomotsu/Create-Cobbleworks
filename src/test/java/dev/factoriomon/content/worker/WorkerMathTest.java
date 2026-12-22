@@ -43,7 +43,7 @@ class WorkerMathTest {
         assertEquals(440, WorkerMath.total(crew("a", "a", "a", "a"), Job.TURNING, false, S));
         assertEquals(600, WorkerMath.total(crew("a", "a", "a"), Job.TURNING, true, S)); // not a full crew
         assertEquals(0, WorkerMath.total(List.of(), Job.TURNING, true, S));
-        WorkerMath.Settings solo = new WorkerMath.Settings(true, 4, 1, 0.5, 1.1, 5, 1.5, 800, 1600, 20, 4000, true);
+        WorkerMath.Settings solo = new WorkerMath.Settings(true, 4, 1, 0.5, 1.1, 5, 1.5, 800, 1600, 20, 4000, 20, true);
         assertEquals(200, WorkerMath.total(crew("a"), Job.TURNING, true, solo)); // one Pokémon is not a team
     }
 
@@ -104,8 +104,16 @@ class WorkerMathTest {
     void heatLevels() {
         assertEquals(List.of(Heat.NONE, Heat.PASSIVE, Heat.PASSIVE, Heat.HEATED, Heat.HEATED, Heat.SUPERHEATED),
                 List.of(0, 1, 799, 800, 1599, 1600).stream().map(p -> WorkerMath.heat(p, S)).toList());
-        WorkerMath.Settings crossed = new WorkerMath.Settings(true, 4, 4, 0.5, 1.1, 5, 1.5, 1000, 500, 20, 4000, true);
+        WorkerMath.Settings crossed = new WorkerMath.Settings(true, 4, 4, 0.5, 1.1, 5, 1.5, 1000, 500, 20, 4000, 20, true);
         assertEquals(Heat.PASSIVE, WorkerMath.heat(700, crossed));
+    }
+
+    @Test
+    void energy() {
+        assertEquals(44.0, WorkerMath.energyPerTick(880, S));
+        assertEquals(0.0, WorkerMath.energyPerTick(0, S));
+        assertEquals(1.0, WorkerMath.typeFactor(Job.CHARGING, List.of("steel", "electric")));
+        assertEquals(0.0, WorkerMath.typeFactor(Job.CHARGING, List.of("fire", "water")));
     }
 
     @Test
