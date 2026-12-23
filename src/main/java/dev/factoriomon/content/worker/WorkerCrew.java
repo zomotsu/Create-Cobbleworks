@@ -4,6 +4,7 @@ import com.cobblemon.mod.common.api.cooking.Flavour;
 import com.cobblemon.mod.common.api.pokemon.stats.Stats;
 import com.cobblemon.mod.common.api.tags.CobblemonItemTags;
 import com.cobblemon.mod.common.block.entity.PokemonPastureBlockEntity;
+import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import com.cobblemon.mod.common.item.berry.BerryItem;
 import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
@@ -34,6 +35,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
@@ -187,6 +189,42 @@ public final class WorkerCrew {
             }
         }
         return false;
+    }
+
+    /**
+     * PROTOTYPE (PLAN_120 9): the first of the crew that is out in the world and fits that place. By the entity id of the
+     * tether, or by looking around after a restart, when that id is old. Never opens a PC.
+     */
+    @Nullable
+    public PokemonEntity findVisible(Vec3 place) {
+        PokemonPastureBlockEntity pasture = pasture();
+        if (pasture == null) {
+            return null;
+        }
+        for (Candidate worker : workers) {
+            for (PokemonPastureBlockEntity.Tethering tethering : pasture.getTetheredPokemon()) {
+                if (tethering.getPokemonId().equals(worker.id())) {
+                    PokemonEntity entity = entity(tethering);
+                    if (entity != null && WorkStation.canHold(entity, place)) {
+                        return entity;
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    @Nullable
+    private PokemonEntity entity(PokemonPastureBlockEntity.Tethering tethering) {
+        if (be.getLevel().getEntity(tethering.getEntityId()) instanceof PokemonEntity entity && isTethered(entity, tethering)) {
+            return entity;
+        }
+        return be.getLevel().getEntitiesOfClass(PokemonEntity.class, tethering.getBox(), entity -> isTethered(entity, tethering))
+                .stream().findFirst().orElse(null);
+    }
+
+    private static boolean isTethered(PokemonEntity entity, PokemonPastureBlockEntity.Tethering tethering) {
+        return entity.getTethering() != null && entity.getTethering().getTetheringId().equals(tethering.getTetheringId());
     }
 
     private boolean isPowered() {
