@@ -67,6 +67,8 @@ public final class FmPonderPlugin implements PonderPlugin {
                 .addStoryBoard(FmTexts.PONDER_VAT_LOGISTICS.id(), VatScenes::logistics);
         helper.forComponents(FmBlocks.POKE_DYNAMO.getId())
                 .addStoryBoard(FmTexts.PONDER_POKE_DYNAMO.id(), WorkerScenes::dynamo);
+        helper.forComponents(FmBlocks.POKE_TREADMILL.getId())
+                .addStoryBoard(FmTexts.PONDER_POKE_TREADMILL.id(), WorkerScenes::treadmill);
         helper.forComponents(FmBlocks.POKE_HEARTH.getId())
                 .addStoryBoard(FmTexts.PONDER_POKE_HEARTH.id(), WorkerScenes::hearth);
         helper.forComponents(FmBlocks.POKE_SPRING.getId(), FmBlocks.POKE_FREEZER.getId())
@@ -90,13 +92,13 @@ public final class FmPonderPlugin implements PonderPlugin {
                 .title("Create: Cobbleworks").description("Poké Ball production, Pokémon at work, and Create together with the blocks of Cobblemon").register();
         var tag = helper.addToTag(COBBLEWORKS);
         tag.add(FmBlocks.BALL_CALIBRATOR.getId()).add(FmBlocks.STAMP_PRESS.getId()).add(FmItems.BLANK_BALL_LID.getId())
-                .add(FmBlocks.POKE_DYNAMO.getId()).add(FmBlocks.POKE_HEARTH.getId()).add(FmBlocks.POKE_SPRING.getId()).add(FmBlocks.POKE_FREEZER.getId())
+                .add(FmBlocks.POKE_DYNAMO.getId()).add(FmBlocks.POKE_TREADMILL.getId()).add(FmBlocks.POKE_HEARTH.getId()).add(FmBlocks.POKE_SPRING.getId()).add(FmBlocks.POKE_FREEZER.getId())
                 .add(FmBlocks.POKE_GENERATOR.getId())
                 .add(cobblemon("pasture")).add(cobblemon("red_apricorn")).add(cobblemon("gilded_chest")).add(cobblemon("restoration_tank")).add(cobblemon("tm_machine"))
                 .add(AllItems.SCHEDULE.getId());
         if (FmConfig.COMMON.cookingMode.get() == CookingMode.CREATE) { // hidden in mode POT
             tag.add(FmBlocks.APOTHECARY_VAT.getId());
         }
-        helper.addToTag(AllCreatePonderTags.KINETIC_SOURCES).add(FmBlocks.POKE_DYNAMO.getId());
+        helper.addToTag(AllCreatePonderTags.KINETIC_SOURCES).add(FmBlocks.POKE_DYNAMO.getId()).add(FmBlocks.POKE_TREADMILL.getId());
     }
 }

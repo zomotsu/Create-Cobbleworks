@@ -55,6 +55,7 @@ public final class FmDisplaySources {
         DisplaySource.BY_BLOCK_ENTITY.add(FmBlocks.APOTHECARY_VAT_BE.get(), VAT_PROGRESS.get());
         DisplaySource.BY_BLOCK_ENTITY.add(FmBlocks.APOTHECARY_VAT_BE.get(), VAT_STATUS.get());
         DisplaySource.BY_BLOCK_ENTITY.add(FmBlocks.POKE_DYNAMO_BE.get(), WORKERS.get());
+        DisplaySource.BY_BLOCK_ENTITY.add(FmBlocks.POKE_TREADMILL_BE.get(), WORKERS.get());
         DisplaySource.BY_BLOCK_ENTITY.add(FmBlocks.POKE_HEARTH_BE.get(), WORKERS.get());
         DisplaySource.BY_BLOCK_ENTITY.add(FmBlocks.POKE_SPRING_BE.get(), WORKERS.get());
         DisplaySource.BY_BLOCK_ENTITY.add(FmBlocks.POKE_GENERATOR_BE.get(), WORKERS.get());

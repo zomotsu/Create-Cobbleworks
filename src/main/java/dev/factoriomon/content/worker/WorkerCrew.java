@@ -68,6 +68,11 @@ public final class WorkerCrew {
         /** Whether a Pasture at that side counts. */
         boolean touches(Direction side);
 
+        /** Whether redstone gives the crew a break. */
+        default boolean isPowered(Level level, BlockPos pos) {
+            return level.hasNeighborSignal(pos);
+        }
+
         /** Berries are eaten only while the crew has something to do. */
         boolean isBusy();
 
@@ -192,7 +197,7 @@ public final class WorkerCrew {
     }
 
     /**
-     * PROTOTYPE (PLAN_120 9): the first of the crew that is out in the world and fits that place. By the entity id of the
+     * The first of the crew that is out in the world and fits that place. By the entity id of the
      * tether, or by looking around after a restart, when that id is old. Never opens a PC.
      */
     @Nullable
@@ -228,7 +233,7 @@ public final class WorkerCrew {
     }
 
     private boolean isPowered() {
-        return be.getLevel().hasNeighborSignal(be.getBlockPos());
+        return site.isPowered(be.getLevel(), be.getBlockPos());
     }
 
     /** The first Pasture touching the block. Its block entity is in the bottom half. */
@@ -299,13 +304,28 @@ public final class WorkerCrew {
         Flavour taste = pokemon.getNature().getFavouriteFlavour();
         Map<Job, Double> skills = new EnumMap<>(Job.class);
         for (Job job : Job.values()) {
-            double skill = WorkerMath.factor(job, types, stats.getOrDefault(job.isPhysical() ? Stats.ATTACK : Stats.SPECIAL_ATTACK, 0));
+            if (job == Job.RUNNING && !canRun(pokemon)) {
+                continue;
+            }
+            double skill = WorkerMath.factor(job, types, stats.getOrDefault(switch (job.stat()) {
+                case ATTACK -> Stats.ATTACK;
+                case SPECIAL_ATTACK -> Stats.SPECIAL_ATTACK;
+                case SPEED -> Stats.SPEED;
+            }, 0));
             if (skill > 0) {
                 skills.put(job, skill);
             }
         }
         return new Candidate(pokemon.getUuid(), name, pokemon.getLevel(),
                 taste == null ? "" : taste.getSerializedName().toLowerCase(java.util.Locale.ROOT), skills);
+    }
+
+    /** It goes on the ground and is not wider than the treadmill bears. */
+    private static boolean canRun(Pokemon pokemon) {
+        var form = pokemon.getForm();
+        var walk = form.getBehaviour().getMoving().getWalk();
+        return walk.getCanWalk() && !walk.getAvoidsLand() // fish "can walk" as well
+                && form.getHitbox().width() * form.getBaseScale() * pokemon.getEffectiveScale() <= FmConfig.workers().treadmillMaxWidth();
     }
 
     // Berries
@@ -493,12 +513,12 @@ public final class WorkerCrew {
     public boolean addToTooltip(List<Component> tooltip) {
         Settings settings = FmConfig.workers();
         if (workers.isEmpty()) {
-            String reason = !settings.enabled() ? "disabled" : isPowered() ? "powered" : pasture() == null ? "no_pasture" : "nobody." + site.job().id();
+            String reason = !settings.enabled() ? "disabled" : isPowered() ? "powered" : pasture() == null ? site.job() == Job.RUNNING ? "no_pasture.running" : "no_pasture" : "nobody." + site.job().id();
             lang(reason).style(ChatFormatting.GOLD).forGoggles(tooltip, 1);
             return false;
         }
         for (Candidate worker : workers) {
-            lang(site.job() == Job.TURNING ? "worker" : "worker_power", Component.translatable(worker.name()), worker.level(), worker.power(site.job(), settings))
+            lang(site.job().isKinetic() ? "worker" : "worker_power", Component.translatable(worker.name()), worker.level(), worker.power(site.job(), settings))
                     .style(ChatFormatting.GRAY).forGoggles(tooltip, 1);
             if (!worker.taste().isEmpty()) {
                 lang("likes", Component.translatable("cobblemon.seasoning_flavor." + worker.taste())).style(ChatFormatting.DARK_GRAY).forGoggles(tooltip, 2);

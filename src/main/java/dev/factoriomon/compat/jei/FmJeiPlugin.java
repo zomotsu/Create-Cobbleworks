@@ -96,6 +96,7 @@ public final class FmJeiPlugin implements IModPlugin {
         info(registration, FmItems.PRECISION_CALIBRATION_DIE.asStack(), FmTexts.INFO_DIE);
         info(registration, FmBlocks.STAMP_PRESS.asStack(), FmTexts.INFO_STAMP_PRESS);
         info(registration, FmBlocks.POKE_DYNAMO.asStack(), FmTexts.INFO_POKE_DYNAMO);
+        info(registration, FmBlocks.POKE_TREADMILL.asStack(), FmTexts.INFO_POKE_TREADMILL);
         info(registration, FmBlocks.POKE_HEARTH.asStack(), FmTexts.INFO_POKE_HEARTH);
         info(registration, FmBlocks.POKE_SPRING.asStack(), FmTexts.INFO_POKE_SPRING);
         info(registration, FmBlocks.POKE_FREEZER.asStack(), FmTexts.INFO_POKE_FREEZER);

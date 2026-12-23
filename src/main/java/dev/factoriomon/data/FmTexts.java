@@ -26,6 +26,7 @@ public final class FmTexts {
     public static final String INFO_POKE_GENERATOR = key("jei.info.poke_generator");
     public static final String INFO_POKE_FREEZER = key("jei.info.poke_freezer");
     public static final String INFO_POKE_HEARTH = key("jei.info.poke_hearth");
+    public static final String INFO_POKE_TREADMILL = key("jei.info.poke_treadmill");
     public static final String INFO_POKE_DYNAMO = key("jei.info.poke_dynamo");
     public static final String INFO_BAKED_APRICORN = key("jei.info.baked_apricorn");
     /** 0.7.0. */
@@ -133,6 +134,19 @@ public final class FmTexts {
             "Направление вращения меняется на верхней грани",
             "A redstone signal gives the crew a break",
             "Сигнал редстоуна отправляет бригаду на перерыв");
+
+    /** 1.2.0 (PLAN_120 5). */
+    public static final Scene PONDER_POKE_TREADMILL = scene("poke_treadmill", "A Pokémon on the Run", "Покемон на бегу",
+            "The Poké Treadmill is two blocks long. Put its open end against a Pasture. The shaft goes across that half",
+            "Поке-дорожка длиной в два блока. Поставьте её открытым концом к пастбищу. Вал проходит поперёк этой половины",
+            "One Pokémon tied to the Pasture runs on it and turns the shaft. Any type will do, as long as it walks and fits",
+            "По ней бежит один привязанный к пастбищу покемон и крутит вал. Годится любой тип, лишь бы он ходил по земле и помещался",
+            "The speed is always 32 RPM. A higher level and a higher base Speed give more stress capacity",
+            "Скорость вала всегда 32 об/мин. Чем выше уровень и базовая скорость покемона, тем больше запас нагрузки",
+            "It wants berries like every worker, by hand, with a funnel or a Mechanical Arm. A hungry runner only walks, at half strength",
+            "Ягоды ему нужны, как всем рабочим: рукой, воронкой или механической рукой. Голодный бегун идёт шагом и работает вполсилы",
+            "A redstone signal gives it a break",
+            "Сигнал редстоуна отправляет его на перерыв");
 
     public static final Scene PONDER_POKE_HEARTH = scene("poke_hearth", "Fire Pokémon Keep It Hot", "Огненные покемоны греют",
             "Place the Poké Hearth against a Pasture. Fire Pokémon tied to it keep the fire going",
@@ -300,7 +314,7 @@ public final class FmTexts {
             "Передатчик информации на чане показывает статус, ход варки и воду, так что датчик может дождаться результата");
 
     public static final List<Scene> PONDER_SCENES = List.of(PONDER_BASICS, PONDER_LEVERS, PONDER_SCRAP_LOOP, PONDER_STAMP_PRESS,
-            PONDER_APOTHECARY_VAT, PONDER_VAT_LOGISTICS, PONDER_POKE_DYNAMO, PONDER_POKE_HEARTH, PONDER_POKE_WATER, PONDER_POKE_GENERATOR,
+            PONDER_APOTHECARY_VAT, PONDER_VAT_LOGISTICS, PONDER_POKE_DYNAMO, PONDER_POKE_TREADMILL, PONDER_POKE_HEARTH, PONDER_POKE_WATER, PONDER_POKE_GENERATOR,
             PONDER_BALL_LINE, PONDER_HARVEST, PONDER_LOGISTICS, PONDER_MACHINES, PONDER_TM_MACHINE, PONDER_TRAIN_CONDUCTOR, PONDER_POKE_FARM);
 
     private FmTexts() {
@@ -554,6 +568,10 @@ public final class FmTexts {
 
         // 1.1.0 (PLAN_110): the Poké Dynamo
         FmLang.both(key("goggles.workers.title.turning"), "Poké Dynamo:", "Поке-динамо:");
+        FmLang.both(key("goggles.workers.title.running"), "Poké Treadmill:", "Поке-дорожка:");
+        FmLang.both(key("goggles.workers.no_pasture.running"), "Put its open end against a Pasture", "Поставьте открытым концом к пастбищу");
+        FmLang.both(key("goggles.workers.nobody.running"), "No free Pokémon in the Pasture that walks and fits", "В пастбище нет свободного покемона, который ходит по земле и помещается");
+        FmLang.both(key("display.workers.running"), "%1$s SU, workers: %2$s", "%1$s SU, рабочих: %2$s");
         FmLang.both(key("goggles.workers.no_pasture"), "Place it against a Pasture", "Поставьте вплотную к пастбищу");
         FmLang.both(key("goggles.workers.nobody.turning"), "No free Fighting, Ground, Rock or Steel Pokémon in the Pasture", "В пастбище нет свободных боевых, земляных, каменных или стальных покемонов");
         FmLang.both(key("goggles.workers.powered"), "Stopped by redstone", "Остановлено редстоуном");
@@ -645,6 +663,15 @@ public final class FmTexts {
                         + "32 об/мин. Уровень, тип и базовая атака решают, какую нагрузку они потянут. Ягоды (рукой, воронкой или "
                         + "Механической рукой) держат их в полной силе, голодная бригада работает вполсилы. Четверо одного вида получают "
                         + "бонус слаженности, ягода по характеру кормит дольше. Сигнал редстоуна останавливает; компаратор показывает запас ягод.");
+        FmLang.both(INFO_POKE_TREADMILL,
+                "Two blocks long; put its open end against a Pasture. One Pokémon from it runs on the belt and turns the shaft at 32 RPM. "
+                        + "Every type can, if it walks on the ground and is not too wide. Level and base Speed decide how much stress it carries. "
+                        + "Berries keep it at full strength, a hungry one walks at half. Dynamos and the other blocks at the same Pasture "
+                        + "choose their Pokémon first. A redstone signal stops it; a comparator reads the berries.",
+                "Длиной в два блока; поставьте открытым концом к пастбищу. Один покемон оттуда бежит по ленте и крутит вал на 32 об/мин. "
+                        + "Годится любой тип, если покемон ходит по земле и не слишком широк. Уровень и базовая скорость решают, какую нагрузку он "
+                        + "потянет. Ягоды держат его в полной силе, голодный идёт шагом и работает вполсилы. Динамо и другие блоки у того же "
+                        + "пастбища выбирают покемонов первыми. Сигнал редстоуна останавливает; компаратор показывает запас ягод.");
         FmLang.both(key("goggles.workers.worker"), "%1$s, Lv. %2$s: %3$s SU", "%1$s, ур. %2$s: %3$s SU");
         FmLang.both(key("goggles.workers.total"), "Total: %1$s SU", "Всего: %1$s SU");
 

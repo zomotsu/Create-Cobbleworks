@@ -1,6 +1,7 @@
 {
   "values": [
     "factoriomon:stamp_press",
-    "factoriomon:poke_dynamo"
+    "factoriomon:poke_dynamo",
+    "factoriomon:poke_treadmill"
   ]
 }

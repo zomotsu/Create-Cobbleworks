@@ -5,6 +5,7 @@ import com.cobblemon.mod.common.CobblemonEntities;
 import com.cobblemon.mod.common.CobblemonItems;
 import com.cobblemon.mod.common.api.pokemon.PokemonSpecies;
 import com.cobblemon.mod.common.block.MonitorBlock;
+import com.cobblemon.mod.common.entity.PoseType;
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.cobblemon.mod.common.pokemon.Species;
@@ -14,6 +15,8 @@ import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
+import dev.factoriomon.content.worker.PokeTreadmillBlock;
+import dev.factoriomon.content.worker.WorkStation;
 import dev.factoriomon.content.worker.WorkerMath;
 import dev.factoriomon.content.worker.WorkerTankBlockEntity;
 import dev.factoriomon.data.FmTexts;
@@ -98,6 +101,62 @@ public final class WorkerScenes {
         scene.effects().indicateRedstone(dynamo);
         scene.world().setKineticSpeed(kinetic, 0);
         scene.idle(80);
+    }
+
+    public static void treadmill(SceneBuilder builder, SceneBuildingUtil util) {
+        FmTexts.Scene texts = FmTexts.PONDER_POKE_TREADMILL;
+        int[] next = {0};
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        BlockPos rear = util.grid().at(2, 1, 2);
+        Selection kinetic = util.select().fromTo(2, 1, 0, 2, 1, 2);
+        scene.title(texts.id(), texts.titleEn());
+        scene.configureBasePlate(0, 0, 5);
+        scene.world().showSection(util.select().layer(0), Direction.UP);
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(3, 1, 2, 3, 2, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(1, 1, 2, 2, 1, 2), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().fromTo(2, 1, 0, 2, 1, 1), Direction.SOUTH);
+        scene.idle(10);
+        Vec3 shaft = util.vector().blockSurface(rear, Direction.NORTH);
+        Vec3 belt = new Vec3(2, 1 + PokeTreadmillBlock.BELT, 2.5);
+        scene.overlay().showText(100).attachKeyFrame().text(texts.text(next[0]++)).pointAt(shaft).placeNearTarget();
+        scene.idle(110);
+
+        // 1. The runner
+        ElementLink<EntityElement> runner = pokemon(scene, "jolteon", belt, 90);
+        stride(scene, runner, WorkStation.RUN);
+        scene.world().setKineticSpeed(kinetic, -WorkerMath.RPM);
+        scene.effects().indicateSuccess(rear);
+        scene.idle(10);
+        scene.overlay().showText(100).attachKeyFrame().colored(PonderPalette.GREEN).text(texts.text(next[0]++)).pointAt(belt.add(0, 0.5, 0)).placeNearTarget();
+        scene.idle(110);
+        scene.overlay().showText(90).text(texts.text(next[0]++)).pointAt(util.vector().blockSurface(util.grid().at(2, 1, 1), Direction.WEST)).placeNearTarget();
+        scene.idle(100);
+
+        // 2. Berries
+        stride(scene, runner, WorkStation.WALK);
+        scene.overlay().showText(100).attachKeyFrame().text(texts.text(next[0]++)).pointAt(belt).placeNearTarget();
+        scene.idle(60);
+        scene.overlay().showControls(util.vector().topOf(1, 1, 2), Pointing.DOWN, 40).rightClick().withItem(new ItemStack(CobblemonItems.ORAN_BERRY));
+        scene.idle(10);
+        stride(scene, runner, WorkStation.RUN);
+        scene.idle(50);
+
+        // 3. Redstone
+        scene.overlay().showText(70).attachKeyFrame().colored(PonderPalette.RED).text(texts.text(next[0]++)).pointAt(shaft).placeNearTarget();
+        scene.effects().indicateRedstone(rear);
+        scene.world().setKineticSpeed(kinetic, 0);
+        stride(scene, runner, 0);
+        scene.idle(80);
+    }
+
+    private static void stride(CreateSceneBuilder scene, ElementLink<EntityElement> runner, float stride) {
+        scene.world().modifyEntity(runner, entity -> {
+            ((WorkStation.Worker) entity).factoriomon$stride(stride, Long.MAX_VALUE);
+            entity.getEntityData().set(PokemonEntity.Companion.getPOSE_TYPE(), stride == 0 ? PoseType.STAND : PoseType.WALK);
+        });
     }
 
     public static void hearth(SceneBuilder builder, SceneBuildingUtil util) {

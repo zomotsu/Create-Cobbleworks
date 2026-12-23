@@ -482,7 +482,7 @@ public final class FmConfig {
             // 1.1.0 (PLAN_110 6): Pokémon of a Pasture at work; read on the fly
             WorkerMath.Settings w = WorkerMath.Settings.DEFAULTS;
             section(b, "workers", "Pokémon at work", "Покемоны-рабочие",
-                    "Pokémon at work: Dynamo, Hearth, Spring, Freezer. Read on the fly, no reload needed.", "Покемоны-рабочие: динамо, очаг, родник, морозильник. Читаются на лету, перезагрузка не нужна.");
+                    "Pokémon at work: Dynamo, Treadmill, Hearth, Spring, Freezer. Read on the fly, no reload needed.", "Покемоны-рабочие: динамо, дорожка, очаг, родник, морозильник. Читаются на лету, перезагрузка не нужна.");
             workersEnabled = flag(b, "workers.enabled", w.enabled(), "Pokémon work", "Покемоны работают",
                     "Off: Poké Dynamos stand still and the other blocks rest too.", "Выключено: Поке-динамо и остальные блоки рабочих стоят.");
             workersSuPerLevel = number(b, "workers.suPerLevel", w.suPerLevel(), 0.1, 100.0, "Power per level", "Сила за уровень",
@@ -512,6 +512,11 @@ public final class FmConfig {
                     "Power the Poké Generator needs for 1 FE per tick.", "Сколько силы нужно Поке-генератору на 1 FE в тик.");
             workersOffline = flag(b, "workers.workWhenOwnerOffline", w.workWhenOwnerOffline(), "Work while the owner is offline", "Работать без владельца",
                     "Off: Pokémon stop working when their owner leaves the server.", "Выключено: покемоны не работают, когда владельца нет на сервере.");
+            workersVisible = flag(b, "workers.visible", w.visible(), "Show the runner", "Показывать бегуна",
+                    "The Pokémon itself runs on the Poké Treadmill. Off: it works while it strolls around the Pasture.",
+                    "Покемон сам бежит по Поке-дорожке. Выключено: он работает, гуляя у пастбища.");
+            workersTreadmillMaxWidth = number(b, "workers.treadmillMaxWidth", w.treadmillMaxWidth(), 0.5, 4.0, "Treadmill: widest Pokémon", "Дорожка: самый широкий покемон",
+                    "Wider Pokémon (in blocks) do not fit on the Poké Treadmill.", "Покемоны шире этого (в блоках) не помещаются на Поке-дорожку.");
             b.pop();
         }
 
@@ -544,6 +549,9 @@ public final class FmConfig {
         public final ModConfigSpec.IntValue workersIcePower;
         public final ModConfigSpec.DoubleValue workersEnergyPower;
         public final ModConfigSpec.BooleanValue workersOffline;
+        /** 1.2.0: the Poké Treadmill. */
+        public final ModConfigSpec.BooleanValue workersVisible;
+        public final ModConfigSpec.DoubleValue workersTreadmillMaxWidth;
     }
 
     /** Current settings of the Pokémon at work; the defaults before the server config is loaded (as {@link #healing()}). */
@@ -555,7 +563,8 @@ public final class FmConfig {
         return new WorkerMath.Settings(s.workersEnabled.get(), s.workersSuPerLevel.get(), s.workersMaxPerDynamo.get(),
                 s.workersHungryMultiplier.get(), s.workersTeamworkMultiplier.get(), s.workersBerryMinutes.get(),
                 s.workersFavouriteMultiplier.get(), s.workersHeatPower.get(), s.workersSuperheatPower.get(),
-                s.workersWaterPower.get(), s.workersIcePower.get(), s.workersEnergyPower.get(), s.workersOffline.get());
+                s.workersWaterPower.get(), s.workersIcePower.get(), s.workersEnergyPower.get(), s.workersOffline.get(),
+                s.workersVisible.get(), s.workersTreadmillMaxWidth.get());
     }
 
     /** Settings of the Restoration Tank (0.9.0, PLAN_090 3.2). */

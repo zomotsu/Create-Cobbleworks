@@ -132,6 +132,10 @@ public final class FmRecipeMatrix {
         put("crafting/poke_dynamo", shaped(fm("poke_dynamo"), 1,
                 new String[]{"LSL", "WCW", "PPP"}, "L", "minecraft:leather", "S", "create:shaft", "W", "create:cogwheel",
                 "C", "create:andesite_casing", "P", "cobblemon:apricorn_planks"));
+        // 1.2.0 (PLAN_120 5): as early as the dynamo
+        put("crafting/poke_treadmill", shaped(fm("poke_treadmill"), 1,
+                new String[]{"KKK", "SCS", "PPP"}, "K", "minecraft:dried_kelp", "S", "create:shaft", "C", "create:andesite_casing",
+                "P", "cobblemon:apricorn_planks"));
         put("crafting/poke_spring", shaped(fm("poke_spring"), 1,
                 new String[]{"CGC", "GTG", "CAC"}, "C", "create:copper_sheet", "G", "minecraft:glass", "T", "create:fluid_tank",
                 "A", "create:andesite_casing"));

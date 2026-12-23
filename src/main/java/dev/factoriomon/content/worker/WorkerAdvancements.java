@@ -27,6 +27,9 @@ public final class WorkerAdvancements {
     }
 
     static void check(ServerPlayer player, Job job, List<Candidate> crew, int power, Settings settings) {
+        if (job == Job.RUNNING) {
+            return; // one runner is no crew
+        }
         if (WorkerMath.isFull(crew, settings)) {
             award(player, FULL_CREW);
         }

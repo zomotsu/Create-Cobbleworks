@@ -75,6 +75,12 @@ public class PonderSchematics {
         dynamo.put(1, 1, 2, "create:shaft", "axis", "x", "waterlogged", "false");
         dynamo.put(0, 1, 2, "create:encased_fan", "facing", "west");
         dynamo.write("poke_dynamo");
+        Schematic treadmill = pasture();
+        treadmill.put(2, 1, 2, "factoriomon:poke_treadmill", "facing", "west", "front", "false");
+        treadmill.put(1, 1, 2, "factoriomon:poke_treadmill", "facing", "west", "front", "true");
+        treadmill.put(2, 1, 1, "create:shaft", "axis", "z", "waterlogged", "false");
+        treadmill.put(2, 1, 0, "create:encased_fan", "facing", "north");
+        treadmill.write("poke_treadmill");
         Schematic hearth = pasture();
         hearth.put(2, 1, 2, "factoriomon:poke_hearth", "blaze", "none");
         hearth.put(2, 2, 2, "create:basin", "facing", "down");

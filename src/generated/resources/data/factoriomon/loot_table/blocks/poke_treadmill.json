@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "block": "factoriomon:poke_treadmill",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "front": "false"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "factoriomon:poke_treadmill"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "factoriomon:blocks/poke_treadmill"
+}

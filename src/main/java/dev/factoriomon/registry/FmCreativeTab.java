@@ -31,6 +31,7 @@ public final class FmCreativeTab {
                 output.accept(FmBlocks.STAMP_PRESS.get());
                 output.accept(FmBlocks.APOTHECARY_VAT.get());
                 output.accept(FmBlocks.POKE_DYNAMO.get());
+                output.accept(FmBlocks.POKE_TREADMILL.get());
                 output.accept(FmBlocks.POKE_HEARTH.get());
                 output.accept(FmBlocks.POKE_SPRING.get());
                 output.accept(FmBlocks.POKE_FREEZER.get());

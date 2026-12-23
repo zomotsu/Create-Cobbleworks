@@ -63,6 +63,16 @@
           }
         ]
       }
+    },
+    "treadmill": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "factoriomon:poke_treadmill"
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -71,7 +81,8 @@
       "hearth",
       "spring",
       "freezer",
-      "generator"
+      "generator",
+      "treadmill"
     ]
   ]
 }

@@ -29,6 +29,8 @@ public class WorkerAssets {
     public static void main(String[] args) throws IOException {
         texture("poke_dynamo/front", dynamoFront());
         texture("poke_dynamo/rotor", rotor());
+        texture("poke_treadmill/front", treadmillFront());
+        texture("poke_treadmill/rail", treadmillRail());
         texture("poke_hearth/side", hearthSide());
         texture("poke_hearth/top", hearthTop());
         texture("poke_spring/side", frame(COPPER));
@@ -40,6 +42,7 @@ public class WorkerAssets {
         texture("poke_generator/coil", coil());
         texture("poke_generator/cap", generatorCap());
         dynamo();
+        treadmill();
         hearth();
         tank("poke_spring", null);
         tank("poke_freezer", "minecraft:block/packed_ice");
@@ -86,6 +89,35 @@ public class WorkerAssets {
                 boolean corner = (x == 5 || x == 10) && (y == 5 || y == 10);
                 boolean hole = x > 5 && x < 10 && y > 5 && y < 10;
                 im.setRGB(x, y, corner ? STEEL[0] : hole ? 0xFF15161A : STEEL[y == 5 || x == 5 ? 4 : 3]);
+            }
+        }
+        return im;
+    }
+
+    /** Andesite with a closed Poké Ball: the front end of the treadmill. */
+    static BufferedImage treadmillFront() {
+        BufferedImage im = image();
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                int speck = Math.floorMod(x * 7 + y * 13 + x * y, 11);
+                im.setRGB(x, y, ANDESITE[speck == 0 ? 1 : speck == 5 ? 3 : 2]);
+            }
+        }
+        ball(im, 8, 8, 4.6, 0.8);
+        im.setRGB(7, 7, WHITE[4]);
+        im.setRGB(8, 7, WHITE[3]);
+        im.setRGB(7, 8, WHITE[3]);
+        im.setRGB(8, 8, WHITE[2]);
+        return im;
+    }
+
+    /** The upper edge of the frame: steel with red and white marks. Drawn along V, two pixels wide, repeated over X. */
+    static BufferedImage treadmillRail() {
+        BufferedImage im = image();
+        for (int y = 0; y < 16; y++) {
+            for (int x = 0; x < 16; x++) {
+                int edge = x % 2;
+                im.setRGB(x, y, y % 8 < 3 ? RED[3 - edge] : y % 8 == 3 || y % 8 == 7 ? STEEL[1] : WHITE[3 - edge]);
             }
         }
         return im;
@@ -276,6 +308,8 @@ public class WorkerAssets {
         final Map<String, String> textures = new TreeMap<>();
         final List<String> elements = new ArrayList<>();
         String extra = "";
+        /** Moves the boxes along Z; their UVs stay. */
+        double shift;
 
         Model texture(String key, String value) {
             textures.put(key, value);
@@ -306,9 +340,9 @@ public class WorkerAssets {
                     case "up" -> y1 == 16;
                     default -> y0 == 0;
                 };
-                face(faces, SIDES[i], uv, 0, t, outer && rotation.isEmpty());
+                face(faces, SIDES[i], uv, 0, t, outer && shift == 0 && rotation.isEmpty());
             }
-            element(x0, y0, z0, x1, y1, z1, rotation, faces);
+            element(x0, y0, z0 + shift, x1, y1, z1 + shift, rotation, faces);
             return this;
         }
 
@@ -390,6 +424,66 @@ public class WorkerAssets {
         Model item = dynamoBody();
         rotorParts(item, true);
         item.write("poke_dynamo/item");
+    }
+
+    /** Runs north; the shaft goes across the rear half. {@code shift} moves a half along Z for the item. */
+    static void treadmillHalf(Model m, boolean front, double shift) {
+        m.texture("casing", "create:block/andesite_casing").texture("inner", "create:block/andesite_block").texture("rail", "factoriomon:block/poke_treadmill/rail")
+                .texture("front", "factoriomon:block/poke_treadmill/front").texture("particle", "create:block/andesite_casing");
+        m.shift = shift;
+        m.box(0, 0, 0, 16, 3, 16, "", "casing", "casing", "casing", "casing", "inner", "casing");
+        for (int x = 0; x <= 14; x += 14) {
+            if (front) {
+                m.box(x, 3, 2, x + 2, 13, 16, "", null, null, "casing", "casing", null, null);
+            } else { // with a hole for the shaft
+                m.box(x, 3, 0, x + 2, 6, 16, "", null, "casing", "casing", "casing", "inner", null);
+                m.box(x, 10, 0, x + 2, 13, 16, "", null, "casing", "casing", "casing", null, "inner");
+                m.box(x, 6, 0, x + 2, 10, 6, "", null, "inner", "casing", "casing", null, null);
+                m.box(x, 6, 10, x + 2, 10, 16, "", "inner", "casing", "casing", "casing", null, null);
+            }
+            m.box(x, 13, front ? 2 : 0, x + 2, 14, 16, "", "rail", "rail", "rail", "rail", "rail", null);
+        }
+        if (front) {
+            m.box(0, 3, 0, 16, 14, 2, "", "front", "inner", "casing", "casing", "casing", null);
+        }
+    }
+
+    /** The belt over both halves, as seen from the rear one: its top at 13, open at the rear end. */
+    static void treadmillBelt(Model m, double shift) {
+        m.texture("belt", "create:block/belt");
+        m.shift = shift;
+        m.box(2, 5, 0, 14, 13, 15, "", null, "belt", null, null, "belt", "belt");
+        m.shift = shift - 16;
+        m.box(2, 5, 2, 14, 13, 16, "", null, null, null, null, "belt", "belt");
+    }
+
+    static void treadmill() throws IOException {
+        for (boolean front : new boolean[]{false, true}) {
+            Model half = new Model();
+            treadmillHalf(half, front, 0);
+            half.write("poke_treadmill/" + (front ? "front" : "rear"));
+        }
+        Model belt = new Model().texture("particle", "create:block/belt");
+        treadmillBelt(belt, 0);
+        belt.write("poke_treadmill/belt");
+        Model item = new Model();
+        treadmillHalf(item, false, 8);
+        treadmillHalf(item, true, -8);
+        treadmillBelt(item, 8);
+        item.shift = 8;
+        item.texture("axis", "create:block/axis").texture("axis_top", "create:block/axis_top");
+        item.box(-0.02, 6, 6, 16.02, 10, 10, "", null, null, "axis_top", "axis_top", null, null);
+        item.extra = """
+                  "display": {
+                    "gui": {"rotation": [30, 225, 0], "translation": [0, 1, 0], "scale": [0.42, 0.42, 0.42]},
+                    "ground": {"translation": [0, 2, 0], "scale": [0.2, 0.2, 0.2]},
+                    "fixed": {"rotation": [0, 90, 0], "scale": [0.4, 0.4, 0.4]},
+                    "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.28, 0.28, 0.28]},
+                    "firstperson_righthand": {"rotation": [0, 45, 0], "scale": [0.3, 0.3, 0.3]},
+                    "firstperson_lefthand": {"rotation": [0, 225, 0], "scale": [0.3, 0.3, 0.3]}
+                  },
+                """;
+        item.write("poke_treadmill/item");
     }
 
     /** A framed glass tank; {@code lid} null leaves it open at the top. The water is drawn by WorkerTankRenderer. */

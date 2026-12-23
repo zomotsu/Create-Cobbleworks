@@ -8,7 +8,7 @@ import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
-/** PROTOTYPE (PLAN_120 9): the lease of a Pokémon at a {@link WorkStation}, and its steps on the spot. */
+/** 1.2.0 (PLAN_120): the lease of a Pokémon at a {@link WorkStation}, and its steps on the spot. */
 @Mixin(PokemonEntity.class)
 public abstract class PokemonEntityMixin extends ShoulderRidingEntity implements WorkStation.Worker {
     @Unique

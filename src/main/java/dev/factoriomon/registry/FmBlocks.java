@@ -1,5 +1,11 @@
 package dev.factoriomon.registry;
 
+import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import com.simibubi.create.api.boiler.BoilerHeater;
 import com.simibubi.create.api.registry.CreateRegistries;
 import com.simibubi.create.api.stress.BlockStressValues;
@@ -18,6 +24,7 @@ import dev.factoriomon.client.CalibratorRenderer;
 import dev.factoriomon.client.CalibratorVisual;
 import dev.factoriomon.client.PokeDynamoRenderer;
 import dev.factoriomon.client.PokeDynamoVisual;
+import dev.factoriomon.client.PokeTreadmillRenderer;
 import dev.factoriomon.client.WorkerTankRenderer;
 import dev.factoriomon.client.StampPressRenderer;
 import dev.factoriomon.client.StampPressVisual;
@@ -29,6 +36,9 @@ import dev.factoriomon.content.vat.ApothecaryVatBlockEntity;
 import dev.factoriomon.content.vat.VatMath;
 import dev.factoriomon.content.worker.PokeDynamoBlock;
 import dev.factoriomon.content.worker.PokeDynamoBlockEntity;
+import dev.factoriomon.content.worker.PokeTreadmillBlock;
+import dev.factoriomon.content.worker.PokeTreadmillBlockEntity;
+import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
 import dev.factoriomon.content.worker.PokeGeneratorBlock;
 import dev.factoriomon.content.worker.PokeGeneratorBlockEntity;
 import dev.factoriomon.content.worker.PokeHearthBlock;
@@ -152,6 +162,33 @@ public final class FmBlocks {
             .renderer(() -> PokeDynamoRenderer::new)
             .register();
 
+    /** 1.2.0 (PLAN_120): one Pokémon of a Pasture runs on it and turns the shaft. Two blocks long. */
+    public static final BlockEntry<PokeTreadmillBlock> POKE_TREADMILL = R.block("poke_treadmill", PokeTreadmillBlock::new)
+            .initialProperties(SharedProperties::stone)
+            .properties(p -> p.mapColor(MapColor.PODZOL).noOcclusion())
+            .transform(TagGen.axeOrPickaxe())
+            .blockstate((c, p) -> p.getVariantBuilder(c.getEntry()).forAllStates(state -> ConfiguredModel.builder()
+                    .modelFile(p.models().getExistingFile(FactorioMon.id("block/poke_treadmill/" + (state.getValue(PokeTreadmillBlock.FRONT) ? "front" : "rear"))))
+                    .rotationY(((int) state.getValue(PokeTreadmillBlock.HORIZONTAL_FACING).toYRot() + 180) % 360)
+                    .build()))
+            .loot((tables, block) -> tables.add(block, LootTable.lootTable().withPool(LootPool.lootPool()
+                    .add(LootItem.lootTableItem(block))
+                    .when(ExplosionCondition.survivesExplosion())
+                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(
+                            StatePropertiesPredicate.Builder.properties().hasProperty(PokeTreadmillBlock.FRONT, false))))))
+            .lang("Poké Treadmill")
+            .item()
+            .model((c, p) -> p.withExistingParent(c.getName(), FactorioMon.id("block/poke_treadmill/item")))
+            .build()
+            .register();
+
+    public static final BlockEntityEntry<PokeTreadmillBlockEntity> POKE_TREADMILL_BE = R
+            .blockEntity("poke_treadmill", PokeTreadmillBlockEntity::new)
+            .visual(() -> SingleAxisRotatingVisual::shaft, true)
+            .validBlocks(POKE_TREADMILL)
+            .renderer(() -> PokeTreadmillRenderer::new)
+            .register();
+
     /** 1.1.0 (PLAN_110 14): Fire Pokémon of a Pasture heat a boiler, a Basin or the Apothecary Vat above. */
     public static final BlockEntry<PokeHearthBlock> POKE_HEARTH = R.block("poke_hearth", PokeHearthBlock::new)
             .initialProperties(SharedProperties::stone)
@@ -241,6 +278,7 @@ public final class FmBlocks {
         FmLang.ru("block." + FactorioMon.ID + ".stamp_press", "Штамп-пресс");
         FmLang.ru("block." + FactorioMon.ID + ".apothecary_vat", "Аптечный чан");
         FmLang.ru("block." + FactorioMon.ID + ".poke_dynamo", "Поке-динамо");
+        FmLang.ru("block." + FactorioMon.ID + ".poke_treadmill", "Поке-дорожка");
         FmLang.ru("block." + FactorioMon.ID + ".poke_hearth", "Поке-очаг");
         FmLang.ru("block." + FactorioMon.ID + ".poke_spring", "Поке-родник");
         FmLang.ru("block." + FactorioMon.ID + ".poke_generator", "Поке-генератор");
@@ -259,6 +297,11 @@ public final class FmBlocks {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, CALIBRATOR_BE.get(), CalibratorBlockEntity::itemCapability);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, CALIBRATOR_BE.get(), CalibratorBlockEntity::fluidCapability);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, POKE_DYNAMO_BE.get(), (be, side) -> be.crew().automation());
+        // Both halves take berries, only the rear one has a block entity
+        event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, be, side) -> {
+            PokeTreadmillBlockEntity treadmill = PokeTreadmillBlock.treadmill(level, pos, state);
+            return treadmill == null ? null : treadmill.crew().automation();
+        }, POKE_TREADMILL.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, POKE_HEARTH_BE.get(), PokeHearthBlockEntity::itemCapability);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, POKE_SPRING_BE.get(), PokeSpringBlockEntity::itemCapability);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, POKE_FREEZER_BE.get(), PokeFreezerBlockEntity::itemCapability);

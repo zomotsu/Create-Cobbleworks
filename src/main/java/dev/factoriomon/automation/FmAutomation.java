@@ -1,5 +1,7 @@
 package dev.factoriomon.automation;
 
+import com.simibubi.create.api.contraption.BlockMovementChecks;
+import dev.factoriomon.content.worker.PokeTreadmillBlock;
 import com.cobblemon.mod.common.CobblemonBlockEntities;
 import com.cobblemon.mod.common.CobblemonBlocks;
 import com.cobblemon.mod.common.block.chest.GildedChestBlock;
@@ -81,6 +83,9 @@ public final class FmAutomation {
     private static void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             FmDisplaySources.associate();
+            // 1.2.0: the halves of the treadmill travel on a contraption together
+            BlockMovementChecks.registerAttachedCheck((state, level, pos, side) -> state.getBlock() instanceof PokeTreadmillBlock
+                    && side == PokeTreadmillBlock.toOtherHalf(state) ? BlockMovementChecks.CheckResult.SUCCESS : BlockMovementChecks.CheckResult.PASS);
             gildedChests().forEach(chest -> MountedItemStorageType.REGISTRY.register(chest, GILDED_CHEST_STORAGE.get()));
             // 0.9.0: a Create 6 Packager gives the vat only a package of one recipe (PLAN_090 6.1)
             com.simibubi.create.api.packager.unpacking.UnpackingHandler.REGISTRY.register(

@@ -2,18 +2,18 @@ package dev.factoriomon.content.worker;
 
 import com.cobblemon.mod.common.entity.PoseType;
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
+import dev.factoriomon.config.FmConfig;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * PROTOTYPE (PLAN_120 9): the place where a Pokémon is seen at work. The Pokémon is only on lease: the block renews the
+ * 1.2.0 (PLAN_120): the place where a Pokémon is seen at work. The Pokémon is only on lease: the block renews the
  * lease every tick, and a lease that nobody renews runs out. So a broken or unloaded block, a recall or a crash need no
  * clean-up, and nothing of it is ever written into the Pokémon.
  */
 public final class WorkStation {
     /** Ticks a lease lasts without being renewed. */
     public static final int LEASE = 3;
-    public static final float MAX_WIDTH = 1.75f;
     public static final float RUN = 0.9f;
     public static final float WALK = 0.4f;
 
@@ -49,7 +49,7 @@ public final class WorkStation {
     /** Whether it can be shown. One that cannot still works, just out of sight. */
     public static boolean canHold(PokemonEntity pokemon, Vec3 place) {
         return pokemon.isAlive() && !pokemon.isRemoved() && pokemon.getBattleId() == null && !pokemon.isBusy() && !pokemon.isPassenger()
-                && !pokemon.isVehicle() && pokemon.getBbWidth() <= MAX_WIDTH && pokemon.getTethering() != null
+                && !pokemon.isVehicle() && pokemon.getBbWidth() <= FmConfig.workers().treadmillMaxWidth() && pokemon.getTethering() != null
                 && pokemon.getTethering().getBox().contains(place);
     }
 

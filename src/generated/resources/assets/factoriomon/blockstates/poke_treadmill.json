@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,front=false": {
+      "model": "factoriomon:block/poke_treadmill/rear",
+      "y": 90
+    },
+    "facing=east,front=true": {
+      "model": "factoriomon:block/poke_treadmill/front",
+      "y": 90
+    },
+    "facing=north,front=false": {
+      "model": "factoriomon:block/poke_treadmill/rear"
+    },
+    "facing=north,front=true": {
+      "model": "factoriomon:block/poke_treadmill/front"
+    },
+    "facing=south,front=false": {
+      "model": "factoriomon:block/poke_treadmill/rear",
+      "y": 180
+    },
+    "facing=south,front=true": {
+      "model": "factoriomon:block/poke_treadmill/front",
+      "y": 180
+    },
+    "facing=west,front=false": {
+      "model": "factoriomon:block/poke_treadmill/rear",
+      "y": 270
+    },
+    "facing=west,front=true": {
+      "model": "factoriomon:block/poke_treadmill/front",
+      "y": 270
+    }
+  }
+}

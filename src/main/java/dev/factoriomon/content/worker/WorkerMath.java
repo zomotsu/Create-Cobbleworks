@@ -18,31 +18,48 @@ public final class WorkerMath {
     /** What a block needs its Pokémon for, with the types that can do it. */
     public enum Job {
         /** Poké Dynamo: turns a shaft; judged by Attack. */
-        TURNING(true, Map.of("fighting", 1.0, "ground", 1.0, "rock", 0.75, "steel", 0.75)),
+        TURNING(Stat.ATTACK, Map.of("fighting", 1.0, "ground", 1.0, "rock", 0.75, "steel", 0.75)),
         /** Poké Hearth: heats what stands on it. The rest is judged by Special Attack. */
-        HEATING(false, Map.of("fire", 1.0)),
+        HEATING(Stat.SPECIAL_ATTACK, Map.of("fire", 1.0)),
         /** Poké Spring: fills a tank with water. */
-        WATERING(false, Map.of("water", 1.0)),
+        WATERING(Stat.SPECIAL_ATTACK, Map.of("water", 1.0)),
         /** Poké Freezer: turns water into ice. */
-        FREEZING(false, Map.of("ice", 1.0)),
+        FREEZING(Stat.SPECIAL_ATTACK, Map.of("ice", 1.0)),
         /** Poké Generator: makes Forge Energy. */
-        CHARGING(false, Map.of("electric", 1.0));
+        CHARGING(Stat.SPECIAL_ATTACK, Map.of("electric", 1.0)),
+        /** Poké Treadmill (1.2.0): turns a shaft by running; every type can, if it walks and fits. Judged by Speed. */
+        RUNNING(Stat.SPEED, Map.of());
 
-        private final boolean physical;
+        private final Stat stat;
+        /** Empty: every type. */
         private final Map<String, Double> types;
 
-        Job(boolean physical, Map<String, Double> types) {
-            this.physical = physical;
+        Job(Stat stat, Map<String, Double> types) {
+            this.stat = stat;
             this.types = types;
         }
 
-        public boolean isPhysical() {
-            return physical;
+        public Stat stat() {
+            return stat;
+        }
+
+        /** Its power is a stress capacity. */
+        public boolean isKinetic() {
+            return this == TURNING || this == RUNNING;
+        }
+
+        /** How many Pokémon work at one such block. */
+        public int places(Settings settings) {
+            return this == RUNNING ? 1 : settings.maxPerDynamo();
         }
 
         public String id() {
             return name().toLowerCase(Locale.ROOT);
         }
+    }
+
+    public enum Stat {
+        ATTACK, SPECIAL_ATTACK, SPEED
     }
 
     public enum Heat {
@@ -52,8 +69,8 @@ public final class WorkerMath {
     /** Settings of the workers, server config section {@code workers}. */
     public record Settings(boolean enabled, double suPerLevel, int maxPerDynamo, double hungryMultiplier, double teamworkMultiplier,
                            int berryMinutes, double favouriteMultiplier, int heatPower, int superheatPower, double waterPower, int icePower,
-                           double energyPower, boolean workWhenOwnerOffline) {
-        public static final Settings DEFAULTS = new Settings(true, 4.0, 4, 0.5, 1.1, 5, 1.5, 800, 1600, 20, 4000, 20, true);
+                           double energyPower, boolean workWhenOwnerOffline, boolean visible, double treadmillMaxWidth) {
+        public static final Settings DEFAULTS = new Settings(true, 4.0, 4, 0.5, 1.1, 5, 1.5, 800, 1600, 20, 4000, 20, true, true, 1.75);
     }
 
     /**
@@ -71,10 +88,13 @@ public final class WorkerMath {
 
     /** The best of the Pokémon's types; 0 means it cannot do this job. */
     public static double typeFactor(Job job, Collection<String> types) {
+        if (job.types.isEmpty()) {
+            return types.isEmpty() ? 0.0 : 1.0; // none: fainted
+        }
         return types.stream().mapToDouble(type -> job.types.getOrDefault(type, 0.0)).max().orElse(0.0);
     }
 
-    /** Base Attack or Special Attack: 40 and less give 0.75, 130 and more 1.25. */
+    /** Base stat of the job: 40 and less give 0.75, 130 and more 1.25. */
     public static double statFactor(int base) {
         return Math.clamp(0.75 + (base - 40) / 180.0, 0.75, 1.25);
     }
@@ -86,19 +106,25 @@ public final class WorkerMath {
     /**
      * Crews of all the working blocks around one Pasture, in their order: each takes the strongest Pokémon for its job
      * that are still free. Every block computes the same on its own, so no Pokémon works twice, not even a Fire and
-     * Fighting one between a dynamo and a hearth.
+     * Fighting one between a dynamo and a hearth. The treadmills, where everybody can run, choose last and take nobody away.
      */
     public static List<List<Candidate>> assign(List<Job> sites, Collection<Candidate> pastured, Settings settings) {
         List<Candidate> free = new ArrayList<>(pastured);
-        List<List<Candidate>> crews = new ArrayList<>();
-        for (Job job : sites) {
+        List<List<Candidate>> crews = new ArrayList<>(Collections.nCopies(sites.size(), List.of()));
+        List<Integer> order = new ArrayList<>();
+        for (int site = 0; site < sites.size(); site++) {
+            order.add(site);
+        }
+        order.sort(Comparator.comparing(site -> sites.get(site) == Job.RUNNING)); // stable
+        for (int site : order) {
+            Job job = sites.get(site);
             List<Candidate> crew = free.stream()
                     .filter(c -> c.power(job, settings) > 0)
                     .sorted(Comparator.comparingInt((Candidate c) -> c.power(job, settings)).reversed().thenComparing(Candidate::id))
-                    .limit(settings.maxPerDynamo())
+                    .limit(job.places(settings))
                     .toList();
             free.removeAll(crew);
-            crews.add(crew);
+            crews.set(site, crew);
         }
         return crews;
     }

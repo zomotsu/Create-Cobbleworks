@@ -1,5 +1,7 @@
 package dev.factoriomon.test;
 
+import dev.factoriomon.config.FmConfig;
+import dev.factoriomon.content.worker.WorkerCrew;
 import com.cobblemon.mod.common.Cobblemon;
 import com.cobblemon.mod.common.CobblemonBlocks;
 import com.cobblemon.mod.common.CobblemonEntities;
@@ -11,7 +13,7 @@ import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.mojang.authlib.GameProfile;
 import com.mojang.logging.LogUtils;
-import dev.factoriomon.content.worker.PokeDynamoBlockEntity;
+import dev.factoriomon.content.worker.PokeTreadmillBlockEntity;
 import dev.factoriomon.content.worker.WorkStation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,7 +30,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import java.util.UUID;
 import java.util.function.Consumer;
 
-/** PROTOTYPE (PLAN_120 9): questions 1, 3 and 5, a Pokémon of the Pasture held at a {@link WorkStation}. */
+/** 1.2.0 (PLAN_120): a Pokémon of the Pasture held at a {@link WorkStation}. */
 @GameTestHolder("factoriomon_test")
 @PrefixGameTestTemplate(false)
 public final class WorkStationGameTests {
@@ -37,7 +39,7 @@ public final class WorkStationGameTests {
     private WorkStationGameTests() {
     }
 
-    private record Scene(PokemonPastureBlockEntity pasture, PokeDynamoBlockEntity dynamo, Pokemon pokemon) {
+    private record Scene(PokemonPastureBlockEntity pasture, PokeTreadmillBlockEntity treadmill, Pokemon pokemon) {
         PokemonEntity entity() {
             return pokemon.getEntity();
         }
@@ -50,13 +52,13 @@ public final class WorkStationGameTests {
         PokemonPastureBlockEntity pasture = PokeDynamoGameTests.pasture(h);
         h.setBlock(PokeDynamoGameTests.PASTURE.above(), CobblemonBlocks.PASTURE.defaultBlockState()
                 .setValue(PastureBlock.Companion.getPART(), PastureBlock.PasturePart.TOP));
-        PokeDynamoBlockEntity dynamo = PokeDynamoGameTests.dynamo(h, Direction.EAST);
+        PokeTreadmillBlockEntity treadmill = PokeTreadmillGameTests.treadmill(h, Direction.EAST);
         ServerPlayer player = FakePlayerFactory.get(h.getLevel(), new GameProfile(UUID.randomUUID(), "Tamer"));
         player.moveTo(h.absolutePos(PokeDynamoGameTests.PASTURE.above()).getCenter());
         Pokemon pokemon = PokemonProperties.Companion.parse(properties).create();
         h.assertTrue(Cobblemon.INSTANCE.getStorage().getPC(player).add(pokemon), "the PC refused the Pokémon");
         h.assertTrue(pasture.tether(player, pokemon, Direction.NORTH), "tether() refused");
-        return new Scene(pasture, dynamo, pokemon);
+        return new Scene(pasture, treadmill, pokemon);
     }
 
     private static PoseType pose(PokemonEntity entity) {
@@ -66,8 +68,8 @@ public final class WorkStationGameTests {
     private static void held(GameTestHelper h, Scene s) {
         PokemonEntity entity = s.entity();
         h.assertTrue(entity != null, "no entity");
-        h.assertTrue(s.dynamo.station().held() == entity, "not held; at " + entity.position() + ", tether " + entity.getTethering());
-        double off = entity.position().distanceTo(s.dynamo.stationPlace());
+        h.assertTrue(s.treadmill.station().held() == entity, "not held; at " + entity.position() + ", tether " + entity.getTethering());
+        double off = entity.position().distanceTo(s.treadmill.stationPlace());
         h.assertTrue(off < 0.001, "off its place by " + off);
         h.assertTrue(pose(entity) == PoseType.WALK && WorkStation.isLeased(entity), "pose " + pose(entity));
     }
@@ -81,21 +83,21 @@ public final class WorkStationGameTests {
 
     @GameTest(template = "empty", timeoutTicks = 600)
     public static void holdsItsPlace(GameTestHelper h) {
-        Scene s = scene(h, "machamp level=50");
+        Scene s = scene(h, "jolteon level=50");
         var sequence = h.startSequence().thenIdle(SETTLE);
         for (int i = 0; i < 300; i++) {
             sequence.thenIdle(1).thenExecute(() -> held(h, s));
         }
         sequence.thenExecute(() -> {
-            LogUtils.getLogger().info("[WorkStation] largest drift within a tick: {}", s.dynamo.station().maxDrift());
+            LogUtils.getLogger().info("[WorkStation] largest drift within a tick: {}", s.treadmill.station().maxDrift());
             h.assertTrue(s.pasture.getTetheredPokemon().size() == 1, "the Pasture let it go");
-            h.assertTrue(s.dynamo.totalStress() == 250, "SU " + s.dynamo.totalStress());
+            h.assertTrue(s.treadmill.totalStress() == 250, "SU " + s.treadmill.totalStress());
             s.pasture.onBroken();
         }).thenSucceed();
     }
 
     private static void release(GameTestHelper h, Consumer<Scene> how) {
-        Scene s = scene(h, "machamp level=50");
+        Scene s = scene(h, "jolteon level=50");
         PokemonEntity[] entity = new PokemonEntity[1];
         h.startSequence()
                 .thenIdle(SETTLE).thenExecute(() -> {
@@ -123,12 +125,12 @@ public final class WorkStationGameTests {
     @GameTest(template = "empty", timeoutTicks = 300)
     public static void freeInBattle(GameTestHelper h) {
         // Every tick: Cobblemon clears the id of a battle that it does not know
-        Scene s = scene(h, "machamp level=50");
+        Scene s = scene(h, "jolteon level=50");
         h.startSequence()
                 .thenIdle(SETTLE).thenExecute(() -> {
                     held(h, s);
                     s.entity().setBattleId(UUID.randomUUID());
-                    h.assertTrue(!WorkStation.canHold(s.entity(), s.dynamo.stationPlace()), "a fighter can be held");
+                    h.assertTrue(!WorkStation.canHold(s.entity(), s.treadmill.stationPlace()), "a fighter can be held");
                     s.entity().setBattleId(null);
                     s.pasture.onBroken();
                 }).thenSucceed();
@@ -136,7 +138,7 @@ public final class WorkStationGameTests {
 
     @GameTest(template = "empty", timeoutTicks = 300)
     public static void recallLetsGo(GameTestHelper h) {
-        Scene s = scene(h, "machamp level=50");
+        Scene s = scene(h, "jolteon level=50");
         PokemonEntity[] entity = new PokemonEntity[1];
         h.startSequence()
                 .thenIdle(SETTLE).thenExecute(() -> {
@@ -146,14 +148,14 @@ public final class WorkStationGameTests {
                 })
                 .thenIdle(SETTLE).thenExecute(() -> {
                     h.assertTrue(entity[0].isRemoved(), "the recalled Pokémon is still in the world");
-                    h.assertTrue(s.dynamo.station().held() == null && s.dynamo.totalStress() == 0, "still at work: " + s.dynamo.totalStress());
+                    h.assertTrue(s.treadmill.station().held() == null && s.treadmill.totalStress() == 0, "still at work: " + s.treadmill.totalStress());
                 }).thenSucceed();
     }
 
     /** A crash is a save in the middle of the work and nothing after it. A wild one: Cobblemon removes a loaded copy with an owner. */
     @GameTest(template = "empty", timeoutTicks = 300)
     public static void nothingIsSaved(GameTestHelper h) {
-        Scene s = scene(h, "machamp level=50");
+        Scene s = scene(h, "jolteon level=50");
         PokemonEntity wild = new PokemonEntity(h.getLevel(), PokemonProperties.Companion.parse("machamp level=50").create(), CobblemonEntities.POKEMON);
         PokemonEntity copy = new PokemonEntity(h.getLevel(), PokemonProperties.Companion.parse("machamp level=50").create(), CobblemonEntities.POKEMON);
         wild.moveTo(Vec3.atBottomCenterOf(h.absolutePos(new BlockPos(3, 2, 3))));
@@ -182,22 +184,30 @@ public final class WorkStationGameTests {
                 }).thenSucceed();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 300)
-    public static void tooWideWorksOutOfSight(GameTestHelper h) {
-        Scene s = scene(h, "copperajah level=50");
-        h.startSequence().thenIdle(SETTLE).thenExecute(() -> {
-            h.assertTrue(s.dynamo.totalStress() > 0, "does not work");
-            h.assertTrue(s.dynamo.station().held() == null, "shown at a width of " + s.entity().getBbWidth());
-            s.pasture.onBroken();
-        }).thenSucceed();
+    /** The setting: it works, but strolls around the Pasture. */
+    @GameTest(template = "empty", batch = "workers_visible", timeoutTicks = 300)
+    public static void worksOutOfSight(GameTestHelper h) {
+        FmConfig.SERVER.workersVisible.set(false);
+        Scene s = scene(h, "jolteon level=50");
+        h.startSequence()
+                .thenIdle(SETTLE).thenExecute(() -> {
+                    boolean held = s.treadmill.station().held() != null || WorkStation.isLeased(s.entity());
+                    int power = s.treadmill.totalStress();
+                    FmConfig.SERVER.workersVisible.set(true);
+                    h.assertTrue(!held && power == 250, "held " + held + " at " + power + " SU");
+                })
+                .thenIdle(WorkerCrew.CHECK_TICKS + 2).thenExecute(() -> {
+                    held(h, s);
+                    s.pasture.onBroken();
+                }).thenSucceed();
     }
 
     @GameTest(template = "empty", timeoutTicks = 300)
     public static void holdingIsCheap(GameTestHelper h) {
-        Scene s = scene(h, "machamp level=50");
+        Scene s = scene(h, "jolteon level=50");
         h.startSequence().thenIdle(SETTLE).thenExecute(() -> {
             held(h, s);
-            Vec3 place = s.dynamo.stationPlace();
+            Vec3 place = s.treadmill.stationPlace();
             WorkStation station = new WorkStation();
             for (int i = 0; i < 20000; i++) {
                 station.hold(s.entity(), place, 0);
@@ -208,11 +218,11 @@ public final class WorkStationGameTests {
             }
             double hold = (System.nanoTime() - start) / 20000 / 1000.0;
             for (int i = 0; i < 5000; i++) {
-                s.dynamo.crew().findVisible(place);
+                s.treadmill.crew().findVisible(place);
             }
             start = System.nanoTime();
             for (int i = 0; i < 5000; i++) {
-                s.dynamo.crew().findVisible(place);
+                s.treadmill.crew().findVisible(place);
             }
             double find = (System.nanoTime() - start) / 5000 / 1000.0;
             double perTick = 40 * (hold + find / 40);

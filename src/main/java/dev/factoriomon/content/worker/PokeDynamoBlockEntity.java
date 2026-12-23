@@ -1,6 +1,5 @@
 package dev.factoriomon.content.worker;
 
-import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import com.simibubi.create.content.contraptions.bearing.WindmillBearingBlockEntity.RotationDirection;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -16,8 +15,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -113,69 +110,20 @@ public class PokeDynamoBlockEntity extends GeneratingKineticBlockEntity implemen
     @Override
     public void tick() {
         super.tick();
-        if (level == null) {
-            return;
-        }
-        if (level.isClientSide) {
-            walkOnTheSpot();
-        } else {
+        if (level != null && !level.isClientSide) {
             crew.tick();
-            showWorker();
-        }
-    }
-
-    // PROTOTYPE (PLAN_120 9): the leader of the crew runs on top of the dynamo
-
-    private final WorkStation station = new WorkStation();
-    @Nullable
-    private PokemonEntity visible;
-    private int ticksUntilLook;
-    /** Synchronised to the client; -1 for nobody. */
-    private int visibleId = -1;
-
-    public WorkStation station() {
-        return station;
-    }
-
-    public Vec3 stationPlace() {
-        return Vec3.atBottomCenterOf(worldPosition.above());
-    }
-
-    private void showWorker() {
-        if (crew.workers().isEmpty() || getSpeed() == 0) {
-            visible = null;
-            ticksUntilLook = 0;
-        } else if (--ticksUntilLook <= 0) {
-            ticksUntilLook = WorkerCrew.CHECK_TICKS;
-            visible = crew.findVisible(stationPlace());
-        }
-        if (station.hold(visible, stationPlace(), getBlockState().getValue(PokeDynamoBlock.HORIZONTAL_FACING).getClockWise().toYRot())) {
-            visibleId = station.held() == null ? -1 : station.held().getId();
-            sendData();
-        }
-    }
-
-    private void walkOnTheSpot() {
-        if (visibleId >= 0 && getSpeed() != 0 && level.getEntity(visibleId) instanceof WorkStation.Worker worker) {
-            worker.factoriomon$stride(crew.isFed() ? WorkStation.RUN : WorkStation.WALK, level.getGameTime() + WorkStation.LEASE);
         }
     }
 
     @Override
     protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         crew.write(tag, registries);
-        if (clientPacket) {
-            tag.putInt("Visible", visibleId);
-        }
         super.write(tag, registries, clientPacket);
     }
 
     @Override
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         crew.read(tag, registries);
-        if (clientPacket) {
-            visibleId = tag.contains("Visible") ? tag.getInt("Visible") : -1;
-        }
         super.read(tag, registries, clientPacket);
     }
 

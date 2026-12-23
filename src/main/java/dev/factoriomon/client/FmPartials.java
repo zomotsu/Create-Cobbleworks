@@ -24,6 +24,9 @@ public final class FmPartials {
     /** 1.1.0: the rotor of the Poké Dynamo with its shaft, pointing south like Create's half shaft. */
     public static final PartialModel POKE_DYNAMO_ROTOR = PartialModel.of(FactorioMon.id("block/poke_dynamo/rotor"));
 
+    /** 1.2.0: the belt of the Poké Treadmill over both halves, running north. Its texture is moved by {@link PokeTreadmillRenderer}. */
+    public static final PartialModel POKE_TREADMILL_BELT = PartialModel.of(FactorioMon.id("block/poke_treadmill/belt"));
+
     private FmPartials() {
     }
 

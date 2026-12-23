@@ -6,6 +6,7 @@ import dev.factoriomon.FactorioMon;
 import dev.factoriomon.content.calibrator.CalibratorBlock;
 import dev.factoriomon.content.vat.ApothecaryVatBlock;
 import dev.factoriomon.content.worker.PokeDynamoBlock;
+import dev.factoriomon.content.worker.PokeTreadmillBlock;
 import dev.factoriomon.content.worker.WorkerBlock;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -30,7 +31,7 @@ public class FmJadePlugin implements IWailaPlugin {
 
     @Override
     public void registerClient(IWailaClientRegistration registration) {
-        for (var block : List.of(CalibratorBlock.class, ApothecaryVatBlock.class, PokeDynamoBlock.class, WorkerBlock.class)) {
+        for (var block : List.of(CalibratorBlock.class, ApothecaryVatBlock.class, PokeDynamoBlock.class, PokeTreadmillBlock.class, WorkerBlock.class)) {
             registration.registerBlockComponent(Goggles.INSTANCE, block);
         }
     }
@@ -41,7 +42,9 @@ public class FmJadePlugin implements IWailaPlugin {
         @Override
         public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
             // With the goggles on Create shows the same beside the crosshair
-            if (!(accessor.getBlockEntity() instanceof IHaveGoggleInformation machine) || GogglesItem.isWearingGoggles(accessor.getPlayer())) {
+            var entity = accessor.getBlock() instanceof PokeTreadmillBlock
+                    ? PokeTreadmillBlock.treadmill(accessor.getLevel(), accessor.getPosition(), accessor.getBlockState()) : accessor.getBlockEntity();
+            if (!(entity instanceof IHaveGoggleInformation machine) || GogglesItem.isWearingGoggles(accessor.getPlayer())) {
                 return;
             }
             List<Component> lines = new ArrayList<>();
