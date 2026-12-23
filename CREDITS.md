@@ -293,7 +293,7 @@ Written by `tools/CalibratorAssets.java`.
 
 Written by `tools/FluidTextures.java`.
 
-### Pokémon at work (12)
+### Pokémon at work (14)
 
 - `block/poke_dynamo/front.png`
 - `block/poke_dynamo/rotor.png`
@@ -307,8 +307,11 @@ Written by `tools/FluidTextures.java`.
 - `block/poke_hearth/top.png`
 - `block/poke_spring/side.png`
 - `block/poke_spring/window.png`
+- `block/poke_treadmill/front.png`
+- `block/poke_treadmill/rail.png`
 
-Added in 1.1.0, drawn from scratch by `tools/WorkerAssets.java`. The models also use textures of Create and Minecraft by
+Added in 1.1.0 and, for the Poké Treadmill, in 1.2.0; drawn from scratch by `tools/WorkerAssets.java`.
+The models also use textures of Create and Minecraft by
 reference, without copying them.
 
 The Calibrator's models and the Ponder schematics are original too (`tools/CalibratorAssets.java`,

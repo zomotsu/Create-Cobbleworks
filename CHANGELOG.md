@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.2.0
+
+### Poké Treadmill
+
+A Pokémon of the Pasture runs on the belt, and everybody can see it work.
+
+- Two blocks long. Placed beside a Cobblemon Pasture it turns its open end to it by itself. The shaft goes across that half and turns at 32 RPM.
+- One Pokémon of any type runs on it, as long as it walks on land and is not wider than 1.75 blocks.
+- Level and base Speed decide the stress capacity: 300 to 500 SU at level 100.
+- With berries it runs. A hungry one walks and works at half strength. A redstone signal gives it a break.
+- Berries, redstone and comparators work at both halves.
+- The other blocks at the same Pasture choose their Pokémon first, so your crews of 1.1.0 stay as they are.
+- Crafted from dried kelp, shafts, an andesite casing and apricorn planks. With a Ponder scene, JEI info, goggles, Display Links and optional Jade tooltips.
+- New settings: `workers.visible` shows the runner on the belt, `workers.treadmillMaxWidth` is the widest Pokémon that fits.
+
 ## 1.1.0
 
 ### Pokémon at work

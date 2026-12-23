@@ -32,15 +32,17 @@ rather keep Cobblemon's crafting recipes, set `disableCobblemonBallCrafting = fa
   recipes.
 - **Stamp Press.** A kinetic press that stamps ball blanks for the higher tiers.
 
-### Pokémon at work (new in 1.1.0)
-Place one of these blocks against a Pasture, and up to four of its Pokémon start working there:
+### Pokémon at work
+Place one of these blocks against a Pasture, and its Pokémon start working there, up to four at each block:
 - **Poké Dynamo**: Fighting, Ground, Rock and Steel Pokémon turn a shaft.
 - **Poké Hearth**: Fire Pokémon heat a Basin, the Apothecary Vat or a steam engine boiler.
 - **Poké Spring**: Water Pokémon fill a tank with water.
 - **Poké Freezer**: Ice Pokémon turn water into ice.
 - **Poké Generator**: Electric Pokémon make Forge Energy.
+- **Poké Treadmill** (new in 1.2.0): one Pokémon of any type runs on the belt, where you can see it, and turns a shaft. It
+  has to walk on land and fit on the belt; a faster Pokémon gives more power.
 
-Level, type and base stats decide how strong a crew is, and berries keep it at full strength. Your Pokémon themselves are
+Level, type and base stats decide how strong a crew is (on the treadmill the type does not matter), and berries keep it at full strength. Your Pokémon themselves are
 never changed.
 
 ### Help for new players
