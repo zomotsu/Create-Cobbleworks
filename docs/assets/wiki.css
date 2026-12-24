@@ -177,7 +177,14 @@ tr:target td { background: rgba(242, 201, 76, .14) !important; }
 .stat b { display: block; font-size: 34px; line-height: 1; color: var(--cream); font-family: var(--mono); }
 .stat span { font-size: 13px; color: var(--muted); }
 figure { margin: 18px 0; }
-figure img { width: 100%; height: auto; display: block; }
+figure img, figure video { width: 100%; height: auto; display: block; }
+video.clip { cursor: pointer; background: #000; }
+video.clip:focus-visible { outline: 3px solid var(--brass-hi); outline-offset: 2px; }
+ol.path { list-style: none; padding: 0; counter-reset: step; }
+ol.path > li { counter-increment: step; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 20px; align-items: center; margin: 14px 0; }
+ol.path h3 { margin: 0 0 6px; } ol.path h3::before { content: counter(step) ". "; color: var(--brass-hi); }
+ol.path figure { margin: 0; }
+@media (max-width: 760px) { ol.path > li { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
 figcaption { font-size: 13px; color: var(--muted); padding-top: 6px; }
 .media { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .media .in { padding: 0; } .media figure { margin: 0; } .media figcaption { padding: 8px 12px 10px; }
@@ -305,3 +312,15 @@ footer.site { margin-top: 30px; font-size: 13px; color: var(--dim); }
 table.cfg td:nth-child(4) { white-space: nowrap; }
 
 .stats .fr{margin-top:0}
+
+/* ---------- Not Working? ---------- */
+table.help { width: 100%; } table.help td:first-child { width: 36%; } table.help td { vertical-align: top; } table.help tr { scroll-margin-top: 80px; }
+
+/* ---------- languages ---------- */
+.langs { display: inline-flex; flex: none; border: 2px solid var(--brass-lo); font: bold 13px/1 var(--sans); }
+.langs > * { padding: 6px 9px; color: var(--cream); } .langs b { background: var(--brass); color: #1b1205 !important; }
+.langs a:hover { background: rgba(201, 138, 75, .3); text-decoration: none; }
+.side > .langs { align-self: flex-start; margin: 0 14px 10px; }
+.topbar .langs b { flex: none; font-size: 13px; }
+.pwords { display: flex; flex-wrap: wrap; min-width: 0; }
+@media (max-width: 920px) { .side > .langs { display: none; } }

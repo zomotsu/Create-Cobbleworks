@@ -5,6 +5,15 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
+  // English text by default; the Russian pages bring window.CW_TEXT. {0}, {1}... are the values after the text.
+  function t(s) {
+    var a = arguments, w = window.CW_TEXT || {};
+    return (w[s] == null ? s : w[s]).replace(/\{(\d)\}/g, function (m, i) { return a[+i + 1]; });
+  }
+
+  // ---------------------------------------------------------------- language switch: stay at the same section or ball
+  $$('.langs a').forEach(function (a) { a.addEventListener('click', function () { a.href = a.getAttribute('href').split('#')[0] + location.hash; }); });
+
   // ---------------------------------------------------------------- mobile navigation
   var navBtn = $('#navbtn');
   if (navBtn) {
@@ -24,12 +33,19 @@
   var norm = function (s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
   INDEX.forEach(function (e) { e._t = norm(e.t + ' ' + (e.s || '')); e._x = norm(e.x || ''); });
   var sel = -1, hits = [];
+  // Russian words change their endings: "калибратора" also finds "калибратор", with a lower score
+  var END = /(?:иями|ями|ами|ого|его|ому|ему|ыми|ими|ах|ях|ов|ев|еи|ои|ыи|ии|ая|яя|ое|ее|ые|ие|ых|их|ую|юю|ам|ям|ом|ем|ут|ют|ет|ит|ат|ть|а|я|ы|и|о|е|у|ю|ь)$/;
+  function stem(w) { var s = /[а-я]/.test(w) ? w.replace(END, '') : w; return s.length >= 3 ? s : w; }
   function snippet(text, terms) {
     var n = norm(text), at = -1;
-    for (var i = 0; i < terms.length && at < 0; i++) at = n.indexOf(terms[i]);
+    for (var i = 0; i < terms.length && at < 0; i++) { at = n.indexOf(terms[i]); if (at < 0) at = n.indexOf(stem(terms[i])); }
     var start = Math.max(0, at - 50), s = (start ? '…' : '') + text.slice(start, start + 150) + (text.length > start + 150 ? '…' : '');
     var out = esc(s);
-    terms.forEach(function (t) { if (t.length > 1) out = out.replace(new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); });
+    terms.forEach(function (w) {
+      if (w.length < 2) return;
+      var letters = stem(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/и/g, '[ий]').replace(/е/g, '[её]');
+      out = out.replace(new RegExp('(' + letters + ')(?![^<]*>)', 'ig'), '<mark>$1</mark>');
+    });
     return out;
   }
   function search(q) {
@@ -39,8 +55,13 @@
     INDEX.forEach(function (e) {
       var score = 0;
       for (var i = 0; i < terms.length; i++) {
-        var t = terms[i], inT = e._t.indexOf(t), inX = e._x.indexOf(t);
-        if (inT < 0 && inX < 0) return;
+        var w = terms[i], inT = e._t.indexOf(w), inX = e._x.indexOf(w), s = stem(w);
+        if (inT < 0 && inX < 0) { // only the ending differs
+          inT = e._t.indexOf(s); inX = e._x.indexOf(s);
+          if (inT < 0 && inX < 0) return;
+          score += inT >= 0 ? 12 : 2;
+          continue;
+        }
         score += inT >= 0 ? (inT === 0 ? 30 : 18) : 0;
         score += inX >= 0 ? 4 : 0;
       }
@@ -51,7 +72,7 @@
     return res.slice(0, 14).map(function (r) { r.terms = terms; return r; });
   }
   function render() {
-    if (!hits.length) { box.innerHTML = '<div class="none">Nothing found. Try “calibrator”, “patina” or a ball name.</div>'; return; }
+    if (!hits.length) { box.innerHTML = '<div class="none">' + t('Nothing found. Try “calibrator”, “patina” or a ball name.') + '</div>'; return; }
     box.innerHTML = hits.map(function (h, i) {
       var e = h.e;
       return '<a href="' + esc(e.u) + '"' + (i === sel ? ' class="sel"' : '') + ' data-i="' + i + '"><span class="pg">' + esc(e.p) + '</span><b>' +
@@ -91,8 +112,8 @@
       return '<button class="ball" data-id="' + b.id + '" aria-label="' + esc(b.name) + '"><span class="in">' +
         '<span class="slot lg"><img class="px" src="' + b.icon + '" alt="" loading="lazy"></span>' +
         '<b>' + esc(b.name) + '</b><span class="meta"><span class="chip t-' + b.tier + '">' + esc(b.tierName) + '</span>' +
-        (b.elite ? '<span class="chip elite">Elite</span>' : b.ancient ? '<span class="chip ancient">Ancient</span>' : '<span class="chip modern">Modern</span>') + '</span>' +
-        '<span class="rpm"><span>' + c.min + '–' + c.max + ' RPM</span><em>×' + (b.dupe ? c.yield[0] + '–' + c.yield[3] : '1') + '</em></span></span></button>';
+        (b.elite ? '<span class="chip elite">' + t('Elite') + '</span>' : b.ancient ? '<span class="chip ancient">' + t('Ancient') + '</span>' : '<span class="chip modern">' + t('Modern') + '</span>') + '</span>' +
+        '<span class="rpm"><span>' + t('{0} RPM', c.min + '–' + c.max) + '</span><em>×' + (b.dupe ? c.yield[0] + '–' + c.yield[3] : '1') + '</em></span></span></button>';
     }
     function apply() {
       var q = state.q.toLowerCase();
@@ -105,8 +126,8 @@
         if (q && (b.name + ' ' + b.workshop + ' ' + b.lidNames + ' ' + b.mechName).toLowerCase().indexOf(q) < 0) return false;
         return true;
       });
-      count.textContent = list.length + ' of ' + BALLS.length + ' Poké Balls';
-      grid.innerHTML = list.length ? list.map(card).join('') : '<div class="empty">No ball matches these filters.</div>';
+      count.textContent = t('{0} of {1} Poké Balls', list.length, BALLS.length);
+      grid.innerHTML = list.length ? list.map(card).join('') : '<div class="empty">' + t('No ball matches these filters.') + '</div>';
     }
     $$('.seg[data-f]', db).forEach(function (seg) {
       seg.addEventListener('click', function (e) {
@@ -163,32 +184,52 @@
       if (src === 'n') sRpm.value = sNum.value; else sNum.value = sRpm.value;
       var parts = sBall.value.split('|'), b = BALLS.filter(function (x) { return x.id === parts[0]; })[0], c = b.cal[+parts[1]], w = W[c.window];
       var rpm = +sRpm.value, st = classify(rpm, w), ro = $('#simrpmo');
-      if (ro) ro.textContent = rpm + ' RPM';
+      if (ro) ro.textContent = t('{0} RPM', rpm);
       var levers = (sDie.checked ? 1 : 0) + (sEn.checked ? 1 : 0) + (st === 'exact' ? 1 : 0);
       var n = Math.max(1, Math.min(CAL.levers, c.zeroScrapLevers)), l = Math.min(levers, n);
       var scrap = (c.elite || !c.scrap) ? 0 : (l === n ? 0 : c.scrapChance * (1 - l / n));
       var yieldN = c.dupe ? c.yield[Math.min(levers, CAL.levers)] : 1;
       var heavy = w.min >= CAL.heavyFrom, impact = heavy ? CAL.stressHeavy : CAL.stressLight;
-      var label = { stopped: 'Not turning', below: 'Below the window: waiting', in: 'In the window', exact: 'In the exact window (lever 3)',
-        over: c.overspeed === 'destroy' ? 'Too fast: the ball shatters!' : 'Too fast: ball not taken' }[st];
+      var label = { stopped: t('Not turning'), below: t('Below the window: waiting'), in: t('In the window'), exact: t('In the exact window (lever 3)'),
+        over: c.overspeed === 'destroy' ? t('Too fast: the ball shatters!') : t('Too fast: ball not taken') }[st];
       var running = st === 'in' || st === 'exact';
       out.innerHTML = '<div class="status ' + st + '">' + label + '</div>' +
-        '<dl class="kv"><dt>Window</dt><dd>' + esc(w.name) + ': ' + w.min + '–' + w.max + ' RPM, exact ' + w.exactMin + '–' + w.exactMax + '</dd>' +
-        '<dt>Levers</dt><dd>' + levers + ' of ' + CAL.levers + '</dd>' +
-        '<dt>Scrap chance</dt><dd>' + (running ? pct(scrap) + (scrap === 0 && !c.elite ? ' (zero from ' + n + ' levers)' : '') : '—') + (c.elite ? ' · elite, never fails' : '') + '</dd>' +
-        '<dt>Yield</dt><dd>' + (running ? '×' + yieldN + (c.dupe ? '' : ' (never duplicated)') : '—') + '</dd>' +
-        '<dt>Time</dt><dd>' + (c.time / 20) + ' s per ball</dd>' +
-        '<dt>Stress</dt><dd>' + (running ? (heavy ? 'heavy' : 'light') : 'light (idle)') + ': ' + (running ? impact : CAL.stressLight) + ' SU per RPM → ' + Math.round((running ? impact : CAL.stressLight) * rpm) + ' SU</dd>' +
-        (st === 'over' && c.overspeed === 'destroy' ? '<dt>Result</dt><dd>' + esc(c.scrapName || 'scrap') + ' after ' + (CAL.destroyTime / 20) + ' s</dd>' : '') + '</dl>';
+        '<dl class="kv"><dt>' + t('Window') + '</dt><dd>' + t('{0}: {1}–{2} RPM, exact {3}–{4}', esc(w.name), w.min, w.max, w.exactMin, w.exactMax) + '</dd>' +
+        '<dt>' + t('Levers') + '</dt><dd>' + t('{0} of {1}', levers, CAL.levers) + '</dd>' +
+        '<dt>' + t('Scrap chance') + '</dt><dd>' + (running ? pct(scrap) + (scrap === 0 && !c.elite ? ' ' + t('(zero from {0} levers)', n) : '') : '—') + (c.elite ? ' ' + t('· elite, never fails') : '') + '</dd>' +
+        '<dt>' + t('Yield') + '</dt><dd>' + (running ? '×' + yieldN + (c.dupe ? '' : ' ' + t('(never duplicated)')) : '—') + '</dd>' +
+        '<dt>' + t('Time') + '</dt><dd>' + t('{0} s per ball', c.time / 20) + '</dd>' +
+        '<dt>' + t('Stress') + '</dt><dd>' + t('{0}: {1} SU per RPM → {2} SU', running ? (heavy ? t('heavy') : t('light')) : t('light (idle)'), running ? impact : CAL.stressLight, Math.round((running ? impact : CAL.stressLight) * rpm)) + '</dd>' +
+        (st === 'over' && c.overspeed === 'destroy' ? '<dt>' + t('Result') + '</dt><dd>' + t('{0} after {1} s', esc(c.scrapName || t('scrap')), CAL.destroyTime / 20) + '</dd>' : '') + '</dl>';
       var p = function (v) { return (v / 256 * 100) + '%'; };
       bar.innerHTML = '<div class="w" style="left:' + p(w.min) + ';width:calc(' + p(w.max - w.min) + ')"></div>' +
         '<div class="x" style="left:' + p(w.exactMin) + ';width:calc(' + p(Math.max(1, w.exactMax - w.exactMin)) + ')"></div>' +
         '<div class="needle" style="left:calc(' + p(rpm) + ' - 1px)"></div>' +
-        [0, 32, 64, 128, 192, 256].map(function (t) { return '<span class="tick" style="left:' + p(t) + '">' + t + '</span>'; }).join('');
+        [0, 32, 64, 128, 192, 256].map(function (v) { return '<span class="tick" style="left:' + p(v) + '">' + v + '</span>'; }).join('');
     }
     [sBall, sDie, sEn].forEach(function (e) { e.addEventListener('change', function () { update(); }); });
     sRpm.addEventListener('input', function () { update(); });
     sNum.addEventListener('input', function () { update('n'); });
     update();
+  }
+
+  // ---------- clips: play only on the screen; a click, Space or Enter pauses. Reduced motion keeps the normal controls.
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var seen = new IntersectionObserver(function (list) {
+      list.forEach(function (e) {
+        var v = e.target; v.onScreen = e.isIntersecting;
+        if (!e.isIntersecting) v.pause();
+        else if (!v.stopped) start(v);
+      });
+    }, { threshold: 0.25 });
+    // autoplay refused by the browser: give the controls back
+    var start = function (v) { var p = v.play(); if (p) p.catch(function (x) { if (x.name === 'NotAllowedError') v.controls = true; }); };
+    var toggle = function (v) { if (v.controls) return; v.stopped = !v.paused; if (v.stopped) v.pause(); else start(v); };
+    document.querySelectorAll('video.clip').forEach(function (v) {
+      v.controls = false; v.muted = true; v.tabIndex = 0; v.title = t('Click to pause or play');
+      v.addEventListener('click', function () { toggle(v); });
+      v.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(v); } });
+      seen.observe(v);
+    });
   }
 })();
