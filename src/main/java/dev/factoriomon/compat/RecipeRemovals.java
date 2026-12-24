@@ -52,7 +52,7 @@ public final class RecipeRemovals {
     public static RemovalRules.Settings settings() {
         return new RemovalRules.Settings(FmConfig.cookingMode() == CookingMode.CREATE,
                 FmConfig.on(FmConfig.COMMON.replaceAbilityPatchRecipe), FmConfig.on(FmConfig.COMMON.bottleCapsGolden) && FmConfig.on(FmConfig.COMMON.useNewAge), // our assembly needs New Age used
-                FmConfig.on(FmConfig.COMMON.bottleCapsSilver));
+                FmConfig.on(FmConfig.COMMON.bottleCapsSilver), FmConfig.on(FmConfig.COMMON.raidDensLine));
     }
 
     public static int lastRemoved() {

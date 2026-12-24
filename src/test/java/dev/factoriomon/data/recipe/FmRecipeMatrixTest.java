@@ -9,6 +9,7 @@ import dev.factoriomon.cooking.PotRecipeIds;
 import dev.factoriomon.data.recipe.BallLines.Line;
 import dev.factoriomon.data.recipe.BallLines.Workshop;
 import dev.factoriomon.data.recipe.Cond.Scenario;
+import dev.factoriomon.helditems.FormItemIds;
 import dev.factoriomon.helditems.HeldItemIds;
 import dev.factoriomon.helditems.MegaItemIds;
 import org.junit.jupiter.api.BeforeAll;
@@ -1262,7 +1263,8 @@ class FmRecipeMatrixTest {
     @Test
     void heldItemRecipesLoadOnlyInModeCreate() {
         List<FmRecipeMatrix.Entry> held = heldEntries();
-        assertEquals(322 + 104 + 1, held.size()); // 1.0.0: the Throat Spray's held entry is now the twin of cooking mode POT (still one) // 0.9.0: + the red card coloring; 117 of part 1 and 204 mega recipes of part 2 (0.5.0), + the cube New Age pair (0.6.0), + 52 gimmick items in pairs (0.6.2)
+        assertEquals(322 + 104 + 1 + 17, held.size()); // 1.3.0: + 17 form items
+        // 1.0.0: the Throat Spray's held entry is now the twin of cooking mode POT (still one) // 0.9.0: + the red card coloring; 117 of part 1 and 204 mega recipes of part 2 (0.5.0), + the cube New Age pair (0.6.0), + 52 gimmick items in pairs (0.6.2)
         Set<String> withMegaShowdown = new TreeSet<>();
         for (FmRecipeMatrix.Entry e : held) {
             assertEquals("factoriomon", e.namespace(), e.id());
@@ -1279,10 +1281,11 @@ class FmRecipeMatrixTest {
         // Mega Showdown's 11 held items (10 on the Mechanical Crafter, Booster Energy in its New Age pair), the 4 seeds, and
         // the 110 mega stones, accessories and zamega items: 82 stone grids and 10 legendary assemblies in New Age pairs, the
         // energised core in a pair and 18 accessory grids (0.5.0 rebalance)
-        assertEquals(17 + 82 * 2 + 10 * 2 + 2 + 18 + 52 * 2, held.stream().filter(e -> e.conditions().contains(Cond.MEGA_SHOWDOWN)).count());
+        assertEquals(17 + 82 * 2 + 10 * 2 + 2 + 18 + 52 * 2 + 17, held.stream().filter(e -> e.conditions().contains(Cond.MEGA_SHOWDOWN)).count());
         Set<String> expected = new TreeSet<>(SEEDS);
         HeldItemIds.HELD_ITEMS.stream().filter(HeldItemIds::optional).forEach(expected::add);
         expected.addAll(MegaItemIds.TAGGED);
+        expected.addAll(FormItemIds.FROM_TABLE);
         expected.add(FmRecipeMatrix.MEGA_CORE); // the accessories' energised core (0.5.0 rebalance)
         assertEquals(expected, withMegaShowdown);
         // Mode VANILLA and a missing Mega Showdown change nothing else. The one exception are the three soups of cooking
@@ -1297,7 +1300,8 @@ class FmRecipeMatrixTest {
                     assertEquals(e.activeIn(s), e.activeIn(s.withHeldItemCreate(!s.heldItemCreate())), e.id() + " in " + s);
                 }
                 // 0.8.0: the meteorid ore crushing needs Mega Showdown too (its ingredient is that mod's)
-                if (!e.conditions().contains(Cond.CREATE_COOKING) && !e.conditions().contains(Cond.EVOLUTION_STONES)) {
+                if (!e.conditions().contains(Cond.CREATE_COOKING) && !e.conditions().contains(Cond.EVOLUTION_STONES)
+                        && !e.conditions().contains(Cond.FORM_LINE)) {
                     assertEquals(e.activeIn(s), e.activeIn(s.withMegaShowdown(!s.megaShowdown())), e.id() + " in " + s);
                 }
             }
@@ -1461,11 +1465,42 @@ class FmRecipeMatrixTest {
         assertEquals(82 * 2 + 10 * 2 + 2 + 18 + 52 * 2, mega);
     }
 
+    /** 1.3.0: every form item can be made (the line in both held item modes, the former table items in CREATE), its tags list it, and none is kept on the table. */
+    @Test
+    void formItemsAreMadeAndTagged() {
+        assertEquals(47, Set.copyOf(FormItemIds.LINE).size());
+        assertEquals(17, Set.copyOf(FormItemIds.FROM_TABLE).size());
+        for (Scenario s : Scenario.all()) {
+            if (!s.megaShowdown()) {
+                continue;
+            }
+            Set<String> made = reachable(s);
+            assertTrue(made.containsAll(FormItemIds.LINE), "form line in " + s);
+            assertEquals(s.heldItemCreate(), made.containsAll(FormItemIds.FROM_TABLE), "table form items in " + s);
+        }
+        for (var tag : Map.of("form_line", FormItemIds.LINE, "form_items", FormItemIds.FROM_TABLE).entrySet()) {
+            List<String> tagged = new ArrayList<>();
+            for (JsonElement v : read(GENERATED.resolve("data/factoriomon/tags/item/create_mode/" + tag.getKey() + ".json")).getAsJsonArray("values")) {
+                assertFalse(v.getAsJsonObject().get("required").getAsBoolean(), v.toString());
+                tagged.add(v.getAsJsonObject().get("id").getAsString());
+            }
+            assertEquals(tag.getValue(), tagged);
+            tag.getValue().forEach(id -> assertFalse(HeldItemIds.KEPT_ON_TABLE.containsKey(id), id + " is kept and converted at once"));
+        }
+        // The Legend Plate takes every plate once
+        for (String age : List.of("with_new_age", "no_new_age")) {
+            List<String> in = FmRecipeMatrix.references(body("factoriomon:forms/legend_plate/" + age));
+            FormItemIds.PLATES.forEach(p -> assertTrue(in.contains("mega_showdown:" + p[0] + "_plate"), p[0]));
+        }
+    }
+
     /** The listener must never remove a recipe of the mode that switches it on (or any other of ours). */
     @Test
     void noRecipeOfOursFallsUnderTheListenerRule() {
         Set<String> tag = new java.util.HashSet<>(HeldItemIds.HELD_ITEMS);
         tag.addAll(MegaItemIds.TAGGED);
+        tag.addAll(FormItemIds.FROM_TABLE);
+        tag.addAll(FormItemIds.LINE);
         Set<String> exchange = Set.copyOf(HeldItemIds.EXCHANGE_INPUTS);
         for (FmRecipeMatrix.Entry e : matrix.entries()) {
             if (Scenario.all().stream().noneMatch(s -> s.heldItemCreate() && e.activeIn(s))) {
@@ -1904,7 +1939,7 @@ class FmRecipeMatrixTest {
         // 0.5.0: the held item mode, all of its 117 files in one scenario of each New Age state
         Map<String, Integer> held = matrix.countByType(Scenario.ALL_MODS.withHeldItemCreate(true));
         // 10 held items, 82 mega stones (one of each New Age pair) and 18 accessories on the Mechanical Crafter
-        assertEquals(10 + 82 + 18 + 52, held.get("create:mechanical_crafting") - all.getOrDefault("create:mechanical_crafting", 0));
+        assertEquals(10 + 82 + 18 + 52 + 13, held.get("create:mechanical_crafting") - all.getOrDefault("create:mechanical_crafting", 0));
         assertEquals(1, held.get("create_dragons_plus:freezing") - all.get("create_dragons_plus:freezing"));
         assertEquals(1, held.get("create:sandpaper_polishing") - all.getOrDefault("create:sandpaper_polishing", 0));
         Map<String, Integer> heldNoMs = matrix.countByType(Scenario.NO_MODS.withHeldItemCreate(true));
@@ -2897,6 +2932,32 @@ class FmRecipeMatrixTest {
         }
         // the Golden Cap's first step is a silver cap of another stat: none of the new assemblies starts on a cap
         assertTrue(all.stream().noneMatch(e -> e.body().getAsJsonObject("ingredient").get("item").getAsString().contains("silvercap")));
+    }
+
+    /** 1.3.0: the raid line costs at least what the crafting table did: four raidite, a diamond, a nether star, and the machines on top. */
+    @Test
+    void raidLineIsDearerThanTheCraftingTable() {
+        List<FmRecipeMatrix.Entry> all = matrix.entries().stream().filter(e -> e.path().startsWith("raid_dens/")).toList();
+        assertEquals(2 * (1 + 3 + 1) + 1, all.size());
+        assertTrue(all.stream().allMatch(e -> e.conditions().contains(Cond.RAID_DENS)));
+        assertEquals(150_000, body("factoriomon:raid_dens/charged_raidite/with_new_age").get("energy_needed").getAsInt());
+        assertEquals("superheated", body("factoriomon:raid_dens/charged_raidite/no_new_age").get("heat_requirement").getAsString());
+        for (String age : List.of("with_new_age", "no_new_age")) {
+            JsonObject piece = body("factoriomon:raid_dens/wishing_piece_3_7/" + age);
+            long charged = String.join("", piece.getAsJsonArray("pattern").asList().stream().map(JsonElement::getAsString).toList())
+                    .chars().filter(c -> c == 'R').count();
+            assertEquals(4, charged);
+            assertTrue(piece.getAsJsonObject("key").toString().contains("diamond") && piece.toString().contains("create:precision_mechanism"));
+            for (String[] cheer : FmRecipeMatrix.CHEERS) {
+                JsonObject b = body("factoriomon:raid_dens/" + cheer[0] + "/" + age);
+                assertEquals("factoriomon:charged_raidite", b.getAsJsonObject("ingredient").get("item").getAsString());
+                assertTrue(b.toString().contains("\"" + cheer[3] + "\"") && cheer[3].startsWith("minecraft:strong_"), cheer[0]);
+            }
+        }
+        JsonObject best = body("factoriomon:raid_dens/wishing_piece_5_7");
+        assertEquals("superheated", best.get("heat_requirement").getAsString());
+        assertTrue(best.getAsJsonArray("ingredients").toString().contains("minecraft:nether_star"));
+        assertFalse(best.getAsJsonArray("results").get(0).getAsJsonObject().has("count"), "one star, one piece");
     }
 
     /** With the flag on, no two loaded assemblies share a start item and first step (Create would hide one). */

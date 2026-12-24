@@ -16,6 +16,7 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 import dev.factoriomon.content.worker.PokeTreadmillBlock;
+import dev.factoriomon.content.worker.PokeHearthBlock;
 import dev.factoriomon.content.worker.WorkStation;
 import dev.factoriomon.content.worker.WorkerMath;
 import dev.factoriomon.content.worker.WorkerTankBlockEntity;
@@ -192,11 +193,17 @@ public final class WorkerScenes {
         scene.effects().indicateSuccess(hearth);
         scene.overlay().showText(90).colored(PonderPalette.FAST).text(texts.text(next[0]++)).pointAt(front).placeNearTarget();
         scene.idle(100);
+        scene.overlay().showText(100).attachKeyFrame().text(texts.text(next[0]++)).pointAt(front).placeNearTarget();
+        scene.idle(30);
+        scene.overlay().showControls(front, Pointing.RIGHT, 60).rightClick().withItem(AllBlocks.BLAZE_BURNER.asStack());
+        scene.idle(10);
+        scene.world().setBlock(hearth, burnerHeat(HeatLevel.KINDLED), false);
+        scene.idle(70);
         pokemon(scene, "charmander", 2);
         scene.idle(10);
-        scene.world().setBlock(hearth, heat(HeatLevel.SEETHING), false);
-        scene.overlay().showText(90).colored(PonderPalette.BLUE).text(texts.text(next[0]++)).pointAt(front).placeNearTarget();
-        scene.idle(100);
+        scene.world().setBlock(hearth, burnerHeat(HeatLevel.SEETHING), false);
+        scene.overlay().showText(110).colored(PonderPalette.BLUE).text(texts.text(next[0]++)).pointAt(front).placeNearTarget();
+        scene.idle(120);
 
         scene.overlay().showText(90).attachKeyFrame().text(texts.text(next[0]++)).pointAt(front).placeNearTarget();
         scene.idle(10);
@@ -204,8 +211,60 @@ public final class WorkerScenes {
         scene.idle(90);
         scene.overlay().showText(70).colored(PonderPalette.RED).text(texts.text(next[0]++)).pointAt(front).placeNearTarget();
         scene.effects().indicateRedstone(hearth);
-        scene.world().setBlock(hearth, heat(HeatLevel.NONE), false);
+        scene.world().setBlock(hearth, burnerHeat(HeatLevel.NONE), false);
         scene.idle(80);
+    }
+
+    /** Heat pipes of Create: New Age at (2..1,2,2), its Stirling Engine at (1,3,2) and a fan at (0,3,2). */
+    public static void hearthPipes(SceneBuilder builder, SceneBuildingUtil util) {
+        FmTexts.Scene texts = FmTexts.PONDER_POKE_HEARTH_PIPES;
+        int[] next = {0};
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        BlockPos hearth = util.grid().at(2, 1, 2);
+        BlockPos pipe = hearth.above();
+        BlockPos engine = util.grid().at(1, 3, 2);
+        Selection kinetic = util.select().fromTo(0, 3, 2, 1, 3, 2);
+        begin(scene, util, texts);
+        scene.world().showSection(util.select().position(pipe), Direction.DOWN);
+        scene.idle(10);
+        Vec3 front = util.vector().blockSurface(hearth, Direction.NORTH);
+        Vec3 piped = util.vector().centerOf(pipe);
+        scene.overlay().showText(100).attachKeyFrame().text(texts.text(next[0]++)).pointAt(piped).placeNearTarget();
+        scene.idle(110);
+
+        // Warm, hot, blue
+        pokemon(scene, "charmander", 0);
+        pokemon(scene, "charmander", 1);
+        scene.idle(10);
+        scene.world().setBlock(hearth, heat(HeatLevel.KINDLED), false);
+        scene.overlay().showText(100).attachKeyFrame().text(texts.text(next[0]++)).pointAt(front).placeNearTarget();
+        scene.idle(110);
+        scene.overlay().showControls(front, Pointing.RIGHT, 50).rightClick().withItem(AllBlocks.BLAZE_BURNER.asStack());
+        scene.idle(10);
+        scene.world().setBlock(hearth, burnerHeat(HeatLevel.KINDLED), false);
+        scene.effects().indicateSuccess(pipe);
+        scene.idle(50);
+        scene.overlay().showText(80).attachKeyFrame().colored(PonderPalette.FAST).text(texts.text(next[0]++)).pointAt(piped).placeNearTarget();
+        scene.idle(90);
+        pokemon(scene, "charmander", 2);
+        pokemon(scene, "charmander", 3);
+        scene.idle(10);
+        scene.world().setBlock(hearth, burnerHeat(HeatLevel.SEETHING), false);
+        scene.overlay().showText(80).colored(PonderPalette.BLUE).text(texts.text(next[0]++)).pointAt(piped).placeNearTarget();
+        scene.idle(90);
+
+        // The engine
+        scene.world().showSection(util.select().position(pipe.west()), Direction.EAST);
+        scene.idle(10);
+        scene.world().showSection(kinetic, Direction.DOWN);
+        scene.idle(15);
+        Vec3 engineFront = util.vector().blockSurface(engine, Direction.NORTH);
+        scene.overlay().showText(100).attachKeyFrame().text(texts.text(next[0]++)).pointAt(util.vector().centerOf(pipe.west())).placeNearTarget();
+        scene.idle(110);
+        scene.world().setKineticSpeed(kinetic, 16);
+        scene.effects().indicateSuccess(engine);
+        scene.overlay().showText(120).attachKeyFrame().colored(PonderPalette.GREEN).text(texts.text(next[0]++)).pointAt(engineFront).placeNearTarget();
+        scene.idle(130);
     }
 
     public static void water(SceneBuilder builder, SceneBuildingUtil util) {
@@ -350,7 +409,7 @@ public final class WorkerScenes {
         pokemon(scene, "charmander", new Vec3(1.5, 1, 1.6), 150);
         pokemon(scene, "charmander", new Vec3(1.4, 1, 0.4), 160);
         scene.idle(10);
-        scene.world().setBlock(hearth, heat(HeatLevel.KINDLED), false);
+        scene.world().setBlock(hearth, burnerHeat(HeatLevel.KINDLED), false);
         scene.effects().indicateSuccess(hearth);
         scene.overlay().showText(100).attachKeyFrame().colored(PonderPalette.FAST).text(texts.text(next[0]++)).pointAt(hearthFront).placeNearTarget();
         scene.idle(110);
@@ -434,6 +493,10 @@ public final class WorkerScenes {
 
     private static BlockState heat(HeatLevel level) {
         return FmBlocks.POKE_HEARTH.getDefaultState().setValue(BlazeBurnerBlock.HEAT_LEVEL, level);
+    }
+
+    private static BlockState burnerHeat(HeatLevel level) {
+        return heat(level).setValue(PokeHearthBlock.BURNER, true);
     }
 
     private static void pokemon(CreateSceneBuilder scene, String name, int place) {

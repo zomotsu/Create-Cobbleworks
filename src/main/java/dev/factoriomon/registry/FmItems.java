@@ -280,6 +280,11 @@ public final class FmItems {
                     .texture("layer0", net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("factoriomon", "item/dormant_golden_cap")))
             .register(), "Спящая золотая крышка");
 
+    /** 1.3.0, only with Cobblemon Raid Dens: raidite after the Energiser (or the superheated Mixer). The rim is that of the overcharged parts. */
+    public static final ItemEntry<Item> CHARGED_RAIDITE = add(R.item("charged_raidite", Item::new)
+            .lang("Charged Raidite")
+            .register(), "Заряженный рейдит");
+
     /** Ids of every {@code factoriomon:*_ball_lid}: blank, wooden, wet, coloured, coated and special lids (0.9.0, the Dragons Plus coloring tag). */
     public static List<net.minecraft.resources.ResourceLocation> noColoringLids() {
         List<net.minecraft.resources.ResourceLocation> ids = new ArrayList<>();

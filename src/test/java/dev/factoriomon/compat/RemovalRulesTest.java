@@ -45,6 +45,18 @@ class RemovalRulesTest {
     }
 
     @Test
+    void betterWishingPiecesGoOnlyWithTheModAndTheFlag() {
+        for (boolean flag : new boolean[]{false, true}) {
+            for (boolean mod : new boolean[]{false, true}) {
+                Set<String> removed = RemovalRules.removed(id -> mod && id.equals("cobblemonraiddens"),
+                        new RemovalRules.Settings(false, false, false, false, flag));
+                assertEquals(flag && mod ? Set.of("cobblemonraiddens:wishing_piece/wishing_piece_3_7", "cobblemonraiddens:wishing_piece/wishing_piece_5_7")
+                        : Set.of(), removed, "flag " + flag + ", mod " + mod);
+            }
+        }
+    }
+
+    @Test
     void silverCapsGoOnlyWithTheModAndTheFlag() {
         for (boolean flag : new boolean[]{false, true}) {
             for (boolean mod : new boolean[]{false, true}) {

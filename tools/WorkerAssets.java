@@ -526,13 +526,22 @@ public class WorkerAssets {
     }
 
     static void hearth() throws IOException {
-        hearth("block", "minecraft:block/coal_block", null);
-        hearth("embers", "minecraft:block/magma", null);
-        hearth("lit", "minecraft:block/magma", "minecraft:block/campfire_fire");
-        hearth("seething", "minecraft:block/magma", "minecraft:block/soul_campfire_fire");
+        hearth("block", "minecraft:block/coal_block", null, "inert");
+        hearth("embers", "minecraft:block/magma", null, "idle");
+        hearth("lit", "minecraft:block/magma", "minecraft:block/campfire_fire", "active");
+        hearth("seething", "minecraft:block/magma", "minecraft:block/soul_campfire_fire", "super_active");
     }
 
-    static void hearth(String name, String bed, String fire) throws IOException {
+    /** Seen behind the bars also in the shade of the hearth. */
+    static final String GLOW = ", \"neoforge_data\": {\"block_light\": 15, \"sky_light\": 15, \"ambient_occlusion\": false}";
+
+    /** Twice: empty, and with the blaze of a Blaze Burner behind the bars. */
+    static void hearth(String name, String bed, String fire, String blaze) throws IOException {
+        hearthModel(name, bed, fire, null);
+        hearthModel(name + "_burner", bed, fire, "create:block/blaze_" + blaze);
+    }
+
+    static void hearthModel(String name, String bed, String fire, String blaze) throws IOException {
         Model m = new Model().texture("side", "factoriomon:block/poke_hearth/side").texture("top", "factoriomon:block/poke_hearth/top")
                 .texture("bed", bed).texture("iron", "create:block/industrial_iron_block").texture("particle", "minecraft:block/bricks")
                 .texture("bottom", "create:block/andesite_casing");
@@ -557,8 +566,18 @@ public class WorkerAssets {
                 StringBuilder faces = new StringBuilder();
                 Model.face(faces, "north", new double[]{0, 0, 16, 16}, 0, "fire", false);
                 Model.face(faces, "south", new double[]{0, 0, 16, 16}, 0, "fire", false);
-                m.element(2, 5, 8, 14, 12, 8, ", \"rotation\": {\"origin\": [8, 8, 8], \"axis\": \"y\", \"angle\": " + angle + "}, \"shade\": false", faces);
+                m.element(2, 5, 8, 14, 12, 8, ", \"rotation\": {\"origin\": [8, 8, 8], \"axis\": \"y\", \"angle\": " + angle + "}, \"shade\": false" + (blaze == null ? "" : GLOW), faces);
             }
+        }
+        if (blaze != null) {
+            // The head of Create's blaze, 7 of 8 pixels wide, its face to all four sides
+            m.texture("blaze", blaze);
+            StringBuilder faces = new StringBuilder();
+            for (String side : new String[]{"north", "east", "south", "west"}) {
+                Model.face(faces, side, new double[]{8, 0, 16, 8}, 0, "blaze", false);
+            }
+            Model.face(faces, "up", new double[]{0, 8, 8, 16}, 0, "blaze", false);
+            m.element(4.5, 5, 4.5, 11.5, 12, 11.5, ", \"shade\": false" + (blaze.endsWith("inert") ? "" : GLOW), faces);
         }
         m.write("poke_hearth/" + name);
     }

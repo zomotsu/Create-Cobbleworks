@@ -27,7 +27,8 @@ public final class FmClient {
 
     public static void init(ModContainer container, IEventBus modBus) {
         // Mods → FactorioMon → Config: both files, with the translated names from en_us/ru_ru.
-        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+        container.registerExtensionPoint(IConfigScreenFactory.class,
+                (mod, parent) -> new ConfigurationScreen(mod, parent, FmConfigScreen::new));
         // Partial models must exist before the models are loaded.
         FmPartials.init();
         modBus.addListener(FMLClientSetupEvent.class, event -> PonderIndex.addPlugin(new FmPonderPlugin()));

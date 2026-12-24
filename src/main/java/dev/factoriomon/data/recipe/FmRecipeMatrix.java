@@ -9,6 +9,7 @@ import dev.factoriomon.cooking.PotRecipeIds;
 import dev.factoriomon.data.recipe.BallLines.Line;
 import dev.factoriomon.data.recipe.BallLines.Mechanism;
 import dev.factoriomon.data.recipe.BallLines.Window;
+import dev.factoriomon.helditems.FormItemIds;
 import dev.factoriomon.helditems.MegaItemIds;
 
 import java.util.ArrayList;
@@ -92,8 +93,10 @@ public final class FmRecipeMatrix {
         m.vat();
         m.abilityPatch();
         m.softCompat();
+        m.raidDens();
         m.heldItems();
         m.megaItems();
+        m.formItems();
         m.cobblemonCopies(resources);
         return m;
     }
@@ -1283,6 +1286,61 @@ public final class FmRecipeMatrix {
         }
     }
 
+    // Cobblemon Raid Dens (1.3.0, PLAN_130 2): what a raid needs, from a line. Raidite ore is already crushed by a recipe of Raid Dens.
+
+    public static final String RAID_DENS = "cobblemonraiddens";
+    public static final String CHARGED_RAIDITE = NS + ":charged_raidite";
+    /** FE of one charged raidite; a Wishing Piece takes four, one of five to seven stars six. */
+    public static final int RAIDITE_FE = 150_000;
+    public static final int RAIDITE_ENAMEL = 250;
+    /** Cheer, the two battle items it is made of, the potion; only level II potions, so glowstone too. */
+    public static final List<String[]> CHEERS = List.of(
+            new String[]{"cheer_attack", "cobblemon:x_attack", "cobblemon:x_special_attack", "minecraft:strong_strength"},
+            new String[]{"cheer_defense", "cobblemon:x_defence", "cobblemon:x_special_defence", "minecraft:strong_turtle_master"},
+            new String[]{"cheer_heal", "cobblemon:max_potion", "cobblemon:max_potion", "minecraft:strong_healing"});
+    public static final int CHEER_POTION = 250;
+    public static final int CHEER_FE = 50_000;
+    public static final int CHEER_ENAMEL = 100;
+
+    private void raidDens() {
+        for (Cond age : List.of(Cond.NEW_AGE, Cond.NO_NEW_AGE)) {
+            boolean na = age == Cond.NEW_AGE;
+            List<Cond> conds = List.of(Cond.RAID_DENS, age);
+            JsonObject charge;
+            if (na) {
+                charge = processing("create_new_age:energising", array(item(RAID_DENS + ":raidite")), array(result(CHARGED_RAIDITE)));
+                charge.addProperty("energy_needed", RAIDITE_FE);
+            } else {
+                charge = superheated(processing("create:mixing", array(item(RAID_DENS + ":raidite"), item(TUBE),
+                        fluid(fm("gilded_enamel"), RAIDITE_ENAMEL)), array(result(CHARGED_RAIDITE))));
+            }
+            put("raid_dens/charged_raidite", conds, charge);
+            for (String[] cheer : CHEERS) {
+                put("raid_dens/" + cheer[0], conds, assembly(CHARGED_RAIDITE, BATTLE_TRANSITIONAL, RAID_DENS + ":" + cheer[0],
+                        List.of(Step.deploy(cheer[1]), Step.deploy(cheer[2]), Step.spout("potion:" + cheer[3], CHEER_POTION),
+                                na ? Step.energise(CHEER_FE) : Step.spout(fm("gilded_enamel"), CHEER_ENAMEL), Step.press())));
+            }
+            // The grid of Raid Dens with charged raidite, a dearer gem and a precision mechanism under it
+            JsonObject piece = mechanical(RAID_DENS + ":wishing_piece", new String[]{"SRS", "RDR", "SRS", " M "},
+                    "S", "#minecraft:stone_crafting_materials", "R", CHARGED_RAIDITE,
+                    "D", na ? OVERCHARGED_DIAMOND : "minecraft:diamond_block", "M", MECHANISM);
+            J.withComponents(piece.getAsJsonObject("result"), wishTiers("THREE"));
+            put("raid_dens/wishing_piece_3_7", conds, piece);
+        }
+        put("raid_dens/wishing_piece_5_7", List.of(Cond.RAID_DENS), superheated(processing("create:mixing",
+                array(J.withComponents(RAID_DENS + ":wishing_piece", wishTiers("THREE")), item("minecraft:nether_star"),
+                        item(fm("elite_alloy")), item(CHARGED_RAIDITE), item(CHARGED_RAIDITE)),
+                array(J.withComponents(result(RAID_DENS + ":wishing_piece"), wishTiers("FIVE"))))));
+    }
+
+    /** The components of a Wishing Piece from {@code min} to seven stars. */
+    private static JsonObject wishTiers(String min) {
+        JsonObject o = new JsonObject();
+        o.addProperty(RAID_DENS + ":max_tier", "TIER_SEVEN");
+        o.addProperty(RAID_DENS + ":min_tier", "TIER_" + min);
+        return o;
+    }
+
     /** A recipe of Create: Slice & Dice's Slicer: any allowed tool (the knives and axes of its tag) cuts it. */
     private static JsonObject slicing(JsonArray ingredients, JsonArray results) {
         JsonObject o = new JsonObject();
@@ -1756,6 +1814,95 @@ public final class FmRecipeMatrix {
                             "P", "cobblemon:pink_apricorn", "I", IRON_SHEET, "W", "mega_showdown:wishing_star",
                             "B", "cobblemon:blue_apricorn", "X", na == Cond.NEW_AGE ? GOLD_WIRE : TUBE));
         }
+    }
+
+    // Form items of Mega Showdown (1.3.0): the line for the 47 it has no recipe for (condition FORM_LINE, any held item mode),
+    // and mode CREATE's recipes for those it makes at the crafting table.
+
+    public static final int PLATE_FE = 100_000;
+    public static final int MEMORY_FE = 50_000;
+    public static final int FORM_FE = 100_000;
+    public static final int ORIGIN_FE = 150_000;
+    public static final int PLATE_ENAMEL = 250;
+    /** Patina Solution that rusts a sword or a shield, mB. */
+    public static final int RUST = 1000;
+    private static final String SCRAP = "minecraft:netherite_scrap";
+
+    private void formItems() {
+        String elite = fm("elite_alloy");
+        for (Cond age : List.of(Cond.NEW_AGE, Cond.NO_NEW_AGE)) {
+            boolean na = age == Cond.NEW_AGE;
+            String diamond = na ? OVERCHARGED_DIAMOND : "minecraft:diamond_block";
+            for (String[] p : FormItemIds.PLATES) {
+                form(p[0] + "_plate", age, fm("stamped_sturdy_blank"), PLATE_FE, Step.deploy(gemBlock(p[1])), Step.deploy(cob(p[2])),
+                        Step.deploy(SCRAP), Step.spout(fm("gilded_enamel"), PLATE_ENAMEL));
+                form(p[1] + "_memory", age, na ? COPPER_CIRCUIT : TUBE, MEMORY_FE, Step.deploy(cob(p[1] + "_gem")),
+                        Step.deploy(MECHANISM), Step.deploy(na ? GOLD_WIRE : GOLD_SHEET));
+            }
+            // All 17 plates around the middle, elite alloy in the corners
+            List<String> keys = new ArrayList<>(List.of("E", elite, "D", diamond));
+            for (int i = 0; i < FormItemIds.PLATES.size(); i++) {
+                keys.add(String.valueOf((char) ('a' + i)));
+                keys.add("mega_showdown:" + FormItemIds.PLATES.get(i)[0] + "_plate");
+            }
+            put("forms/legend_plate", List.of(Cond.FORM_LINE, age), mechanical("mega_showdown:legend_plate",
+                    new String[]{"EabcE", "dDeDf", "ghijk", "lDmDn", "EopqE"}, keys.toArray(String[]::new)));
+            for (String[] c : List.of(new String[]{"adamant_crystal", "adamant_orb"}, new String[]{"lustrous_globe", "lustrous_orb"},
+                    new String[]{"griseous_core", "griseous_orb"})) {
+                form(c[0], age, "mega_showdown:" + c[1], ORIGIN_FE, Step.deploy(elite), Step.deploy(diamond));
+            }
+            form("red_orb", age, "minecraft:magma_block", ORIGIN_FE, Step.deploy(gemBlock("ground")), Step.deploy(gemBlock("ground")), Step.deploy(elite));
+            form("blue_orb", age, "minecraft:blue_ice", ORIGIN_FE, Step.deploy(gemBlock("water")), Step.deploy(gemBlock("water")), Step.deploy(elite));
+            for (String[] m : List.of(new String[]{"hearthflame_mask", "fire", "fire_stone"}, new String[]{"wellspring_mask", "water", "water_stone"},
+                    new String[]{"cornerstone_mask", "rock", "hard_stone"})) {
+                form(m[0], age, cob("apricorn_planks"), FORM_FE, Step.deploy(gemBlock(m[1])), Step.saw(), Step.deploy(cob(m[2])), Step.deploy(SCRAP));
+            }
+            form("reveal_glass", age, "minecraft:tinted_glass", FORM_FE, Step.deploy(gemBlock("flying")), Step.deploy(GOLD_SHEET), Step.deploy(elite));
+            form("prison_bottle", age, "minecraft:glass_bottle", FORM_FE, Step.deploy(gemBlock("ghost")), Step.deploy(gemBlock("psychic")), Step.deploy(elite));
+        }
+        // Rust instead of a charge, so no New Age pair
+        for (String[] r : List.of(new String[]{"rusted_sword", "minecraft:netherite_sword", "fairy"}, new String[]{"rusted_shield", "minecraft:shield", "steel"})) {
+            put("forms/" + r[0], List.of(Cond.FORM_LINE), assembly(r[1], HELD_TRANSITIONAL, "mega_showdown:" + r[0],
+                    List.of(Step.deploy(gemBlock(r[2])), Step.deploy(elite), Step.spout(fm("patina_solution"), RUST), Step.press())));
+        }
+
+        // Mode CREATE: Mega Showdown's own grids with a precision mechanism
+        String iron = "#c:ingots/iron", redstone = "#c:dusts/redstone", copper = "minecraft:copper_ingot", block = "minecraft:copper_block";
+        legendary("dna_splicer", new String[]{" BN", "BIB", "IBM"}, "B", "minecraft:blaze_rod", "N", "minecraft:netherite_ingot", "I", iron, "M", MECHANISM);
+        legendary("n_lunarizer", new String[]{"IWI", "ISI", "IRI", " M "}, "I", iron, "W", "minecraft:light_blue_wool", "S", cob("moon_stone"), "R", redstone, "M", MECHANISM);
+        legendary("n_solarizer", new String[]{"IWI", "ISI", "IRI", " M "}, "I", iron, "W", "minecraft:orange_wool", "S", cob("sun_stone"), "R", redstone, "M", MECHANISM);
+        legendary("reins_of_unity", new String[]{"SGS", "LML", "SIS"}, "S", "minecraft:string", "G", cob("ghost_gem"), "I", cob("ice_gem"), "L", "minecraft:lapis_lazuli", "M", MECHANISM);
+        legendary("rotom_fan", new String[]{" C ", "CWC", " B ", " M "}, "C", copper, "W", "minecraft:wind_charge", "B", block, "M", MECHANISM);
+        legendary("rotom_fridge", new String[]{"BBB", "DID", "BRB", " M "}, "B", block, "D", "minecraft:iron_door", "I", "minecraft:ice", "R", redstone, "M", MECHANISM);
+        legendary("rotom_mow", new String[]{" C ", "BVB", "RRR", " M "}, "C", copper, "B", block, "V", "minecraft:minecart", "R", redstone, "M", MECHANISM);
+        legendary("rotom_oven", new String[]{"BBB", "DTD", "BRB", " M "}, "B", block, "D", "minecraft:blaze_powder", "T", "minecraft:iron_trapdoor", "R", redstone, "M", MECHANISM);
+        legendary("rotom_washing_machine", new String[]{"BBB", "BCB", "BRB", " M "}, "B", block, "C", "minecraft:cauldron", "R", redstone, "M", MECHANISM);
+        legendary("rotom_catalogue", new String[]{"ABC", "DEF"}, "A", "minecraft:book", "B", "mega_showdown:rotom_fan", "C", "mega_showdown:rotom_fridge",
+                "D", "mega_showdown:rotom_mow", "E", "mega_showdown:rotom_oven", "F", "mega_showdown:rotom_washing_machine");
+        legendary("dynamax_candy", new String[]{" E ", "EXE", " E "}, "E", cob("exp_candy_s"), "X", "mega_showdown:max_mushroom");
+        legendary("power_spot", new String[]{"RXR", "RWR", "SSS", " M "}, "R", redstone, "X", "mega_showdown:max_mushroom", "W", "mega_showdown:wishing_star", "S", "minecraft:stone", "M", MECHANISM);
+        legendary("reassembly_unit", new String[]{"RRR", "RTR", "III", " M "}, "R", redstone, "T", cob("restoration_tank"), "I", "minecraft:iron_block", "M", MECHANISM);
+        for (String[] n : List.of(new String[]{"pink", "peony"}, new String[]{"purple", "lilac"}, new String[]{"red", "rose_bush"}, new String[]{"yellow", "sunflower"})) {
+            put("mixing/held_item/" + n[0] + "_nectar", List.of(Cond.HELD_CREATE, Cond.MEGA_SHOWDOWN), processing("create:mixing",
+                    array(item("minecraft:" + n[1]), fluid("#c:honey", 250)), array(result("mega_showdown:" + n[0] + "_nectar"))));
+        }
+    }
+
+    private static String gemBlock(String type) {
+        return cob(type + "_gem_block");
+    }
+
+    /** One half of a form item's line: {@code steps}, the charge (without New Age a precision mechanism and enamel), the Press. */
+    private void form(String name, Cond age, String start, int fe, Step... steps) {
+        List<Step> all = new ArrayList<>(List.of(steps));
+        if (age == Cond.NEW_AGE) {
+            all.add(Step.energise(fe));
+        } else {
+            all.add(Step.deploy(MECHANISM));
+            all.add(Step.spout(fm("gilded_enamel"), MEGA_ENAMEL_HIGH));
+        }
+        all.add(Step.press());
+        put("forms/" + name, List.of(Cond.FORM_LINE, age), assembly(start, HELD_TRANSITIONAL, "mega_showdown:" + name, all));
     }
 
     private static List<Step> steps(Step... steps) {

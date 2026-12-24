@@ -76,6 +76,11 @@ public final class WorkerCrew {
         /** Berries are eaten only while the crew has something to do. */
         boolean isBusy();
 
+        /** How many times faster than usual the crew eats. */
+        default int appetite() {
+            return 1;
+        }
+
         /** The workers or their strength changed; server only. */
         void onCrewChanged();
 
@@ -162,7 +167,7 @@ public final class WorkerCrew {
         }
         ServerPlayer player = placer();
         if (player != null) {
-            WorkerAdvancements.check(player, site.job(), workers, power(), settings);
+            WorkerAdvancements.check(player, site.job(), workers, settings);
             site.checkAdvancements();
         }
     }
@@ -362,20 +367,21 @@ public final class WorkerCrew {
         if (workers.isEmpty()) {
             return;
         }
+        int need = workers.size() * site.appetite();
         boolean enough;
         if (!site.isBusy()) {
-            enough = foodTicks >= workers.size() || bestBerry() >= 0;
+            enough = foodTicks >= need || bestBerry() >= 0;
         } else {
             int slot;
-            while (foodTicks < workers.size() && (slot = bestBerry()) >= 0) {
+            while (foodTicks < need && (slot = bestBerry()) >= 0) {
                 double liking = liking(feed.getStackInSlot(slot));
                 foodTicks += WorkerMath.berryTicks(liking, FmConfig.workers());
                 feed.extractItem(slot, 1, false);
                 enjoy(liking);
             }
-            enough = foodTicks >= workers.size();
+            enough = foodTicks >= need;
             if (enough) {
-                foodTicks -= workers.size();
+                foodTicks -= need;
             }
         }
         if (enough != fed) {

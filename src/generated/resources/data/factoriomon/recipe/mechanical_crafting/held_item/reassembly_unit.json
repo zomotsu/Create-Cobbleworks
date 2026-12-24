@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:held_item_mode",
+      "mode": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mega_showdown"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "T": {
+      "item": "cobblemon:restoration_tank"
+    }
+  },
+  "pattern": [
+    "RRR",
+    "RTR",
+    "III",
+    " M "
+  ],
+  "result": {
+    "id": "mega_showdown:reassembly_unit"
+  },
+  "show_notification": false
+}

@@ -29,6 +29,10 @@ public final class FmTags {
     public static final TagKey<Item> HELD_ITEMS = item("create_mode/held_items");
     /** 0.5.0 part 2 (PLAN_0_5_0_MEGA.md): 162 items: the 110 mega stones, accessories and zamega items, and the 52 gimmick items (0.6.2); same rule as held items. */
     public static final TagKey<Item> MEGA_ITEMS = item("create_mode/mega_items");
+    /** 1.3.0: form items with a crafting table recipe in Mega Showdown; same rule as held items. */
+    public static final TagKey<Item> FORM_ITEMS = item("create_mode/form_items");
+    /** 1.3.0: the items of the form line; same rule, but only while {@code recipes.formLine} is on. */
+    public static final TagKey<Item> FORM_LINE = item("create_mode/form_line");
     /** 0.5.0: a recipe made only of these (the pack's orb exchanges) stays in held item mode CREATE. */
     public static final TagKey<Item> HELD_ITEM_EXCHANGE_INPUTS = item("create_mode/held_item_exchange_inputs");
 

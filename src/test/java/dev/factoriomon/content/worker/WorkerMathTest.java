@@ -43,7 +43,7 @@ class WorkerMathTest {
         assertEquals(440, WorkerMath.total(crew("a", "a", "a", "a"), Job.TURNING, false, S));
         assertEquals(600, WorkerMath.total(crew("a", "a", "a"), Job.TURNING, true, S)); // not a full crew
         assertEquals(0, WorkerMath.total(List.of(), Job.TURNING, true, S));
-        WorkerMath.Settings solo = new WorkerMath.Settings(true, 4, 1, 0.5, 1.1, 5, 1.5, 800, 1600, 20, 4000, 20, true, true, 1.75);
+        WorkerMath.Settings solo = new WorkerMath.Settings(true, 4, 1, 0.5, 1.1, 5, 1.5, 800, 1600, 20, 4000, 20, true, true, 1.75, true);
         assertEquals(200, WorkerMath.total(crew("a"), Job.TURNING, true, solo)); // one Pokémon is not a team
     }
 
@@ -104,8 +104,11 @@ class WorkerMathTest {
     void heatLevels() {
         assertEquals(List.of(Heat.NONE, Heat.PASSIVE, Heat.PASSIVE, Heat.HEATED, Heat.HEATED, Heat.SUPERHEATED),
                 List.of(0, 1, 799, 800, 1599, 1600).stream().map(p -> WorkerMath.heat(p, S)).toList());
-        WorkerMath.Settings crossed = new WorkerMath.Settings(true, 4, 4, 0.5, 1.1, 5, 1.5, 1000, 500, 20, 4000, 20, true, true, 1.75);
+        WorkerMath.Settings crossed = new WorkerMath.Settings(true, 4, 4, 0.5, 1.1, 5, 1.5, 1000, 500, 20, 4000, 20, true, true, 1.75, true);
         assertEquals(Heat.PASSIVE, WorkerMath.heat(700, crossed));
+        assertEquals(List.of(Heat.NONE, Heat.PASSIVE, Heat.HEATED, Heat.HEATED),
+                List.of(0, 799, 800, 1600).stream().map(p -> WorkerMath.heat(p, false, S)).toList()); // no Blaze Burner
+        assertEquals(Heat.SUPERHEATED, WorkerMath.heat(1600, true, S));
     }
 
     @Test
@@ -154,8 +157,8 @@ class WorkerMathTest {
         assertEquals(1.0, WorkerMath.typeFactor(Job.RUNNING, List.of("electric")));
         assertEquals(1.0, WorkerMath.typeFactor(Job.RUNNING, List.of("grass", "poison")));
         assertEquals(0.0, WorkerMath.typeFactor(Job.RUNNING, List.of())); // fainted
-        assertEquals(500, runner(1, "jolteon", 100, List.of("electric"), 65, 130).power(Job.RUNNING, S));
-        assertEquals(300, runner(2, "snorlax", 100, List.of("normal"), 110, 30).power(Job.RUNNING, S));
+        assertEquals(750, runner(1, "jolteon", 100, List.of("electric"), 65, 130).power(Job.RUNNING, S));
+        assertEquals(450, runner(2, "snorlax", 100, List.of("normal"), 110, 30).power(Job.RUNNING, S));
     }
 
     @Test

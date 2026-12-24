@@ -7,6 +7,7 @@ import dev.factoriomon.content.LidColor;
 import dev.factoriomon.content.WetBallLidItem;
 import dev.factoriomon.data.recipe.FmRecipeProvider;
 import dev.factoriomon.helditems.HeldItemIds;
+import dev.factoriomon.helditems.FormItemIds;
 import dev.factoriomon.helditems.MegaItemIds;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -53,6 +54,10 @@ public final class FmDataGen {
             }
             var mega = prov.addTag(FmTags.MEGA_ITEMS);
             MegaItemIds.TAGGED.forEach(id -> mega.addOptional(ResourceLocation.parse(id)));
+            var forms = prov.addTag(FmTags.FORM_ITEMS);
+            FormItemIds.FROM_TABLE.forEach(id -> forms.addOptional(ResourceLocation.parse(id)));
+            var formLine = prov.addTag(FmTags.FORM_LINE);
+            FormItemIds.LINE.forEach(id -> formLine.addOptional(ResourceLocation.parse(id)));
             var machines = prov.addTag(FmTags.MACHINES);
             dev.factoriomon.data.recipe.FmRecipeMatrix.MACHINES.forEach(id -> machines.add(ResourceKey.create(Registries.ITEM, ResourceLocation.parse("cobblemon:" + id))));
             // 0.9.0 (PLAN_090 3.2): the Mixer's slurry takes the berries, apricorns, mint leaves, big root and medicinal leek of Cobblemon

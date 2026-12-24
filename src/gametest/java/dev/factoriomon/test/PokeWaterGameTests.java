@@ -140,7 +140,7 @@ public final class PokeWaterGameTests {
         VatPowerSource before = FmConfig.SERVER.vatPowerSource.get();
         FmConfig.SERVER.vatPowerSource.set(VatPowerSource.ENERGY);
         PokemonPastureBlockEntity pasture = PokeDynamoGameTests.pasture(h);
-        h.setBlock(POS, FmBlocks.POKE_HEARTH.getDefaultState());
+        h.setBlock(POS, FmBlocks.POKE_HEARTH.getDefaultState().setValue(dev.factoriomon.content.worker.PokeHearthBlock.BURNER, true));
         ((PokeHearthBlockEntity) h.getBlockEntity(POS)).crew().insertFeed(new ItemStack(CobblemonItems.ORAN_BERRY, 8), false);
         h.setBlock(POS.above(), FmBlocks.APOTHECARY_VAT.getDefaultState());
         ApothecaryVatBlockEntity vat = (ApothecaryVatBlockEntity) h.getBlockEntity(POS.above());

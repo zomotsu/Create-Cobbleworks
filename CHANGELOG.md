@@ -1,5 +1,56 @@
 # Changelog
 
+## 1.3.0 (in development)
+
+### The Poké Hearth and the Blaze Burner
+
+- Right-click a Poké Hearth with a Blaze Burner to set it in. Only then the hearth superheats and brings a steam engine boiler to full heat. Break the hearth to get the burner back.
+- Without a burner the hearth still heats a Basin and the Apothecary Vat like a lit Blaze Burner, and warms a boiler passively.
+- Superheating with a burner set in takes twice the berries.
+- Hearths placed before 1.3.0 keep their heat and need no burner. Break one and place it again, and it follows the new rule.
+- With Create: New Age: a new Ponder scene shows Heat Pipes and a Stirling Engine on the heat of a hearth.
+- New setting: `workers.hearthNeedsBurner`. Off: every hearth works as in 1.2.1.
+
+### A raid line for Cobblemon Raid Dens
+
+Only with Cobblemon Raid Dens. No new blocks, one new item.
+
+- **Charged Raidite**: raidite with 150,000 FE in the Energiser of Create: New Age. Without New Age: raidite, an electron tube and gilded enamel in a superheated Mixer.
+- **Cheers** can now be made: Charged Raidite, two battle items (two Max Potions for the Heal Cheer), a level II potion from a Spout, a charge and a Press.
+- **Wishing Piece from three stars**: Mechanical Crafters, four Charged Raidite, an overcharged diamond (a block of diamond without New Age) and a precision mechanism.
+- **Wishing Piece from five stars**: a superheated Mixer, a piece from three stars, a nether star, an elite alloy and two Charged Raidite.
+- The crafting table recipes of these two Wishing Pieces are removed. The simpler ones stay.
+- New setting: `recipes.raidDensLine`. Off: everything as in Raid Dens.
+
+### A form item line for Mega Showdown
+
+Only with Mega Showdown. No new blocks or items. Mega Showdown itself has no recipe for these 47 items.
+
+- **The 17 plates of Arceus**: a stamped sturdy blank, the gem block and the booster of the type, netherite scrap, gilded enamel, 100,000 FE and a Press.
+- **The Legend Plate**: 25 Mechanical Crafters, all 17 plates (they are used up), four elite alloys and four overcharged diamonds.
+- **The 17 memories of Silvally**: a copper circuit, a gem of the type, a precision mechanism, overcharged golden wire, 50,000 FE and a Press.
+- **Twelve more**: the Adamant Crystal, Lustrous Globe, Griseous Core, Red and Blue Orb, Rusted Sword and Shield, three masks of Ogerpon, the Reveal Glass and the Prison Bottle.
+- Without New Age the charge is replaced by a precision mechanism and gilded enamel.
+- New setting: `recipes.formLine`. It works in both held item modes.
+
+### Form items in held item mode CREATE
+
+- The crafting table recipes of 17 more items of Mega Showdown are removed, and Create's machines make them: the DNA Splicer, N-Lunarizer, N-Solarizer, Reins of Unity, the five Rotom appliances and the catalogue, four nectars, the Dynamax Candy, the Power Spot and the Reassembly Unit.
+- Crafting table recipes that other mods add for the 47 items of the line are removed too while the line is on.
+- Still made at the crafting table: caps and other cosmetics, Tera Pouches, the pedestal, and packing and building blocks.
+
+### A stronger Poké Treadmill
+
+- The runner gives half as much again: 450 to 750 SU at level 100 instead of 300 to 500. An average Pokémon of level 50 now matches a Water Wheel.
+- Treadmills already built get it too. Berries and speed (32 RPM) are the same.
+
+### Clearer settings
+
+- The settings screen (Mods, Create: Cobbleworks, Config) has headings, short names that fit, and plain descriptions with the default value.
+- Options of mods that are not installed are grey and say which mod they need.
+- After a change of recipes in a single-player world the screen offers to enter the world again.
+- The files, the names of the options in them and your values stay as they were.
+
 ## 1.2.1
 
 ### Fire and water you can see

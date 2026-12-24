@@ -1,0 +1,128 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mega_showdown"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "formLine"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_new_age"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "useNewAge"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "factoriomon:stamped_sturdy_blank"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "mega_showdown:splash_plate"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_held_item"
+        },
+        {
+          "item": "cobblemon:water_gem_block"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_held_item"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_held_item"
+        },
+        {
+          "item": "cobblemon:mystic_water"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_held_item"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_held_item"
+        },
+        {
+          "item": "minecraft:netherite_scrap"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_held_item"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_held_item"
+        },
+        {
+          "type": "neoforge:single",
+          "amount": 250,
+          "fluid": "factoriomon:gilded_enamel"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_held_item"
+        }
+      ]
+    },
+    {
+      "type": "create_new_age:energising",
+      "energy_needed": 100000,
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_held_item"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_held_item"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_held_item"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_held_item"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_held_item"
+  }
+}

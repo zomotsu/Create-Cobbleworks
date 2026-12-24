@@ -5,7 +5,8 @@ import com.google.gson.JsonObject;
 
 /**
  * One step of a sequenced assembly (DESIGN.md 7: Д Deployer, Дз Spout, П Press, Пл Saw, Э Energiser).
- * {@code ref} is an item or {@code #tag} for the Deployer, a fluid or {@code #fluid_tag} for the Spout.
+ * {@code ref} is an item or {@code #tag} for the Deployer, a fluid or {@code #fluid_tag} for the Spout
+ * ({@code potion:<id>} is Create's potion fluid).
  */
 public record Step(Kind kind, String ref, int amount) {
     public enum Kind {
@@ -63,7 +64,7 @@ public record Step(Kind kind, String ref, int amount) {
         JsonArray ingredients = J.array(J.item(transitional));
         switch (kind) {
             case DEPLOY -> ingredients.add(J.ingredient(ref));
-            case SPOUT -> ingredients.add(J.fluid(ref, amount));
+            case SPOUT -> ingredients.add(ref.startsWith("potion:") ? J.potion(ref.substring(7), amount) : J.fluid(ref, amount));
             default -> {
             }
         }

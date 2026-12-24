@@ -42,7 +42,7 @@ public final class FmCreativeTab {
                         for (Coating coating : knownWetLids()) {
                             output.accept(WetBallLidItem.withCoating(FmItems.WET_BALL_LID.get(), coating, 1));
                         }
-                    } else {
+                    } else if (entry != FmItems.CHARGED_RAIDITE || net.neoforged.fml.ModList.get().isLoaded("cobblemonraiddens")) {
                         output.accept(entry.get());
                     }
                 }

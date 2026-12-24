@@ -72,31 +72,17 @@ public final class HeldItemIds {
 
     private static Map<String, String> kept() {
         Map<String, String> m = new LinkedHashMap<>();
-        keep(m, "form item (Arceus plate): decided to stay on the table (0.6.2)", prefixed("mega_showdown:", "_plate", List.of("draco","dread","earth","fist","flame","icicle","insect","iron","meadow","mind","pixie","sky","splash","spooky","stone","toxic","zap")));
-        keep(m, "form item (Silvally memory): decided to stay on the table (0.6.2)", prefixed("mega_showdown:", "_memory", List.of("bug","dark","dragon","electric","fairy","fighting","fire","flying","ghost","grass","ground","ice","poison","psychic","rock","steel","water")));
-        keep(m, "form item (Ogerpon mask or Arceus legend plate): decided to stay on the table (0.6.2)",
-                "mega_showdown:cornerstone_mask", "mega_showdown:hearthflame_mask", "mega_showdown:wellspring_mask", "mega_showdown:legend_plate");
-        keep(m, "form or fusion item (orbs, swords, meteorite, flower, glass, core, bottle, splicers, reins): stays on the table (0.6.2)",
-                "mega_showdown:blue_orb", "mega_showdown:red_orb", "mega_showdown:rusted_sword", "mega_showdown:rusted_shield",
-                "mega_showdown:deoxys_meteorite", "mega_showdown:gracidea_flower", "mega_showdown:reveal_glass",
-                "mega_showdown:star_core", "mega_showdown:prison_bottle", "mega_showdown:dna_splicer",
-                "mega_showdown:n_lunarizer", "mega_showdown:n_solarizer", "mega_showdown:reins_of_unity");
-        keep(m, "Rotom appliance or catalogue: form item, stays on the table (0.6.2)", "mega_showdown:rotom_catalogue",
-                "mega_showdown:rotom_fan", "mega_showdown:rotom_fridge", "mega_showdown:rotom_mow", "mega_showdown:rotom_oven",
-                "mega_showdown:rotom_washing_machine");
+        keep(m, "found in the world, no crafting recipe: nothing to replace", "mega_showdown:deoxys_meteorite",
+                "mega_showdown:gracidea_flower", "mega_showdown:star_core");
         keep(m, "cosmetic or trainer item: stays on the table (0.6.2)", "mega_showdown:ash_cap", "mega_showdown:pika_case",
-                "mega_showdown:likos_pendant", "mega_showdown:dynamax_candy", "mega_showdown:pink_nectar",
-                "mega_showdown:purple_nectar", "mega_showdown:red_nectar", "mega_showdown:yellow_nectar",
-                "cobblemon:ability_patch");
+                "mega_showdown:likos_pendant", "cobblemon:ability_patch");
         keep(m, "Tera Pouch (cosmetic bag): decided to stay on the table (0.6.2)", prefixed("mega_showdown:tera_pouch_", "", List.of("black","blue","brown","cyan","gray","green","light_blue","light_gray","lime","magenta","orange","pink","purple","red","white","yellow")));
-        keep(m, "exchange or path of ATM or Mega Showdown (crystal, core, globe, cell, dormant crystal): stays", "mega_showdown:dormant_crystal",
-                "mega_showdown:adamant_crystal", "mega_showdown:griseous_core", "mega_showdown:lustrous_globe",
+        keep(m, "exchange or path of ATM or Mega Showdown (cell, dormant crystal): stays", "mega_showdown:dormant_crystal",
                 "mega_showdown:zygarde_cell", "mega_showdown:zygarde_core");
         keep(m, "packing (1 to 9 or 9 to 1) or block of Mega Showdown, not a gimmick item: stays on the table",
                 "mega_showdown:keystone", "mega_showdown:keystone_block", "mega_showdown:mega_meteorid_brick",
                 "mega_showdown:chiseled_mega_meteorid_block", "mega_showdown:chiseled_mega_meteorid_brick",
-                "mega_showdown:polished_mega_meteorid_block", "mega_showdown:pedestal", "mega_showdown:power_spot",
-                "mega_showdown:reassembly_unit");
+                "mega_showdown:polished_mega_meteorid_block", "mega_showdown:pedestal");
         return Map.copyOf(m);
     }
 

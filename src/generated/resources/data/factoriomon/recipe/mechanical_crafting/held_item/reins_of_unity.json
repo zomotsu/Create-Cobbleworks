@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:held_item_mode",
+      "mode": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mega_showdown"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "cobblemon:ghost_gem"
+    },
+    "I": {
+      "item": "cobblemon:ice_gem"
+    },
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "pattern": [
+    "SGS",
+    "LML",
+    "SIS"
+  ],
+  "result": {
+    "id": "mega_showdown:reins_of_unity"
+  },
+  "show_notification": false
+}

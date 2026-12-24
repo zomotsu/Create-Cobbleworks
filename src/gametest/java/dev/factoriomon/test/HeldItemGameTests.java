@@ -55,7 +55,8 @@ public final class HeldItemGameTests {
     /** Cobblemon 1.8.4's recipes of a crafting table, smithing table or brewing stand type that make a tagged item. */
     private static final int COBBLEMON_REMOVED = 82;
     /** Mega Showdown 1.4's (crafting and smithing; the three ATM exchanges are not in the dev run). */
-    private static final int MEGA_SHOWDOWN_REMOVED = 16 + 104 + 52; // + 86 stones, 17 accessories, the Omni Ring (part 2); + 15 Z-Rings, 35 Z-Crystals, Tera Orb, Dynamax Band (0.6.2)
+    private static final int MEGA_SHOWDOWN_REMOVED = 16 + 104 + 52 + 17; // 17 form items (1.3.0)
+    // // + 86 stones, 17 accessories, the Omni Ring (part 2); + 15 Z-Rings, 35 Z-Crystals, Tera Orb, Dynamax Band (0.6.2)
     /** The test datapack's crafting table Metronome. */
     private static final int TEST_REMOVED = 1;
 
@@ -242,6 +243,8 @@ public final class HeldItemGameTests {
         java.util.Set<Item> made = new java.util.HashSet<>();
         BuiltInRegistries.ITEM.getTag(FmTags.HELD_ITEMS).ifPresent(t -> t.forEach(i -> made.add(i.value())));
         BuiltInRegistries.ITEM.getTag(FmTags.MEGA_ITEMS).ifPresent(t -> t.forEach(i -> made.add(i.value())));
+        BuiltInRegistries.ITEM.getTag(FmTags.FORM_ITEMS).ifPresent(t -> t.forEach(i -> made.add(i.value())));
+        BuiltInRegistries.ITEM.getTag(FmTags.FORM_LINE).ifPresent(t -> t.forEach(i -> made.add(i.value())));
         for (RecipeHolder<?> holder : h.getLevel().getRecipeManager().getRecipes()) {
             String id = holder.id().toString();
             String type = String.valueOf(BuiltInRegistries.RECIPE_SERIALIZER.getKey(holder.value().getSerializer()));

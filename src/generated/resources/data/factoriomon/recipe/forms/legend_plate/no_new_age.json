@@ -1,0 +1,101 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mega_showdown"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "formLine"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:and",
+        "values": [
+          {
+            "type": "neoforge:mod_loaded",
+            "modid": "create_new_age"
+          },
+          {
+            "type": "factoriomon:config",
+            "flag": "useNewAge"
+          }
+        ]
+      }
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "minecraft:diamond_block"
+    },
+    "E": {
+      "item": "factoriomon:elite_alloy"
+    },
+    "a": {
+      "item": "mega_showdown:flame_plate"
+    },
+    "b": {
+      "item": "mega_showdown:splash_plate"
+    },
+    "c": {
+      "item": "mega_showdown:zap_plate"
+    },
+    "d": {
+      "item": "mega_showdown:meadow_plate"
+    },
+    "e": {
+      "item": "mega_showdown:icicle_plate"
+    },
+    "f": {
+      "item": "mega_showdown:fist_plate"
+    },
+    "g": {
+      "item": "mega_showdown:toxic_plate"
+    },
+    "h": {
+      "item": "mega_showdown:earth_plate"
+    },
+    "i": {
+      "item": "mega_showdown:sky_plate"
+    },
+    "j": {
+      "item": "mega_showdown:mind_plate"
+    },
+    "k": {
+      "item": "mega_showdown:insect_plate"
+    },
+    "l": {
+      "item": "mega_showdown:stone_plate"
+    },
+    "m": {
+      "item": "mega_showdown:spooky_plate"
+    },
+    "n": {
+      "item": "mega_showdown:draco_plate"
+    },
+    "o": {
+      "item": "mega_showdown:dread_plate"
+    },
+    "p": {
+      "item": "mega_showdown:iron_plate"
+    },
+    "q": {
+      "item": "mega_showdown:pixie_plate"
+    }
+  },
+  "pattern": [
+    "EabcE",
+    "dDeDf",
+    "ghijk",
+    "lDmDn",
+    "EopqE"
+  ],
+  "result": {
+    "id": "mega_showdown:legend_plate"
+  },
+  "show_notification": false
+}

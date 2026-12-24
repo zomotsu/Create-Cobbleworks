@@ -1,0 +1,59 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cobblemonraiddens"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "raidDensLine"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:and",
+        "values": [
+          {
+            "type": "neoforge:mod_loaded",
+            "modid": "create_new_age"
+          },
+          {
+            "type": "factoriomon:config",
+            "flag": "useNewAge"
+          }
+        ]
+      }
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "minecraft:diamond_block"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "R": {
+      "item": "factoriomon:charged_raidite"
+    },
+    "S": {
+      "tag": "minecraft:stone_crafting_materials"
+    }
+  },
+  "pattern": [
+    "SRS",
+    "RDR",
+    "SRS",
+    " M "
+  ],
+  "result": {
+    "components": {
+      "cobblemonraiddens:max_tier": "TIER_SEVEN",
+      "cobblemonraiddens:min_tier": "TIER_THREE"
+    },
+    "id": "cobblemonraiddens:wishing_piece"
+  },
+  "show_notification": false
+}

@@ -85,14 +85,14 @@ public final class PokeTreadmillGameTests {
         PokeDynamoGameTests.send(h, pasture, owner, "jolteon level=50");
         h.startSequence()
                 .thenIdle(SETTLE).thenExecute(() -> {
-                    stress(h, treadmill, 250);
+                    stress(h, treadmill, 375);
                     h.assertTrue(treadmill.crew().workers().size() == 1, "runners " + treadmill.crew().workers().size());
                     KineticBlockEntity shaft = (KineticBlockEntity) h.getBlockEntity(REAR.south());
                     h.assertTrue(Math.abs(shaft.getSpeed()) == WorkerMath.RPM, "the shaft turns at " + shaft.getSpeed());
                     pasture.getTetheredPokemon().removeIf(t -> t.getPokemon().getLevel() == 50);
                 })
                 .thenIdle(SETTLE).thenExecute(() -> {
-                    stress(h, treadmill, 200);
+                    stress(h, treadmill, 300);
                     // Redstone at the front half counts too
                     h.setBlock(FRONT.above(), Blocks.REDSTONE_BLOCK);
                 })
@@ -101,7 +101,7 @@ public final class PokeTreadmillGameTests {
                     h.setBlock(FRONT.above(), Blocks.AIR);
                 })
                 .thenIdle(3).thenExecute(() -> {
-                    stress(h, treadmill, 200);
+                    stress(h, treadmill, 300);
                     h.setBlock(PASTURE, Blocks.AIR);
                 })
                 .thenIdle(SETTLE).thenExecute(() -> stress(h, treadmill, 0))
@@ -122,7 +122,7 @@ public final class PokeTreadmillGameTests {
                     stress(h, treadmill, 0);
                     PokeDynamoGameTests.send(h, pasture, owner, "jolteon level=50");
                 })
-                .thenIdle(SETTLE).thenExecute(() -> stress(h, treadmill, 250))
+                .thenIdle(SETTLE).thenExecute(() -> stress(h, treadmill, 375))
                 .thenSucceed();
     }
 
@@ -142,7 +142,7 @@ public final class PokeTreadmillGameTests {
                 })
                 .thenIdle(SETTLE).thenExecute(() -> {
                     h.assertTrue(dynamo.totalStress() == 250, "dynamo " + dynamo.totalStress());
-                    stress(h, treadmill, 250);
+                    stress(h, treadmill, 375);
                 })
                 .thenSucceed();
     }
@@ -156,7 +156,7 @@ public final class PokeTreadmillGameTests {
         PokeDynamoGameTests.send(h, pasture, UUID.randomUUID(), "jolteon level=50");
         h.startSequence()
                 .thenIdle(SETTLE).thenExecute(() -> {
-                    stress(h, treadmill, 125);
+                    stress(h, treadmill, 188);
                     BlockPos front = h.absolutePos(FRONT);
                     var handler = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, front, Direction.UP);
                     h.assertTrue(handler != null && handler.insertItem(0, berries(3), false).isEmpty(), "the front half refused berries");
@@ -170,11 +170,11 @@ public final class PokeTreadmillGameTests {
                     h.assertTrue(ArmInteractionPoint.create(h.getLevel(), front, h.getBlockState(FRONT)) != null, "no arm at the front");
                 })
                 .thenIdle(3).thenExecute(() -> {
-                    stress(h, treadmill, 250);
+                    stress(h, treadmill, 375);
                     CompoundTag tag = treadmill.saveWithFullMetadata(h.getLevel().registryAccess());
                     PokeTreadmillBlockEntity copy = new PokeTreadmillBlockEntity(treadmill.getType(), treadmill.getBlockPos(), treadmill.getBlockState());
                     copy.loadWithComponents(tag, h.getLevel().registryAccess());
-                    h.assertTrue(copy.crew().workers().equals(treadmill.crew().workers()) && copy.totalStress() == 250 && copy.crew().berries() == 7,
+                    h.assertTrue(copy.crew().workers().equals(treadmill.crew().workers()) && copy.totalStress() == 375 && copy.crew().berries() == 7,
                             "loaded " + copy.crew().workers() + ", berries " + copy.crew().berries());
                     h.assertTrue(!tag.contains("Runner"), "the runner was saved");
                 })

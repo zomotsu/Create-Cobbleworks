@@ -91,7 +91,7 @@ public final class WorkStationGameTests {
         sequence.thenExecute(() -> {
             LogUtils.getLogger().info("[WorkStation] largest drift within a tick: {}", s.treadmill.station().maxDrift());
             h.assertTrue(s.pasture.getTetheredPokemon().size() == 1, "the Pasture let it go");
-            h.assertTrue(s.treadmill.totalStress() == 250, "SU " + s.treadmill.totalStress());
+            h.assertTrue(s.treadmill.totalStress() == 375, "SU " + s.treadmill.totalStress());
             s.pasture.onBroken();
         }).thenSucceed();
     }
@@ -191,10 +191,10 @@ public final class WorkStationGameTests {
         Scene s = scene(h, "jolteon level=50");
         h.startSequence()
                 .thenIdle(SETTLE).thenExecute(() -> {
-                    boolean held = s.treadmill.station().held() != null || WorkStation.isLeased(s.entity());
+                    boolean held = s.treadmill.station().held() != null || s.entity() != null && WorkStation.isLeased(s.entity()); // it may be away for a moment; held() below wants it back
                     int power = s.treadmill.totalStress();
                     FmConfig.SERVER.workersVisible.set(true);
-                    h.assertTrue(!held && power == 250, "held " + held + " at " + power + " SU");
+                    h.assertTrue(!held && power == 375, "held " + held + " at " + power + " SU");
                 })
                 .thenIdle(WorkerCrew.CHECK_TICKS + 2).thenExecute(() -> {
                     held(h, s);

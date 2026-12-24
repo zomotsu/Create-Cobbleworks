@@ -62,7 +62,7 @@ import java.util.TreeSet;
 @GameTestHolder("factoriomon_test")
 @PrefixGameTestTemplate(false)
 public final class FmGameTests {
-    private static final int ITEMS = 122; // 0.6.0: + stamped copper blank back in the tab, + baked apricorn; 0.9.0: + the charged ability capsule and the dormant ability patch; golden cap chain: + the soldered and the saturated golden blank and the dormant golden cap
+    private static final int ITEMS = 122 + 1; // 1.3.0: + the charged raidite // 0.6.0: + stamped copper blank back in the tab, + baked apricorn; 0.9.0: + the charged ability capsule and the dormant ability patch; golden cap chain: + the soldered and the saturated golden blank and the dormant golden cap
     /**
      * Items left out of the tab, transitional items: the unfinished Exp. Candy XL of cooking mode CREATE (0.4.0), the
      * unfinished held and battle items of held item mode CREATE (0.5.0).
@@ -189,13 +189,14 @@ public final class FmGameTests {
         List<ItemStack> shown = List.copyOf(tab.getDisplayItems());
 
         int wet = FmCreativeTab.knownWetLids().size();
-        int expected = ITEMS - 1 + wet + FLUIDS + BLOCKS;
+        boolean raids = net.neoforged.fml.ModList.get().isLoaded("cobblemonraiddens");
+        int expected = ITEMS - 1 + wet + FLUIDS + BLOCKS - (raids ? 0 : 1); // 1.3.0: the charged raidite only with Raid Dens
         check(h, shown.size() == expected, "tab has " + shown.size() + " stacks, expected " + expected);
         Set<Item> items = new HashSet<>();
         shown.forEach(s -> items.add(s.getItem()));
         BuiltInRegistries.ITEM.stream()
                 .filter(i -> BuiltInRegistries.ITEM.getKey(i).getNamespace().equals(FactorioMon.ID))
-                .filter(i -> !hidden().contains(i))
+                .filter(i -> !hidden().contains(i) && (raids || i != FmItems.CHARGED_RAIDITE.get()))
                 .forEach(i -> check(h, items.contains(i), "not in tab: " + i));
         hidden().forEach(i -> check(h, !items.contains(i), "transitional item in the tab: " + i));
         long wetShown = shown.stream().filter(s -> s.is(FmItems.WET_BALL_LID.get())).count();
@@ -203,6 +204,34 @@ public final class FmGameTests {
         check(h, shown.stream().filter(s -> s.is(FmItems.WET_BALL_LID.get())).allMatch(s -> s.has(FmComponents.COATING.get())),
                 "a wet lid in the tab has no coating");
         h.succeed();
+    }
+
+    /** 1.3.0: the settings screen cuts names longer than 150 pixels; headings and mod marks must point at real options. */
+    @GameTest(template = "empty")
+    public static void settingsAreReadable(GameTestHelper h) throws java.io.IOException {
+        List<com.electronwill.nightconfig.core.UnmodifiableConfig> specs = List.of(FmConfig.COMMON_SPEC.getSpec(), FmConfig.SERVER_SPEC.getSpec());
+        java.util.stream.Stream.concat(FmConfig.HEADINGS.keySet().stream(), FmConfig.NEEDS.keySet().stream())
+                .forEach(path -> check(h, specs.stream().anyMatch(spec -> spec.contains(path)), "no option " + path));
+        for (String lang : List.of("en_us", "ru_ru")) {
+            JsonObject texts = com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(net.neoforged.fml.ModList.get()
+                    .getModFileById("factoriomon").getFile().findResource("assets/factoriomon/lang/" + lang + ".json"))).getAsJsonObject();
+            for (var spec : specs) {
+                readable(h, texts, spec, "", lang);
+            }
+        }
+        h.succeed();
+    }
+
+    private static void readable(GameTestHelper h, JsonObject texts, com.electronwill.nightconfig.core.UnmodifiableConfig spec, String parent, String lang) {
+        for (var entry : spec.entrySet()) {
+            String path = parent + entry.getKey();
+            String key = "factoriomon.configuration." + path;
+            check(h, texts.has(key) && texts.has(key + ".tooltip"), lang + ": no text for " + path);
+            check(h, texts.get(key).getAsString().length() <= 27, lang + ": too long: " + texts.get(key));
+            if (entry.getRawValue() instanceof com.electronwill.nightconfig.core.UnmodifiableConfig section) {
+                readable(h, texts, section, path + ".", lang);
+            }
+        }
     }
 
     private static List<Item> hidden() {

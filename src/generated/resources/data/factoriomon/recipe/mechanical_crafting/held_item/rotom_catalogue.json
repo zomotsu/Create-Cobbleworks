@@ -1,0 +1,43 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:held_item_mode",
+      "mode": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mega_showdown"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:book"
+    },
+    "B": {
+      "item": "mega_showdown:rotom_fan"
+    },
+    "C": {
+      "item": "mega_showdown:rotom_fridge"
+    },
+    "D": {
+      "item": "mega_showdown:rotom_mow"
+    },
+    "E": {
+      "item": "mega_showdown:rotom_oven"
+    },
+    "F": {
+      "item": "mega_showdown:rotom_washing_machine"
+    }
+  },
+  "pattern": [
+    "ABC",
+    "DEF"
+  ],
+  "result": {
+    "id": "mega_showdown:rotom_catalogue"
+  },
+  "show_notification": false
+}

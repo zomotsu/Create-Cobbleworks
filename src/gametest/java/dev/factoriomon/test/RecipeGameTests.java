@@ -316,7 +316,8 @@ public final class RecipeGameTests {
         int held = s.heldItemCreate() ? 73 + (s.megaShowdown() ? 5 + 6 + (s.zamega() ? 5 : 0) : 0) : 0;
         // final balance: with Bottle Caps, the Golden Cap (with New Age) and the six silver caps (flag bottleCapsSilver) add theirs
         int caps = (s.bottleCaps() && s.newAge() ? 1 : 0) + (s.bottleCapsSilver() ? 6 : 0);
-        check(h, walked == 37 + 8 + (s.createCooking() ? 1 : 0) + (s.createCooking() && !s.newAge() ? 1 : 0) + held + caps, "assemblies walked: " + walked);
+        check(h, walked == 37 + 8 + (s.createCooking() ? 1 : 0) + (s.createCooking() && !s.newAge() ? 1 : 0) + held + caps + (s.raidDens() ? 3 : 0)
+                + (s.megaShowdown() ? dev.factoriomon.helditems.FormItemIds.LINE.size() - 1 : 0), "assemblies walked: " + walked);
         check(h, wrong.isEmpty(), "assemblies: " + first(wrong));
         h.succeed();
     }
@@ -626,7 +627,8 @@ public final class RecipeGameTests {
                 ModList.get().isLoaded("brendons_bottlecaps") && c.bottleCapsRemint.get(),
                 ModList.get().isLoaded("mega_showdown") && c.teraShardRecycling.get(),
                 ModList.get().isLoaded("brendons_bottlecaps") && c.bottleCapsSilver.get(),
-                c.starterPokeBall.get());
+                c.starterPokeBall.get(),
+                ModList.get().isLoaded("cobblemonraiddens") && c.raidDensLine.get());
     }
 
     private static void compareConditions(Cond.Scenario scenario, List<String> wrong) {
@@ -637,7 +639,9 @@ public final class RecipeGameTests {
             }
             List<ICondition> parsed = ICondition.LIST_CODEC.parse(JsonOps.INSTANCE, conditions).getOrThrow();
             boolean actual = parsed.stream().allMatch(c -> c.test(ICondition.IContext.EMPTY));
-            if (actual != e.activeIn(scenario)) {
+            // the scenario has no field for formLine, as no recipe outside the line depends on it
+            boolean flag = !e.conditions().contains(Cond.FORM_LINE) || FmConfig.COMMON.formLine.get();
+            if (actual != (flag && e.activeIn(scenario))) {
                 wrong.add(e.id() + " in " + scenario + ": NeoForge says " + actual);
             }
         }

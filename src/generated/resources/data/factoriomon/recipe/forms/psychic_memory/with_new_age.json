@@ -1,0 +1,110 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mega_showdown"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "formLine"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_new_age"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "useNewAge"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create_new_age:copper_circuit"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "mega_showdown:psychic_memory"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_held_item"
+        },
+        {
+          "item": "cobblemon:psychic_gem"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_held_item"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_held_item"
+        },
+        {
+          "item": "create:precision_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_held_item"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_held_item"
+        },
+        {
+          "item": "create_new_age:overcharged_golden_wire"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_held_item"
+        }
+      ]
+    },
+    {
+      "type": "create_new_age:energising",
+      "energy_needed": 50000,
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_held_item"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_held_item"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_held_item"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_held_item"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_held_item"
+  }
+}

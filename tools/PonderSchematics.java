@@ -85,6 +85,14 @@ public class PonderSchematics {
         hearth.put(2, 1, 2, "factoriomon:poke_hearth", "blaze", "none");
         hearth.put(2, 2, 2, "create:basin", "facing", "down");
         hearth.write("poke_hearth");
+        // 1.3.0, only shown with Create: New Age: two heat pipes over the hearth, a Stirling Engine on the second, a fan at its shaft
+        Schematic pipes = pasture();
+        pipes.put(2, 1, 2, "factoriomon:poke_hearth", "blaze", "none");
+        pipes.put(2, 2, 2, "create_new_age:heat_pipe", "north", "false", "south", "false", "east", "false", "west", "true", "up", "false", "down", "false");
+        pipes.put(1, 2, 2, "create_new_age:heat_pipe", "north", "false", "south", "false", "east", "true", "west", "false", "up", "true", "down", "false");
+        pipes.put(1, 3, 2, "create_new_age:stirling_engine", "axis", "x");
+        pipes.put(0, 3, 2, "create:encased_fan", "facing", "west");
+        pipes.write("poke_hearth_pipes");
         Schematic water = pasture();
         water.put(2, 1, 2, "factoriomon:poke_spring");
         water.put(2, 2, 2, "create:fluid_tank", "bottom", "true", "shape", "window", "top", "true");

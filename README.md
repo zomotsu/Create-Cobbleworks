@@ -35,7 +35,8 @@ rather keep Cobblemon's crafting recipes, set `disableCobblemonBallCrafting = fa
 ### Pokémon at work
 Place one of these blocks against a Pasture, and its Pokémon start working there, up to four at each block:
 - **Poké Dynamo**: Fighting, Ground, Rock and Steel Pokémon turn a shaft.
-- **Poké Hearth**: Fire Pokémon heat a Basin, the Apothecary Vat or a steam engine boiler.
+- **Poké Hearth**: Fire Pokémon heat a Basin, the Apothecary Vat or a steam engine boiler. Set a Blaze Burner into it
+  to superheat and to bring the boiler to full heat.
 - **Poké Spring**: Water Pokémon fill a tank with water.
 - **Poké Freezer**: Ice Pokémon turn water into ice.
 - **Poké Generator**: Electric Pokémon make Forge Energy.
@@ -67,7 +68,7 @@ These are off by default, so a plain install behaves like Cobblemon:
 - `recipes.cookingMode = CREATE`: the campfire pot is switched off. Candies, medicines, revives and sweets are made with the
   Mixer, Compactor and the **Apothecary Vat** instead.
 - `recipes.heldItemMode = CREATE`: held items (type boosters, weather rocks, EV items, evolution items, battle items,
-  legendary orbs) get Create lines on sequenced assembly and Mechanical Crafters.
+  legendary orbs), Mega and form items get Create lines, and their crafting table recipes are removed.
 - `recipes.evolutionStones` and `recipes.createMachines` add more Create recipes.
 
 ### Changes to Create
@@ -92,8 +93,9 @@ These are off by default, so a plain install behaves like Cobblemon:
 | Create: New Age | Energiser steps, overcharged gold, Forge Energy for the Apothecary Vat |
 | Create: Dragons Plus | Freezing for some lids, coloring and ending steps |
 | Create: Slice & Dice | The Slicer cuts apricorn lids; the Sprinkler uses our slurry |
-| Cobblemon: Mega Showdown | Its held items and Mega items in held item mode `CREATE` |
+| Cobblemon: Mega Showdown | Plates, memories, orbs, masks and other form items on Create's machines; its held, Mega and other form items in held item mode `CREATE` |
 | Brendon's Bottle Caps | The Golden Cap on a sequenced assembly |
+| Cobblemon Raid Dens | Charged Raidite, cheers and the better Wishing Pieces on Create's machines |
 | Jade | Tooltips for the Ball Calibrator, the Apothecary Vat and the Pokémon at work |
 
 Everything works without them: every Poké Ball has a recipe without New Age. Only Mega Showdown's own items need Mega Showdown.

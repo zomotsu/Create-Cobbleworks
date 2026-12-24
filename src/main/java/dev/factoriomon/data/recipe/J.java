@@ -71,6 +71,21 @@ public final class J {
         return o;
     }
 
+    /** Create's potion fluid of a plain bottle, as Create's own filling recipes ask for it (1.3.0). */
+    public static JsonObject potion(String potion, int amount) {
+        JsonObject contents = new JsonObject();
+        contents.addProperty("potion", potion);
+        JsonObject components = new JsonObject();
+        components.addProperty("create:potion_fluid_bottle_type", "regular");
+        components.add("minecraft:potion_contents", contents);
+        JsonObject o = new JsonObject();
+        o.addProperty("type", "neoforge:components");
+        o.addProperty("amount", amount);
+        o.add("components", components);
+        o.addProperty("fluids", "create:potion");
+        return o;
+    }
+
     // Results
 
     public static JsonObject result(String id) {

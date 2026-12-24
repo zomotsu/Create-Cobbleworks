@@ -14,6 +14,8 @@ import java.util.stream.Collectors;
 /** Rules of the Pokémon at work (PLAN_110): what a Pokémon is worth and which block gets it. No game classes. */
 public final class WorkerMath {
     public static final int RPM = 32;
+    /** 1.3.0: the one runner of a treadmill, which takes a whole side of the Pasture, against a worker of the dynamo. */
+    public static final double RUNNER_STRENGTH = 1.5;
 
     /** What a block needs its Pokémon for, with the types that can do it. */
     public enum Job {
@@ -43,6 +45,11 @@ public final class WorkerMath {
             return stat;
         }
 
+        /** What the same skill is worth in this job. */
+        public double strength() {
+            return this == RUNNING ? RUNNER_STRENGTH : 1.0;
+        }
+
         /** Its power is a stress capacity. */
         public boolean isKinetic() {
             return this == TURNING || this == RUNNING;
@@ -69,8 +76,9 @@ public final class WorkerMath {
     /** Settings of the workers, server config section {@code workers}. */
     public record Settings(boolean enabled, double suPerLevel, int maxPerDynamo, double hungryMultiplier, double teamworkMultiplier,
                            int berryMinutes, double favouriteMultiplier, int heatPower, int superheatPower, double waterPower, int icePower,
-                           double energyPower, boolean workWhenOwnerOffline, boolean visible, double treadmillMaxWidth) {
-        public static final Settings DEFAULTS = new Settings(true, 4.0, 4, 0.5, 1.1, 5, 1.5, 800, 1600, 20, 4000, 20, true, true, 1.75);
+                           double energyPower, boolean workWhenOwnerOffline, boolean visible, double treadmillMaxWidth,
+                           boolean hearthNeedsBurner) {
+        public static final Settings DEFAULTS = new Settings(true, 4.0, 4, 0.5, 1.1, 5, 1.5, 800, 1600, 20, 4000, 20, true, true, 1.75, true);
     }
 
     /**
@@ -79,7 +87,7 @@ public final class WorkerMath {
      */
     public record Candidate(UUID id, String name, int level, String taste, Map<Job, Double> skills) {
         public int power(Job job, Settings settings) {
-            return (int) Math.round(settings.suPerLevel() * level * skills.getOrDefault(job, 0.0));
+            return (int) Math.round(settings.suPerLevel() * level * skills.getOrDefault(job, 0.0) * job.strength());
         }
     }
 
@@ -151,6 +159,12 @@ public final class WorkerMath {
         // Thresholds the wrong way round: superheating never comes before heating
         return power < settings.heatPower() ? Heat.PASSIVE
                 : power < Math.max(settings.heatPower(), settings.superheatPower()) ? Heat.HEATED : Heat.SUPERHEATED;
+    }
+
+    /** Heat of a hearth: without the full heat of a Blaze Burner set in (1.3.0) it never superheats. */
+    public static Heat heat(int power, boolean fullHeat, Settings settings) {
+        Heat heat = heat(power, settings);
+        return heat == Heat.SUPERHEATED && !fullHeat ? Heat.HEATED : heat;
     }
 
     /** Millibuckets of water per tick. */

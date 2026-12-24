@@ -185,6 +185,10 @@ public final class FmJeiPlugin implements IModPlugin {
             ingredients.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, items);
             ingredients.removeIngredientsAtRuntime(NeoForgeTypes.FLUID_STACK, List.of(caramel()));
         }
+        // 1.3.0: only the raid line makes and uses it
+        if (recipes.getRecipes().stream().noneMatch(r -> r.id().getPath().startsWith("raid_dens/") && r.id().getNamespace().equals("factoriomon"))) {
+            ingredients.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, List.of(FmItems.CHARGED_RAIDITE.asStack()));
+        }
         // 0.5.0: the power core, the weather rock blanks, the mega core and the transitional items exist only for held item mode CREATE
         if (!HeldItemRecipes.createModeLoaded(recipes)) {
             List<ItemStack> items = new ArrayList<>();

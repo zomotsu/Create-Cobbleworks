@@ -1,0 +1,45 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cobblemonraiddens"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "raidDensLine"
+    }
+  ],
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "components": {
+        "cobblemonraiddens:max_tier": "TIER_SEVEN",
+        "cobblemonraiddens:min_tier": "TIER_THREE"
+      },
+      "items": "cobblemonraiddens:wishing_piece"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "factoriomon:elite_alloy"
+    },
+    {
+      "item": "factoriomon:charged_raidite"
+    },
+    {
+      "item": "factoriomon:charged_raidite"
+    }
+  ],
+  "results": [
+    {
+      "components": {
+        "cobblemonraiddens:max_tier": "TIER_SEVEN",
+        "cobblemonraiddens:min_tier": "TIER_FIVE"
+      },
+      "id": "cobblemonraiddens:wishing_piece"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "factoriomon:held_item_mode",
+      "mode": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mega_showdown"
+    }
+  ],
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": false,
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "cobblemon:exp_candy_s"
+    },
+    "X": {
+      "item": "mega_showdown:max_mushroom"
+    }
+  },
+  "pattern": [
+    " E ",
+    "EXE",
+    " E "
+  ],
+  "result": {
+    "id": "mega_showdown:dynamax_candy"
+  },
+  "show_notification": false
+}

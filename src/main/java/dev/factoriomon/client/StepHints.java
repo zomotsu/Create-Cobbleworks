@@ -54,6 +54,7 @@ public final class StepHints {
         hints.put(FmItems.BALL_BASES.get(FmItems.Tier.BRASS).get(), "base");
         hints.put(FmItems.BALL_BASES.get(FmItems.Tier.STURDY).get(), "base");
         hints.put(FmItems.UNSOLDERED_COPPER_CORE.get(), "copper_core");
+        hints.put(FmItems.CHARGED_RAIDITE.get(), "charged_raidite");
         hints.put(FmItems.MECHANISMS.get(FmItems.Tier.COPPER).get(), "copper_mechanism");
         hints.put(FmItems.MECHANISMS.get(FmItems.Tier.IRON).get(), "mechanism");
         hints.put(FmItems.MECHANISMS.get(FmItems.Tier.BRASS).get(), "mechanism");

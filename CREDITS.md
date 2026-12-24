@@ -11,8 +11,8 @@ Create and Cobblemon are required dependencies. Textures live in `src/main/resou
 | 85 | Create: Cobblemon Balls Overhaul by xKcinnay, unchanged (MIT) |
 | 17 | the same project, modified by Zomotsu (MIT) |
 | 11 | Cobblemon, modified by Zomotsu (MPL-2.0) |
-| 36 | original work of Zomotsu (MIT) |
-| **149** | |
+| 37 | original work of Zomotsu (MIT) |
+| **150** | |
 
 ## Create: Cobblemon Balls Overhaul by xKcinnay
 
@@ -228,7 +228,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Original work of Zomotsu (34)
+## Original work of Zomotsu (37)
 
 ### Create-style parts (3)
 
@@ -258,6 +258,13 @@ one has the overcharged rim (four colour values of Create: New Age, no pixels).
 
 The mega stone and the accessory are drawn by hand. The energised mega core is an explicit 16×16 character map in
 `tools/CobbleworksTextures.java` (redrawn 2026-12-11; until then a recolour of the mega stone).
+
+### Raid line (1)
+
+- `item/charged_raidite.png`
+
+An explicit 16×16 character map with our own colour ramp (1.3.0), drawn without the raidite of Cobblemon Raid Dens. The
+overcharged rim uses four colour values of Create: New Age, no pixels.
 
 ### Endgame parts (5)
 

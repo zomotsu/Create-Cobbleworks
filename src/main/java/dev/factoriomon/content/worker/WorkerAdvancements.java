@@ -2,7 +2,6 @@ package dev.factoriomon.content.worker;
 
 import dev.factoriomon.content.FmAdvancements;
 import dev.factoriomon.content.worker.WorkerMath.Candidate;
-import dev.factoriomon.content.worker.WorkerMath.Heat;
 import dev.factoriomon.content.worker.WorkerMath.Job;
 import dev.factoriomon.content.worker.WorkerMath.Settings;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,7 +25,7 @@ public final class WorkerAdvancements {
     private WorkerAdvancements() {
     }
 
-    static void check(ServerPlayer player, Job job, List<Candidate> crew, int power, Settings settings) {
+    static void check(ServerPlayer player, Job job, List<Candidate> crew, Settings settings) {
         if (job == Job.RUNNING) {
             return; // one runner is no crew
         }
@@ -35,9 +34,6 @@ public final class WorkerAdvancements {
         }
         if (WorkerMath.teamwork(crew, settings)) {
             award(player, TEAMWORK);
-        }
-        if (job == Job.HEATING && WorkerMath.heat(power, settings) == Heat.SUPERHEATED) {
-            award(player, HOT_SHIFT);
         }
     }
 

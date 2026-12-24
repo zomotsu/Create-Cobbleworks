@@ -29,11 +29,21 @@ public final class RemovalRules {
     public static final java.util.List<String> CRAFTING_MEDICINE = java.util.List.of(
             "cobblemon:remedy", "cobblemon:fine_remedy", "cobblemon:superb_remedy", "cobblemon:superb_remedy_2", "cobblemon:heal_powder");
 
+    /** 1.3.0: the Wishing Pieces of Raid Dens that the raid line makes. Those from one star stay, so raids can be started without a factory. */
+    public static final java.util.List<String> WISHING_PIECES = java.util.List.of(
+            "cobblemonraiddens:wishing_piece/wishing_piece_3_7", "cobblemonraiddens:wishing_piece/wishing_piece_5_7");
+
     private RemovalRules() {
     }
 
     /** The settings the decision reads. */
-    public record Settings(boolean cookingCreate, boolean replaceAbilityPatchRecipe, boolean bottleCapsGolden, boolean bottleCapsSilver) {
+    public record Settings(boolean cookingCreate, boolean replaceAbilityPatchRecipe, boolean bottleCapsGolden, boolean bottleCapsSilver,
+                           boolean raidDensLine) {
+        /** Without a word on the raid line (1.3.0): off. */
+        public Settings(boolean cookingCreate, boolean replaceAbilityPatchRecipe, boolean bottleCapsGolden, boolean bottleCapsSilver) {
+            this(cookingCreate, replaceAbilityPatchRecipe, bottleCapsGolden, bottleCapsSilver, false);
+        }
+
         /** Without a word on the silver caps (final balance): off. */
         public Settings(boolean cookingCreate, boolean replaceAbilityPatchRecipe, boolean bottleCapsGolden) {
             this(cookingCreate, replaceAbilityPatchRecipe, bottleCapsGolden, false);
@@ -59,6 +69,10 @@ public final class RemovalRules {
         // The assembly works with and without New Age (a precision mechanism and an electron tube instead of the Energiser)
         if (settings.bottleCapsSilver() && modLoaded.test("brendons_bottlecaps")) {
             ids.addAll(SILVER_CAPS);
+        }
+        // The line works with and without New Age
+        if (settings.raidDensLine() && modLoaded.test("cobblemonraiddens")) {
+            ids.addAll(WISHING_PIECES);
         }
         // Cooking mode CREATE: the Remedy line is on the Mixer (and the Heal Powder on Create's milling), not on the crafting table
         if (settings.cookingCreate()) {

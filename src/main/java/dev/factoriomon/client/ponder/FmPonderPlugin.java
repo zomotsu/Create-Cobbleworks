@@ -18,6 +18,7 @@ import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.createmod.ponder.api.registration.PonderTagRegistrationHelper;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.fml.ModList;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,6 +28,7 @@ import java.util.List;
  * written by {@code tools/PonderSchematics.java}. Registered with {@code PonderIndex.addPlugin} from the client setup.
  */
 public final class FmPonderPlugin implements PonderPlugin {
+    private static final String NEW_AGE = "create_new_age";
     public static final ResourceLocation COBBLEWORKS = FactorioMon.id("cobbleworks");
 
     @Override
@@ -71,12 +73,20 @@ public final class FmPonderPlugin implements PonderPlugin {
                 .addStoryBoard(FmTexts.PONDER_POKE_TREADMILL.id(), WorkerScenes::treadmill);
         helper.forComponents(FmBlocks.POKE_HEARTH.getId())
                 .addStoryBoard(FmTexts.PONDER_POKE_HEARTH.id(), WorkerScenes::hearth);
+        if (ModList.get().isLoaded(NEW_AGE)) { // the scene shows its blocks
+            helper.forComponents(FmBlocks.POKE_HEARTH.getId(), newAge("heat_pipe"), newAge("stirling_engine"))
+                    .addStoryBoard(FmTexts.PONDER_POKE_HEARTH_PIPES.id(), WorkerScenes::hearthPipes);
+        }
         helper.forComponents(FmBlocks.POKE_SPRING.getId(), FmBlocks.POKE_FREEZER.getId())
                 .addStoryBoard(FmTexts.PONDER_POKE_WATER.id(), WorkerScenes::water);
         helper.forComponents(FmBlocks.POKE_GENERATOR.getId())
                 .addStoryBoard(FmTexts.PONDER_POKE_GENERATOR.id(), WorkerScenes::generator);
         helper.forComponents(FmBlocks.POKE_HEARTH.getId(), FmBlocks.POKE_SPRING.getId(), FmBlocks.POKE_DYNAMO.getId(), cobblemon("pasture"))
                 .addStoryBoard(FmTexts.PONDER_POKE_FARM.id(), WorkerScenes::farm);
+    }
+
+    private static ResourceLocation newAge(String path) {
+        return ResourceLocation.fromNamespaceAndPath(NEW_AGE, path);
     }
 
     private static ResourceLocation cobblemon(String path) {

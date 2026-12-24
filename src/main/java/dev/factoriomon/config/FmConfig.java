@@ -30,15 +30,27 @@ public final class FmConfig {
     public static final ModConfigSpec COMMON_SPEC;
     public static final Server SERVER;
     public static final ModConfigSpec SERVER_SPEC;
+    /** 1.3.0: headings of the settings screen: path of the option that opens a group, translation key. */
+    public static final Map<String, String> HEADINGS = new LinkedHashMap<>();
+    /** 1.3.0: options that do nothing without another mod: path, mod id. */
+    public static final Map<String, String> NEEDS = Map.ofEntries(Map.entry("recipes.useNewAge", "create_new_age"),
+            Map.entry("recipes.useDragonsPlusFreezing", "create_dragons_plus"), Map.entry("recipes.useDragonsPlusEnding", "create_dragons_plus"),
+            Map.entry("recipes.useDragonsPlusColoring", "create_dragons_plus"), Map.entry("recipes.sliceAndDiceCutting", "sliceanddice"),
+            Map.entry("recipes.replaceAbilityPatchRecipe", "mega_showdown"), Map.entry("recipes.teraShardRecycling", "mega_showdown"),
+            Map.entry("recipes.formLine", "mega_showdown"),
+            Map.entry("recipes.bottleCapsGolden", "brendons_bottlecaps"), Map.entry("recipes.bottleCapsSilver", "brendons_bottlecaps"),
+            Map.entry("recipes.bottleCapsRemint", "brendons_bottlecaps"), Map.entry("recipes.raidDensLine", "cobblemonraiddens"),
+            Map.entry("automation.healingMachinePower", "create_new_age"));
 
     static {
         FmLang.both("factoriomon.configuration.title", "Create: Cobbleworks Configuration", "Настройки Create: Cobbleworks");
-        FmLang.both("factoriomon.configuration.section.factoriomon.common.toml", "Common settings", "Общие настройки");
-        FmLang.both("factoriomon.configuration.section.factoriomon.common.toml.title", "Create: Cobbleworks: common settings",
-                "Create: Cobbleworks: общие настройки");
-        FmLang.both("factoriomon.configuration.section.factoriomon.server.toml", "World settings", "Настройки мира");
-        FmLang.both("factoriomon.configuration.section.factoriomon.server.toml.title", "Create: Cobbleworks: world settings",
-                "Create: Cobbleworks: настройки мира");
+        FmLang.both("factoriomon.configuration.section.factoriomon.common.toml", "Recipes and automation", "Рецепты и автоматизация");
+        FmLang.both("factoriomon.configuration.section.factoriomon.common.toml.title", "Recipes and automation", "Рецепты и автоматизация");
+        FmLang.both("factoriomon.configuration.section.factoriomon.server.toml", "Machines and Pokémon: numbers", "Машины и покемоны: числа");
+        FmLang.both("factoriomon.configuration.section.factoriomon.server.toml.title", "Machines and Pokémon", "Машины и покемоны");
+        FmLang.both(key("default"), "Default: %s", "По умолчанию: %s");
+        FmLang.both(key("needs"), "Needs %s. It is not installed, so this does nothing now.", "Нужен мод %s. Он не установлен, поэтому сейчас настройка ничего не меняет.");
+        FmLang.both(key("reenter"), "Applies after you enter the world again.", "Подействует, когда снова зайдёте в мир.");
 
         var common = new ModConfigSpec.Builder().configure(Common::new);
         COMMON = common.getLeft();
@@ -76,8 +88,12 @@ public final class FmConfig {
          * their crafting table recipes are removed (also read by {@code RecipeRemovals}). Off by default.
          */
         public final ModConfigSpec.BooleanValue bottleCapsSilver;
+        /** 1.3.0: the raid line for Cobblemon Raid Dens (also read by {@code RecipeRemovals}). */
+        public final ModConfigSpec.BooleanValue raidDensLine;
         /** 0.9.0 (phase 5): Tera Shards of any type are recycled into one type in a Basin (off by default). */
         public final ModConfigSpec.BooleanValue teraShardRecycling;
+        /** 1.3.0: the form items of Mega Showdown on Create's machines. */
+        public final ModConfigSpec.BooleanValue formLine;
         /** 0.9.0: read by {@code RecipeRemovals}, not by a recipe condition, so it is not in {@link #flags}. */
         public final ModConfigSpec.BooleanValue replaceAbilityPatchRecipe;
         public final ModConfigSpec.BooleanValue cutRawApricorns;
@@ -112,230 +128,232 @@ public final class FmConfig {
 
         Common(ModConfigSpec.Builder b) {
             section(b, "recipes", "Recipes", "Рецепты",
-                    "Change which recipes exist. Applied when datapacks load: restart the world or use /reload.",
-                    "Меняют набор рецептов. Применяются при загрузке датапаков: перезапуск мира или /reload.");
+                    "Which recipes exist. Leave and enter the world (or use /reload) after a change.",
+                    "Какие рецепты есть в игре. После изменения перезайдите в мир (или введите /reload).");
+
+            heading("recipes.disableCobblemonBallCrafting", "Main", "Главное");
             disableCobblemonBallCrafting = flag(b, "recipes.disableCobblemonBallCrafting", true,
-                    "Replace Cobblemon's crafting table recipes of Poké Balls", "Убрать верстачные рецепты покеболов Cobblemon",
-                    "Cobblemon's own crafting recipes of the 46 balls are replaced by conditional copies that exist only when this is off.",
-                    "Рецепты 46 шаров Cobblemon на верстаке заменяются копиями, которые есть, только когда опция выключена.");
+                    "Poké Balls only on lines", "Покеболы только на линии",
+                    "On: Cobblemon's 46 Poké Balls cannot be made at the crafting table, only on the lines of this mod. "
+                            + "Off: the crafting table works too.",
+                    "Вкл: 46 покеболов Cobblemon нельзя сделать на верстаке, только на линиях этого мода. "
+                            + "Выкл: верстак тоже работает.");
             starterPokeBall = flag(b, "recipes.starterPokeBall", true,
-                    "Starter Poké Ball at the crafting table", "Стартовый покебол на верстаке",
-                    "Four red apricorns and a copper ingot make one plain Poké Ball, so a new world can start without machines. "
-                            + "The production line gives far more balls per apricorn. Works only while Cobblemon's own recipes are replaced.",
-                    "Четыре красных априкорна и медный слиток дают один обычный покебол, чтобы начать мир без машин. "
-                            + "Линия даёт намного больше шаров с априкорна. Работает, только пока рецепты Cobblemon убраны.");
-            useNewAge = flag(b, "recipes.useNewAge", true,
-                    "Use Create: New Age steps when it is installed", "Шаги Create: New Age, если он установлен",
-                    "Off: recipes without the Energiser and without overcharged gold, as if New Age were missing.",
-                    "Выключено: рецепты без Электризатора и заряженного золота, как будто New Age нет.");
-            useDragonsPlusFreezing = flag(b, "recipes.useDragonsPlusFreezing", true,
-                    "Allow Create: Dragons Plus freezing for Dive, Net and Lure lids", "Заморозка Create: Dragons Plus для крышек дайвбола, нетбола и люрбола",
-                    "Off: only fan washing makes these lids.", "Выключено: эти крышки делаются только промывкой вентилятором.");
-            useDragonsPlusEnding = flag(b, "recipes.useDragonsPlusEnding", true,
-                    "Allow Create: Dragons Plus Dragon's Breath for the Dream lid, the Beast lid and Dragon Scale", "Драконье дыхание Create: Dragons Plus для крышек дримбола и бистбола и драконьей чешуи",
-                    "Off: the Dream lid is made only by haunting, the Beast lid only with an echo shard, and the Dragon Scale is not made.",
-                    "Выключено: крышка дримбола делается только призрачным огнём, крышка бистбола — только с эхо-осколком, драконья чешуя не делается.");
-            useDragonsPlusColoring = flag(b, "recipes.useDragonsPlusColoring", true,
-                    "Allow Create: Dragons Plus Bulk Coloring for the Red Card", "Массовая покраска Create: Dragons Plus для красной карточки",
-                    "Off: the Red Card is made only by the Deployer (paper and red dye), as without Dragons Plus.",
-                    "Выключено: красная карточка делается только автономным активатором (бумага и красный краситель), как без Dragons Plus.");
-            evolutionStones = flag(b, "recipes.evolutionStones", false,
-                    "Evolution stones on Create", "Камни эволюции на Create",
-                    "On: crushing wheels make stones from every stone ore of Cobblemon and Mega Showdown (1.5 stones on average) and fans, "
-                            + "a Mixer and the Energiser turn one stone into another. Off: stones come only from the ores, as in Cobblemon.",
-                    "Включено: дробильные колёса делают камни из всех руд камней Cobblemon и Mega Showdown (в среднем 1,5 камня), "
-                            + "а вентиляторы, смешиватель и электризатор превращают один камень в другой. Выключено: камни только из руд, как в Cobblemon.");
-            createMachines = flag(b, "recipes.createMachines", false,
-                    "Cobblemon machines on Create", "Машины Cobblemon на Create",
-                    "On: the PC, Healing Machine, Fossil Analyzer, Monitor and Restoration Tank are pressed in a Basin and their crafting table "
-                            + "recipes are removed. Off: the crafting table, as in Cobblemon.",
-                    "Включено: ПК, лечебная машина, анализатор окаменелостей, отслеживатель данных и восстанавливающий резервуар прессуются в чаше, их верстачные "
-                            + "рецепты убираются. Выключено: верстак, как в Cobblemon.");
+                    "Starter Poké Ball", "Стартовый покебол",
+                    "On: one plain Poké Ball can be made at the crafting table from four red apricorns and a copper ingot, to start without machines. "
+                            + "Only matters while \"Poké Balls only on lines\" is on.",
+                    "Вкл: один обычный покебол можно сделать на верстаке из четырёх красных априкорнов и медного слитка, чтобы начать без машин. "
+                            + "Важно, только когда включено «Покеболы только на линии».");
             cutRawApricorns = flag(b, "recipes.cutRawApricorns", true,
-                    "Saw raw apricorns into blank lids", "Распил сырых априкорнов в пустые крышки",
-                    "Off (hardcore): the Saw cuts only washed apricorns, the by-product of apricorn sap in a Mixer, into blank lids and crumb.",
-                    "Выключено (хардкор): пила режет на пустые крышки и крошку только мытые априкорны — побочный продукт априсока в смешивателе.");
+                    "Saw raw apricorns", "Пилить сырые априкорны",
+                    "On: the Saw cuts any apricorn into blank lids. Off (harder): only washed apricorns, which are left over from making apricorn sap.",
+                    "Вкл: пила режет на пустые крышки любые априкорны. Выкл (сложнее): только мытые, которые остаются после варки априсока.");
             // 0.4.0 (DESIGN.md 17): one switch for both halves, so the campfire pot and our recipes never load together.
-            texts("recipes.cookingMode", "Cooking of sweets and medicines", "Варка сладостей и лекарств",
-                    "POT: Cobblemon's campfire pot as it is. CREATE: the campfire pot is switched off (its cooking and crafting "
-                            + "recipes are removed, placed pots keep their items) and Create's Mixer, Compactor and sequenced "
-                            + "assembly cook Exp. Candies, Rare Candy, stat candies, medicine, Revives, sweets and Fresh-Start Mochi; "
-                            + "the Apothecary Vat brews the strong medicine, vitamins and X items. "
-                            + "Seasoned dishes other than Poké Bait are not made in CREATE (the vat seasons the bait).",
-                    "POT: котелок Cobblemon как есть. CREATE: котелок отключён (его рецепты варки и крафта убираются, "
-                            + "поставленные котелки хранят предметы), а конфеты опыта, Редкую конфету, конфеты характеристик, "
-                            + "лекарства, Оживления, сладости и Моти нового начала делают смешиватель, уплотнитель и сборочная линия Create, "
-                            + "сильные лекарства, витамины и X-предметы — Аптечный чан. "
-                            + "Блюда с приправами, кроме приманки, в CREATE не делаются (приманку приправляет чан).");
+            String cookEn = "Campfire pot (POT): as in Cobblemon. Create machines (CREATE): the pot is switched off, and medicine, candies, sweets and vitamins are made "
+                    + "by the Mixer, the Compactor, assembly lines and the Apothecary Vat. Pots already placed keep their items. "
+                    + "Of the seasoned dishes only Poké Bait can be made then.";
+            texts("recipes.cookingMode", "Medicine and candies", "Лекарства и конфеты", cookEn,
+                    "Котелок (POT): как в Cobblemon. Машины Create (CREATE): котелок отключён, а лекарства, конфеты, сладости и витамины делают "
+                            + "смешиватель, уплотнитель, сборочные линии и Аптечный чан. Уже стоящие котелки хранят свои предметы. "
+                            + "Из блюд с приправами тогда делается только приманка.");
             for (CookingMode mode : CookingMode.values()) {
-                FmLang.both(mode.translationKey(),
-                        mode == CookingMode.POT ? "Cobblemon campfire pot" : "Create Basin and Mixer",
-                        mode == CookingMode.POT ? "Котелок Cobblemon" : "Чаша и смешиватель Create");
+                FmLang.both(mode.translationKey(), mode == CookingMode.POT ? "Campfire pot" : "Create machines",
+                        mode == CookingMode.POT ? "Котелок" : "Машины Create");
             }
-            cookingMode = b.comment("POT: Cobblemon's campfire pot as it is. CREATE: the campfire pot is switched off and "
-                            + "Create's machines cook (Create: Cobbleworks recipes). Never both.")
-                    .translation(key("recipes.cookingMode"))
-                    .defineEnum("cookingMode", CookingMode.POT);
+            cookingMode = b.comment(cookEn).translation(key("recipes.cookingMode")).defineEnum("cookingMode", CookingMode.POT);
             // 0.5.0 (DESIGN.md 18): one switch for both halves, so the crafting table recipes of held items and our
             // lines never load together.
-            texts("recipes.heldItemMode", "Held items", "Держимые предметы",
-                    "VANILLA: held items of Cobblemon and Mega Showdown are made as those mods say. CREATE: their crafting "
-                            + "table, smithing table and brewing stand recipes are removed and Create's lines make them: "
-                            + "type boosters, weather rocks, EV items, evolution items and battle items on sequenced "
-                            + "assembly, legendary orbs and drives on Mechanical Crafters.",
-                    "VANILLA: держимые предметы Cobblemon и Mega Showdown делаются, как в этих модах. CREATE: их рецепты "
-                            + "верстака, кузнечного стола и зельеварки убираются, и их делают линии Create: усилители типа, "
-                            + "погодные камни, предметы EV, предметы эволюции и боевые предметы на сборочной линии, "
-                            + "легендарные сферы и драйвы на механическом сборщике.");
+            String heldEn = "Crafting table (VANILLA): held items are made as Cobblemon and Mega Showdown say. Create machines (CREATE): those recipes are removed, "
+                    + "and held items, mega stones and form items are made only on Create's machines.";
+            texts("recipes.heldItemMode", "Held items", "Держимые предметы", heldEn,
+                    "Верстак (VANILLA): держимые предметы делаются, как в Cobblemon и Mega Showdown. Машины Create (CREATE): те рецепты убраны, "
+                            + "держимые предметы, мегакамни и предметы форм делаются только на машинах Create.");
             for (HeldItemMode mode : HeldItemMode.values()) {
-                FmLang.both(mode.translationKey(),
-                        mode == HeldItemMode.VANILLA ? "Crafting table and the mods' own recipes" : "Create lines",
-                        mode == HeldItemMode.VANILLA ? "Верстак и рецепты модов" : "Линии Create");
+                FmLang.both(mode.translationKey(), mode == HeldItemMode.VANILLA ? "Crafting table" : "Create machines",
+                        mode == HeldItemMode.VANILLA ? "Верстак" : "Машины Create");
             }
-            heldItemMode = b.comment("VANILLA: the crafting table and the mods' own recipes. CREATE: those recipes are "
-                            + "removed and Create's lines make held items (Create: Cobbleworks recipes). Never both.")
-                    .translation(key("recipes.heldItemMode"))
-                    .defineEnum("heldItemMode", HeldItemMode.VANILLA);
+            heldItemMode = b.comment(heldEn).translation(key("recipes.heldItemMode")).defineEnum("heldItemMode", HeldItemMode.VANILLA);
+            createMachines = flag(b, "recipes.createMachines", false,
+                    "Machines in a Basin", "Машины Cobblemon в чаше",
+                    "On: the PC, Healing Machine, Fossil Analyzer, Monitor and Restoration Tank are pressed in a Basin and not made at the crafting table. "
+                            + "Off: the crafting table, as in Cobblemon.",
+                    "Вкл: ПК, лечебная машина, анализатор окаменелостей, отслеживатель данных и восстанавливающий резервуар прессуются в чаше, а не делаются на верстаке. "
+                            + "Выкл: верстак, как в Cobblemon.");
+            evolutionStones = flag(b, "recipes.evolutionStones", false,
+                    "Evolution stones on Create", "Камни эволюции на Create",
+                    "On: Crushing Wheels get about 1.5 stones from an ore, and machines turn one stone into another. Off: stones come only from ores, as in Cobblemon.",
+                    "Вкл: дробильные колёса дают около 1,5 камня из руды, а машины превращают один камень в другой. Выкл: камни только из руд, как в Cobblemon.");
+
+            heading("recipes.useNewAge", "Create: New Age", "Create: New Age");
+            useNewAge = flag(b, "recipes.useNewAge", true,
+                    "Recipes with charging", "Рецепты с зарядкой",
+                    "On: some recipes need the Energiser and overcharged gold. Off: they are made without energy, as if the mod were missing.",
+                    "Вкл: часть рецептов требует Электризатор и заряженное золото. Выкл: они делаются без энергии, как будто этого мода нет.");
+
+            heading("recipes.useDragonsPlusFreezing", "Create: Dragons Plus", "Create: Dragons Plus");
+            useDragonsPlusFreezing = flag(b, "recipes.useDragonsPlusFreezing", true,
+                    "Freezing of lids", "Заморозка крышек",
+                    "On: Dive, Net and Lure Ball lids can also be made by fan freezing. Off: only by fan washing.",
+                    "Вкл: крышки дайвбола, нетбола и люрбола можно делать и заморозкой под вентилятором. Выкл: только промывкой.");
+            useDragonsPlusEnding = flag(b, "recipes.useDragonsPlusEnding", true,
+                    "Dragon's Breath", "Драконье дыхание",
+                    "On: Dragon's Breath is used for the lids of the Dream and Beast Balls and for the Dragon Scale. Off: the Dream lid is made only by haunting, "
+                            + "the Beast lid only with an echo shard, and the Dragon Scale is not made.",
+                    "Вкл: драконьим дыханием делают крышки дримбола и бистбола и драконью чешую. Выкл: крышка дримбола только призрачным огнём, "
+                            + "крышка бистбола только с эхо-осколком, а чешуя не делается.");
+            useDragonsPlusColoring = flag(b, "recipes.useDragonsPlusColoring", true,
+                    "Red Card by fan dyeing", "Покраска карточки",
+                    "On: the Red Card can also be made by dyeing paper under a fan. Off: only by a Deployer with red dye.",
+                    "Вкл: красную карточку можно делать и покраской бумаги под вентилятором. Выкл: только автономным активатором с красным красителем.");
+
+            heading("recipes.sliceAndDiceCutting", "Create: Slice & Dice", "Create: Slice & Dice");
+            sliceAndDiceCutting = flag(b, "recipes.sliceAndDiceCutting", true,
+                    "Slicer cuts lids", "Резчик режет крышки",
+                    "On: the Slicer cuts apricorns and stripped logs into lids, like the Saw. Off: only the Saw.",
+                    "Вкл: резчик делает крышки из априкорнов и очищенных брёвен, как пила. Выкл: только пила.");
+
+            heading("recipes.replaceAbilityPatchRecipe", "Mega Showdown", "Mega Showdown");
             // 0.9.0 (PLAN_090 1.2): the Ability Patch chain replaces the crafting table recipe of Mega Showdown
             replaceAbilityPatchRecipe = flag(b, "recipes.replaceAbilityPatchRecipe", true,
-                    "Ability Patch only from the vat chain", "Пластырь способности только по цепочке чана",
-                    "On: in cooking mode CREATE the crafting table recipe of Mega Showdown for the Ability Patch is removed, so only the "
-                            + "chain of the Energiser (or an assembly), the Apothecary Vat and the ending (or the Mixer) makes it. "
-                            + "Off, or in mode POT: the recipe of Mega Showdown stays. Without Mega Showdown there is nothing to remove.",
-                    "Включено: в режиме варки CREATE верстачный рецепт пластыря способности из Mega Showdown убирается, и пластырь делает только "
-                            + "цепочка электризатора (или сборки), Аптечного чана и обволакивания (или смешивателя). "
-                            + "Выключено или в режиме POT: рецепт Mega Showdown остаётся. Без Mega Showdown снимать нечего.");
-            // 0.9.0 (phase 5): soft compatibilities
-            sliceAndDiceCutting = flag(b, "recipes.sliceAndDiceCutting", true,
-                    "Create: Slice & Dice cuts apricorn lids", "Create: Slice & Dice режет крышки из априкорнов",
-                    "On: the Slicer of Slice & Dice makes blank lids from apricorns and apricorn lids from stripped logs, like the Saw. "
-                            + "Off, or without that mod: only the Saw.",
-                    "Включено: резчик Slice & Dice делает пустые крышки из априкорнов и априкорновые крышки из очищенных брёвен, как пила. "
-                            + "Выключено или без этого мода: только пила.");
-            bottleCapsGolden = flag(b, "recipes.bottleCapsGolden", true,
-                    "Golden Cap on a sequenced assembly", "Золотая крышка на сборочной линии",
-                    "On (with Create: New Age and Brendon's Bottle Caps): the Golden Cap is assembled from six different silver caps, gilded enamel "
-                            + "and a charge, and its crafting table recipe is removed. Without New Age the crafting table recipe stays. The silver caps are never touched.",
-                    "Включено (с Create: New Age и Brendon's Bottle Caps): золотая крышка собирается из шести разных серебряных, позолоченной эмали "
-                            + "и заряда, её верстачный рецепт убирается. Без New Age верстачный рецепт остаётся. Серебряные крышки не трогаются.");
-            bottleCapsRemint = flag(b, "recipes.bottleCapsRemint", false,
-                    "Remint silver caps 3 to 1", "Перечеканка серебряных крышек 3 к 1",
-                    "On: a Basin turns three silver caps of any stat and the vitamin of the stat wanted into one cap of that stat. Needs Brendon's Bottle Caps.",
-                    "Включено: чаша превращает три серебряные крышки любой характеристики и витамин нужной характеристики в одну крышку этой характеристики. Нужен Brendon's Bottle Caps.");
-            bottleCapsSilver = flag(b, "recipes.bottleCapsSilver", false,
-                    "Silver caps on expensive assembly lines", "Серебряные крышки на дорогих сборочных линиях",
-                    "On (with Brendon's Bottle Caps): the crafting table recipes of the six silver caps are removed and each cap is assembled on a "
-                            + "sequenced assembly: a stamped iron or sturdy blank, the vitamin of its stat, mint leaves and diamonds, gilded enamel, then "
-                            + "75 000 FE in the Energiser (with Create: New Age) or a precision mechanism and an electron tube (without it), and a Press. "
-                            + "Off: the crafting table, as in Bottle Caps.",
-                    "Включено (с Brendon's Bottle Caps): верстачные рецепты шести серебряных крышек убираются, и каждая собирается на "
-                            + "сборочной линии: штампованная железная или прочная заготовка, витамин своей характеристики, листья мяты и алмазы, "
-                            + "позолоченная эмаль, затем 75 000 FE в электризаторе (с Create: New Age) или механизм точности и электронная лампа (без него) и пресс. "
-                            + "Выключено: верстак, как в Bottle Caps.");
+                    "Ability Patch from the vat", "Пластырь только из чана",
+                    "On: the Ability Patch is made only by the chain with the Apothecary Vat, not at the crafting table. "
+                            + "Only matters while \"Medicine and candies\" is set to Create machines. Off: the crafting table recipe stays.",
+                    "Вкл: пластырь способности делается только цепочкой с Аптечным чаном, а не на верстаке. "
+                            + "Важно, только когда в «Лекарства и конфеты» выбраны машины Create. Выкл: рецепт на верстаке остаётся.");
             teraShardRecycling = flag(b, "recipes.teraShardRecycling", false,
                     "Recycle Tera Shards", "Переработка тера-осколков",
-                    "On: a Basin turns a gem and four Tera Shards of any type into six shards of the gem's type (the stonecutter of Mega Showdown "
-                            + "gives two from the gem alone, so nothing appears from nowhere). Needs Mega Showdown.",
-                    "Включено: чаша превращает самоцвет и четыре тера-осколка любого типа в шесть осколков типа самоцвета (камнерез Mega Showdown "
-                            + "даёт два из одного самоцвета, так что из воздуха ничего не берётся). Нужен Mega Showdown.");
+                    "On: a Basin turns a gem and four Tera Shards of any type into six shards of the gem's type.",
+                    "Вкл: чаша превращает самоцвет и четыре тера-осколка любого типа в шесть осколков типа самоцвета.");
+
+            formLine = flag(b, "recipes.formLine", true,
+                    "Form items on a line", "Предметы форм на линии",
+                    "On: machines make the plates of Arceus, the memories of Silvally, the orbs, masks and other form items that Mega Showdown has no recipe for. "
+                            + "Off: they come only from other mods.",
+                    "Вкл: машины делают плиты Арсеуса, диски памяти Сильвалли, сферы, маски и другие предметы форм, для которых в Mega Showdown нет рецептов. "
+                            + "Выкл: их дают только другие моды.");
+
+            heading("recipes.bottleCapsGolden", "Brendon's Bottle Caps", "Brendon's Bottle Caps");
+            bottleCapsGolden = flag(b, "recipes.bottleCapsGolden", true,
+                    "Golden Cap on a line", "Золотая крышка на линии",
+                    "On: the Golden Cap is made on an assembly line from six different silver caps, gilded enamel and a charge, not at the crafting table. "
+                            + "Needs Create: New Age too; without it the crafting table recipe stays.",
+                    "Вкл: золотая крышка собирается на линии из шести разных серебряных, позолоченной эмали и заряда, а не на верстаке. "
+                            + "Нужен ещё и Create: New Age, без него остаётся рецепт на верстаке.");
+            bottleCapsSilver = flag(b, "recipes.bottleCapsSilver", false,
+                    "Silver caps on a line", "Серебряные на линии",
+                    "On: silver caps are made on expensive assembly lines (a stamped blank, a vitamin, mint leaves, diamonds, gilded enamel and a charge), "
+                            + "not at the crafting table. Off: the crafting table, as in Bottle Caps.",
+                    "Вкл: серебряные крышки собираются на дорогих линиях (штампованная заготовка, витамин, листья мяты, алмазы, позолоченная эмаль и заряд), "
+                            + "а не на верстаке. Выкл: верстак, как в Bottle Caps.");
+            bottleCapsRemint = flag(b, "recipes.bottleCapsRemint", false,
+                    "Swap silver caps 3 to 1", "Обмен серебряных 3 на 1",
+                    "On: a Basin turns any three silver caps and a vitamin into one cap of that vitamin's stat.",
+                    "Вкл: чаша превращает любые три серебряные крышки и витамин в одну крышку характеристики этого витамина.");
+
+            heading("recipes.raidDensLine", "Cobblemon Raid Dens", "Cobblemon Raid Dens");
+            raidDensLine = flag(b, "recipes.raidDensLine", true,
+                    "Cheers and Wishing Pieces", "Крики и осколки желаний",
+                    "On: machines make cheers and Wishing Pieces from raidite, and the Wishing Pieces from 3 and from 5 stars are no longer made at the crafting table. "
+                            + "Off: as in Raid Dens.",
+                    "Вкл: машины делают из рейдита крики и осколки желаний, а осколки от 3 и от 5 звёзд больше не делаются на верстаке. "
+                            + "Выкл: как в Raid Dens.");
             b.pop();
             for (var value : List.of(disableCobblemonBallCrafting, useNewAge, useDragonsPlusFreezing, cutRawApricorns,
                     useDragonsPlusEnding, evolutionStones, createMachines, useDragonsPlusColoring, sliceAndDiceCutting,
-                    bottleCapsGolden, bottleCapsRemint, bottleCapsSilver, teraShardRecycling, starterPokeBall)) {
+                    bottleCapsGolden, bottleCapsRemint, bottleCapsSilver, teraShardRecycling, starterPokeBall, raidDensLine, formLine)) {
                 flags.put(value.getPath().get(value.getPath().size() - 1), value);
             }
 
-            section(b, "hints", "Hints", "Подсказки",
-                    "Help for new players.", "Помощь новичкам.");
-            nextStepHints = flag(b, "hints.nextStep", true,
-                    "Parts say what to do with them next", "Детали подсказывают следующий шаг",
-                    "A line in the tooltip of lids, blanks, mechanisms, uncalibrated balls and scrap. Read on the client.",
-                    "Строка в подсказке крышек, заготовок, механизмов, неоткалиброванных шаров и брака. Читается на клиенте.");
+            // 0.2.0 (DESIGN_0_2.md): Create machines with Cobblemon blocks. Read at use, not cached.
+            section(b, "automation", "Create and Cobblemon", "Create и Cobblemon",
+                    "Which Cobblemon blocks Create's machines work with. Applies at once; funnels and pipes already placed may need the world to be entered again.",
+                    "С какими блоками Cobblemon работают машины Create. Действует сразу; уже стоящим шлюзам и трубам может понадобиться перезаход в мир.");
+
+            heading("automation.harvestApricorns", "Harvester", "Комбайн");
+            harvestApricorns = flag(b, "automation.harvestApricorns", true,
+                    "Pick apricorns", "Собирать априкорны",
+                    "On: harvesters pick ripe apricorns, and new ones grow on the tree.",
+                    "Вкл: комбайн собирает спелые априкорны, на дереве растут новые.");
+            keepApricornLeaves = flag(b, "automation.keepApricornLeaves", true,
+                    "Spare apricorn leaves", "Беречь листья априкорна",
+                    "On: harvesters do not cut apricorn leaves. Off: they cut them, and the apricorns on them fall off.",
+                    "Вкл: комбайн не срезает листья априкорна. Выкл: срезает, и априкорны на них падают.");
+            harvestBerries = flag(b, "automation.harvestBerries", true,
+                    "Pick berries", "Собирать ягоды",
+                    "On: harvesters pick ripe berries, with mutations, as by hand. The bush stays.",
+                    "Вкл: комбайн собирает спелые ягоды, с мутациями, как рукой. Куст остаётся.");
+            harvestHeartyGrains = flag(b, "automation.harvestHeartyGrains", true,
+                    "Reap hearty grains", "Жать сытные злаки",
+                    "On: harvesters reap the ripe top half, and the bottom half grows again.",
+                    "Вкл: комбайн срезает спелую верхнюю половину, нижняя растёт заново.");
+            harvestRevivalHerbs = flag(b, "automation.harvestRevivalHerbs", true,
+                    "Cut Revival Herbs", "Срезать траву оживления",
+                    "On: harvesters cut only ripe herbs; the herb grows again but loses its mutation. Off: Create cuts it its own way, and the mutation stays.",
+                    "Вкл: комбайн срезает только спелую траву; она отрастает, но теряет мутацию. Выкл: Create режет по-своему, и мутация остаётся.");
+            harvestTumblestone = flag(b, "automation.harvestTumblestone", true,
+                    "Pick Tumblestone", "Собирать кувыркамень",
+                    "On: harvesters pick full-grown clusters and plant one stone back. It grows beside lava or a magma block. Off: harvesters stop in front of it.",
+                    "Вкл: комбайн собирает выросшие друзы и сажает один камень обратно. Он растёт рядом с лавой или блоком магмы. Выкл: комбайн упирается в него.");
+
+            heading("automation.gildedChests", "Funnels, arms and pipes", "Шлюзы, руки и трубы");
+            gildedChests = flag(b, "automation.gildedChests", true,
+                    "Gilded chests", "Позолоченные сундуки",
+                    "On: funnels and chutes put items in from any side but the bottom and take them from below; Mechanical Arms and contraptions work too. "
+                            + "Never the Gimmighoul chest.",
+                    "Вкл: шлюзы и жёлобы кладут с любой стороны, кроме низа, а забирают снизу; механические руки и движущиеся конструкции тоже работают. "
+                            + "Сундук Гиммигула не трогается никогда.");
+            campfirePots = flag(b, "automation.campfirePots", true,
+                    "Campfire pots", "Котелки",
+                    "On: ingredients go in, seasonings only from above, and only the cooked dish comes out.",
+                    "Вкл: ингредиенты кладутся внутрь, приправы только сверху, а забирается лишь готовое блюдо.");
+            fossilMachines = flag(b, "automation.fossilMachines", true,
+                    "Fossil machines", "Машина окаменелостей",
+                    "On: fossils go into the analyzer and organic material into the tank. Returned items come out of the tank.",
+                    "Вкл: окаменелости кладутся в анализатор, органика в резервуар. Возвращаемые предметы забираются из резервуара.");
+            displayCases = flag(b, "automation.displayCases", true,
+                    "Display cases", "Витрины",
+                    "On: one item goes in and is taken out from below.", "Вкл: кладётся один предмет, забирается снизу.");
+            tmMachines = flag(b, "automation.tmMachines", true,
+                    "TM Machines", "ТМ станок",
+                    "On: blank TMs and ingredients go in, finished TMs come out. The machine takes items only while it prints or has a redstone signal.",
+                    "Вкл: пустые ТМ и ингредиенты кладутся внутрь, готовые ТМ забираются. Станок берёт предметы, только пока печатает или получает сигнал редстоуна.");
+            restorationTankSlurry = flag(b, "automation.restorationTankSlurry", true,
+                    "Slurry into the tank", "Пульпа в резервуар",
+                    "On: pipes and Spouts can fill the Restoration Tank with Organic Slurry while it is not running. Off: only items, as in Cobblemon.",
+                    "Вкл: трубы и дозаторы заливают в восстанавливающий резервуар питательную пульпу, пока он не работает. Выкл: только предметы, как в Cobblemon.");
+
+            heading("automation.healingMachinePower", "Energy (FE)", "Энергия (FE)");
+            healingMachinePower = flag(b, "automation.healingMachinePower", false,
+                    "Healing Machine", "Лечебная машина",
+                    "On: the Healing Machine takes energy from a connector in INERT mode and charges in seconds. Without energy it charges slowly by itself. "
+                            + "Off: as in Cobblemon. Its numbers: Machines and Pokémon, Healing Machine.",
+                    "Вкл: лечебная машина берёт энергию от коннектора в режиме INERT и заряжается за секунды. Без энергии заряжается сама, медленно. "
+                            + "Выкл: как в Cobblemon. Её числа: «Машины и покемоны», «Лечебная машина».");
+            restorationTankPower = flag(b, "automation.restorationTankPower", true,
+                    "Restoration Tank", "Восстан. резервуар",
+                    "On: the Restoration Tank works faster while it has energy, from Poké Generators or other mods. Off: the speed of Cobblemon. "
+                            + "Its numbers: Machines and Pokémon, Restoration Tank.",
+                    "Вкл: восстанавливающий резервуар работает быстрее, пока есть энергия, от Поке-генераторов или других модов. Выкл: скорость Cobblemon. "
+                            + "Его числа: «Машины и покемоны», «Восстан. резервуар».");
+
+            heading("automation.healingMachineRequiresWrench", "Other", "Другое");
+            healingMachineRequiresWrench = flag(b, "automation.healingMachineRequiresWrench", false,
+                    "Healing Machine: wrench", "Лечебная: только ключом",
+                    "On: the Healing Machine drops only when taken down with a Create Wrench (Shift + right click). Broken any other way it drops nothing. "
+                            + "Off: as in Cobblemon.",
+                    "Вкл: лечебную машину можно забрать только ключом Create (Shift + ПКМ). Сломанная иначе, она ничего не роняет. "
+                            + "Выкл: как в Cobblemon.");
+            cobblemonDisplaySources = flag(b, "automation.cobblemonDisplaySources", true,
+                    "Data on Create displays", "Данные на табло Create",
+                    "On: Display Links show the Healing Machine charge, Restoration Tank progress, TM Machine work and the number of Pokémon in a Pasture.",
+                    "Вкл: табло показывают заряд лечебной машины, ход восстанавливающего резервуара, работу ТМ станка и число покемонов на пастбище.");
             b.pop();
 
-            // 0.2.0 (DESIGN_0_2.md): Create machines with Cobblemon blocks. Read at use, not cached.
-            section(b, "automation", "Create and Cobblemon blocks", "Create и блоки Cobblemon",
-                    "Harvesters, Mechanical Arms, funnels and contraptions with Cobblemon blocks. Off: as without Create: Cobbleworks.",
-                    "Комбайны, механические руки, шлюзы и движущиеся конструкции с блоками Cobblemon. Выключено: как без Create: Cobbleworks.");
-            harvestApricorns = flag(b, "automation.harvestApricorns", true,
-                    "Harvesters pick ripe apricorns", "Комбайн собирает спелые априкорны",
-                    "Only ripe ones; the apricorn stays on the tree and grows again.",
-                    "Только спелые; априкорн остаётся на дереве и растёт заново.");
-            keepApricornLeaves = flag(b, "automation.keepApricornLeaves", true,
-                    "Harvesters spare apricorn leaves", "Комбайн не срезает листья априкорнов",
-                    "Off: harvesters cut apricorn leaves like other leaves, and the apricorns on them fall off.",
-                    "Выключено: комбайн режет их как обычные листья, и априкорны на них падают.");
-            harvestBerries = flag(b, "automation.harvestBerries", true,
-                    "Harvesters pick ripe berries", "Комбайн собирает спелые ягоды",
-                    "Berries with mutations, as by hand; the bush goes back to the flowering stage. Unripe bushes are left alone.",
-                    "Ягоды с мутациями, как рукой; куст возвращается к цветению. Незрелые кусты не трогаются.");
-            harvestHeartyGrains = flag(b, "automation.harvestHeartyGrains", true,
-                    "Harvesters reap ripe hearty grains", "Комбайн жнёт спелые сытные злаки",
-                    "The top half is reaped, the bottom half stays and grows again.",
-                    "Срезается верхняя половина, нижняя остаётся и растёт заново.");
-            harvestRevivalHerbs = flag(b, "automation.harvestRevivalHerbs", true,
-                    "Harvesters cut ripe Revival Herbs", "Комбайн срезает спелую траву оживления",
-                    "Only ripe ones; the herb regrows from age 0 and loses its mutation (a new mulch is needed). Off: Create cuts it its own way and the mutation stays.",
-                    "Только спелую; трава отрастает с нуля и теряет мутацию (нужен новый мульч). Выключено: режет Create по-своему, и мутация остаётся.");
-            harvestTumblestone = flag(b, "automation.harvestTumblestone", true,
-                    "Harvesters pick Tumblestone", "Комбайн собирает кувыркамень",
-                    "Only full-grown clusters of any colour; one stone is planted back and grows again beside lava or a magma block. Off: harvesters stop in front of it, as in Create.",
-                    "Только выросшие друзы любого цвета; один камень сажается обратно и снова растёт рядом с лавой или блоком магмы. Выключено: комбайн упирается в него, как в Create.");
-            gildedChests = flag(b, "automation.gildedChests", true,
-                    "Gilded chests work with Create", "Позолоченные сундуки работают с Create",
-                    "Funnels and chutes put in from any side but the bottom and take out only from below, as Cobblemon "
-                            + "lets a hopper; Mechanical Arms and contraption storage use the whole chest. Never the Gimmighoul chest.",
-                    "Шлюзы и жёлобы кладут с любой стороны, кроме низа, а забирают только снизу, как воронка у Cobblemon; "
-                            + "механическая рука и хранилище движущихся конструкций работают со всем сундуком. Сундук Гиммигула — никогда.");
-            campfirePots = flag(b, "automation.campfirePots", true,
-                    "Campfire pots work with Create", "Котелки работают с Create",
-                    "Ingredients into the grid, seasonings from above, only the cooked dish comes out.",
-                    "Ингредиенты в сетку, приправы сверху, наружу выходит только готовое блюдо.");
-            fossilMachines = flag(b, "automation.fossilMachines", true,
-                    "Fossil machines work with Create", "Машина окаменелостей работает с Create",
-                    "Fossils into the analyzer and organic material into the tank one at a time; returned items come out of the tank.",
-                    "Окаменелости в анализатор и органика в резервуар по одной; из резервуара выходят возвращаемые предметы.");
-            displayCases = flag(b, "automation.displayCases", true,
-                    "Display cases work with funnels", "Витрины работают со шлюзами",
-                    "One item in, taken out from below.", "Один предмет внутрь, забирается снизу.");
-            tmMachines = flag(b, "automation.tmMachines", true,
-                    "TM Machines work with Create", "ТМ станок работает с Create",
-                    "Blank TMs and the ingredients of the chosen move go in, finished TMs come out: funnels, chutes, Mechanical Arms. The machine takes items only while it prints or has a redstone signal, as with a hopper.",
-                    "Пустые ТМ и ингредиенты выбранного приёма кладутся внутрь, готовые ТМ забираются: шлюзы, жёлобы, механические руки. Станок принимает предметы, только пока печатает или получает сигнал редстоуна, как и от воронки.");
-            healingMachinePower = flag(b, "automation.healingMachinePower", false,
-                    "Healing Machine runs on Forge Energy", "Лечебная машина работает на Forge Energy",
-                    "Off by default, so installing Create: New Age changes nothing about the Healing Machine. On, with Create: New Age: the "
-                            + "Healing Machine takes energy from a connector in INERT mode and charges in seconds (see the "
-                            + "healingMachine settings); without power it still charges on its own, in healingMachine.emergencySeconds "
-                            + "(120 s by default). Off, or without New Age: the charging of Cobblemon, unchanged.",
-                    "По умолчанию выключено, поэтому установка Create: New Age ничего не меняет в лечебной машине. Включено, с Create: New Age: "
-                            + "лечебная машина берёт энергию от коннектора в режиме INERT и заряжается за секунды (см. настройки "
-                            + "healingMachine); без питания она всё равно заряжается сама, за healingMachine.emergencySeconds "
-                            + "(по умолчанию 120 с). Выключено или без New Age: родная зарядка Cobblemon без изменений.");
-            restorationTankSlurry = flag(b, "automation.restorationTankSlurry", true,
-                    "Restoration Tank takes organic slurry", "Восстанавливающий резервуар принимает питательную пульпу",
-                    "Pipes and Spouts can fill the tank with Organic Slurry (25 mB per point of organic material, whole points only, "
-                            + "not while it runs). Off: only items, as in Cobblemon.",
-                    "Трубы и дозаторы могут заливать в резервуар питательную пульпу (25 мВ на очко органики, только целыми очками, "
-                            + "не во время работы). Выключено: только предметы, как в Cobblemon.");
-            restorationTankPower = flag(b, "automation.restorationTankPower", true,
-                    "Restoration Tank runs on Forge Energy", "Восстанавливающий резервуар работает на Forge Energy",
-                    "The tank takes energy, from Poké Generators, Create: New Age or other mods, and finishes faster while its buffer lasts (see the restorationTank "
-                            + "settings); every stage of the restoration still shows. Off, or without energy: the speed of Cobblemon.",
-                    "Резервуар берёт энергию от Поке-генераторов, Create: New Age или других модов и работает быстрее, пока хватает буфера (см. настройки restorationTank); "
-                            + "каждая стадия восстановления по-прежнему видна. Выключено или без энергии: скорость Cobblemon.");
-            healingMachineRequiresWrench = flag(b, "automation.healingMachineRequiresWrench", false,
-                    "Healing Machine only by Create Wrench", "Лечебная машина только ключом Create",
-                    "On: a Healing Machine broken with a pickaxe, a hand, a drill or an explosion drops nothing; Shift + right click with a Create "
-                            + "Wrench takes it down and gives the item. Only the Healing Machine: the PC and every other block of Cobblemon are not touched. "
-                            + "Read on the fly, no restart needed. Off: Cobblemon's drops.",
-                    "Включено: лечебная машина, сломанная киркой, рукой, буром или взрывом, ничего не роняет; Shift + ПКМ ключом Create "
-                            + "разбирает её и отдаёт предмет. Только лечебная машина: ПК и другие блоки Cobblemon не трогаются. "
-                            + "Читается на лету, перезапуск не нужен. Выключено: дроп Cobblemon.");
-            cobblemonDisplaySources = flag(b, "automation.cobblemonDisplaySources", true,
-                    "Display Links read Cobblemon machines", "Табло Create читают машины Cobblemon",
-                    "Healing Machine charge, Restoration Tank progress, TM Machine work and Pasture count. Off: these sources show nothing.",
-                    "Заряд лечебной машины, ход восстанавливающего резервуара, работа ТМ станка и число покемонов на пастбище. Выключено: эти источники пусты.");
+            section(b, "hints", "Hints", "Подсказки", "Help for new players.", "Помощь новичкам.");
+            nextStepHints = flag(b, "hints.nextStep", true,
+                    "\"Next step\" on parts", "Следующий шаг у деталей",
+                    "On: the tooltip of a part says what to do with it next. Each player sets this for themselves.",
+                    "Вкл: в подсказке детали написано, что с ней делать дальше. Каждый игрок настраивает это у себя.");
             b.pop();
         }
 
@@ -361,61 +379,75 @@ public final class FmConfig {
         public final ModConfigSpec.BooleanValue yieldLevers;
 
         Server(ModConfigSpec.Builder b) {
+            CalibrationMath.Settings c = CalibrationMath.Settings.DEFAULTS;
+            heading("calibrator", "Poké Balls", "Покеболы");
             section(b, "calibrator", "Ball Calibrator", "Калибратор шаров",
-                    "Read on the fly, no reload needed.", "Читаются на лету, перезагрузка не нужна.");
-            stressLight = number(b, "calibrator.stressLight", CalibrationMath.Settings.DEFAULTS.stressLight(), 0.0, 256.0,
-                    "Stress, light mode (SU per RPM)", "Нагрузка, лёгкий режим (ен на об/мин)",
-                    "Stress impact when idle or running a recipe of the low or a copper window.",
-                    "Нагрузка в простое и на рецептах низких оборотов и медных окон.");
-            stressHeavy = number(b, "calibrator.stressHeavy", CalibrationMath.Settings.DEFAULTS.stressHeavy(), 0.0, 256.0,
-                    "Stress, heavy mode (SU per RPM)", "Нагрузка, тяжёлый режим (ен на об/мин)",
-                    "Stress impact while running a high, overcharged or strict recipe.", "Нагрузка на рецептах высоких, заряженных и строгих оборотов.");
-            timeMultiplier = number(b, "calibrator.timeMultiplier", CalibrationMath.Settings.DEFAULTS.timeMultiplier(), 0.1, 10.0,
-                    "Processing time multiplier", "Множитель времени обработки",
-                    "Base times: low window 100 ticks, high and overcharged 60, elite 200.", "Базовое время: низкие обороты 100 тиков, высокие и заряженные 60, элита 200.");
-            enamelPerBall = integer(b, "calibrator.enamelPerBall", CalibrationMath.Settings.DEFAULTS.enamelPerBall(), 0, 1000,
-                    "Boiled enamel per ball (mB)", "Варёной эмали на шар (мВ)",
-                    "Taken from the Calibrator's tank for lever 2.", "Берётся из бака Калибратора для рычага 2.");
-            low = new Window(b, "low", "Low", "низких оборотов", CalibrationMath.DEFAULT_LOW);
-            high = new Window(b, "high", "High", "высоких оборотов", CalibrationMath.DEFAULT_HIGH);
-            highOvercharged = new Window(b, "highOvercharged", "Overcharged", "заряженных шаров", CalibrationMath.DEFAULT_HIGH_OVERCHARGED);
-            highStrict = new Window(b, "highStrict", "Strict", "строгих оборотов", CalibrationMath.DEFAULT_HIGH_STRICT);
-            copper = new Window(b, "copper", "Copper", "медных шаров", CalibrationMath.DEFAULT_COPPER);
-            copperFine = new Window(b, "copperFine", "Improved copper", "улучшенных медных шаров", CalibrationMath.DEFAULT_COPPER_FINE);
+                    "How fast the Calibrator must turn for each kind of ball, and what it uses. Applies at once.",
+                    "С какой скоростью крутить Калибратор для разных шаров и сколько он тратит. Действует сразу.");
+            heading("calibrator.stressLight", "The machine", "Работа машины");
+            stressLight = number(b, "calibrator.stressLight", c.stressLight(), 0.0, 256.0,
+                    "Stress: light", "Нагрузка: обычная",
+                    "SU per RPM while idle and with copper and ancient balls.", "Сколько ен на об/мин в простое и с медными и древними шарами.");
+            stressHeavy = number(b, "calibrator.stressHeavy", c.stressHeavy(), 0.0, 256.0,
+                    "Stress: heavy", "Нагрузка: высокая",
+                    "SU per RPM with iron, overcharged and elite balls.", "Сколько ен на об/мин с железными, заряженными и элитными шарами.");
+            timeMultiplier = number(b, "calibrator.timeMultiplier", c.timeMultiplier(), 0.1, 10.0,
+                    "Working time, ×", "Время работы, ×",
+                    "2 is twice as long, 0.5 is twice as fast. At 1 a ball takes 3 to 10 seconds.",
+                    "2: вдвое дольше, 0.5: вдвое быстрее. При 1 шар занимает от 3 до 10 секунд.");
+            enamelPerBall = integer(b, "calibrator.enamelPerBall", c.enamelPerBall(), 0, 1000,
+                    "Enamel per ball, mB", "Эмаль на шар, мВ",
+                    "How much boiled enamel one ball takes from the tank. Enamel is one of the three quality levers.",
+                    "Сколько варёной эмали уходит из бака на один шар. Эмаль: один из трёх рычагов качества.");
+            heading("calibrator.copper", "Speed for each kind of ball", "Скорость для разных шаров");
+            copper = new Window(b, "copper", "Copper balls", "Медные шары", "The plain Poké Ball, Premier, Cherish and the coloured balls. Window \"Copper\" on the goggles.",
+                    "Обычный покебол, премьербол, черишбол и цветные шары. На очках это окно «Медные».", CalibrationMath.DEFAULT_COPPER);
+            copperFine = new Window(b, "copperFine", "Great, Park, Safari", "Улучшенные медные", "Great, Park and Safari Balls. Window \"Improved copper\" on the goggles.",
+                    "Грейтбол, паркбол и сафарибол. На очках это окно «Улучшенные медные».", CalibrationMath.DEFAULT_COPPER_FINE);
+            high = new Window(b, "high", "Iron balls", "Железные шары", "Ultra, Fast, Heal, Luxury and other balls on an iron mechanism. Window \"High\" on the goggles.",
+                    "Ультрабол, фастбол, хилбол, лакшерибол и другие шары на железном механизме. На очках это окно «Высокие».", CalibrationMath.DEFAULT_HIGH);
+            highOvercharged = new Window(b, "highOvercharged", "Overcharged balls", "Заряженные шары", "Quick, Timer, Repeat, Dive, Net and Dusk. Window \"Overcharged\" on the goggles.",
+                    "Квикбол, таймербол, репитбол, дайвбол, нетбол и даскбол. На очках это окно «Заряженные».", CalibrationMath.DEFAULT_HIGH_OVERCHARGED);
+            highStrict = new Window(b, "highStrict", "Elite balls", "Элитные шары", "Master, Beast and Dream. Without Create: New Age also the balls that it would charge. Window \"Strict\" on the goggles.",
+                    "Мастербол, бистбол и дримбол. Без Create: New Age ещё и шары, которые он заряжает. На очках это окно «Строгие».", CalibrationMath.DEFAULT_HIGH_STRICT);
+            low = new Window(b, "low", "Ancient balls", "Древние шары", "All ancient balls. Window \"Low\" on the goggles.",
+                    "Все древние шары. На очках это окно «Низкие».", CalibrationMath.DEFAULT_LOW);
             b.pop();
 
-            section(b, "scrap", "Scrap", "Брак", "Deformed casings from calibration.", "Деформированные корпуса при калибровке.");
-            scrapEnabled = flag(b, "scrap.enabled", CalibrationMath.Settings.DEFAULTS.scrapEnabled(), "Scrap enabled", "Брак включён",
-                    "Off: calibration never fails.", "Выключено: калибровка никогда не даёт брак.");
-            scrapMultiplier = number(b, "scrap.multiplier", CalibrationMath.Settings.DEFAULTS.scrapMultiplier(), 0.0, 3.0, "Scrap chance multiplier", "Множитель шанса брака",
-                    "Elite balls stay at 0 at any value.", "У элитных шаров брак 0 при любом значении.");
+            section(b, "scrap", "Failed balls", "Брак",
+                    "How often the Calibrator spoils a ball.", "Как часто Калибратор портит шар.");
+            scrapEnabled = flag(b, "scrap.enabled", c.scrapEnabled(), "Balls can fail", "Шары портятся",
+                    "Off: the Calibrator never spoils a ball.", "Выкл: Калибратор никогда не портит шары.");
+            scrapMultiplier = number(b, "scrap.multiplier", c.scrapMultiplier(), 0.0, 3.0, "Chance to fail, ×", "Шанс брака, ×",
+                    "2 is twice as often. Elite balls never fail.", "2: вдвое чаще. Элитные шары не портятся никогда.");
             b.pop();
 
-            section(b, "yield", "Yield", "Выход", "Balls per calibration.", "Шаров за одну калибровку.");
-            yieldScale = number(b, "yield.scale", CalibrationMath.Settings.DEFAULTS.yieldScale(), 0.1, 4.0, "Yield multiplier", "Множитель выхода",
-                    "Result is never below 1.", "Результат не меньше 1.");
-            yieldLevers = flag(b, "yield.levers", CalibrationMath.Settings.DEFAULTS.yieldLevers(), "Levers raise yield", "Рычаги повышают выход",
-                    "Off: the yield is always the lever-0 value.", "Выключено: выход всегда как без рычагов.");
+            section(b, "yield", "Balls at a time", "Сколько шаров выходит",
+                    "How many balls one calibration gives.", "Сколько шаров даёт одна калибровка.");
+            yieldScale = number(b, "yield.scale", c.yieldScale(), 0.1, 4.0, "Balls, ×", "Шаров, ×",
+                    "2 is twice as many. There is always at least one ball.", "2: вдвое больше. Меньше одного шара не бывает.");
+            yieldLevers = flag(b, "yield.levers", c.yieldLevers(), "More for quality", "Больше за качество",
+                    "On: the three quality levers (precision die, enamel, exact speed) give more balls. Off: they only save balls from failing.",
+                    "Вкл: три рычага качества (прецизионная оснастка, эмаль, точная скорость) дают больше шаров. Выкл: они только спасают от брака.");
             b.pop();
 
             // 0.7.0 (DESIGN.md 22.3): the Apothecary Vat
+            heading("apothecaryVat", "Other machines", "Другие машины");
             section(b, "apothecaryVat", "Apothecary Vat", "Аптечный чан",
-                    "Read on the fly, no reload needed.", "Читаются на лету, перезагрузка не нужна.");
+                    "What powers the vat and how much it uses. Applies at once.", "От чего работает чан и сколько тратит. Действует сразу.");
             texts("apothecaryVat.powerSource", "Power source", "Источник питания",
-                    "AUTO: energy when Create: New Age is installed, else a Blaze Burner below. ENERGY: Forge Energy, tiers I-VI "
-                            + "by the flow. HEAT: a lit Blaze Burner below is tier II, a superheated one tier IV, no energy. "
-                            + "EITHER: the higher of the two. With HEAT, and with New Age installed, the recipe of tier V "
-                            + "(the Ability Patch) cannot run: heat reaches tier IV at most.",
-                    "AUTO: энергия, если установлен Create: New Age, иначе горелка снизу. ENERGY: Forge Energy, ступени I-VI "
-                            + "по потоку. HEAT: горящая горелка снизу — ступень II, раскалённая — IV, без энергии. "
-                            + "EITHER: большее из двух. При HEAT и установленном New Age рецепт ступени V "
-                            + "(пластырь способности) не выполнится: тепло даёт ступень IV не выше.");
+                    "Automatic: energy with Create: New Age, else a Blaze Burner below. Energy: tiers I to VI. "
+                            + "Blaze Burner: a lit one gives tier II, a seething one tier IV. Either: the stronger of the two. "
+                            + "With New Age, the Ability Patch needs tier V, which a burner cannot give.",
+                    "Автоматически: энергия, если есть Create: New Age, иначе горелка снизу. Энергия: ступени I-VI. "
+                            + "Горелка: горящая даёт ступень II, раскалённая IV. Любой: что сильнее. "
+                            + "С New Age пластырю способности нужна ступень V, горелка её не даёт.");
             for (VatPowerSource source : VatPowerSource.values()) {
                 String[] names = switch (source) {
                     case AUTO -> new String[]{"Automatic", "Автоматически"};
                     case ENERGY -> new String[]{"Energy (FE)", "Энергия (FE)"};
                     case HEAT -> new String[]{"Blaze Burner", "Горелка"};
-                    case EITHER -> new String[]{"Either, the higher", "Любой, что сильнее"};
+                    case EITHER -> new String[]{"Either", "Любой"};
                 };
                 FmLang.both(source.translationKey(), names[0], names[1]);
             }
@@ -427,96 +459,102 @@ public final class FmConfig {
             for (int t = 0; t < VatMath.TIERS; t++) {
                 vatThresholds[t] = integer(b, "apothecaryVat.tier" + (t + 1), VatMath.DEFAULT_THRESHOLDS[t], 1, VatMath.MAX_RECEIVE,
                         "Tier " + roman[t] + ", FE per tick", "Ступень " + roman[t] + ", FE за тик",
-                        "Drawn while the vat works at this tier (speed ×" + VatMath.MULTIPLIERS[t] + "). Must rise from tier to tier.",
-                        "Расход чана на этой ступени (скорость ×" + VatMath.MULTIPLIERS[t] + "). Должен расти от ступени к ступени.");
+                        "Energy the vat needs for this tier. Working speed: ×" + VatMath.MULTIPLIERS[t] + ". Each tier must need more than the one before, or all go back to the defaults.",
+                        "Сколько энергии нужно чану для этой ступени. Скорость работы: ×" + VatMath.MULTIPLIERS[t] + ". Каждая ступень должна требовать больше прошлой, иначе все вернутся к обычным.");
             }
             vatTimeMultiplier = number(b, "apothecaryVat.timeMultiplier", 1.0, 0.1, 10.0,
-                    "Processing time multiplier", "Множитель времени варки",
-                    "Recipe times are given for tier I at 128 RPM.", "Время рецептов дано для ступени I и 128 об/мин.");
+                    "Working time, ×", "Время варки, ×",
+                    "2 is twice as long, 0.5 is twice as fast.", "2: вдвое дольше, 0.5: вдвое быстрее.");
             b.pop();
 
             // 0.9.0 (PLAN_090 2.2): the Healing Machine on Forge Energy; read on the fly
             section(b, "healingMachine", "Healing Machine", "Лечебная машина",
-                    "With Create: New Age and automation.healingMachinePower. Read on the fly, no reload needed.",
-                    "С Create: New Age и automation.healingMachinePower. Читаются на лету, перезагрузка не нужна.");
+                    "Only matters while its energy is on: Recipes and automation, Create and Cobblemon, Healing Machine. Applies at once.",
+                    "Важно, только когда включена её энергия: «Рецепты и автоматизация», «Create и Cobblemon», «Лечебная машина». Действует сразу.");
             healingEmergencySeconds = number(b, "healingMachine.emergencySeconds", HealingSettings.DEFAULTS.emergencySeconds(), 1.0, 7200.0,
-                    "Passive charge seconds", "Секунд пассивной зарядки",
-                    "Without energy an empty machine charges in this many seconds (120 s = 2 min by default; 1.0.1).",
-                    "Без энергии пустая машина заряжается за столько секунд (по умолчанию 120 с = 2 мин; с 1.0.1).");
+                    "Charge, no energy, s", "Зарядка без энергии, с",
+                    "Seconds to charge an empty machine without energy.",
+                    "За сколько секунд пустая машина заряжается без энергии.");
             healingPoweredSeconds = number(b, "healingMachine.poweredSeconds", HealingSettings.DEFAULTS.poweredSeconds(), 0.5, 900.0,
-                    "Seconds to charge with power", "Секунд зарядки с питанием",
-                    "An empty machine charges this fast when its buffer is full.", "Пустая машина заряжается за столько, когда буфер полон.");
+                    "Charge with energy, s", "Зарядка с энергией, с",
+                    "Seconds to charge an empty machine while it has energy.", "За сколько секунд пустая машина заряжается с энергией.");
             healingFePerCharge = integer(b, "healingMachine.fePerCharge", HealingSettings.DEFAULTS.fePerCharge(), 100, 1_000_000,
-                    "FE per charge unit", "FE на единицу заряда",
-                    "A full machine (6 units) costs 6 x this: 12 000 FE by default.", "Полная машина (6 единиц) стоит 6 × это: по умолчанию 12 000 FE.");
+                    "Cost of a charge unit, FE", "Цена единицы заряда, FE",
+                    "A full charge is 6 units, so it costs six times this.", "Полный заряд это 6 единиц, то есть он стоит в шесть раз больше.");
             healingMaxReceive = integer(b, "healingMachine.maxReceive", HealingSettings.DEFAULTS.maxReceive(), 1, 1_000_000,
-                    "Intake, FE per tick", "Приём, FE за тик", "At most this much goes into the buffer in one tick.",
-                    "Не больше этого попадает в буфер за тик.");
+                    "Intake, FE per tick", "Приём, FE за тик", "The most energy it takes from a cable in one tick.",
+                    "Сколько энергии самое большее он берёт из кабеля за тик.");
             healingBuffer = integer(b, "healingMachine.buffer", HealingSettings.DEFAULTS.buffer(), 1000, 10_000_000,
-                    "Buffer, FE", "Буфер, FE", "The machine stores this much energy.", "Машина хранит столько энергии.");
+                    "Energy store, FE", "Запас энергии, FE", "How much energy the machine stores.", "Сколько энергии хранит машина.");
             b.pop();
 
             // 0.9.0 (PLAN_090 3.2): the Restoration Tank on slurry and Forge Energy; read on the fly
-            section(b, "restorationTank", "Restoration Tank", "Восстанавливающий резервуар",
-                    "With automation.restorationTankSlurry and restorationTankPower. Read on the fly, no reload needed.",
-                    "С automation.restorationTankSlurry и restorationTankPower. Читаются на лету, перезагрузка не нужна.");
+            section(b, "restorationTank", "Restoration Tank", "Восстан. резервуар",
+                    "The Restoration Tank for fossils: slurry and energy. Applies at once.",
+                    "Восстанавливающий резервуар для окаменелостей: пульпа и энергия. Действует сразу.");
             restorationSlurryPerPoint = integer(b, "restorationTank.slurryPerPoint", RestorationSettings.DEFAULTS.slurryPerPoint(), 1, 1000,
-                    "Slurry per point, mB", "Пульпы на очко, мВ",
-                    "A full tank is 128 points: 3200 mB by default. Raw material is worth about 2 points per item.",
-                    "Полный бак — 128 очков: по умолчанию 3200 мВ. Сырой предмет стоит около 2 очков.");
+                    "Slurry per point, mB", "Пульпа на очко, мВ",
+                    "A full tank needs 128 points. An item of organic material is worth about 2.",
+                    "Полному резервуару нужно 128 очков. Предмет органики стоит около 2.");
             restorationFePerExtraTick = integer(b, "restorationTank.fePerExtraTick", RestorationSettings.DEFAULTS.fePerExtraTick(), 1, 100_000,
-                    "FE per extra tick", "FE за лишний тик",
-                    "Each tick taken off the 14 400 of a restoration costs this much (about 691 200 FE per Pokémon by default).",
-                    "Каждый снятый тик из 14 400 стоит столько (по умолчанию около 691 200 FE на покемона).");
+                    "Cost of speed, FE", "Цена ускорения, FE",
+                    "FE for each tick saved. A restoration takes 14 400 ticks; at the default numbers the speed-up costs about 691 200 FE per Pokémon.",
+                    "FE за каждый сэкономленный тик. Восстановление идёт 14 400 тиков; при обычных числах ускорение стоит около 691 200 FE на покемона.");
             restorationMaxSpeedup = integer(b, "restorationTank.maxSpeedup", RestorationSettings.DEFAULTS.maxSpeedup(), 1, 8,
-                    "Top speed-up", "Предел ускорения",
-                    "At most this many times faster with a full buffer (4: 12 minutes become 3). 1 turns the speed-up off.",
-                    "Не более чем во столько раз быстрее при полном буфере (4: 12 минут становятся тремя). 1 отключает ускорение.");
+                    "Fastest, ×", "Ускорение, до ×",
+                    "How many times faster it can be with energy. 4: 12 minutes become 3. 1: never faster.",
+                    "Во сколько раз быстрее он может работать с энергией. 4: вместо 12 минут 3. 1: не ускоряется.");
             restorationMaxReceive = integer(b, "restorationTank.maxReceive", RestorationSettings.DEFAULTS.maxReceive(), 1, 1_000_000,
-                    "Intake, FE per tick", "Приём, FE за тик", "At most this much goes into the buffer in one tick.",
-                    "Не больше этого попадает в буфер за тик.");
+                    "Intake, FE per tick", "Приём, FE за тик", "The most energy it takes from a cable in one tick.",
+                    "Сколько энергии самое большее он берёт из кабеля за тик.");
             restorationBuffer = integer(b, "restorationTank.buffer", RestorationSettings.DEFAULTS.buffer(), 1000, 10_000_000,
-                    "Buffer, FE", "Буфер, FE", "The tank stores this much energy.", "Бак хранит столько энергии.");
+                    "Energy store, FE", "Запас энергии, FE", "How much energy the tank stores.", "Сколько энергии хранит резервуар.");
             b.pop();
 
             // 1.1.0 (PLAN_110 6): Pokémon of a Pasture at work; read on the fly
             WorkerMath.Settings w = WorkerMath.Settings.DEFAULTS;
+            heading("workers", "Pokémon", "Покемоны");
             section(b, "workers", "Pokémon at work", "Покемоны-рабочие",
-                    "Pokémon at work: Dynamo, Treadmill, Hearth, Spring, Freezer. Read on the fly, no reload needed.", "Покемоны-рабочие: динамо, дорожка, очаг, родник, морозильник. Читаются на лету, перезагрузка не нужна.");
+                    "Pokémon of a Pasture that work at Poké blocks. Applies at once.", "Покемоны с пастбища, которые работают у Поке-блоков. Действует сразу.");
+            heading("workers.enabled", "Main", "Главное");
             workersEnabled = flag(b, "workers.enabled", w.enabled(), "Pokémon work", "Покемоны работают",
-                    "Off: Poké Dynamos stand still and the other blocks rest too.", "Выключено: Поке-динамо и остальные блоки рабочих стоят.");
-            workersSuPerLevel = number(b, "workers.suPerLevel", w.suPerLevel(), 0.1, 100.0, "Power per level", "Сила за уровень",
-                    "SU per level (power for the other blocks), before type and stat. A Water Wheel gives 256 SU.",
-                    "Единиц нагрузки (ен) за уровень (сила для остальных блоков), до множителей типа и характеристики. Водяное колесо даёт 256 ен.");
+                    "Off: all Poké blocks stand still.", "Выкл: все Поке-блоки стоят.");
+            workersVisible = flag(b, "workers.visible", w.visible(), "Seen at work", "Видно за работой",
+                    "On: a Pokémon runs on the Treadmill and stands at its block. Off: they work the same but stroll around the Pasture.",
+                    "Вкл: покемон бежит по дорожке и стоит у своего блока. Выкл: работают так же, но гуляют у пастбища.");
+            workersOffline = flag(b, "workers.workWhenOwnerOffline", w.workWhenOwnerOffline(), "Work without the owner", "Работа без хозяина",
+                    "Off: Pokémon stop while their owner is not on the server.", "Выкл: покемоны не работают, пока хозяина нет на сервере.");
             workersMaxPerDynamo = integer(b, "workers.maxPerDynamo", w.maxPerDynamo(), 1, 16, "Workers per block", "Рабочих на блок",
-                    "At most this many Pokémon work at one block.", "Не больше стольких покемонов работает у одного блока.");
-            workersHungryMultiplier = number(b, "workers.hungryMultiplier", w.hungryMultiplier(), 0.0, 1.0, "Power without berries", "Сила без ягод",
-                    "Share of the power a hungry crew gives. 1: berries are not needed.", "Доля силы голодной бригады. 1: ягоды не нужны.");
-            workersTeamworkMultiplier = number(b, "workers.teamworkMultiplier", w.teamworkMultiplier(), 1.0, 4.0, "Teamwork", "Слаженность",
-                    "Power multiplier of a full crew of one species. 1: no bonus.", "Множитель силы полной бригады одного вида. 1: без бонуса.");
+                    "How many Pokémon can work at one block.", "Сколько покемонов может работать у одного блока.");
+            heading("workers.suPerLevel", "Power and berries", "Сила и ягоды");
+            workersSuPerLevel = number(b, "workers.suPerLevel", w.suPerLevel(), 0.1, 100.0, "Power per level", "Сила за уровень",
+                    "Power a Pokémon gives for each level, before its type and stats. For the Dynamo 1 power is 1 SU, for the Treadmill 1.5 SU; a Water Wheel gives 256 SU.",
+                    "Сколько силы даёт покемон за каждый уровень, без учёта типа и характеристик. У динамо 1 сила это 1 ен, у дорожки 1,5 ен; водяное колесо даёт 256 ен.");
+            workersTeamworkMultiplier = number(b, "workers.teamworkMultiplier", w.teamworkMultiplier(), 1.0, 4.0, "Same species bonus, ×", "Бонус одного вида, ×",
+                    "Power of a full crew of one species. 1: no bonus.", "Сила полной бригады из одного вида. 1: без бонуса.");
+            workersHungryMultiplier = number(b, "workers.hungryMultiplier", w.hungryMultiplier(), 0.0, 1.0, "Power without berries, ×", "Сила без ягод, ×",
+                    "0.5: a hungry crew gives half its power. 1: berries are not needed.", "0.5: голодная бригада даёт половину силы. 1: ягоды не нужны.");
             workersBerryMinutes = integer(b, "workers.berryMinutes", w.berryMinutes(), 1, 1440, "Minutes per berry", "Минут на ягоду",
-                    "One berry feeds one Pokémon for this long, only while the shaft turns.", "Столько одна ягода кормит одного покемона, только пока вал крутится.");
-            workersFavouriteMultiplier = number(b, "workers.favouriteMultiplier", w.favouriteMultiplier(), 1.0, 10.0, "Favourite berries", "Любимые ягоды",
-                    "A berry the whole crew likes by nature feeds this many times longer. 1: taste does not matter.",
-                    "Ягода, которую по характеру любит вся бригада, кормит во столько раз дольше. 1: вкус не важен.");
-            workersHeatPower = integer(b, "workers.heatPower", w.heatPower(), 1, 1_000_000, "Hearth: power to heat", "Очаг: сила для нагрева",
-                    "From this power the Poké Hearth heats like a lit Blaze Burner; below it only passively.",
-                    "С этой силы Поке-очаг греет как горящая горелка всполоха, ниже — только пассивно.");
-            workersSuperheatPower = integer(b, "workers.superheatPower", w.superheatPower(), 1, 1_000_000, "Hearth: power to superheat", "Очаг: сила для перегрева",
-                    "From this power the Poké Hearth heats like a seething Blaze Burner.", "С этой силы Поке-очаг греет как раскалённая горелка всполоха.");
-            workersWaterPower = number(b, "workers.waterPower", w.waterPower(), 0.1, 100_000.0, "Spring: power per mB", "Родник: сила на мВ",
-                    "Power the Poké Spring needs for 1 mB of water per tick.", "Сколько силы нужно Поке-роднику на 1 мВ воды в тик.");
+                    "How long one berry feeds one Pokémon. Only working time counts.", "На сколько одной ягоды хватает одному покемону. Считается только время работы.");
+            workersFavouriteMultiplier = number(b, "workers.favouriteMultiplier", w.favouriteMultiplier(), 1.0, 10.0, "Favourite berry, ×", "Любимая ягода, ×",
+                    "How many times longer a berry lasts if the whole crew likes it. 1: taste does not matter.",
+                    "Во сколько раз дольше хватает ягоды, которую любит вся бригада. 1: вкус не важен.");
+            heading("workers.hearthNeedsBurner", "Blocks", "Отдельные блоки");
+            workersHearthNeedsBurner = flag(b, "workers.hearthNeedsBurner", w.hearthNeedsBurner(), "Hearth: needs a burner", "Очаг: нужна горелка",
+                    "On: the Poké Hearth superheats, and brings a boiler to full heat, only with a Blaze Burner set into it. Hearths placed before 1.3.0 never need one.",
+                    "Вкл: Поке-очаг перегревает и даёт котлу полное тепло только со вставленной горелкой всполоха. Очагам, поставленным до 1.3.0, она не нужна.");
+            workersHeatPower = integer(b, "workers.heatPower", w.heatPower(), 1, 1_000_000, "Hearth: heat from", "Очаг: нагрев от",
+                    "Power needed to heat like a lit Blaze Burner.", "Сколько силы нужно, чтобы греть как горящая горелка всполоха.");
+            workersSuperheatPower = integer(b, "workers.superheatPower", w.superheatPower(), 1, 1_000_000, "Hearth: superheat from", "Очаг: перегрев от",
+                    "Power needed to heat like a seething Blaze Burner.", "Сколько силы нужно, чтобы греть как раскалённая горелка всполоха.");
+            workersWaterPower = number(b, "workers.waterPower", w.waterPower(), 0.1, 100_000.0, "Spring: power per mB", "Родник: сила на 1 мВ",
+                    "Power needed for 1 mB of water per tick. Lower gives more water.", "Сколько силы нужно на 1 мВ воды в тик. Чем меньше, тем больше воды.");
             workersIcePower = integer(b, "workers.icePower", w.icePower(), 1, 1_000_000, "Freezer: power per ice", "Морозильник: сила на лёд",
-                    "Power the Poké Freezer needs for one block of ice per second.", "Сколько силы нужно Поке-морозильнику на один лёд в секунду.");
-            workersEnergyPower = number(b, "workers.energyPower", w.energyPower(), 0.1, 100_000.0, "Generator: power per FE", "Генератор: сила на FE",
-                    "Power the Poké Generator needs for 1 FE per tick.", "Сколько силы нужно Поке-генератору на 1 FE в тик.");
-            workersOffline = flag(b, "workers.workWhenOwnerOffline", w.workWhenOwnerOffline(), "Work while the owner is offline", "Работать без владельца",
-                    "Off: Pokémon stop working when their owner leaves the server.", "Выключено: покемоны не работают, когда владельца нет на сервере.");
-            workersVisible = flag(b, "workers.visible", w.visible(), "Show Pokémon at work", "Показывать покемонов за работой",
-                    "A Pokémon runs on the Poké Treadmill, breathes fire at the Poké Hearth, sprays water at the Poké Spring. Off: they work while they stroll around the Pasture.",
-                    "Покемон бежит по Поке-дорожке, пускает огонь в Поке-очаг, льёт воду в Поке-родник. Выключено: они работают, гуляя у пастбища.");
-            workersTreadmillMaxWidth = number(b, "workers.treadmillMaxWidth", w.treadmillMaxWidth(), 0.5, 4.0, "Treadmill: widest Pokémon", "Дорожка: самый широкий покемон",
-                    "Wider Pokémon (in blocks) do not fit on the Poké Treadmill.", "Покемоны шире этого (в блоках) не помещаются на Поке-дорожку.");
+                    "Power needed for one block of ice per second. Lower gives more ice.", "Сколько силы нужно на один лёд в секунду. Чем меньше, тем больше льда.");
+            workersEnergyPower = number(b, "workers.energyPower", w.energyPower(), 0.1, 100_000.0, "Generator: power per FE", "Генератор: сила на 1 FE",
+                    "Power needed for 1 FE per tick. Lower gives more energy.", "Сколько силы нужно на 1 FE в тик. Чем меньше, тем больше энергии.");
+            workersTreadmillMaxWidth = number(b, "workers.treadmillMaxWidth", w.treadmillMaxWidth(), 0.5, 4.0, "Treadmill: widest", "Дорожка: ширина до",
+                    "Pokémon wider than this, in blocks, do not fit on the Poké Treadmill.", "Покемоны шире этого, в блоках, не помещаются на Поке-дорожку.");
             b.pop();
         }
 
@@ -552,6 +590,8 @@ public final class FmConfig {
         /** 1.2.0: the Poké Treadmill. */
         public final ModConfigSpec.BooleanValue workersVisible;
         public final ModConfigSpec.DoubleValue workersTreadmillMaxWidth;
+        /** 1.3.0: the Blaze Burner in the Poké Hearth. */
+        public final ModConfigSpec.BooleanValue workersHearthNeedsBurner;
     }
 
     /** Current settings of the Pokémon at work; the defaults before the server config is loaded (as {@link #healing()}). */
@@ -564,7 +604,7 @@ public final class FmConfig {
                 s.workersHungryMultiplier.get(), s.workersTeamworkMultiplier.get(), s.workersBerryMinutes.get(),
                 s.workersFavouriteMultiplier.get(), s.workersHeatPower.get(), s.workersSuperheatPower.get(),
                 s.workersWaterPower.get(), s.workersIcePower.get(), s.workersEnergyPower.get(), s.workersOffline.get(),
-                s.workersVisible.get(), s.workersTreadmillMaxWidth.get());
+                s.workersVisible.get(), s.workersTreadmillMaxWidth.get(), s.workersHearthNeedsBurner.get());
     }
 
     /** Settings of the Restoration Tank (0.9.0, PLAN_090 3.2). */
@@ -621,21 +661,23 @@ public final class FmConfig {
         public final ModConfigSpec.IntValue exactMin;
         public final ModConfigSpec.IntValue exactMax;
 
-        Window(ModConfigSpec.Builder b, String id, String labelEn, String labelRu, CalibrationMath.Window def) {
+        Window(ModConfigSpec.Builder b, String id, String en, String ru, String tipEn, String tipRu, CalibrationMath.Window def) {
             int min = def.min();
             int max = def.max();
             int exactMin = def.exactMin();
             int exactMax = def.exactMax();
             String path = "calibrator." + id;
-            section(b, path, labelEn + " window", "Окно " + labelRu, "Speeds in RPM, 1 to 256.", "Скорости в об/мин, от 1 до 256.");
-            this.min = integer(b, path + ".min", min, 1, 256, "Lowest speed", "Нижняя граница", "Below it the recipe does not start.",
-                    "Ниже рецепт не запускается.");
-            this.max = integer(b, path + ".max", max, 1, 256, "Highest speed", "Верхняя граница",
-                    "Above it: rejected, or destroyed for ancient balls.", "Выше: отказ, у древних шаров разрушение.");
-            this.exactMin = integer(b, path + ".exactMin", exactMin, 1, 256, "Exact window, from", "Точное окно, от",
-                    "Lever 3.", "Рычаг 3.");
-            this.exactMax = integer(b, path + ".exactMax", exactMax, 1, 256, "Exact window, to", "Точное окно, до",
-                    "Lever 3.", "Рычаг 3.");
+            section(b, path, en, ru, tipEn, tipRu);
+            this.min = integer(b, path + ".min", min, 1, 256, "Slowest, RPM", "Не медленнее, об/мин",
+                    "Slower than this the ball is not made.", "Медленнее этого шар не делается.");
+            this.max = integer(b, path + ".max", max, 1, 256, "Fastest, RPM", "Не быстрее, об/мин",
+                    "Faster than this the ball is not made, and an ancient ball breaks.", "Быстрее этого шар не делается, а древний ломается.");
+            this.exactMin = integer(b, path + ".exactMin", exactMin, 1, 256, "Exact speed, from", "Точная скорость, от",
+                    "Inside the exact speed fewer balls fail and more come out. It is one of the three quality levers.",
+                    "При точной скорости меньше брака и больше шаров. Это один из трёх рычагов качества.");
+            this.exactMax = integer(b, path + ".exactMax", exactMax, 1, 256, "Exact speed, to", "Точная скорость, до",
+                    "Inside the exact speed fewer balls fail and more come out. It is one of the three quality levers.",
+                    "При точной скорости меньше брака и больше шаров. Это один из трёх рычагов качества.");
             b.pop();
         }
 
@@ -687,6 +729,25 @@ public final class FmConfig {
     private static void texts(String path, String en, String ru, String tipEn, String tipRu) {
         FmLang.both(key(path), en, ru);
         FmLang.both(key(path) + ".tooltip", tipEn, tipRu);
+    }
+
+    /** Name of an optional mod for the settings screen, also when it is not installed. */
+    public static String modName(String modId) {
+        return switch (modId) {
+            case "create_new_age" -> "Create: New Age";
+            case "create_dragons_plus" -> "Create: Dragons Plus";
+            case "sliceanddice" -> "Create: Slice & Dice";
+            case "mega_showdown" -> "Cobblemon: Mega Showdown";
+            case "brendons_bottlecaps" -> "Brendon's Bottle Caps";
+            case "cobblemonraiddens" -> "Cobblemon Raid Dens";
+            default -> modId;
+        };
+    }
+
+    /** A line above the option or section {@code path} on the settings screen; the files do not know it. */
+    private static void heading(String path, String en, String ru) {
+        HEADINGS.put(path, key("heading." + path));
+        FmLang.both(key("heading." + path), en, ru);
     }
 
     private static String leaf(String path) {

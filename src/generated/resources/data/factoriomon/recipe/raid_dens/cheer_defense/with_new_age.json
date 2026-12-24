@@ -1,0 +1,118 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cobblemonraiddens"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "raidDensLine"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_new_age"
+    },
+    {
+      "type": "factoriomon:config",
+      "flag": "useNewAge"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "factoriomon:charged_raidite"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "cobblemonraiddens:cheer_defense"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_battle_item"
+        },
+        {
+          "item": "cobblemon:x_defence"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_battle_item"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_battle_item"
+        },
+        {
+          "item": "cobblemon:x_special_defence"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_battle_item"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_battle_item"
+        },
+        {
+          "type": "neoforge:components",
+          "amount": 250,
+          "components": {
+            "create:potion_fluid_bottle_type": "regular",
+            "minecraft:potion_contents": {
+              "potion": "minecraft:strong_turtle_master"
+            }
+          },
+          "fluids": "create:potion"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_battle_item"
+        }
+      ]
+    },
+    {
+      "type": "create_new_age:energising",
+      "energy_needed": 50000,
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_battle_item"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_battle_item"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_battle_item"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_battle_item"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_battle_item"
+  }
+}

@@ -33,7 +33,8 @@ import java.util.Set;
  * <ul>
  * <li>is of a serializer of {@link HeldItemIds#REMOVED_TYPES} (crafting table, smithing table, Cobblemon's brewing
  * stand), and</li>
- * <li>makes an item of the tag {@code factoriomon:create_mode/held_items} or {@code create_mode/mega_items}, and</li>
+ * <li>makes an item of the tag {@code factoriomon:create_mode/held_items}, {@code create_mode/mega_items} or
+ * {@code create_mode/form_items} (or {@code create_mode/form_line} while that line is on), and</li>
  * <li>is not an exchange: a recipe with at least one ingredient, all of whose ingredients are in
  * {@code factoriomon:create_mode/held_item_exchange_inputs}, stays.</li>
  * </ul>
@@ -80,6 +81,10 @@ public final class HeldItemRecipes {
         }
         Set<Item> held = items(context, FmTags.HELD_ITEMS);
         held.addAll(items(context, FmTags.MEGA_ITEMS));
+        held.addAll(items(context, FmTags.FORM_ITEMS));
+        if (FmConfig.on(FmConfig.COMMON.formLine)) { // else the table is their only way
+            held.addAll(items(context, FmTags.FORM_LINE));
+        }
         Set<Item> exchange = items(context, FmTags.HELD_ITEM_EXCHANGE_INPUTS);
         List<RecipeHolder<?>> kept = new ArrayList<>();
         int removed = 0;

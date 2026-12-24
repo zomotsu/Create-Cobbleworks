@@ -1,0 +1,72 @@
+{
+  "values": [
+    {
+      "id": "mega_showdown:dna_splicer",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:n_lunarizer",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:n_solarizer",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:reins_of_unity",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:rotom_fan",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:rotom_fridge",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:rotom_mow",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:rotom_oven",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:rotom_washing_machine",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:rotom_catalogue",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:pink_nectar",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:purple_nectar",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:red_nectar",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:yellow_nectar",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:dynamax_candy",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:power_spot",
+      "required": false
+    },
+    {
+      "id": "mega_showdown:reassembly_unit",
+      "required": false
+    }
+  ]
+}

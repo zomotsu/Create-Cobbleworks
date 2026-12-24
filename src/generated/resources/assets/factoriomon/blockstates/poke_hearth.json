@@ -1,19 +1,34 @@
 {
   "variants": {
-    "blaze=fading": {
+    "blaze=fading,burner=false": {
       "model": "factoriomon:block/poke_hearth/lit"
     },
-    "blaze=kindled": {
+    "blaze=fading,burner=true": {
+      "model": "factoriomon:block/poke_hearth/lit_burner"
+    },
+    "blaze=kindled,burner=false": {
       "model": "factoriomon:block/poke_hearth/lit"
     },
-    "blaze=none": {
+    "blaze=kindled,burner=true": {
+      "model": "factoriomon:block/poke_hearth/lit_burner"
+    },
+    "blaze=none,burner=false": {
       "model": "factoriomon:block/poke_hearth/block"
     },
-    "blaze=seething": {
+    "blaze=none,burner=true": {
+      "model": "factoriomon:block/poke_hearth/block_burner"
+    },
+    "blaze=seething,burner=false": {
       "model": "factoriomon:block/poke_hearth/seething"
     },
-    "blaze=smouldering": {
+    "blaze=seething,burner=true": {
+      "model": "factoriomon:block/poke_hearth/seething_burner"
+    },
+    "blaze=smouldering,burner=false": {
       "model": "factoriomon:block/poke_hearth/embers"
+    },
+    "blaze=smouldering,burner=true": {
+      "model": "factoriomon:block/poke_hearth/embers_burner"
     }
   }
 }

@@ -157,12 +157,29 @@ public final class FmTexts {
             "Слабая бригада лишь держит угли тлеющими: это пассивный нагрев",
             "A stronger one heats like a lit Blaze Burner. Level and base Special Attack count",
             "Бригада посильнее греет как горящая горелка всполоха. Важны уровень и базовая спец. атака",
-            "A full crew of high level Pokémon superheats it",
-            "Полная бригада покемонов высокого уровня раскаляет его до предела",
+            "That is its limit, and a boiler gets only passive heat, until you set a Blaze Burner into it",
+            "Это его предел, а котлу достаётся лишь пассивный нагрев, пока вы не вставите в очаг горелку всполоха",
+            "Now a boiler gets the full heat, and a full crew of high level superheats the hearth. Superheating takes twice the berries",
+            "Теперь котёл получает полное тепло, а полная бригада высокого уровня раскаляет очаг до предела. На перегрев уходит вдвое больше ягод",
             "Berries work as in the Poké Dynamo: a hungry crew has half the power",
             "Ягоды работают как у Поке-динамо: у голодной бригады половина силы",
             "A redstone signal puts the fire out",
             "Сигнал редстоуна гасит огонь");
+
+    /** 1.3.0: only registered with Create: New Age. The numbers are checked in PokeHearthGameTests. */
+    public static final Scene PONDER_POKE_HEARTH_PIPES = scene("poke_hearth_pipes", "Heat Pipes on a Poké Hearth", "Тепловые трубы на Поке-очаге",
+            "A Heat Pipe of Create: New Age standing on a Poké Hearth takes its heat, as it does from a Blaze Burner",
+            "Тепловая труба из Create: New Age, стоящая на Поке-очаге, берёт его тепло, как от горелки всполоха",
+            "Without a burner the hearth only warms it: about 5 degrees a second, however strong the crew is",
+            "Без горелки очаг её лишь подогревает: около 5 градусов в секунду, какой бы сильной ни была бригада",
+            "With a Blaze Burner set in, the pipe gains about 23 degrees a second",
+            "Со вставленной горелкой всполоха труба получает около 23 градусов в секунду",
+            "A superheating hearth gives about 41 degrees a second",
+            "Раскалённый до предела очаг даёт около 41 градуса в секунду",
+            "Pipes carry the heat on. A Stirling Engine takes it only from a pipe below",
+            "Трубы несут тепло дальше. Двигатель Стирлинга берёт его только от трубы под собой",
+            "The engine burns 50 degrees a second or more. One superheating hearth turns it with short breaks, two keep it going",
+            "Двигатель тратит от 50 градусов в секунду. Один раскалённый очаг крутит его с короткими перерывами, два — без остановки");
 
     public static final Scene PONDER_POKE_WATER = scene("poke_water", "Water and Ice by Pokémon", "Вода и лёд от покемонов",
             "Water Pokémon tied to a Pasture fill a Poké Spring placed against it",
@@ -274,8 +291,8 @@ public final class FmTexts {
             "Оба работают на ягодах. Собирайте их механическими комбайнами и подводите к шлюзам",
             "Water Pokémon fill the spring, and a Mechanical Pump lifts the water into the boiler",
             "Водные покемоны наполняют родник, а механическая помпа поднимает воду в котёл",
-            "Fire Pokémon heat it. A crew that burns like a Blaze Burner gives one level of the boiler",
-            "Огненные покемоны греют его. Бригада, которая греет как горящая горелка всполоха, даёт один уровень котла",
+            "Fire Pokémon heat it. With a Blaze Burner set into the hearth, a crew that burns like one gives one level of the boiler",
+            "Огненные покемоны греют его. Если в очаг вставлена горелка всполоха, бригада, которая греет как горящая горелка, даёт один уровень котла",
             "Each level also needs four tanks and 10 mB of water per tick. A crew of about level 50 brings water for four levels",
             "Каждому уровню нужны ещё четыре бака и 10 мВ воды в тик. Бригада примерно 50 уровня даёт воду на четыре уровня",
             "One level carries up to 16384 SU, far more than a Poké Dynamo",
@@ -314,7 +331,7 @@ public final class FmTexts {
             "Передатчик информации на чане показывает статус, ход варки и воду, так что датчик может дождаться результата");
 
     public static final List<Scene> PONDER_SCENES = List.of(PONDER_BASICS, PONDER_LEVERS, PONDER_SCRAP_LOOP, PONDER_STAMP_PRESS,
-            PONDER_APOTHECARY_VAT, PONDER_VAT_LOGISTICS, PONDER_POKE_DYNAMO, PONDER_POKE_TREADMILL, PONDER_POKE_HEARTH, PONDER_POKE_WATER, PONDER_POKE_GENERATOR,
+            PONDER_APOTHECARY_VAT, PONDER_VAT_LOGISTICS, PONDER_POKE_DYNAMO, PONDER_POKE_TREADMILL, PONDER_POKE_HEARTH, PONDER_POKE_HEARTH_PIPES, PONDER_POKE_WATER, PONDER_POKE_GENERATOR,
             PONDER_BALL_LINE, PONDER_HARVEST, PONDER_LOGISTICS, PONDER_MACHINES, PONDER_TM_MACHINE, PONDER_TRAIN_CONDUCTOR, PONDER_POKE_FARM);
 
     private FmTexts() {
@@ -545,6 +562,7 @@ public final class FmTexts {
         FmLang.both(key("hint.copper_base"), "mix it with a block of copper and a shaft", "смешать с блоком меди и валом");
         FmLang.both(key("hint.base"), "assemble a mechanism from it on a belt", "собрать из неё механизм на конвейере");
         FmLang.both(key("hint.copper_core"), "on a belt: lava, then water from Spouts, then a Press", "на конвейере: лава и вода из дозаторов, затем пресс");
+        FmLang.both(key("hint.charged_raidite"), "make cheers from it on a belt or Wishing Pieces in Mechanical Crafters", "собрать из него крики на конвейере или осколки желаний в механических сборщиках");
         FmLang.both(key("hint.copper_mechanism"), "press it with two coloured lids over a Basin", "соединить с двумя цветными крышками прессом над чашей");
         FmLang.both(key("hint.mechanism"), "assemble a ball from it on a belt", "собрать из него шар на конвейере");
         FmLang.both(key("hint.ancient_mechanism"), "assemble an ancient ball from it on a belt", "собрать из него древний шар на конвейере");
@@ -606,6 +624,10 @@ public final class FmTexts {
         FmLang.both(key("goggles.workers.heat.heated"), "Heats like a lit Blaze Burner", "Греет как горящая горелка");
         FmLang.both(key("goggles.workers.heat.superheated"), "Heats like a seething Blaze Burner", "Греет как раскалённая горелка");
         FmLang.both(key("goggles.workers.heat.next"), "Power %1$s, next level from %2$s", "Сила %1$s, следующая ступень с %2$s");
+        FmLang.both(key("goggles.workers.burner"), "A Blaze Burner is set in", "Горелка всполоха вставлена");
+        FmLang.both(key("goggles.workers.superheat_appetite"), "Superheating takes %1$s times the berries", "На перегрев ягод уходит в %1$s раза больше");
+        FmLang.both(key("goggles.workers.needs_burner"), "Set a Blaze Burner in to superheat", "Для перегрева вставьте горелку всполоха");
+        FmLang.both(key("goggles.workers.needs_burner.boiler"), "Without it a boiler gets only passive heat", "Без неё котлу достаётся лишь пассивный нагрев");
         FmLang.both(key("advancement.workers.root"), "Pokémon on the Payroll", "Покемоны на зарплате");
         FmLang.both(key("advancement.workers.root.description"), "Get a block for Pokémon to work at", "Получите блок, у которого работают покемоны");
         FmLang.both(key("advancement.workers.full_crew"), "Four in Harness", "Четверо в упряжке");
@@ -615,7 +637,7 @@ public final class FmTexts {
         FmLang.both(key("advancement.workers.favourite"), "Employee Benefits", "Соцпакет");
         FmLang.both(key("advancement.workers.favourite.description"), "Feed a crew a berry that somebody in it loves by nature", "Дайте бригаде ягоду, которую кто-то в ней любит по характеру");
         FmLang.both(key("advancement.workers.hot_shift"), "Hot Shift", "Горячая смена");
-        FmLang.both(key("advancement.workers.hot_shift.description"), "Superheat a Poké Hearth", "Раскалите Поке-очаг до предела");
+        FmLang.both(key("advancement.workers.hot_shift.description"), "Superheat a Poké Hearth with a Blaze Burner set into it", "Вставьте в Поке-очаг горелку всполоха и раскалите его до предела");
         FmLang.both(key("advancement.workers.first_ice"), "Cold Shift", "Холодная смена");
         FmLang.both(key("advancement.workers.first_ice.description"), "Let Ice Pokémon make the first block of ice in your Poké Freezer", "Пусть ледяные покемоны сделают первый лёд в вашем Поке-морозильнике");
         FmLang.both(key("advancement.workers.live_wire"), "Live Wire", "Под напряжением");
@@ -648,11 +670,13 @@ public final class FmTexts {
                         + "примерно 50 уровня — около 5 секунд. Лёд забирайте пустой рукой или шлюзом. Жёрнов мелет его в снежки. Ягоды работают как у Поке-динамо.");
         FmLang.both(INFO_POKE_HEARTH,
                 "Place it against a Pasture and under a boiler, a Basin or the Apothecary Vat: up to four Fire Pokémon heat it. Level and "
-                        + "base Special Attack decide the heat: a crew of about level 45 heats like a lit Blaze Burner, about level 90 like a "
-                        + "seething one, a weaker one only passively. Berries work as in the Poké Dynamo; a hungry crew has half the power.",
+                        + "base Special Attack decide the heat: a crew of about level 45 heats like a lit Blaze Burner, a weaker one only "
+                        + "passively. Right-click it with a Blaze Burner to set it in: only then a boiler gets more than passive heat, and a crew "
+                        + "of about level 90 superheats, for twice the berries. Berries work as in the Poké Dynamo; a hungry crew has half the power.",
                 "Поставьте вплотную к пастбищу и под котёл, чашу или Аптечный чан: до четырёх огненных покемонов греют его. Уровень и "
-                        + "базовая спец. атака решают силу: бригада примерно 45 уровня греет как горящая горелка всполоха, примерно 90 — как "
-                        + "раскалённая, слабее — только пассивно. Ягоды работают как у Поке-динамо; у голодной бригады половина силы.");
+                        + "базовая спец. атака решают силу: бригада примерно 45 уровня греет как горящая горелка всполоха, слабее — только "
+                        + "пассивно. Вставьте горелку всполоха правым кликом: только с ней котёл получает больше пассивного нагрева, а бригада примерно "
+                        + "90 уровня раскаляет очаг до предела, но ест вдвое больше ягод. Ягоды работают как у Поке-динамо; у голодной бригады половина силы.");
         FmLang.both(INFO_POKE_DYNAMO,
                 "Place it against a Pasture: up to four Fighting, Ground, Rock or Steel Pokémon from it turn the shaft at 32 RPM. "
                         + "Level, type and base Attack decide how much stress they carry. Berries (by hand, funnel or Mechanical Arm) "

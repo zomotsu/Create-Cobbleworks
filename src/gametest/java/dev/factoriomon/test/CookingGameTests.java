@@ -127,7 +127,8 @@ public final class CookingGameTests {
         }
         // 0.7.1: Cobblemon's brewing stand is the other half of the same switch: its 27 recipes exist only in POT
         int stand = manager.getAllRecipesFor(CobblemonRecipeTypes.INSTANCE.getBREWING_STAND()).size();
-        check(h, create ? stand == 0 : stand >= 27, "brewing stand recipes " + stand + " in " + FmConfig.cookingMode());
+        check(h, create ? stand == 0 : stand >= (FmConfig.heldItemMode() == dev.factoriomon.config.HeldItemMode.CREATE ? 26 : 27), // held items on Create: no Throat Spray
+                 "brewing stand recipes " + stand + " in " + FmConfig.cookingMode());
         check(h, manager.byKey(ResourceLocation.parse("cobblemon:brewing_stand/potion_in_brewing_stand")).isPresent() == !create,
                 "the stand's Potion recipe in " + FmConfig.cookingMode());
         check(h, CobblemonPots.brewingStandRecipesLoaded(manager) == !create, "brewingStandRecipesLoaded");
@@ -271,7 +272,8 @@ public final class CookingGameTests {
     // Helpers
 
     private static boolean isCooking(String path) {
-        return path.equals("mixing/apricorn_caramel") || path.contains("exp_candy") || path.endsWith("_candy")
+        return path.equals("mixing/apricorn_caramel") || path.contains("exp_candy")
+                || path.endsWith("_candy") && !path.contains("/held_item/")
                 || path.endsWith("revive") || path.endsWith("_sweet") || path.equals("mixing/whipped_dream")
                 || path.equals("mixing/fresh_start_mochi") || path.equals("mixing/medicinal_brew")
                 || path.equals("mixing/fine_remedy") || path.startsWith("mixing/superb_remedy")

@@ -200,9 +200,9 @@ public final class FmBlocks {
                         case SMOULDERING -> "embers";
                         case FADING, KINDLED -> "lit";
                         case SEETHING -> "seething";
-                    })))
+                    } + (state.getValue(PokeHearthBlock.BURNER) ? "_burner" : ""))))
                     .build()))
-            .onRegister(block -> BoilerHeater.REGISTRY.register(block, BoilerHeater.BLAZE_BURNER))
+            .onRegister(block -> BoilerHeater.REGISTRY.register(block, PokeHearthBlock::boilerHeat))
             .lang("Poké Hearth")
             .item()
             .model((c, p) -> p.withExistingParent(c.getName(), FactorioMon.id("block/poke_hearth/lit")))
