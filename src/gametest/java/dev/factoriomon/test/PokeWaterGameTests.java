@@ -4,6 +4,9 @@ import com.cobblemon.mod.common.CobblemonItems;
 import com.cobblemon.mod.common.block.entity.PokemonPastureBlockEntity;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
+import com.simibubi.create.content.processing.basin.BasinBlockEntity;
+import com.simibubi.create.content.processing.basin.BasinRecipe;
+import dev.factoriomon.FactorioMon;
 import dev.factoriomon.config.FmConfig;
 import dev.factoriomon.config.VatPowerSource;
 import dev.factoriomon.content.vat.ApothecaryVatBlockEntity;
@@ -30,6 +33,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 import java.util.UUID;
 
@@ -48,6 +52,26 @@ public final class PokeWaterGameTests {
         for (int i = 0; i < 4; i++) {
             PokeDynamoGameTests.send(h, pasture, owner, pokemon);
         }
+    }
+
+    /** Ice and a bucket of lava in a real Basin without heat make obsidian; half a bucket does not. */
+    @GameTest(template = "empty")
+    public static void iceAndLavaMakeObsidian(GameTestHelper h) {
+        var holder = h.getLevel().getRecipeManager().byKey(FactorioMon.id("mixing/obsidian_from_ice"));
+        h.assertTrue(holder.isPresent(), "the recipe is not loaded");
+        var recipe = holder.orElseThrow().value();
+        h.setBlock(POS, AllBlocks.BASIN.getDefaultState());
+        BasinBlockEntity basin = (BasinBlockEntity) h.getBlockEntity(POS);
+        var items = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(POS), Direction.UP);
+        var tanks = h.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, h.absolutePos(POS), Direction.UP);
+        h.assertTrue(ItemHandlerHelper.insertItem(items, new ItemStack(Items.ICE), false).isEmpty(), "the basin refused the ice");
+        tanks.fill(new FluidStack(Fluids.LAVA, 500), FluidAction.EXECUTE);
+        h.assertFalse(BasinRecipe.match(basin, recipe), "obsidian from half a bucket of lava");
+        tanks.fill(new FluidStack(Fluids.LAVA, 500), FluidAction.EXECUTE);
+        h.assertTrue(BasinRecipe.match(basin, recipe) && BasinRecipe.apply(basin, recipe), "no obsidian from ice and lava");
+        h.assertTrue(basin.getOutputInventory().getStackInSlot(0).is(Items.OBSIDIAN), "made " + basin.getOutputInventory().getStackInSlot(0));
+        h.assertTrue(basin.getInputInventory().getStackInSlot(0).isEmpty(), "the ice was not used up");
+        h.succeed();
     }
 
     private static void click(GameTestHelper h, Player player) {

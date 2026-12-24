@@ -528,8 +528,8 @@ public final class FmConfig {
                     "How many Pokémon can work at one block.", "Сколько покемонов может работать у одного блока.");
             heading("workers.suPerLevel", "Power and berries", "Сила и ягоды");
             workersSuPerLevel = number(b, "workers.suPerLevel", w.suPerLevel(), 0.1, 100.0, "Power per level", "Сила за уровень",
-                    "Power a Pokémon gives for each level, before its type and stats. For the Dynamo 1 power is 1 SU, for the Treadmill 1.5 SU; a Water Wheel gives 256 SU.",
-                    "Сколько силы даёт покемон за каждый уровень, без учёта типа и характеристик. У динамо 1 сила это 1 ен, у дорожки 1,5 ен; водяное колесо даёт 256 ен.");
+                    "Power a Pokémon gives for each level, before its type and stats. For the Dynamo 1 power is 1.25 SU, for the Treadmill 1.5 SU; a Water Wheel gives 256 SU.",
+                    "Сколько силы даёт покемон за каждый уровень, без учёта типа и характеристик. У динамо 1 сила это 1,25 ен, у дорожки 1,5 ен; водяное колесо даёт 256 ен.");
             workersTeamworkMultiplier = number(b, "workers.teamworkMultiplier", w.teamworkMultiplier(), 1.0, 4.0, "Same species bonus, ×", "Бонус одного вида, ×",
                     "Power of a full crew of one species. 1: no bonus.", "Сила полной бригады из одного вида. 1: без бонуса.");
             workersHungryMultiplier = number(b, "workers.hungryMultiplier", w.hungryMultiplier(), 0.0, 1.0, "Power without berries, ×", "Сила без ягод, ×",

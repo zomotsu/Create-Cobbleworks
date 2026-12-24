@@ -30,34 +30,34 @@ class WorkerMathTest {
     private static List<Candidate> crew(String... names) {
         List<Candidate> crew = new ArrayList<>();
         for (String name : names) {
-            crew.add(new Candidate(new UUID(1, crew.size()), name, 50, "", TURNS)); // 200 SU each
+            crew.add(new Candidate(new UUID(1, crew.size()), name, 50, "", TURNS)); // 250 SU each
         }
         return crew;
     }
 
     @Test
     void hungerAndTeamwork() {
-        assertEquals(800, WorkerMath.total(crew("a", "a", "a", "b"), Job.TURNING, true, S));
-        assertEquals(400, WorkerMath.total(crew("a", "a", "a", "b"), Job.TURNING, false, S));
-        assertEquals(880, WorkerMath.total(crew("a", "a", "a", "a"), Job.TURNING, true, S));
-        assertEquals(440, WorkerMath.total(crew("a", "a", "a", "a"), Job.TURNING, false, S));
-        assertEquals(600, WorkerMath.total(crew("a", "a", "a"), Job.TURNING, true, S)); // not a full crew
+        assertEquals(1000, WorkerMath.total(crew("a", "a", "a", "b"), Job.TURNING, true, S));
+        assertEquals(500, WorkerMath.total(crew("a", "a", "a", "b"), Job.TURNING, false, S));
+        assertEquals(1100, WorkerMath.total(crew("a", "a", "a", "a"), Job.TURNING, true, S));
+        assertEquals(550, WorkerMath.total(crew("a", "a", "a", "a"), Job.TURNING, false, S));
+        assertEquals(750, WorkerMath.total(crew("a", "a", "a"), Job.TURNING, true, S)); // not a full crew
         assertEquals(0, WorkerMath.total(List.of(), Job.TURNING, true, S));
         WorkerMath.Settings solo = new WorkerMath.Settings(true, 4, 1, 0.5, 1.1, 5, 1.5, 800, 1600, 20, 4000, 20, true, true, 1.75, true);
-        assertEquals(200, WorkerMath.total(crew("a"), Job.TURNING, true, solo)); // one Pokémon is not a team
+        assertEquals(250, WorkerMath.total(crew("a"), Job.TURNING, true, solo)); // one Pokémon is not a team
     }
 
     @Test
     void valuesOfThePlan() {
-        assertEquals(97, stress(25, List.of("fighting"), 80));    // Machop
-        assertEquals(250, stress(50, List.of("fighting"), 130));  // Machamp
-        assertEquals(500, stress(100, List.of("fighting"), 130));
-        assertEquals(333, stress(100, List.of("ground"), 55));    // Diglett
+        assertEquals(122, stress(25, List.of("fighting"), 80));    // Machop
+        assertEquals(313, stress(50, List.of("fighting"), 130));  // Machamp
+        assertEquals(625, stress(100, List.of("fighting"), 130));
+        assertEquals(417, stress(100, List.of("ground"), 55));    // Diglett
     }
 
     @Test
     void bestTypeCountsAndOthersDoNotWork() {
-        assertEquals(400, stress(100, List.of("steel", "ground"), 85)); // Steelix
+        assertEquals(500, stress(100, List.of("steel", "ground"), 85)); // Steelix
         assertEquals(1.0, WorkerMath.typeFactor(Job.TURNING, List.of("rock", "ground")));
         assertEquals(0.75, WorkerMath.typeFactor(Job.TURNING, List.of("rock")));
         assertEquals(0, stress(100, List.of("fire", "flying"), 200));
@@ -88,7 +88,7 @@ class WorkerMathTest {
             }
         }
         assertEquals(List.of(4, 4, 2, 0), List.of(sizes[0], sizes[1], sizes[2], sizes[3]));
-        assertTrue(WorkerMath.assign(FOUR, all, S).getFirst().stream().allMatch(c -> c.power(Job.TURNING, S) == 200));
+        assertTrue(WorkerMath.assign(FOUR, all, S).getFirst().stream().allMatch(c -> c.power(Job.TURNING, S) == 250));
     }
 
     @Test

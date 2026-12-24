@@ -151,6 +151,9 @@ public final class FmRecipeMatrix {
         // Ice of the freezer as snowballs: Casteliacone, snow blocks for the next freezer
         put("milling/snowball_from_ice", time(processing("create:milling", array(item("minecraft:ice")),
                 array(result("minecraft:snowball", 4, 1f))), 100));
+        // Steady work for the ice: obsidian without pouring lava and water in the world, one block for a bucket of lava as in vanilla
+        put("mixing/obsidian_from_ice", processing("create:mixing",
+                array(item("minecraft:ice"), fluid("minecraft:lava", 1000)), array(result("minecraft:obsidian"))));
         put("crafting/poke_hearth", shaped(fm("poke_hearth"), 1,
                 new String[]{"III", "BFB", "BCB"}, "I", "minecraft:iron_bars", "B", "minecraft:bricks", "F", "minecraft:campfire",
                 "C", "create:andesite_casing"));

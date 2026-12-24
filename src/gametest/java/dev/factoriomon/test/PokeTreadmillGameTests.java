@@ -126,7 +126,7 @@ public final class PokeTreadmillGameTests {
                 .thenSucceed();
     }
 
-    /** The dynamo keeps what it had in 1.1.0; the treadmill takes from the rest. */
+    /** The dynamo chooses first, as in 1.1.0; the treadmill takes from the rest. */
     @GameTest(template = "empty", timeoutTicks = 300)
     public static void theDynamoChoosesFirst(GameTestHelper h) {
         UUID owner = UUID.randomUUID();
@@ -136,12 +136,12 @@ public final class PokeTreadmillGameTests {
         PokeDynamoGameTests.send(h, pasture, owner, "machamp level=50");
         h.startSequence()
                 .thenIdle(SETTLE).thenExecute(() -> {
-                    h.assertTrue(dynamo.totalStress() == 250, "dynamo " + dynamo.totalStress());
+                    h.assertTrue(dynamo.totalStress() == 313, "dynamo " + dynamo.totalStress());
                     stress(h, treadmill, 0);
                     PokeDynamoGameTests.send(h, pasture, owner, "jolteon level=50");
                 })
                 .thenIdle(SETTLE).thenExecute(() -> {
-                    h.assertTrue(dynamo.totalStress() == 250, "dynamo " + dynamo.totalStress());
+                    h.assertTrue(dynamo.totalStress() == 313, "dynamo " + dynamo.totalStress());
                     stress(h, treadmill, 375);
                 })
                 .thenSucceed();

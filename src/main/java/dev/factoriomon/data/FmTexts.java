@@ -188,8 +188,8 @@ public final class FmTexts {
             "Баку сверху он отдаёт воду сам. Трубы и вёдра берут её с любой стороны",
             "In a Poké Freezer Ice Pokémon turn water into ice, 1000 mB for each block",
             "В Поке-морозильнике ледяные покемоны превращают воду в лёд, по 1000 мВ на блок",
-            "Take the ice with an empty hand or a funnel",
-            "Лёд забирайте пустой рукой или шлюзом",
+            "Take the ice with an empty hand or a funnel. In a Mixer, ice and 1000 mB of lava make obsidian",
+            "Лёд забирайте пустой рукой или шлюзом. В миксере лёд и 1000 мВ лавы дают обсидиан",
             "Both want berries, and both rest on a redstone signal, as the Poké Dynamo does",
             "Обоим нужны ягоды, и оба отдыхают по сигналу редстоуна, как и Поке-динамо");
 
@@ -665,9 +665,9 @@ public final class FmTexts {
                         + "быстрее, берут её и машины Create: New Age и других модов на FE. Ягоды работают как у Поке-динамо.");
         FmLang.both(INFO_POKE_FREEZER,
                 "Place it against a Pasture and bring water: up to four Ice Pokémon turn every 1000 mB into a block of ice, a crew of about "
-                        + "level 50 in about 5 seconds. Take the ice with an empty hand or a funnel. A Millstone grinds it into snowballs. Berries work as in the Poké Dynamo.",
+                        + "level 50 in about 5 seconds. Take the ice with an empty hand or a funnel. A Mixer makes obsidian from a block of it and 1000 mB of lava, a Millstone grinds it into snowballs. Berries work as in the Poké Dynamo.",
                 "Поставьте вплотную к пастбищу и подведите воду: до четырёх ледяных покемонов превращают каждые 1000 мВ в блок льда, бригада "
-                        + "примерно 50 уровня — около 5 секунд. Лёд забирайте пустой рукой или шлюзом. Жёрнов мелет его в снежки. Ягоды работают как у Поке-динамо.");
+                        + "примерно 50 уровня — около 5 секунд. Лёд забирайте пустой рукой или шлюзом. Миксер делает обсидиан из блока льда и 1000 мВ лавы, жёрнов мелет лёд в снежки. Ягоды работают как у Поке-динамо.");
         FmLang.both(INFO_POKE_HEARTH,
                 "Place it against a Pasture and under a boiler, a Basin or the Apothecary Vat: up to four Fire Pokémon heat it. Level and "
                         + "base Special Attack decide the heat: a crew of about level 45 heats like a lit Blaze Burner, a weaker one only "

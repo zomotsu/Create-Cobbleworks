@@ -121,16 +121,16 @@ public final class PokeDynamoGameTests {
                     send(h, pasture, owner, "charizard level=100");
                 })
                 .thenIdle(SETTLE).thenExecute(() -> {
-                    stress(h, dynamo, 250);
+                    stress(h, dynamo, 313);
                     send(h, pasture, owner, "machop level=50");
                 })
                 .thenIdle(SETTLE).thenExecute(() -> {
-                    stress(h, dynamo, 444);
+                    stress(h, dynamo, 556);
                     // Recalled by the player
                     pasture.getTetheredPokemon().removeIf(t -> t.getPokemon().getSpecies().getName().equals("Machamp"));
                 })
                 .thenIdle(SETTLE).thenExecute(() -> {
-                    stress(h, dynamo, 194);
+                    stress(h, dynamo, 243);
                     h.setBlock(PASTURE.relative(Direction.EAST).above(), Blocks.REDSTONE_BLOCK);
                 })
                 .thenIdle(3).thenExecute(() -> {
@@ -138,7 +138,7 @@ public final class PokeDynamoGameTests {
                     h.setBlock(PASTURE.relative(Direction.EAST).above(), Blocks.AIR);
                 })
                 .thenIdle(3).thenExecute(() -> {
-                    stress(h, dynamo, 194);
+                    stress(h, dynamo, 243);
                     h.setBlock(PASTURE, Blocks.AIR);
                 })
                 .thenIdle(SETTLE).thenExecute(() -> stress(h, dynamo, 0))
@@ -172,7 +172,7 @@ public final class PokeDynamoGameTests {
             CompoundTag tag = dynamo.saveWithFullMetadata(h.getLevel().registryAccess());
             PokeDynamoBlockEntity copy = new PokeDynamoBlockEntity(dynamo.getType(), dynamo.getBlockPos(), dynamo.getBlockState());
             copy.loadWithComponents(tag, h.getLevel().registryAccess());
-            h.assertTrue(copy.crew().workers().equals(dynamo.crew().workers()) && copy.totalStress() == 250, "loaded crew " + copy.crew().workers());
+            h.assertTrue(copy.crew().workers().equals(dynamo.crew().workers()) && copy.totalStress() == 313, "loaded crew " + copy.crew().workers());
             h.assertTrue(copy.crew().isFed() && copy.crew().berries() == 15 && dynamo.crew().berries() == 15, "berries " + copy.crew().berries() + " of " + dynamo.crew().berries());
         }).thenSucceed();
     }
@@ -190,15 +190,15 @@ public final class PokeDynamoGameTests {
         tag.putInt("FoodTicks", 2 * SETTLE);
         dynamo.loadWithComponents(tag, h.getLevel().registryAccess());
         h.startSequence()
-                .thenIdle(SETTLE).thenExecute(() -> stress(h, dynamo, 250))
+                .thenIdle(SETTLE).thenExecute(() -> stress(h, dynamo, 313))
                 .thenIdle(2 * SETTLE).thenExecute(() -> {
-                    stress(h, dynamo, 125);
+                    stress(h, dynamo, 157);
                     h.assertTrue(dynamo.getBlockState().getAnalogOutputSignal(h.getLevel(), dynamo.getBlockPos()) == 0, "comparator on an empty store");
                     h.assertTrue(handler.insertItem(0, new ItemStack(Items.APPLE), false).getCount() == 1, "an apple went in");
                     h.assertTrue(handler.insertItem(0, berries(1), false).isEmpty(), "automation could not insert a berry");
                 })
                 .thenIdle(3).thenExecute(() -> {
-                    stress(h, dynamo, 250);
+                    stress(h, dynamo, 313);
                     h.assertTrue(dynamo.crew().berries() == 0, "the berry was not eaten");
                     handler.insertItem(0, berries(2), false);
                     h.assertTrue(handler.extractItem(0, 1, false).isEmpty(), "automation took a berry out");
@@ -217,7 +217,7 @@ public final class PokeDynamoGameTests {
         // The shaft of the Calibrator is at its back
         h.setBlock(pos.south(), FmBlocks.BALL_CALIBRATOR.getDefaultState().setValue(CalibratorBlock.HORIZONTAL_FACING, Direction.SOUTH));
         double load = FmConfig.calibrator().stressLight() * WorkerMath.RPM;
-        send(h, pasture, UUID.randomUUID(), "machamp level=" + (int) Math.ceil(load * 1.2 / 5)); // 5 SU per level when fed
+        send(h, pasture, UUID.randomUUID(), "machamp level=" + (int) Math.ceil(load * 1.2 / 6.25)); // 6.25 SU per level when fed
         h.startSequence()
                 .thenIdle(SETTLE).thenExecute(() -> {
                     h.assertTrue(dynamo.isOverStressed() && dynamo.getSpeed() == 0, "not overstressed: " + dynamo.totalStress() + " SU for " + load);
@@ -241,15 +241,15 @@ public final class PokeDynamoGameTests {
         float[] before = new float[1];
         h.startSequence()
                 .thenIdle(SETTLE).thenExecute(() -> {
-                    stress(h, dynamo, 1100);
+                    stress(h, dynamo, 1377);
                     Object[] args = ((TranslatableContents) DisplayValues.workers(dynamo).getContents()).getArgs();
-                    h.assertTrue(args[0].equals(1100) && args[1].equals(4), "display " + List.of(args));
+                    h.assertTrue(args[0].equals(1377) && args[1].equals(4), "display " + List.of(args));
                     before[0] = dynamo.getSpeed();
                     dynamo.direction().setValue(1);
                 })
                 .thenIdle(5).thenExecute(() -> {
                     h.assertTrue(dynamo.getSpeed() == -before[0], "speed " + dynamo.getSpeed() + " after " + before[0]);
-                    stress(h, dynamo, 1100);
+                    stress(h, dynamo, 1377);
                 })
                 .thenSucceed();
     }
@@ -310,14 +310,14 @@ public final class PokeDynamoGameTests {
         FileBackedPokemonStoreFactory<?> factory = fileFactory(h);
         h.startSequence()
                 .thenIdle(SETTLE).thenExecute(() -> {
-                    stress(h, dynamo, 250);
+                    stress(h, dynamo, 313);
                     factory.save(pc(h, owner), h.getLevel().registryAccess());
                 })
                 .thenIdle(60).thenExecute(() -> {
                     evict(h, factory, owner);
                     dynamo.crew().refresh();
                     h.assertTrue(!inMemory(factory, owner), "the dynamo opened the PC of an offline owner");
-                    stress(h, dynamo, 250);
+                    stress(h, dynamo, 313);
                     Pokemon after = pasture.getTetheredPokemon().getFirst().getPokemon();
                     h.assertTrue(after != null, "the PC of an offline owner did not load");
                     h.assertTrue(after != before, "still the object from memory, the test proves nothing");
@@ -325,7 +325,7 @@ public final class PokeDynamoGameTests {
                 })
                 .thenIdle(3 * SETTLE).thenExecute(() -> {
                     h.assertTrue(pasture.getTetheredPokemon().size() == 1, "the Pasture let the Pokémon go");
-                    stress(h, dynamo, 250);
+                    stress(h, dynamo, 313);
                 })
                 .thenSucceed();
     }
@@ -347,14 +347,14 @@ public final class PokeDynamoGameTests {
         h.assertTrue(pasture.tether(player, pokemon, Direction.NORTH), "tether() refused");
         h.startSequence()
                 .thenIdle(SETTLE).thenExecute(() -> {
-                    stress(h, dynamo, 333);
+                    stress(h, dynamo, 417);
                     Cobblemon.INSTANCE.getStorage().onPlayerDisconnect(player);
                     // Cobblemon writes the PC in the background; test ticks have no pauses, a real server does
                     sleep(1000);
                 })
                 .thenIdle(2 * SETTLE).thenExecute(() -> {
                     h.assertTrue(pasture.getTetheredPokemon().size() == 1, "released at logout");
-                    stress(h, dynamo, 333);
+                    stress(h, dynamo, 417);
                     pasture.onBroken();
                 })
                 .thenSucceed();

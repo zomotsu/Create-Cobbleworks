@@ -17,6 +17,12 @@ public final class WorkerMath {
     /** 1.3.0: the one runner of a treadmill, which takes a whole side of the Pasture, against a worker of the dynamo. */
     public static final double RUNNER_STRENGTH = 1.5;
 
+    /**
+     * After 1.3.0: a worker of the dynamo. Of the 159 species that fit both blocks, 153 gave no more here than on a treadmill;
+     * at 1.25 a full crew of one species comes close to four runners (482 SU x 1.1 against 583 each, mean of final evolutions at level 100).
+     */
+    public static final double DYNAMO_STRENGTH = 1.25;
+
     /** What a block needs its Pokémon for, with the types that can do it. */
     public enum Job {
         /** Poké Dynamo: turns a shaft; judged by Attack. */
@@ -47,7 +53,7 @@ public final class WorkerMath {
 
         /** What the same skill is worth in this job. */
         public double strength() {
-            return this == RUNNING ? RUNNER_STRENGTH : 1.0;
+            return this == RUNNING ? RUNNER_STRENGTH : this == TURNING ? DYNAMO_STRENGTH : 1.0;
         }
 
         /** Its power is a stress capacity. */
