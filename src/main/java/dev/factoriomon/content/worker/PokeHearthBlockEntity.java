@@ -1,9 +1,11 @@
 package dev.factoriomon.content.worker;
 
+import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import com.simibubi.create.content.fluids.tank.BoilerData;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
+import dev.factoriomon.client.WorkerStream;
 import dev.factoriomon.config.FmConfig;
 import dev.factoriomon.content.worker.WorkerMath.Job;
 import net.minecraft.ChatFormatting;
@@ -45,6 +47,16 @@ public class PokeHearthBlockEntity extends WorkerBlockEntity {
             level.setBlockAndUpdate(worldPosition, getBlockState().setValue(BlazeBurnerBlock.HEAT_LEVEL, heat));
         }
         super.onCrewChanged();
+    }
+
+    @Override
+    protected boolean showsLeader() {
+        return true;
+    }
+
+    @Override
+    protected void stream(PokemonEntity leader) {
+        WorkerStream.fire(leader, worldPosition, getBlockState().getValue(BlazeBurnerBlock.HEAT_LEVEL));
     }
 
     @Override

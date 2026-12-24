@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.1
+
+### Fire and water you can see
+
+- The first of a Fire crew stands in front of the Poké Hearth and breathes fire at it. The flames follow the heat: small, full, and blue when it superheats.
+- The first of a Water crew stands in front of the Poké Spring and sprays water at it while the tank fills.
+- It needs firm ground and free room at a side of the block. Without room it works out of sight, as before. So do swimmers, floaters and Pokémon wider than 2.5 blocks.
+- Fire and water are only particles: nothing burns and nothing gets wet. Heat, water and berries are the same as in 1.2.0.
+- `workers.visible` now switches this off as well.
+
 ## 1.2.0
 
 ### Poké Treadmill

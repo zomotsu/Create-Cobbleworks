@@ -48,14 +48,22 @@ public final class WorkStation {
 
     /** Whether it can be shown. One that cannot still works, just out of sight. */
     public static boolean canHold(PokemonEntity pokemon, Vec3 place) {
+        return canHold(pokemon, place, FmConfig.workers().treadmillMaxWidth());
+    }
+
+    public static boolean canHold(PokemonEntity pokemon, Vec3 place, double maxWidth) {
         return pokemon.isAlive() && !pokemon.isRemoved() && pokemon.getBattleId() == null && !pokemon.isBusy() && !pokemon.isPassenger()
-                && !pokemon.isVehicle() && pokemon.getBbWidth() <= FmConfig.workers().treadmillMaxWidth() && pokemon.getTethering() != null
+                && !pokemon.isVehicle() && pokemon.getBbWidth() <= maxWidth && pokemon.getTethering() != null
                 && pokemon.getTethering().getBox().contains(place);
     }
 
     /** Every server tick, after the entities. Null lets go. Returns whether the Pokémon shown is another one than before. */
     public boolean hold(@Nullable PokemonEntity pokemon, Vec3 place, float yaw) {
-        PokemonEntity next = pokemon != null && canHold(pokemon, place) ? pokemon : null;
+        return hold(pokemon, place, yaw, PoseType.WALK, FmConfig.workers().treadmillMaxWidth());
+    }
+
+    public boolean hold(@Nullable PokemonEntity pokemon, Vec3 place, float yaw, PoseType pose, double maxWidth) {
+        PokemonEntity next = pokemon != null && canHold(pokemon, place, maxWidth) ? pokemon : null;
         boolean changed = next != held;
         held = next;
         if (next == null) {
@@ -73,8 +81,8 @@ public final class WorkStation {
         next.setYBodyRot(yaw);
         next.setYHeadRot(yaw);
         ((Worker) next).factoriomon$lease(next.level().getGameTime() + LEASE);
-        if (next.getEntityData().get(PokemonEntity.Companion.getPOSE_TYPE()) != PoseType.WALK) {
-            next.getEntityData().set(PokemonEntity.Companion.getPOSE_TYPE(), PoseType.WALK);
+        if (next.getEntityData().get(PokemonEntity.Companion.getPOSE_TYPE()) != pose) {
+            next.getEntityData().set(PokemonEntity.Companion.getPOSE_TYPE(), pose);
         }
         return changed;
     }

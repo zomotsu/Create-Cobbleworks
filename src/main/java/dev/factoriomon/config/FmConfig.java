@@ -512,9 +512,9 @@ public final class FmConfig {
                     "Power the Poké Generator needs for 1 FE per tick.", "Сколько силы нужно Поке-генератору на 1 FE в тик.");
             workersOffline = flag(b, "workers.workWhenOwnerOffline", w.workWhenOwnerOffline(), "Work while the owner is offline", "Работать без владельца",
                     "Off: Pokémon stop working when their owner leaves the server.", "Выключено: покемоны не работают, когда владельца нет на сервере.");
-            workersVisible = flag(b, "workers.visible", w.visible(), "Show the runner", "Показывать бегуна",
-                    "The Pokémon itself runs on the Poké Treadmill. Off: it works while it strolls around the Pasture.",
-                    "Покемон сам бежит по Поке-дорожке. Выключено: он работает, гуляя у пастбища.");
+            workersVisible = flag(b, "workers.visible", w.visible(), "Show Pokémon at work", "Показывать покемонов за работой",
+                    "A Pokémon runs on the Poké Treadmill, breathes fire at the Poké Hearth, sprays water at the Poké Spring. Off: they work while they stroll around the Pasture.",
+                    "Покемон бежит по Поке-дорожке, пускает огонь в Поке-очаг, льёт воду в Поке-родник. Выключено: они работают, гуляя у пастбища.");
             workersTreadmillMaxWidth = number(b, "workers.treadmillMaxWidth", w.treadmillMaxWidth(), 0.5, 4.0, "Treadmill: widest Pokémon", "Дорожка: самый широкий покемон",
                     "Wider Pokémon (in blocks) do not fit on the Poké Treadmill.", "Покемоны шире этого (в блоках) не помещаются на Поке-дорожку.");
             b.pop();

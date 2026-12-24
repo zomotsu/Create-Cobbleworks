@@ -39,8 +39,10 @@ Place one of these blocks against a Pasture, and its Pokémon start working ther
 - **Poké Spring**: Water Pokémon fill a tank with water.
 - **Poké Freezer**: Ice Pokémon turn water into ice.
 - **Poké Generator**: Electric Pokémon make Forge Energy.
-- **Poké Treadmill** (new in 1.2.0): one Pokémon of any type runs on the belt, where you can see it, and turns a shaft. It
+- **Poké Treadmill**: one Pokémon of any type runs on the belt, where you can see it, and turns a shaft. It
   has to walk on land and fit on the belt; a faster Pokémon gives more power.
+
+The first Pokémon of a Hearth or Spring crew stands at the block and breathes fire or sprays water at it, if it has room there.
 
 Level, type and base stats decide how strong a crew is (on the treadmill the type does not matter), and berries keep it at full strength. Your Pokémon themselves are
 never changed.

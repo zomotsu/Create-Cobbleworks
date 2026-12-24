@@ -219,6 +219,27 @@ public final class WorkerCrew {
         return null;
     }
 
+    /** The first of the crew that finds room in front of the block, away from the Pasture first. */
+    @Nullable
+    public LeaderPost findPost() {
+        PokemonPastureBlockEntity pasture = pasture();
+        if (pasture == null) {
+            return null;
+        }
+        BlockPos toPasture = pasture.getBlockPos().subtract(be.getBlockPos());
+        Direction away = Direction.getNearest(toPasture.getX(), 0, toPasture.getZ()).getOpposite();
+        for (Candidate worker : workers) {
+            for (PokemonPastureBlockEntity.Tethering tethering : pasture.getTetheredPokemon()) {
+                PokemonEntity entity = tethering.getPokemonId().equals(worker.id()) ? entity(tethering) : null;
+                LeaderPost post = entity == null ? null : LeaderPost.find(entity, be.getBlockPos(), away);
+                if (post != null) {
+                    return post;
+                }
+            }
+        }
+        return null;
+    }
+
     @Nullable
     private PokemonEntity entity(PokemonPastureBlockEntity.Tethering tethering) {
         if (be.getLevel().getEntity(tethering.getEntityId()) instanceof PokemonEntity entity && isTethered(entity, tethering)) {
@@ -323,9 +344,13 @@ public final class WorkerCrew {
     /** It goes on the ground and is not wider than the treadmill bears. */
     private static boolean canRun(Pokemon pokemon) {
         var form = pokemon.getForm();
-        var walk = form.getBehaviour().getMoving().getWalk();
-        return walk.getCanWalk() && !walk.getAvoidsLand() // fish "can walk" as well
+        return walksOnLand(pokemon)
                 && form.getHitbox().width() * form.getBaseScale() * pokemon.getEffectiveScale() <= FmConfig.workers().treadmillMaxWidth();
+    }
+
+    static boolean walksOnLand(Pokemon pokemon) {
+        var walk = pokemon.getForm().getBehaviour().getMoving().getWalk();
+        return walk.getCanWalk() && !walk.getAvoidsLand(); // fish "can walk" as well
     }
 
     // Berries

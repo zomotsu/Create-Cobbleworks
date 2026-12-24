@@ -1,5 +1,7 @@
 package dev.factoriomon.content.worker;
 
+import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
+import dev.factoriomon.client.WorkerStream;
 import dev.factoriomon.config.FmConfig;
 import dev.factoriomon.content.worker.WorkerMath.Job;
 import net.minecraft.ChatFormatting;
@@ -56,6 +58,16 @@ public class PokeSpringBlockEntity extends WorkerTankBlockEntity {
             }
         }
         super.work();
+    }
+
+    @Override
+    protected boolean showsLeader() {
+        return true;
+    }
+
+    @Override
+    protected void stream(PokemonEntity leader) {
+        WorkerStream.water(leader, worldPosition, crew().isFed());
     }
 
     @Override

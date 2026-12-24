@@ -11,8 +11,8 @@ Create and Cobblemon are required dependencies. Textures live in `src/main/resou
 | 85 | Create: Cobblemon Balls Overhaul by xKcinnay, unchanged (MIT) |
 | 17 | the same project, modified by Zomotsu (MIT) |
 | 11 | Cobblemon, modified by Zomotsu (MPL-2.0) |
-| 34 | original work of Zomotsu (MIT) |
-| **147** | |
+| 36 | original work of Zomotsu (MIT) |
+| **149** | |
 
 ## Create: Cobblemon Balls Overhaul by xKcinnay
 
