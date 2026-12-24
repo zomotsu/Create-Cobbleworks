@@ -108,7 +108,7 @@ public final class FmTexts {
             "Right-click the Press with the stamp, or craft the two together on a crafting table",
             "ПКМ штампом по прессу — или крафт пресса со штампом на верстаке",
             "Like a Press, it works over a Depot or a Belt",
-            "Как и обычный пресс, он работает над депо или лентой",
+            "Как и обычный пресс, он работает над депо или конвейером",
             "A copper ingot becomes a Stamped Copper Blank. A Mechanical Saw then cuts it into a Copper Ball Base",
             "Медный слиток становится штампованной медной заготовкой. Механическая пила режет её в медную основу шара",
             "It also stamps the sheets of the higher tiers: iron, overcharged golden (brass without Create: New Age) and sturdy",
@@ -144,7 +144,7 @@ public final class FmTexts {
             "The speed is always 32 RPM. A higher level and a higher base Speed give more stress capacity",
             "Скорость вала всегда 32 об/мин. Чем выше уровень и базовая скорость покемона, тем больше запас нагрузки",
             "It wants berries like every worker, by hand, with a funnel or a Mechanical Arm. A hungry runner only walks, at half strength",
-            "Ягоды ему нужны, как всем рабочим: рукой, воронкой или механической рукой. Голодный бегун идёт шагом и работает вполсилы",
+            "Ягоды ему нужны, как всем рабочим: рукой, шлюзом или механической рукой. Голодный бегун идёт шагом и работает вполсилы",
             "A redstone signal gives it a break",
             "Сигнал редстоуна отправляет его на перерыв");
 
@@ -152,11 +152,11 @@ public final class FmTexts {
             "Place the Poké Hearth against a Pasture. Fire Pokémon tied to it keep the fire going",
             "Поставьте Поке-очаг вплотную к пастбищу. Огонь поддерживают привязанные к нему огненные покемоны",
             "It heats what stands on it: a Basin, the Apothecary Vat or the boiler of a Steam Engine",
-            "Он греет то, что стоит сверху: чашу, аптечный чан или котёл паровой машины",
+            "Он греет то, что стоит сверху: чашу, Аптечный чан или котёл парового двигателя",
             "A weak crew only keeps embers: passive heat",
             "Слабая бригада лишь держит угли тлеющими: это пассивный нагрев",
             "A stronger one heats like a lit Blaze Burner. Level and base Special Attack count",
-            "Бригада посильнее греет как горящая горелка Блейза. Важны уровень и базовая спец. атака",
+            "Бригада посильнее греет как горящая горелка всполоха. Важны уровень и базовая спец. атака",
             "A full crew of high level Pokémon superheats it",
             "Полная бригада покемонов высокого уровня раскаляет его до предела",
             "Berries work as in the Poké Dynamo: a hungry crew has half the power",
@@ -191,9 +191,9 @@ public final class FmTexts {
     // 1.1.0: what the mod does without a block of its own: the way of a ball, crops, logistics, machines, a whole farm
     public static final Scene PONDER_BALL_LINE = scene("ball_line", "From Apricorn to Poké Ball", "От априкорна до покебола",
             "A Mechanical Mixer makes 1500 mB of sap from an apricorn and 1000 mB of water. The washed apricorn is left over",
-            "Механический смешиватель делает из априкорна и 1000 мВ воды 1500 мВ априсока. Остаётся промытый априкорн",
+            "Механический смешиватель делает из априкорна и 1000 мВ воды 1500 мВ априсока. Остаётся мытый априкорн",
             "A Mechanical Saw cuts the washed apricorn into two blank lids",
-            "Механическая пила режет промытый априкорн на две пустые крышки",
+            "Механическая пила режет мытый априкорн на две пустые крышки",
             "A Spout coats each lid with 100 mB of sap. A Poké Ball needs a red one and a white one",
             "Дозатор покрывает каждую крышку 100 мВ априсока. Для покебола нужны красная и белая",
             "Fire the wet lids on a campfire, or in the stream of a fan blowing through fire or lava. A furnace does not take them",
@@ -267,7 +267,7 @@ public final class FmTexts {
             "A Display Link reads the charge, the progress of the tank and the number of Pokémon in a Pasture",
             "Передатчик информации считывает заряд, ход работы резервуара и число покемонов на пастбище");
 
-    public static final Scene PONDER_POKE_FARM = scene("poke_farm", "A Steam Engine Run by Pokémon", "Паровая машина на покемонах",
+    public static final Scene PONDER_POKE_FARM = scene("poke_farm", "A Steam Engine Run by Pokémon", "Паровой двигатель на покемонах",
             "One Pasture can serve several blocks: here a Poké Hearth under a boiler and a Poké Spring",
             "Одно пастбище обслуживает несколько блоков: здесь Поке-очаг под котлом и Поке-родник",
             "Both live on berries. Pick them with Mechanical Harvesters and bring them to the funnels",
@@ -275,11 +275,11 @@ public final class FmTexts {
             "Water Pokémon fill the spring, and a Mechanical Pump lifts the water into the boiler",
             "Водные покемоны наполняют родник, а механическая помпа поднимает воду в котёл",
             "Fire Pokémon heat it. A crew that burns like a Blaze Burner gives one level of the boiler",
-            "Огненные покемоны греют его. Бригада, которая греет как горящая горелка Блейза, даёт один уровень котла",
+            "Огненные покемоны греют его. Бригада, которая греет как горящая горелка всполоха, даёт один уровень котла",
             "Each level also needs four tanks and 10 mB of water per tick. A crew of about level 50 brings water for four levels",
             "Каждому уровню нужны ещё четыре бака и 10 мВ воды в тик. Бригада примерно 50 уровня даёт воду на четыре уровня",
             "One level carries up to 16384 SU, far more than a Poké Dynamo",
-            "Один уровень тянет до 16384 SU, намного больше, чем Поке-динамо");
+            "Один уровень тянет до 16384 ен, намного больше, чем Поке-динамо");
 
     /** 0.7.1: the Apothecary Vat, nine texts in the order the scene shows them (VatScenes). */
     public static final Scene PONDER_APOTHECARY_VAT = scene("apothecary_vat", "Brewing in the Apothecary Vat", "Варка в аптечном чане",
@@ -292,9 +292,9 @@ public final class FmTexts {
             "Tiers I to VI draw 24, 128, 512, 1536, 3072 and 6144 FE/t and brew ×1, ×1.5, ×2, ×3, ×4 and ×5 faster: the thicker the stream, the faster the brew",
             "Ступени I–VI берут 24, 128, 512, 1536, 3072 и 6144 FE/т и варят в ×1, ×1,5, ×2, ×3, ×4 и ×5 быстрее: чем мощнее поток, тем быстрее варка",
             "A Blaze Burner below runs the vat: lit is tier II, seething is tier IV",
-            "Чан питает горелка Блейза снизу: горящая даёт ступень II, раскалённая — IV",
+            "Чан питает горелка всполоха снизу: горящая даёт ступень II, раскалённая — IV",
             "Put the ingredients in from any side: by hand, a funnel, a chute or a belt. There are nine input slots",
-            "Ингредиенты кладутся с любой стороны: рукой, шлюзом, желобом или лентой. Входных слотов девять",
+            "Ингредиенты кладутся с любой стороны: рукой, шлюзом, жёлобом или конвейером. Входных слотов девять",
             "The vat brews only an exact mix: the contents must be one recipe taken a whole number of times. A mix of two recipes or a stray item gives No recipe",
             "Чан варит только строгую смесь: содержимое должно быть ровно одним рецептом, взятым целое число раз. Смесь двух рецептов или лишний предмет — статус «Нет рецепта»",
             "Shift + right-click with an empty hand throws the extra out: it returns every ingredient you put in",
@@ -441,7 +441,7 @@ public final class FmTexts {
                         + "of lava and quench it with 250 mB of water, a Press finishes the mechanism. Modern copper balls: a Press "
                         + "over a Basin with the mechanism and two lids; Great and Park balls: a Spout of sap. Patina Solution comes "
                         + "later, in the copper ancient ball mechanism.",
-                "Медный цех — до латуни и Незера, без Активаторов: штамп-пресс штампует медный слиток в штампованную медную "
+                "Медный цех — до латуни и Незера, без автономных активаторов: штамп-пресс штампует медный слиток в штампованную медную "
                         + "заготовку, механическая пила режет её в медную основу шара. Смешиватель без нагрева собирает основу, "
                         + "блок меди и вал в неспаянное ядро; на конвейере дозаторы паяют его 50 мВ лавы и "
                         + "закаляют 250 мВ воды, пресс доводит механизм. Современные медные шары — пресс над чашей с механизмом "
@@ -564,14 +564,14 @@ public final class FmTexts {
         sp("no_recipe", "No stamping recipe for %1$s", "Нет рецепта штамповки для %1$s");
         sp("progress", "Stroke: %1$s %%", "Ход: %1$s %%");
         sp("idle", "Waiting", "Ожидание");
-        sp("hint.no_basin", "Works on a belt or a depot, not over a basin", "Работает над лентой или депо, не над бассейном");
+        sp("hint.no_basin", "Works on a belt or a depot, not over a basin", "Работает над конвейером или депо, не над чашей");
 
         // 1.1.0 (PLAN_110): the Poké Dynamo
         FmLang.both(key("goggles.workers.title.turning"), "Poké Dynamo:", "Поке-динамо:");
         FmLang.both(key("goggles.workers.title.running"), "Poké Treadmill:", "Поке-дорожка:");
         FmLang.both(key("goggles.workers.no_pasture.running"), "Put its open end against a Pasture", "Поставьте открытым концом к пастбищу");
         FmLang.both(key("goggles.workers.nobody.running"), "No free Pokémon in the Pasture that walks and fits", "В пастбище нет свободного покемона, который ходит по земле и помещается");
-        FmLang.both(key("display.workers.running"), "%1$s SU, workers: %2$s", "%1$s SU, рабочих: %2$s");
+        FmLang.both(key("display.workers.running"), "%1$s SU, workers: %2$s", "%1$s ен, рабочих: %2$s");
         FmLang.both(key("goggles.workers.no_pasture"), "Place it against a Pasture", "Поставьте вплотную к пастбищу");
         FmLang.both(key("goggles.workers.nobody.turning"), "No free Fighting, Ground, Rock or Steel Pokémon in the Pasture", "В пастбище нет свободных боевых, земляных, каменных или стальных покемонов");
         FmLang.both(key("goggles.workers.powered"), "Stopped by redstone", "Остановлено редстоуном");
@@ -579,7 +579,7 @@ public final class FmTexts {
         FmLang.both(key("goggles.workers.fed"), "Fed, berries left: %1$s", "Сыты, ягод в запасе: %1$s");
         FmLang.both(key("goggles.workers.hungry"), "Hungry: %1$s %% of the power. Add berries", "Голодны: %1$s %% силы. Добавьте ягод");
         FmLang.both(key("goggles.workers.teamwork"), "Teamwork, one species: +%1$s %%", "Слаженная бригада одного вида: +%1$s %%");
-        FmLang.both(key("display.workers.turning"), "%1$s SU, workers: %2$s", "%1$s SU, рабочих: %2$s");
+        FmLang.both(key("display.workers.turning"), "%1$s SU, workers: %2$s", "%1$s ен, рабочих: %2$s");
         FmLang.both(key("display.workers.heating"), "Heat power %1$s, workers: %2$s", "Сила нагрева %1$s, рабочих: %2$s");
         FmLang.both(key("goggles.workers.title.heating"), "Poké Hearth:", "Поке-очаг:");
         FmLang.both(key("goggles.workers.nobody.heating"), "No free Fire Pokémon in the Pasture", "В пастбище нет свободных огненных покемонов");
@@ -625,7 +625,7 @@ public final class FmTexts {
         FmLang.both(key("hint.train_owned"), "%1$s will go back into its Poké Ball. Only a wild Pokémon stays on a train", "%1$s вернётся в свой шар. В поезде остаётся только дикий покемон");
         FmLang.both(key("advancement.workers.full_steam"), "Full Steam Ahead", "На всех парах");
         FmLang.both(key("advancement.workers.full_steam.description"), "Run a steam engine on the heat of a Poké Hearth, with a Poké Spring working at the same Pasture",
-                "Запустите паровую машину на тепле Поке-очага, пока у того же пастбища работает Поке-родник");
+                "Запустите паровой двигатель на тепле Поке-очага, пока у того же пастбища работает Поке-родник");
         FmLang.both(key("ponder.tag.cobbleworks"), "Create: Cobbleworks", "Create: Cobbleworks");
         FmLang.both(key("ponder.tag.cobbleworks.description"), "Poké Ball production, Pokémon at work, and Create together with the blocks of Cobblemon",
                 "Производство покеболов, работа для покемонов и блоки Cobblemon вместе с Create");
@@ -651,7 +651,7 @@ public final class FmTexts {
                         + "base Special Attack decide the heat: a crew of about level 45 heats like a lit Blaze Burner, about level 90 like a "
                         + "seething one, a weaker one only passively. Berries work as in the Poké Dynamo; a hungry crew has half the power.",
                 "Поставьте вплотную к пастбищу и под котёл, чашу или Аптечный чан: до четырёх огненных покемонов греют его. Уровень и "
-                        + "базовая спец. атака решают силу: бригада примерно 45 уровня греет как горящая горелка Блейза, примерно 90 — как "
+                        + "базовая спец. атака решают силу: бригада примерно 45 уровня греет как горящая горелка всполоха, примерно 90 — как "
                         + "раскалённая, слабее — только пассивно. Ягоды работают как у Поке-динамо; у голодной бригады половина силы.");
         FmLang.both(INFO_POKE_DYNAMO,
                 "Place it against a Pasture: up to four Fighting, Ground, Rock or Steel Pokémon from it turn the shaft at 32 RPM. "
@@ -660,8 +660,8 @@ public final class FmTexts {
                         + "teamwork bonus, a berry that suits their nature lasts longer. A redstone "
                         + "signal stops it; a comparator reads the berries.",
                 "Поставьте вплотную к пастбищу: до четырёх боевых, земляных, каменных или стальных покемонов оттуда крутят вал на "
-                        + "32 об/мин. Уровень, тип и базовая атака решают, какую нагрузку они потянут. Ягоды (рукой, воронкой или "
-                        + "Механической рукой) держат их в полной силе, голодная бригада работает вполсилы. Четверо одного вида получают "
+                        + "32 об/мин. Уровень, тип и базовая атака решают, какую нагрузку они потянут. Ягоды (рукой, шлюзом или "
+                        + "механической рукой) держат их в полной силе, голодная бригада работает вполсилы. Четверо одного вида получают "
                         + "бонус слаженности, ягода по характеру кормит дольше. Сигнал редстоуна останавливает; компаратор показывает запас ягод.");
         FmLang.both(INFO_POKE_TREADMILL,
                 "Two blocks long; put its open end against a Pasture. One Pokémon from it runs on the belt and turns the shaft at 32 RPM. "
@@ -672,8 +672,8 @@ public final class FmTexts {
                         + "Годится любой тип, если покемон ходит по земле и не слишком широк. Уровень и базовая скорость решают, какую нагрузку он "
                         + "потянет. Ягоды держат его в полной силе, голодный идёт шагом и работает вполсилы. Динамо и другие блоки у того же "
                         + "пастбища выбирают покемонов первыми. Сигнал редстоуна останавливает; компаратор показывает запас ягод.");
-        FmLang.both(key("goggles.workers.worker"), "%1$s, Lv. %2$s: %3$s SU", "%1$s, ур. %2$s: %3$s SU");
-        FmLang.both(key("goggles.workers.total"), "Total: %1$s SU", "Всего: %1$s SU");
+        FmLang.both(key("goggles.workers.worker"), "%1$s, Lv. %2$s: %3$s SU", "%1$s, ур. %2$s: %3$s ен");
+        FmLang.both(key("goggles.workers.total"), "Total: %1$s SU", "Всего: %1$s ен");
 
         // 0.7.0: the Apothecary Vat (DESIGN.md 22)
         v("title", "Apothecary Vat:", "Аптечный чан:");
@@ -740,7 +740,7 @@ public final class FmTexts {
                         + "Капсулу способности и супы Mega Showdown. Вращение сверху (от 32 об/мин; 128 об/мин — обычная "
                         + "скорость, 256 — вдвое быстрее). Залейте воду и положите предметы ровно одного рецепта, целое число "
                         + "раз: через полсекунды чан варит партию за партией; смесь двух рецептов ждёт (пустой рукой с Shift "
-                        + "её можно забрать). Питание: горелка Блейза снизу — горящая даёт ступень II, раскалённая — IV.");
+                        + "её можно забрать). Питание: горелка всполоха снизу — горящая даёт ступень II, раскалённая — IV.");
 
         // Display Link sources (0.8.0)
         for (String[] s : new String[][]{
@@ -766,7 +766,7 @@ public final class FmTexts {
         FmLang.both(key("display.tm_machine.missing"), "Needs: %2$s ×%3$s · %1$s", "Нужно: %2$s ×%3$s · %1$s");
         FmLang.both(key("display.tm_machine.ready"), "No redstone signal: %1$s", "Нет сигнала: %1$s");
         FmLang.both(key("display.calibrator.idle"), "Waiting", "Ожидает");
-        FmLang.both(key("display.calibrator.no_die"), "No die", "Нет штампа");
+        FmLang.both(key("display.calibrator.no_die"), "No die", "Нет оснастки");
         FmLang.both(key("display.calibrator.overspeed"), "Overspeed!", "Перекрутка!");
 
         // Ponder

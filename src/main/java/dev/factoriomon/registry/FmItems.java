@@ -256,7 +256,7 @@ public final class FmItems {
             .lang("Dormant Ability Patch")
             .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), "item/generated")
                     .texture("layer0", net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("factoriomon", "item/dormant_ability_patch")))
-            .register(), "Спящий патч способности");
+            .register(), "Спящий пластырь способности");
 
     // Golden Cap chain (Bottle Caps; four stages): the three intermediates. Each has its own texture.
 

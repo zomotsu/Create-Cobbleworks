@@ -129,16 +129,16 @@ public final class FmConfig {
                     "Off: recipes without the Energiser and without overcharged gold, as if New Age were missing.",
                     "Выключено: рецепты без Электризатора и заряженного золота, как будто New Age нет.");
             useDragonsPlusFreezing = flag(b, "recipes.useDragonsPlusFreezing", true,
-                    "Allow Create: Dragons Plus freezing for Dive, Net and Lure lids", "Заморозка Create: Dragons Plus для крышек Dive, Net, Lure",
+                    "Allow Create: Dragons Plus freezing for Dive, Net and Lure lids", "Заморозка Create: Dragons Plus для крышек дайвбола, нетбола и люрбола",
                     "Off: only fan washing makes these lids.", "Выключено: эти крышки делаются только промывкой вентилятором.");
             useDragonsPlusEnding = flag(b, "recipes.useDragonsPlusEnding", true,
-                    "Allow Create: Dragons Plus Dragon's Breath for the Dream lid, the Beast lid and Dragon Scale", "Драконье дыхание Create: Dragons Plus для крышек Dream и Beast и чешуи дракона",
+                    "Allow Create: Dragons Plus Dragon's Breath for the Dream lid, the Beast lid and Dragon Scale", "Драконье дыхание Create: Dragons Plus для крышек дримбола и бистбола и драконьей чешуи",
                     "Off: the Dream lid is made only by haunting, the Beast lid only with an echo shard, and the Dragon Scale is not made.",
-                    "Выключено: крышка Dream делается только призрачным огнём, крышка Beast — только с эхо-осколком, чешуя дракона не делается.");
+                    "Выключено: крышка дримбола делается только призрачным огнём, крышка бистбола — только с эхо-осколком, драконья чешуя не делается.");
             useDragonsPlusColoring = flag(b, "recipes.useDragonsPlusColoring", true,
                     "Allow Create: Dragons Plus Bulk Coloring for the Red Card", "Массовая покраска Create: Dragons Plus для красной карточки",
                     "Off: the Red Card is made only by the Deployer (paper and red dye), as without Dragons Plus.",
-                    "Выключено: красная карточка делается только деплоером (бумага и красный краситель), как без Dragons Plus.");
+                    "Выключено: красная карточка делается только автономным активатором (бумага и красный краситель), как без Dragons Plus.");
             evolutionStones = flag(b, "recipes.evolutionStones", false,
                     "Evolution stones on Create", "Камни эволюции на Create",
                     "On: crushing wheels make stones from every stone ore of Cobblemon and Mega Showdown (1.5 stones on average) and fans, "
@@ -149,7 +149,7 @@ public final class FmConfig {
                     "Cobblemon machines on Create", "Машины Cobblemon на Create",
                     "On: the PC, Healing Machine, Fossil Analyzer, Monitor and Restoration Tank are pressed in a Basin and their crafting table "
                             + "recipes are removed. Off: the crafting table, as in Cobblemon.",
-                    "Включено: ПК, лечебная машина, анализатор окаменелостей, монитор и восстанавливающий резервуар прессуются в чаше, их верстачные "
+                    "Включено: ПК, лечебная машина, анализатор окаменелостей, отслеживатель данных и восстанавливающий резервуар прессуются в чаше, их верстачные "
                             + "рецепты убираются. Выключено: верстак, как в Cobblemon.");
             cutRawApricorns = flag(b, "recipes.cutRawApricorns", true,
                     "Saw raw apricorns into blank lids", "Распил сырых априкорнов в пустые крышки",
@@ -186,7 +186,7 @@ public final class FmConfig {
                     "VANILLA: держимые предметы Cobblemon и Mega Showdown делаются, как в этих модах. CREATE: их рецепты "
                             + "верстака, кузнечного стола и зельеварки убираются, и их делают линии Create: усилители типа, "
                             + "погодные камни, предметы EV, предметы эволюции и боевые предметы на сборочной линии, "
-                            + "легендарные сферы и драйвы на механическом крафтере.");
+                            + "легендарные сферы и драйвы на механическом сборщике.");
             for (HeldItemMode mode : HeldItemMode.values()) {
                 FmLang.both(mode.translationKey(),
                         mode == HeldItemMode.VANILLA ? "Crafting table and the mods' own recipes" : "Create lines",
@@ -198,12 +198,12 @@ public final class FmConfig {
                     .defineEnum("heldItemMode", HeldItemMode.VANILLA);
             // 0.9.0 (PLAN_090 1.2): the Ability Patch chain replaces the crafting table recipe of Mega Showdown
             replaceAbilityPatchRecipe = flag(b, "recipes.replaceAbilityPatchRecipe", true,
-                    "Ability Patch only from the vat chain", "Патч способности только по цепочке чана",
+                    "Ability Patch only from the vat chain", "Пластырь способности только по цепочке чана",
                     "On: in cooking mode CREATE the crafting table recipe of Mega Showdown for the Ability Patch is removed, so only the "
                             + "chain of the Energiser (or an assembly), the Apothecary Vat and the ending (or the Mixer) makes it. "
                             + "Off, or in mode POT: the recipe of Mega Showdown stays. Without Mega Showdown there is nothing to remove.",
-                    "Включено: в режиме варки CREATE верстачный рецепт патча способности из Mega Showdown убирается, и патч делает только "
-                            + "цепочка электризатора (или сборки), Аптечного чана и обволакивания (или смесителя). "
+                    "Включено: в режиме варки CREATE верстачный рецепт пластыря способности из Mega Showdown убирается, и пластырь делает только "
+                            + "цепочка электризатора (или сборки), Аптечного чана и обволакивания (или смешивателя). "
                             + "Выключено или в режиме POT: рецепт Mega Showdown остаётся. Без Mega Showdown снимать нечего.");
             // 0.9.0 (phase 5): soft compatibilities
             sliceAndDiceCutting = flag(b, "recipes.sliceAndDiceCutting", true,
@@ -216,7 +216,7 @@ public final class FmConfig {
                     "Golden Cap on a sequenced assembly", "Золотая крышка на сборочной линии",
                     "On (with Create: New Age and Brendon's Bottle Caps): the Golden Cap is assembled from six different silver caps, gilded enamel "
                             + "and a charge, and its crafting table recipe is removed. Without New Age the crafting table recipe stays. The silver caps are never touched.",
-                    "Включено (с Create: New Age и Brendon's Bottle Caps): золотая крышка собирается из шести разных серебряных, золочёной эмали "
+                    "Включено (с Create: New Age и Brendon's Bottle Caps): золотая крышка собирается из шести разных серебряных, позолоченной эмали "
                             + "и заряда, её верстачный рецепт убирается. Без New Age верстачный рецепт остаётся. Серебряные крышки не трогаются.");
             bottleCapsRemint = flag(b, "recipes.bottleCapsRemint", false,
                     "Remint silver caps 3 to 1", "Перечеканка серебряных крышек 3 к 1",
@@ -230,7 +230,7 @@ public final class FmConfig {
                             + "Off: the crafting table, as in Bottle Caps.",
                     "Включено (с Brendon's Bottle Caps): верстачные рецепты шести серебряных крышек убираются, и каждая собирается на "
                             + "сборочной линии: штампованная железная или прочная заготовка, витамин своей характеристики, листья мяты и алмазы, "
-                            + "золочёная эмаль, затем 75 000 FE в электризаторе (с Create: New Age) или точный механизм и электронная лампа (без него) и пресс. "
+                            + "позолоченная эмаль, затем 75 000 FE в электризаторе (с Create: New Age) или механизм точности и электронная лампа (без него) и пресс. "
                             + "Выключено: верстак, как в Bottle Caps.");
             teraShardRecycling = flag(b, "recipes.teraShardRecycling", false,
                     "Recycle Tera Shards", "Переработка тера-осколков",
@@ -256,7 +256,7 @@ public final class FmConfig {
             // 0.2.0 (DESIGN_0_2.md): Create machines with Cobblemon blocks. Read at use, not cached.
             section(b, "automation", "Create and Cobblemon blocks", "Create и блоки Cobblemon",
                     "Harvesters, Mechanical Arms, funnels and contraptions with Cobblemon blocks. Off: as without Create: Cobbleworks.",
-                    "Комбайны, механические руки, шлюзы и контрапции с блоками Cobblemon. Выключено: как без Create: Cobbleworks.");
+                    "Комбайны, механические руки, шлюзы и движущиеся конструкции с блоками Cobblemon. Выключено: как без Create: Cobbleworks.");
             harvestApricorns = flag(b, "automation.harvestApricorns", true,
                     "Harvesters pick ripe apricorns", "Комбайн собирает спелые априкорны",
                     "Only ripe ones; the apricorn stays on the tree and grows again.",
@@ -285,8 +285,8 @@ public final class FmConfig {
                     "Gilded chests work with Create", "Позолоченные сундуки работают с Create",
                     "Funnels and chutes put in from any side but the bottom and take out only from below, as Cobblemon "
                             + "lets a hopper; Mechanical Arms and contraption storage use the whole chest. Never the Gimmighoul chest.",
-                    "Шлюзы и желоба кладут с любой стороны, кроме низа, а забирают только снизу, как воронка у Cobblemon; "
-                            + "механическая рука и хранилище контрапций работают со всем сундуком. Сундук-Гиммигул — никогда.");
+                    "Шлюзы и жёлобы кладут с любой стороны, кроме низа, а забирают только снизу, как воронка у Cobblemon; "
+                            + "механическая рука и хранилище движущихся конструкций работают со всем сундуком. Сундук Гиммигула — никогда.");
             campfirePots = flag(b, "automation.campfirePots", true,
                     "Campfire pots work with Create", "Котелки работают с Create",
                     "Ingredients into the grid, seasonings from above, only the cooked dish comes out.",
@@ -409,7 +409,7 @@ public final class FmConfig {
                     "AUTO: энергия, если установлен Create: New Age, иначе горелка снизу. ENERGY: Forge Energy, ступени I-VI "
                             + "по потоку. HEAT: горящая горелка снизу — ступень II, раскалённая — IV, без энергии. "
                             + "EITHER: большее из двух. При HEAT и установленном New Age рецепт ступени V "
-                            + "(патч способности) не выполнится: тепло даёт ступень IV не выше.");
+                            + "(пластырь способности) не выполнится: тепло даёт ступень IV не выше.");
             for (VatPowerSource source : VatPowerSource.values()) {
                 String[] names = switch (source) {
                     case AUTO -> new String[]{"Automatic", "Автоматически"};
@@ -487,7 +487,7 @@ public final class FmConfig {
                     "Off: Poké Dynamos stand still and the other blocks rest too.", "Выключено: Поке-динамо и остальные блоки рабочих стоят.");
             workersSuPerLevel = number(b, "workers.suPerLevel", w.suPerLevel(), 0.1, 100.0, "Power per level", "Сила за уровень",
                     "SU per level (power for the other blocks), before type and stat. A Water Wheel gives 256 SU.",
-                    "SU за уровень (сила для остальных блоков), до множителей типа и характеристики. Водяное колесо даёт 256 SU.");
+                    "Единиц нагрузки (ен) за уровень (сила для остальных блоков), до множителей типа и характеристики. Водяное колесо даёт 256 ен.");
             workersMaxPerDynamo = integer(b, "workers.maxPerDynamo", w.maxPerDynamo(), 1, 16, "Workers per block", "Рабочих на блок",
                     "At most this many Pokémon work at one block.", "Не больше стольких покемонов работает у одного блока.");
             workersHungryMultiplier = number(b, "workers.hungryMultiplier", w.hungryMultiplier(), 0.0, 1.0, "Power without berries", "Сила без ягод",
@@ -501,9 +501,9 @@ public final class FmConfig {
                     "Ягода, которую по характеру любит вся бригада, кормит во столько раз дольше. 1: вкус не важен.");
             workersHeatPower = integer(b, "workers.heatPower", w.heatPower(), 1, 1_000_000, "Hearth: power to heat", "Очаг: сила для нагрева",
                     "From this power the Poké Hearth heats like a lit Blaze Burner; below it only passively.",
-                    "С этой силы Поке-очаг греет как горящая горелка Блейза, ниже — только пассивно.");
+                    "С этой силы Поке-очаг греет как горящая горелка всполоха, ниже — только пассивно.");
             workersSuperheatPower = integer(b, "workers.superheatPower", w.superheatPower(), 1, 1_000_000, "Hearth: power to superheat", "Очаг: сила для перегрева",
-                    "From this power the Poké Hearth heats like a seething Blaze Burner.", "С этой силы Поке-очаг греет как раскалённая горелка Блейза.");
+                    "From this power the Poké Hearth heats like a seething Blaze Burner.", "С этой силы Поке-очаг греет как раскалённая горелка всполоха.");
             workersWaterPower = number(b, "workers.waterPower", w.waterPower(), 0.1, 100_000.0, "Spring: power per mB", "Родник: сила на мВ",
                     "Power the Poké Spring needs for 1 mB of water per tick.", "Сколько силы нужно Поке-роднику на 1 мВ воды в тик.");
             workersIcePower = integer(b, "workers.icePower", w.icePower(), 1, 1_000_000, "Freezer: power per ice", "Морозильник: сила на лёд",
