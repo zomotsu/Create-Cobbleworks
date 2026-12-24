@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.3.0 (in development)
+## 1.3.0
 
 ### The Poké Hearth and the Blaze Burner
 
