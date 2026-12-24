@@ -19,6 +19,18 @@ look them up. One plain Poké Ball stays craftable for the start: four red apric
 (`recipes.starterPokeBall`). Cobblemon balls also show a hint in their tooltip when their crafting recipe is switched off. If you would
 rather keep Cobblemon's crafting recipes, set `disableCobblemonBallCrafting = false` in `config/factoriomon-common.toml`.
 
+## New in 1.3.0
+
+Set a Blaze Burner into the Poké Hearth: a strong Fire crew superheats it, and the steam engine runs at full speed.
+
+![A Blaze Burner goes into the Poké Hearth, the fire turns blue and the steam engine speeds up](docs/assets/media/burner_in_the_hearth.gif)
+
+The raid line: charge raidite, then build a better Wishing Piece in Mechanical Crafters. Needs Cobblemon Raid Dens; charging needs Create: New Age.
+
+![Raidite is charged on a belt, an arm puts it into Mechanical Crafters, and a Wishing Piece comes out](docs/assets/media/raid_line.gif)
+
+Everything else in this version is in the [changelog](CHANGELOG.md).
+
 ## What you get
 
 ### Ball production
