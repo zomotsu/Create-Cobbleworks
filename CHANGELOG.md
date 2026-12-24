@@ -15,6 +15,10 @@ A Pokémon of the Pasture runs on the belt, and everybody can see it work.
 - Crafted from dried kelp, shafts, an andesite casing and apricorn planks. With a Ponder scene, JEI info, goggles, Display Links and optional Jade tooltips.
 - New settings: `workers.visible` shows the runner on the belt, `workers.treadmillMaxWidth` is the widest Pokémon that fits.
 
+### Other
+
+- Russian texts call each thing by one name, the one Create and Cobblemon use.
+
 ## 1.1.0
 
 ### Pokémon at work
