@@ -154,6 +154,9 @@ public final class FmRecipeMatrix {
         // Steady work for the ice: obsidian without pouring lava and water in the world, one block for a bucket of lava as in vanilla
         put("mixing/obsidian_from_ice", processing("create:mixing",
                 array(item("minecraft:ice"), fluid("minecraft:lava", 1000)), array(result("minecraft:obsidian"))));
+        // Powder snow without waiting for snowfall over a cauldron
+        put("mixing/powder_snow_bucket", processing("create:mixing",
+                array(item("minecraft:bucket"), item("minecraft:ice"), item("minecraft:snow_block")), array(result("minecraft:powder_snow_bucket"))));
         put("crafting/poke_hearth", shaped(fm("poke_hearth"), 1,
                 new String[]{"III", "BFB", "BCB"}, "I", "minecraft:iron_bars", "B", "minecraft:bricks", "F", "minecraft:campfire",
                 "C", "create:andesite_casing"));
@@ -796,6 +799,10 @@ public final class FmRecipeMatrix {
         // (cobblemon:mod_compatibility/create/milling/big_root: a Remedy and, at 75 %, another), which stays. 1.0.1: the Revive now takes a Superb Remedy.
 
 
+        // Ice for a burn: two Burn Heals from one berry. The ice stands in for the water, so the recipe of STATUS_HEALS is not inside this one
+        put("mixing/burn_heal_from_ice", c, processing("create:mixing",
+                array(item("minecraft:glass_bottle"), item("minecraft:glass_bottle"), item("cobblemon:rawst_berry"), item("minecraft:ice")),
+                array(result("cobblemon:burn_heal", 2))));
         String berries = "cobblemon:remedy_berries";
         put("mixing/fine_remedy", c, processing("create:mixing",
                 array(item("cobblemon:remedy"), tag(berries)), array(result("cobblemon:fine_remedy"))));

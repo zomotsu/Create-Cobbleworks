@@ -16,8 +16,8 @@ class VatMathTest {
         assertEquals(0, VatMath.tierFor(0, T));
         assertEquals(0, VatMath.tierFor(23.9, T));
         assertEquals(1, VatMath.tierFor(24, T));
-        assertEquals(1, VatMath.tierFor(127, T));
-        assertEquals(2, VatMath.tierFor(128, T));
+        assertEquals(1, VatMath.tierFor(79, T));
+        assertEquals(2, VatMath.tierFor(80, T)); // a Poké Generator at level 100: 83 on average, 110 at most
         assertEquals(3, VatMath.tierFor(1024, T)); // one copper wire carries 1024 FE/t: tier III
         assertEquals(4, VatMath.tierFor(2048, T)); // an overcharged iron wire
         assertEquals(5, VatMath.tierFor(4096, T)); // overcharged gold
@@ -67,8 +67,8 @@ class VatMathTest {
     @Test
     void thresholdsMustRise() {
         assertArrayEquals(T, VatMath.sane(new int[]{24, 24, 512, 1536, 3072, 6144}));
-        assertArrayEquals(T, VatMath.sane(new int[]{24, 128}));
-        assertArrayEquals(T, VatMath.sane(new int[]{24, 128, 512, 1536, 3072, 9000}));
+        assertArrayEquals(T, VatMath.sane(new int[]{24, 80}));
+        assertArrayEquals(T, VatMath.sane(new int[]{24, 80, 512, 1536, 3072, 9000}));
         int[] own = {10, 20, 30, 40, 50, 60};
         assertArrayEquals(own, VatMath.sane(own));
     }
@@ -147,9 +147,19 @@ class VatMathTest {
     void aThinSupplyNeverReachesTierThree() {
         VatMath.Governor g = new VatMath.Governor();
         int[] stored = {VatMath.CAPACITY};
-        int[] time = run(100, 40_000, g, stored);
+        int[] time = run(60, 40_000, g, stored); // below the draw of tier II
         assertEquals(0, time[3] + time[4] + time[5] + time[6], java.util.Arrays.toString(time));
         assertTrue(time[1] > 0);
+    }
+
+    /** One Poké Generator with a good crew (100 FE/t) pays for tier II: the vat stays there, but for short bursts of III on the surplus. */
+    @Test
+    void aGeneratorCarriesTierTwo() {
+        VatMath.Governor g = new VatMath.Governor();
+        int[] stored = {0};
+        int[] time = run(100, 40_000, g, stored);
+        assertTrue(time[2] > 36_000, java.util.Arrays.toString(time));
+        assertEquals(0, time[4] + time[5] + time[6], java.util.Arrays.toString(time));
     }
 
     @Test

@@ -4,6 +4,8 @@
 
 - The Poké Dynamo gives a quarter more: a full crew at level 100 carries up to 2,500 SU instead of 2,000, or 2,750 with the bonus for one species. Dynamos already placed get it too.
 - Ice of the Poké Freezer has steady work: a Mixer turns a block of ice and 1000 mB of lava into obsidian, without heat.
+- More uses for ice in a Mixer: ice, a snow block and a bucket make a Powder Snow Bucket. In cooking mode CREATE, two glass bottles, a Rawst Berry and ice make two Burn Heals.
+- Tier II of the Apothecary Vat needs 80 FE/t instead of 128, so one Poké Generator with a strong crew can reach it. A world that already has a server config keeps its old number: set `apothecaryVat.tier2` to 80 there.
 
 ## 1.3.0
 

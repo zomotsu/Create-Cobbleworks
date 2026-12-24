@@ -74,6 +74,27 @@ public final class PokeWaterGameTests {
         h.succeed();
     }
 
+    /** Ice, a snow block and a bucket in a real Basin make one Powder Snow Bucket and leave nothing behind. */
+    @GameTest(template = "empty")
+    public static void iceMakesPowderSnow(GameTestHelper h) {
+        var holder = h.getLevel().getRecipeManager().byKey(FactorioMon.id("mixing/powder_snow_bucket"));
+        h.assertTrue(holder.isPresent(), "the recipe is not loaded");
+        var recipe = holder.orElseThrow().value();
+        h.setBlock(POS, AllBlocks.BASIN.getDefaultState());
+        BasinBlockEntity basin = (BasinBlockEntity) h.getBlockEntity(POS);
+        var items = h.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, h.absolutePos(POS), Direction.UP);
+        ItemHandlerHelper.insertItem(items, new ItemStack(Items.BUCKET), false);
+        ItemHandlerHelper.insertItem(items, new ItemStack(Items.SNOW_BLOCK), false);
+        h.assertFalse(BasinRecipe.match(basin, recipe), "powder snow without ice");
+        ItemHandlerHelper.insertItem(items, new ItemStack(Items.ICE), false);
+        h.assertTrue(BasinRecipe.match(basin, recipe) && BasinRecipe.apply(basin, recipe), "no powder snow from ice");
+        h.assertTrue(basin.getOutputInventory().getStackInSlot(0).is(Items.POWDER_SNOW_BUCKET), "made " + basin.getOutputInventory().getStackInSlot(0));
+        for (int i = 0; i < basin.getInputInventory().getSlots(); i++) {
+            h.assertTrue(basin.getInputInventory().getStackInSlot(i).isEmpty(), "left over: " + basin.getInputInventory().getStackInSlot(i));
+        }
+        h.succeed();
+    }
+
     private static void click(GameTestHelper h, Player player) {
         BlockPos pos = h.absolutePos(POS);
         h.getBlockState(POS).useItemOn(player.getMainHandItem(), h.getLevel(), player, InteractionHand.MAIN_HAND,

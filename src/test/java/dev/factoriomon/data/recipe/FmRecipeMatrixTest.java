@@ -520,7 +520,7 @@ class FmRecipeMatrixTest {
         // final balance: + 3 (the Remedy line on the Mixer: Fine Remedy and the two ways to the Superb Remedy; the Remedy itself is Cobblemon's milling)
         // 1.0.0: - the vat's Throat Spray, + 9 seasoning steps of the vat (aprijuice, tea, snack), + 31 on the Mixer (7 aprijuice, the snack, 6 teas,
         // Ponigiri, Poké Cake, 14 dishes and the Throat Spray)
-        assertEquals(69 + 58 + 3 + 1 - 1 + 9 + 31 - 1, cooking.size()); // + the vat stage of the Golden Cap chain; 1.0.4: - the Superb Remedy from a Remedy
+        assertEquals(69 + 58 + 3 + 1 - 1 + 9 + 31 - 1 + 1, cooking.size()); // after 1.3.0: + Burn Heals from ice; + the vat stage of the Golden Cap chain; 1.0.4: - the Superb Remedy from a Remedy
         Set<String> ofMegaShowdown = Set.of("factoriomon:apothecary_brewing/max_honey", "factoriomon:apothecary_brewing/max_soup",
                 "factoriomon:apothecary_brewing/sweet_max_soup");
         for (FmRecipeMatrix.Entry e : cooking) {
@@ -1925,7 +1925,7 @@ class FmRecipeMatrixTest {
         // final balance: + 3 of the Remedy line (Fine Remedy and two Superb Remedies)
         // 1.0.4: - the Superb Remedy from a Remedy (the Fine Remedy lay inside it)
         // 1.0.0: + 31 (7 aprijuice, the snack, 6 teas, Ponigiri, Poké Cake, 14 dishes, the Throat Spray)
-        assertEquals(all.get("create:mixing") + 23 + 7 + 3 + 31 - 1, cooking.get("create:mixing"));
+        assertEquals(all.get("create:mixing") + 23 + 7 + 3 + 31 - 1 + 1, cooking.get("create:mixing"));
         // 24 + Mega Showdown's three + the Throat Spray (held items vanilla); 0.9.0: + 3 baits, 42 mints, one dormant patch of the pair
         // 1.0.0: the Throat Spray is on the Mixer in every held item mode; + 9 seasoning steps
         assertEquals(27 + 46 + 9, cooking.get(FmRecipeMatrix.VAT_TYPE));

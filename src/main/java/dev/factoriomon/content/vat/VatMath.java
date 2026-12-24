@@ -14,8 +14,11 @@ import java.util.Arrays;
  */
 public final class VatMath {
     public static final int TIERS = 6;
-    /** FE per tick a tier draws, I..VI. */
-    public static final int[] DEFAULT_THRESHOLDS = {24, 128, 512, 1536, 3072, 6144};
+    /**
+     * FE per tick a tier draws, I..VI. After 1.3.0 tier II is 80, not 128: a Poké Generator gives 110 at most, and 83 with an
+     * average crew at level 100, so it never carried a vat past tier I.
+     */
+    public static final int[] DEFAULT_THRESHOLDS = {24, 80, 512, 1536, 3072, 6144};
     /** Speed of a tier against tier I. */
     public static final double[] MULTIPLIERS = {1, 1.5, 2, 3, 4, 5};
     /**
@@ -108,8 +111,8 @@ public final class VatMath {
      * <li>it starts at the tier the average intake (over {@link #WINDOW} ticks) reaches, at least I when it holds tier I's
      * draw;</li>
      * <li>it rises at once to the tier the average intake reaches;</li>
-     * <li>with the buffer full for {@link #WINDOW} ticks it steps one tier up (a full buffer takes only what is drawn, so
-     * the intake cannot show more);</li>
+     * <li>with the buffer full for {@link #WINDOW} ticks and the intake paying for the current tier it steps one tier up (a
+     * full buffer takes only what is drawn, so the intake cannot show more);</li>
      * <li>with the buffer below a quarter and an average intake below the current tier, it steps down to the tier the
      * intake reaches, then waits {@link #WINDOW} ticks before it steps down again.</li>
      * </ul>
@@ -168,7 +171,7 @@ public final class VatMath {
                 fullTicks = 0;
             }
             if (stored >= CAPACITY - MAX_RECEIVE / 8 && stored >= CAPACITY * 9 / 10) {
-                if (++fullTicks >= WINDOW && tier < TIERS) {
+                if (++fullTicks >= WINDOW && tier < TIERS && average() >= draw(thresholds)) {
                     tier++;
                     fullTicks = 0;
                 }

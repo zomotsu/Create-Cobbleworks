@@ -306,8 +306,8 @@ public final class FmTexts {
             "Вода подаётся ведром или трубой Create с любой стороны, кроме верха. Бак вмещает 4000 мВ и принимает только воду",
             "Power the vat with energy (FE) from any side. It takes the draw of its tier and climbs a tier when the supply keeps up",
             "Подайте на чан энергию (FE) с любой стороны. Он берёт расход своей ступени и поднимается выше, пока поток держит нагрузку",
-            "Tiers I to VI draw 24, 128, 512, 1536, 3072 and 6144 FE/t and brew ×1, ×1.5, ×2, ×3, ×4 and ×5 faster: the thicker the stream, the faster the brew",
-            "Ступени I–VI берут 24, 128, 512, 1536, 3072 и 6144 FE/т и варят в ×1, ×1,5, ×2, ×3, ×4 и ×5 быстрее: чем мощнее поток, тем быстрее варка",
+            "Tiers I to VI draw 24, 80, 512, 1536, 3072 and 6144 FE/t and brew ×1, ×1.5, ×2, ×3, ×4 and ×5 faster: the thicker the stream, the faster the brew",
+            "Ступени I–VI берут 24, 80, 512, 1536, 3072 и 6144 FE/т и варят в ×1, ×1,5, ×2, ×3, ×4 и ×5 быстрее: чем мощнее поток, тем быстрее варка",
             "A Blaze Burner below runs the vat: lit is tier II, seething is tier IV",
             "Чан питает горелка всполоха снизу: горящая даёт ступень II, раскалённая — IV",
             "Put the ingredients in from any side: by hand, a funnel, a chute or a belt. There are nine input slots",
@@ -665,9 +665,9 @@ public final class FmTexts {
                         + "быстрее, берут её и машины Create: New Age и других модов на FE. Ягоды работают как у Поке-динамо.");
         FmLang.both(INFO_POKE_FREEZER,
                 "Place it against a Pasture and bring water: up to four Ice Pokémon turn every 1000 mB into a block of ice, a crew of about "
-                        + "level 50 in about 5 seconds. Take the ice with an empty hand or a funnel. A Mixer makes obsidian from a block of it and 1000 mB of lava, a Millstone grinds it into snowballs. Berries work as in the Poké Dynamo.",
+                        + "level 50 in about 5 seconds. Take the ice with an empty hand or a funnel. A Mixer makes obsidian from a block of it and 1000 mB of lava, or a Powder Snow Bucket from ice, a snow block and a bucket; a Millstone grinds it into snowballs. Berries work as in the Poké Dynamo.",
                 "Поставьте вплотную к пастбищу и подведите воду: до четырёх ледяных покемонов превращают каждые 1000 мВ в блок льда, бригада "
-                        + "примерно 50 уровня — около 5 секунд. Лёд забирайте пустой рукой или шлюзом. Миксер делает обсидиан из блока льда и 1000 мВ лавы, жёрнов мелет лёд в снежки. Ягоды работают как у Поке-динамо.");
+                        + "примерно 50 уровня — около 5 секунд. Лёд забирайте пустой рукой или шлюзом. Миксер делает обсидиан из блока льда и 1000 мВ лавы или ведро рыхлого снега из льда, снежного блока и ведра; жёрнов мелет лёд в снежки. Ягоды работают как у Поке-динамо.");
         FmLang.both(INFO_POKE_HEARTH,
                 "Place it against a Pasture and under a boiler, a Basin or the Apothecary Vat: up to four Fire Pokémon heat it. Level and "
                         + "base Special Attack decide the heat: a crew of about level 45 heats like a lit Blaze Burner, a weaker one only "
@@ -743,7 +743,7 @@ public final class FmTexts {
                         + "256 twice as fast). Fill it with water and put in the items of exactly one recipe, whole times: after "
                         + "half a second it brews batch after batch; a mixture of two recipes waits (empty hand with sneak "
                         + "takes it back). Power with Create: New Age: Forge Energy from wires on any side, tiers by the flow: "
-                        + "I 24, II 128, III 512, IV 1536, V 3072, VI 6144 FE/t (speed ×1, ×1.5, ×2, ×3, ×4, ×5). It draws its "
+                        + "I 24, II 80, III 512, IV 1536, V 3072, VI 6144 FE/t (speed ×1, ×1.5, ×2, ×3, ×4, ×5). It draws its "
                         + "tier, rises when the 64 000 FE buffer stays full and falls when it runs low; below a recipe's tier "
                         + "it warms up without brewing.",
                 "Режим варки «Чаша и смешиватель Create»: варит сильные лекарства, предметы PP, витамины, X-предметы, "
@@ -751,7 +751,7 @@ public final class FmTexts {
                         + "скорость, 256 — вдвое быстрее). Залейте воду и положите предметы ровно одного рецепта, целое число "
                         + "раз: через полсекунды чан варит партию за партией; смесь двух рецептов ждёт (пустой рукой с Shift "
                         + "её можно забрать). Питание с Create: New Age — Forge Energy по проводам с любой стороны, ступень по "
-                        + "потоку: I 24, II 128, III 512, IV 1536, V 3072, VI 6144 FE/т (скорость ×1, ×1,5, ×2, ×3, ×4, ×5). "
+                        + "потоку: I 24, II 80, III 512, IV 1536, V 3072, VI 6144 FE/т (скорость ×1, ×1,5, ×2, ×3, ×4, ×5). "
                         + "Чан берёт расход своей ступени, поднимается, когда буфер 64 000 FE держится полным, и опускается, "
                         + "когда он пустеет; ниже ступени рецепта разгоняется без варки.");
         FmLang.both(INFO_APOTHECARY_VAT_BURNER,
