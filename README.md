@@ -96,6 +96,7 @@ These are off by default, so a plain install behaves like Cobblemon:
 | Cobblemon: Mega Showdown | Plates, memories, orbs, masks and other form items on Create's machines; its held, Mega and other form items in held item mode `CREATE` |
 | Brendon's Bottle Caps | The Golden Cap on a sequenced assembly |
 | Cobblemon Raid Dens | Charged Raidite, cheers and the better Wishing Pieces on Create's machines |
+| [CobbleRuToggle](https://www.curseforge.com/minecraft/mc-mods/cobblerutoggle) | For players in Russian: translates Cobblemon and 16 addons. The Russian texts of Cobbleworks are already in this mod |
 | Jade | Tooltips for the Ball Calibrator, the Apothecary Vat and the Pokémon at work |
 
 Everything works without them: every Poké Ball has a recipe without New Age. Only Mega Showdown's own items need Mega Showdown.
