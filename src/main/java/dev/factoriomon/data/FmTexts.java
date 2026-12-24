@@ -629,7 +629,7 @@ public final class FmTexts {
         FmLang.both(key("goggles.workers.needs_burner"), "Set a Blaze Burner in to superheat", "Для перегрева вставьте горелку всполоха");
         FmLang.both(key("goggles.workers.needs_burner.boiler"), "Without it a boiler gets only passive heat", "Без неё котлу достаётся лишь пассивный нагрев");
         FmLang.both(key("advancement.workers.root"), "Pokémon on the Payroll", "Покемоны на зарплате");
-        FmLang.both(key("advancement.workers.root.description"), "Get a block for Pokémon to work at", "Получите блок, у которого работают покемоны");
+        FmLang.both(key("advancement.workers.root.description"), "Make a Poké Dynamo or a Poké Treadmill and place it against a Pasture with your Pokémon", "Сделайте Поке-динамо или Поке-дорожку и поставьте вплотную к пастбищу с вашими покемонами");
         FmLang.both(key("advancement.workers.full_crew"), "Four in Harness", "Четверо в упряжке");
         FmLang.both(key("advancement.workers.full_crew.description"), "Give one of your blocks a full crew of Pokémon", "Соберите у своего блока полную бригаду покемонов");
         FmLang.both(key("advancement.workers.teamwork"), "One of a Kind", "Одного поля ягоды");
@@ -651,6 +651,88 @@ public final class FmTexts {
         FmLang.both(key("ponder.tag.cobbleworks"), "Create: Cobbleworks", "Create: Cobbleworks");
         FmLang.both(key("ponder.tag.cobbleworks.description"), "Poké Ball production, Pokémon at work, and Create together with the blocks of Cobblemon",
                 "Производство покеболов, работа для покемонов и блоки Cobblemon вместе с Create");
+        // After 1.3.0: what a machine is for, under Shift in the inventory, as at the blocks of Create
+        FmLang.both("block.factoriomon.poke_dynamo.tooltip.summary", "Lets your Pokémon _turn a shaft_ and power Create's machines.",
+                "Ваши покемоны _крутят вал_ и приводят в движение машины Create.");
+        FmLang.both("block.factoriomon.poke_dynamo.tooltip.condition1", "When next to a Pasture", "Рядом с пастбищем");
+        FmLang.both("block.factoriomon.poke_dynamo.tooltip.behaviour1", "Up to four _Fighting_, _Ground_, _Rock_ or _Steel_ Pokémon from it go to work.",
+                "До четырёх _боевых_, _земляных_, _каменных_ или _стальных_ покемонов оттуда берутся за работу.");
+        FmLang.both("block.factoriomon.poke_dynamo.tooltip.condition2", "When given Berries", "Если дать ягоды");
+        FmLang.both("block.factoriomon.poke_dynamo.tooltip.behaviour2", "The crew works at _full strength_. Without berries it works at _half_.",
+                "Бригада работает _в полную силу_. Без ягод она работает _вполсилы_.");
+        FmLang.both("block.factoriomon.poke_treadmill.tooltip.summary", "A running Pokémon _turns a shaft_. _Any type_ can do it.",
+                "Покемон бежит по ленте и _крутит вал_. Подойдёт _любой тип_.");
+        FmLang.both("block.factoriomon.poke_treadmill.tooltip.condition1", "When its open end faces a Pasture", "Если открытый конец смотрит на пастбище");
+        FmLang.both("block.factoriomon.poke_treadmill.tooltip.behaviour1", "One Pokémon from it runs on the belt. It has to _walk on land_ and _fit on the belt_; a _faster_ one gives more power.",
+                "Один покемон оттуда бежит по ленте. Он должен _ходить по земле_ и _помещаться на ленте_; чем он _быстрее_, тем больше силы.");
+        FmLang.both("block.factoriomon.poke_treadmill.tooltip.condition2", "When given Berries", "Если дать ягоды");
+        FmLang.both("block.factoriomon.poke_treadmill.tooltip.behaviour2", "The runner works at _full strength_. Without berries it only _walks_, at half strength.",
+                "Бегун работает _в полную силу_. Без ягод он идёт _шагом_ и работает вполсилы.");
+        FmLang.both("block.factoriomon.poke_hearth.tooltip.summary", "Fire Pokémon _heat_ what stands on it: a _Basin_, an _Apothecary Vat_ or a _steam engine boiler_.",
+                "Огненные покемоны _греют_ то, что стоит сверху: _чашу_, _Аптечный чан_ или _котёл парового двигателя_.");
+        FmLang.both("block.factoriomon.poke_hearth.tooltip.condition1", "When next to a Pasture", "Рядом с пастбищем");
+        FmLang.both("block.factoriomon.poke_hearth.tooltip.behaviour1", "Up to four _Fire_ Pokémon from it go to work.",
+                "До четырёх _огненных_ покемонов оттуда берутся за работу.");
+        FmLang.both("block.factoriomon.poke_hearth.tooltip.condition2", "When R-Clicked with a Blaze Burner", "При ПКМ горелкой всполоха");
+        FmLang.both("block.factoriomon.poke_hearth.tooltip.behaviour2", "The burner is _set into_ the hearth. Boilers then get _full heat_, and a strong crew can _superheat_.",
+                "Горелка _вставляется_ в очаг. Котёл получает _полный жар_, а сильная бригада может дать _перегрев_.");
+        FmLang.both("block.factoriomon.poke_hearth.tooltip.condition3", "When given Berries", "Если дать ягоды");
+        FmLang.both("block.factoriomon.poke_hearth.tooltip.behaviour3", "The crew works at _full strength_. Without berries it works at _half_.",
+                "Бригада работает _в полную силу_. Без ягод она работает _вполсилы_.");
+        FmLang.both("block.factoriomon.poke_spring.tooltip.summary", "Water Pokémon fill its tank with _water_.",
+                "Водные покемоны наполняют его бак _водой_.");
+        FmLang.both("block.factoriomon.poke_spring.tooltip.condition1", "When next to a Pasture", "Рядом с пастбищем");
+        FmLang.both("block.factoriomon.poke_spring.tooltip.behaviour1", "Up to four _Water_ Pokémon from it go to work.",
+                "До четырёх _водных_ покемонов оттуда берутся за работу.");
+        FmLang.both("block.factoriomon.poke_spring.tooltip.condition2", "When a tank stands on it", "Если сверху стоит бак");
+        FmLang.both("block.factoriomon.poke_spring.tooltip.behaviour2", "The water goes up _by itself_. Pipes and buckets take it from _any side_.",
+                "Вода поднимается _сама_. Трубы и вёдра берут её _с любой стороны_.");
+        FmLang.both("block.factoriomon.poke_spring.tooltip.condition3", "When given Berries", "Если дать ягоды");
+        FmLang.both("block.factoriomon.poke_spring.tooltip.behaviour3", "The crew works at _full strength_. Without berries it works at _half_.",
+                "Бригада работает _в полную силу_. Без ягод она работает _вполсилы_.");
+        FmLang.both("block.factoriomon.poke_freezer.tooltip.summary", "Ice Pokémon turn _water_ into _ice_.",
+                "Ледяные покемоны превращают _воду_ в _лёд_.");
+        FmLang.both("block.factoriomon.poke_freezer.tooltip.condition1", "When next to a Pasture", "Рядом с пастбищем");
+        FmLang.both("block.factoriomon.poke_freezer.tooltip.behaviour1", "Up to four _Ice_ Pokémon from it go to work, if there is _water_ in the tank.",
+                "До четырёх _ледяных_ покемонов оттуда берутся за работу, если в баке есть _вода_.");
+        FmLang.both("block.factoriomon.poke_freezer.tooltip.condition2", "When R-Clicked with an empty hand", "При ПКМ пустой рукой");
+        FmLang.both("block.factoriomon.poke_freezer.tooltip.behaviour2", "Gives you the _ice_. A Funnel takes it too.",
+                "Отдаёт _лёд_. Его забирает и шлюз.");
+        FmLang.both("block.factoriomon.poke_freezer.tooltip.condition3", "When given Berries", "Если дать ягоды");
+        FmLang.both("block.factoriomon.poke_freezer.tooltip.behaviour3", "The crew works at _full strength_. Without berries it works at _half_.",
+                "Бригада работает _в полную силу_. Без ягод она работает _вполсилы_.");
+        FmLang.both("block.factoriomon.poke_generator.tooltip.summary", "Electric Pokémon make _energy_ (FE) for machines that run on it.",
+                "Электрические покемоны вырабатывают _энергию_ (FE) для машин, которые на ней работают.");
+        FmLang.both("block.factoriomon.poke_generator.tooltip.condition1", "When next to a Pasture", "Рядом с пастбищем");
+        FmLang.both("block.factoriomon.poke_generator.tooltip.behaviour1", "Up to four _Electric_ Pokémon from it go to work.",
+                "До четырёх _электрических_ покемонов оттуда берутся за работу.");
+        FmLang.both("block.factoriomon.poke_generator.tooltip.condition2", "When a machine touches it", "Если машина стоит вплотную");
+        FmLang.both("block.factoriomon.poke_generator.tooltip.behaviour2", "It gets the energy _without wires_.",
+                "Она получает энергию _без проводов_.");
+        FmLang.both("block.factoriomon.poke_generator.tooltip.condition3", "When given Berries", "Если дать ягоды");
+        FmLang.both("block.factoriomon.poke_generator.tooltip.behaviour3", "The crew works at _full strength_. Without berries it works at _half_.",
+                "Бригада работает _в полную силу_. Без ягод она работает _вполсилы_.");
+        FmLang.both("block.factoriomon.ball_calibrator.tooltip.summary", "The last step of every _Poké Ball_ line: turns an _uncalibrated ball_ into finished balls.",
+                "Последний шаг любой линии _покеболов_: превращает _неоткалиброванный шар_ в готовые.");
+        FmLang.both("block.factoriomon.ball_calibrator.tooltip.condition1", "When the speed is right", "При правильных оборотах");
+        FmLang.both("block.factoriomon.ball_calibrator.tooltip.behaviour1", "You get _finished balls_. Goggles and JEI show the speed each ball needs.",
+                "Получаются _готовые шары_. Нужные обороты показывают инженерные очки и JEI.");
+        FmLang.both("block.factoriomon.ball_calibrator.tooltip.condition2", "When the speed is wrong", "При неправильных оборотах");
+        FmLang.both("block.factoriomon.ball_calibrator.tooltip.behaviour2", "Balls can turn into _scrap_, which you can recycle.",
+                "Шары могут стать _браком_. Его можно переработать.");
+        FmLang.both("block.factoriomon.stamp_press.tooltip.summary", "Stamps _ball blanks_ out of metal.",
+                "Штампует из металла _заготовки шаров_.");
+        FmLang.both("block.factoriomon.stamp_press.tooltip.condition1", "When placed above a Belt or Depot", "Над конвейером или депо");
+        FmLang.both("block.factoriomon.stamp_press.tooltip.behaviour1", "Stamps the items below it. It does _not_ work over a Basin.",
+                "Штампует предметы под собой. Над чашей _не_ работает.");
+        FmLang.both("block.factoriomon.apothecary_vat.tooltip.summary", "Brews strong _medicine_ from ingredients and _water_.",
+                "Варит сильные _лекарства_ из ингредиентов и _воды_.");
+        FmLang.both("block.factoriomon.apothecary_vat.tooltip.condition1", "When driven from the top", "Если подвести вал сверху");
+        FmLang.both("block.factoriomon.apothecary_vat.tooltip.behaviour1", "Brews, as long as it has _energy_ (FE) or _heat_ from below.",
+                "Варит, пока есть _энергия_ (FE) или _тепло_ снизу.");
+        FmLang.both("block.factoriomon.apothecary_vat.tooltip.condition2", "When it gets more energy", "Чем больше энергии");
+        FmLang.both("block.factoriomon.apothecary_vat.tooltip.behaviour2", "Works _faster_ and can brew _harder recipes_.",
+                "Тем _быстрее_ варит и тем _сложнее рецепты_ ему доступны.");
         FmLang.both(INFO_POKE_SPRING,
                 "Place it against a Pasture: up to four Water Pokémon fill its tank. A crew of about level 50 gives about 40 mB per tick. It "
                         + "hands the water to a tank standing on it; pipes and buckets take it from any side. Berries work as in the Poké Dynamo.",

@@ -1,5 +1,7 @@
 package dev.factoriomon.registry;
 
+import net.createmod.catnip.lang.FontHelper;
+import net.minecraft.world.item.Item;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -15,6 +17,7 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.data.SharedProperties;
 import com.simibubi.create.foundation.data.TagGen;
+import com.simibubi.create.foundation.item.ItemDescription;
 import com.simibubi.create.foundation.item.KineticStats;
 import com.simibubi.create.foundation.item.TooltipModifier;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
@@ -68,6 +71,11 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class FmBlocks {
     private static final CreateRegistrate R = FactorioMon.REGISTRATE;
 
+    /** What the machine is for, under Shift: the keys {@code <block>.tooltip.*} of {@code FmTexts}, in the way of Create. */
+    private static TooltipModifier about(Item item) {
+        return new ItemDescription.Modifier(item, FontHelper.Palette.STANDARD_CREATE);
+    }
+
     public static final BlockEntry<CalibratorBlock> BALL_CALIBRATOR = R.block("ball_calibrator", CalibratorBlock::new)
             .initialProperties(SharedProperties::stone)
             .properties(p -> p.mapColor(MapColor.TERRACOTTA_YELLOW).sound(SoundType.NETHERITE_BLOCK).noOcclusion())
@@ -81,7 +89,7 @@ public final class FmBlocks {
             .lang("Ball Calibrator")
             .item()
             .model((c, p) -> p.withExistingParent(c.getName(), FactorioMon.id("block/ball_calibrator/item")))
-            .onRegister(item -> TooltipModifier.REGISTRY.register(item, KineticStats.create(item)))
+            .onRegister(item -> TooltipModifier.REGISTRY.register(item, about(item).andThen(KineticStats.create(item))))
             .build()
             .register();
 
@@ -105,7 +113,7 @@ public final class FmBlocks {
             .lang("Stamp Press")
             .item(AssemblyOperatorBlockItem::new)
             .model((c, p) -> p.withExistingParent(c.getName(), FactorioMon.id("block/stamp_press/item")))
-            .onRegister(item -> TooltipModifier.REGISTRY.register(item, KineticStats.create(item)))
+            .onRegister(item -> TooltipModifier.REGISTRY.register(item, about(item).andThen(KineticStats.create(item))))
             .build()
             .register();
 
@@ -129,7 +137,7 @@ public final class FmBlocks {
             .lang("Apothecary Vat")
             .item()
             .model((c, p) -> p.withExistingParent(c.getName(), FactorioMon.id("block/apothecary_vat/block")))
-            .onRegister(item -> TooltipModifier.REGISTRY.register(item, KineticStats.create(item)))
+            .onRegister(item -> TooltipModifier.REGISTRY.register(item, about(item).andThen(KineticStats.create(item))))
             .build()
             .register();
 
@@ -152,6 +160,7 @@ public final class FmBlocks {
             .lang("Poké Dynamo")
             .item()
             .model((c, p) -> p.withExistingParent(c.getName(), FactorioMon.id("block/poke_dynamo/item")))
+            .onRegister(item -> TooltipModifier.REGISTRY.register(item, about(item)))
             .build()
             .register();
 
@@ -179,6 +188,7 @@ public final class FmBlocks {
             .lang("Poké Treadmill")
             .item()
             .model((c, p) -> p.withExistingParent(c.getName(), FactorioMon.id("block/poke_treadmill/item")))
+            .onRegister(item -> TooltipModifier.REGISTRY.register(item, about(item)))
             .build()
             .register();
 
@@ -206,6 +216,7 @@ public final class FmBlocks {
             .lang("Poké Hearth")
             .item()
             .model((c, p) -> p.withExistingParent(c.getName(), FactorioMon.id("block/poke_hearth/lit")))
+            .onRegister(item -> TooltipModifier.REGISTRY.register(item, about(item)))
             .build()
             .register();
 
@@ -223,6 +234,7 @@ public final class FmBlocks {
             .lang("Poké Spring")
             .item()
             .model((c, p) -> p.withExistingParent(c.getName(), FactorioMon.id("block/poke_spring/block")))
+            .onRegister(item -> TooltipModifier.REGISTRY.register(item, about(item)))
             .build()
             .register();
 
@@ -241,6 +253,7 @@ public final class FmBlocks {
             .lang("Poké Generator")
             .item()
             .model((c, p) -> p.withExistingParent(c.getName(), FactorioMon.id("block/poke_generator/block")))
+            .onRegister(item -> TooltipModifier.REGISTRY.register(item, about(item)))
             .build()
             .register();
 
@@ -258,6 +271,7 @@ public final class FmBlocks {
             .lang("Poké Freezer")
             .item()
             .model((c, p) -> p.withExistingParent(c.getName(), FactorioMon.id("block/poke_freezer/block")))
+            .onRegister(item -> TooltipModifier.REGISTRY.register(item, about(item)))
             .build()
             .register();
 
