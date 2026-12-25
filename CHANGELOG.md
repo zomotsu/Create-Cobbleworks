@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.1
 
 - The Poké Dynamo gives a quarter more: a full crew at level 100 carries up to 2,500 SU instead of 2,000, or 2,750 with the bonus for one species. Dynamos already placed get it too.
 - Ice of the Poké Freezer has steady work: a Mixer turns a block of ice and 1000 mB of lava into obsidian, without heat.
