@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.2
+
+- New sprites for eleven items. The Charged Ability Capsule, the Charged Raidite, the Dormant Ability Patch and the Heated Weather Rock Blank now show the item they are made from, with a glowing rim, a spark or embers over it. The Elite Alloy, the Precision Calibration Die, the Unfinished Mega Stone, the Energized Mega Core and the three stages of the Golden Bottle Cap are redrawn to match the items next to them.
+- The wiki is now V2.0, in English and Russian: night and day themes in eight colours, all 19 Ponder scenes with their steps, recipes of an item in one click, the whole chain down to raw materials, a calculator for a batch of balls and a search that finds items.
+- With or without Create: New Age: choose it once in the menu of the wiki, and it shows only the recipes you can use.
+
 ## 1.3.1
 
 - The Poké Dynamo gives a quarter more: a full crew at level 100 carries up to 2,500 SU instead of 2,000, or 2,750 with the bonus for one species. Dynamos already placed get it too.
