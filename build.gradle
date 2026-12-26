@@ -296,6 +296,20 @@ var verifyReleaseJar = tasks.register('verifyReleaseJar') {
                     }
                 }
             }
+            // Cobblemon's item textures under our overlays (the Charged Ability Capsule, the Dormant Ability Patch)
+            File cobblemonJar = compileClasspath.get().files.find { it.name.endsWith("-${project.cobblemon_version}.jar") && it.path.contains('com.cobblemon') }
+            if (cobblemonJar == null) {
+                errors << "Cobblemon's jar is not on the compile classpath"
+            } else {
+                Set<String> cobblemonEntries = [] as Set
+                new java.util.zip.ZipFile(cobblemonJar).withCloseable { zip -> zip.entries().each { e -> cobblemonEntries << e.name } }
+                entries.keySet().findAll { it.startsWith(prefix + 'models/') && it.endsWith('.json') }.each { n ->
+                    (json(n).textures ?: [:]).each { k, v ->
+                        String t = v as String
+                        if (t.startsWith('cobblemon:') && !cobblemonEntries.contains("assets/cobblemon/textures/${t.substring(10)}.png" as String)) errors << "${n}: Cobblemon has no texture ${t}"
+                    }
+                }
+            }
             if (!entries.containsKey(prefix + 'models/block/apothecary_vat/block.json')) errors << 'missing the Apothecary Vat model'
             if (borrowed == 0) errors << 'no model borrows a Create texture (the check would see nothing)'
             entries.keySet().findAll { it.startsWith('assets/create/') }.each { errors << "a file of Create in the jar: ${it}" }

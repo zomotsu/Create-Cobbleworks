@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "factoriomon:item/charged_raidite"
+    "layer0": "cobblemonraiddens:item/raidite",
+    "layer1": "factoriomon:item/overlay/charge_raidite"
   }
 }

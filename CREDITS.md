@@ -167,7 +167,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Cobblemon (11)
+## Cobblemon (10)
 
 **Cobblemon**, by the Cobblemon team and contributors, <https://gitlab.com/cable-mc/cobblemon>, Mozilla Public License
 2.0, <https://mozilla.org/MPL/2.0/>. Sources are textures of Cobblemon 1.8.4, `assets/cobblemon/textures/item/`.
@@ -176,7 +176,6 @@ SOFTWARE.
 - `item/baked_apricorn.png` ← red_apricorn.png: recoloured and reworked into a baked fruit
 - `item/damp_weather_rock_blank.png` ← held_items/hard_stone.png: darker, drops in the colours of damp_rock.png
 - `item/frozen_weather_rock_blank.png` ← held_items/hard_stone.png: recoloured with the ice tones of icy_rock.png, frost
-- `item/heated_weather_rock_blank.png` ← held_items/hard_stone.png: recoloured with the crystal tones of heat_rock.png
 - `item/polished_weather_rock_blank.png` ← held_items/hard_stone.png: one step lighter, a sheen
 - `item/power_core.png` ← held_items/power_weight.png: grey ring, a diamond in the middle
 - `item/unfinished_battle_item.png` ← held_items/eject_button.png: darker steel, a gold button
@@ -228,7 +227,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Original work of Zomotsu (37)
+## Original work of Zomotsu (38)
 
 ### Create-style parts (3)
 
@@ -237,8 +236,8 @@ SOFTWARE.
 - `item/precision_calibration_die.png`
 
 Drawn from scratch for 1.0.3 by `tools/CobbleworksTextures.java`: the side panel by code, the ingot and the die as explicit
-16×16 character maps (redrawn 2026-12-11) with our own colour ramps; only the general warm brass and cool steel palette is in
-the style of the Create family, no pixels of anyone else.
+16×16 character maps (redrawn 2026-12-26) with our own colour ramps. The outline of the ingot follows Create's brass ingot and that
+of the die Create's precision mechanism, so that they read as one family; no pixels and no colour values are taken.
 
 ### Stamped blanks (4)
 
@@ -256,27 +255,38 @@ one has the overcharged rim (four colour values of Create: New Age, no pixels).
 - `item/unfinished_mega_accessory.png`
 - `item/unfinished_mega_stone.png`
 
-The mega stone and the accessory are drawn by hand. The energised mega core is an explicit 16×16 character map in
-`tools/CobbleworksTextures.java` (redrawn 2026-12-11; until then a recolour of the mega stone).
+The mega stone (redrawn 2026-12-26) and the accessory are drawn by hand. The energised mega core is an explicit 16×16 character map
+in `tools/CobbleworksTextures.java` (redrawn 2026-12-26). The outlines follow the mega stone and the keystone of Mega Showdown; no
+pixels and no colour values are taken.
+
+### Weather rocks (1)
+
+- `item/overlay/embers.png`
+
+Only the embers, an explicit 16×16 character map in `tools/CobbleworksTextures.java`. The Heated Weather Rock Blank itself shows
+Cobblemon's Hard Stone (`cobblemon:item/held_items/hard_stone`, MPL-2.0) by reference, without copying it, reddened by the game.
 
 ### Raid line (1)
 
-- `item/charged_raidite.png`
+- `item/overlay/charge_raidite.png`
 
-An explicit 16×16 character map with our own colour ramp (1.3.0), drawn without the raidite of Cobblemon Raid Dens. The
-overcharged rim uses four colour values of Create: New Age, no pixels.
+Only the overcharged rim, an explicit 16×16 character map in `tools/CobbleworksTextures.java`; it follows the outline of the raidite
+and uses four colour values of Create: New Age, no pixels. The Charged Raidite itself shows the raidite texture of **Cobblemon Raid
+Dens** (`cobblemonraiddens:item/raidite`, MIT) by reference, without copying it.
 
 ### Endgame parts (5)
 
-- `item/charged_ability_capsule.png`
-- `item/dormant_ability_patch.png`
+- `item/overlay/charge_ability_capsule.png`
+- `item/overlay/echo_spark.png`
 - `item/dormant_golden_cap.png`
 - `item/saturated_golden_blank.png`
 - `item/soldered_golden_blank.png`
 
-Added in 0.9.0. The three golden ones are drawn by hand. The capsule and the patch are explicit 16×16 character maps in
-`tools/CobbleworksTextures.java` (redrawn 2026-12-11); the shapes of Cobblemon's Ability Capsule and Ability Patch were only
-looked at, no pixels are taken.
+Added in 0.9.0. The three golden ones are drawn by hand (redrawn 2026-12-26; the outline follows the caps of Brendon's Bottlecaps, no
+pixels and no colour values are taken). The two overlays are explicit 16×16 character maps in
+`tools/CobbleworksTextures.java`: the overcharged rim follows the outline of Cobblemon's Ability Capsule, the spark is ours. The
+Charged Ability Capsule and the Dormant Ability Patch show Cobblemon's own textures (`cobblemon:item/ability_capsule`,
+`cobblemon:item/ability_patch`, MPL-2.0) by reference, without copying them; the patch is darkened by the game.
 
 ### Stamp Press die (1)
 

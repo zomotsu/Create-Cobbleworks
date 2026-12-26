@@ -9,7 +9,7 @@ import java.util.Map;
 /**
  * Original textures of Create: Cobbleworks drawn from scratch (1.0.3), no source image is read:
  * {@code block/stamp_press_side}, {@code item/elite_alloy}, {@code item/precision_calibration_die},
- * {@code item/energized_mega_core}, {@code item/charged_ability_capsule}, {@code item/dormant_ability_patch}.
+ * {@code item/energized_mega_core} and the four overlays {@code item/overlay/*}.
  * (The four stamped blanks are drawn the same way in {@code tools/ItemTextures.java}, which adds the overcharged rim.)
  *
  * Every item is an explicit 16×16 character map; each character names a tone of a material ramp below. Rules:
@@ -51,139 +51,172 @@ public class CobbleworksTextures {
         write(root.resolve("item/elite_alloy.png"), paint(ELITE_ALLOY, ELITE_ALLOY_KEY));
         write(root.resolve("item/precision_calibration_die.png"), paint(CALIBRATION_DIE, CALIBRATION_DIE_KEY));
         write(root.resolve("item/energized_mega_core.png"), paint(MEGA_CORE, MEGA_CORE_KEY));
-        write(root.resolve("item/charged_ability_capsule.png"), paint(CAPSULE, CAPSULE_KEY));
-        write(root.resolve("item/dormant_ability_patch.png"), paint(PATCH, PATCH_KEY));
+        write(root.resolve("item/overlay/charge_ability_capsule.png"), paint(CHARGE_CAPSULE, CHARGE_KEY));
+        write(root.resolve("item/overlay/charge_raidite.png"), paint(CHARGE_RAIDITE, CHARGE_KEY));
+        write(root.resolve("item/overlay/echo_spark.png"), paint(ECHO_SPARK, ECHO_KEY));
+        write(root.resolve("item/overlay/embers.png"), paint(EMBERS, EMBERS_KEY));
     }
 
-    // ---- elite alloy: a classic ingot from lower left to upper right (2:1 steps), top face, lit fascia, front face,
-    // a shadowed right end; an inlaid brass collar crosses the top, the fascia and the front ----
+    // ---- elite alloy: an ingot of violet alloy with brass at both ends and a teal seam (26.12.2026) ----
     static final String[] ELITE_ALLOY = {
             "................",
             "................",
-            "............lo..",
-            "..........llqQo.",
-            "........llqqqQo.",
-            "......kkhhqqhqo.",
-            "....llYyhhhhpdo.",
-            "..llhhybHHpppdo.",
-            ".lhhhhYyPPppddo.",
-            ".lhhHHbBPPddoo..",
-            ".lHHPPbBppoo....",
-            ".oPPPPBdoo......",
-            ".oPPppKK........",
-            ".oppoo..........",
-            "..oo............",
+            ".........ABB....",
+            ".......AACDDE...",
+            ".....AACFFFDDE..",
+            "..AAACGFFFFFDHE.",
+            ".ACCCGGGFFFIJHE.",
+            ".BDGGGGGIIIKHLE.",
+            ".BJDGGIIMNKKLLE.",
+            ".BHJDIMKKNOOLLE.",
+            ".BHHJKNKOOOOEE..",
+            "..EHHOOOOPPP....",
+            "...EHOOPP.......",
+            "....EPP.........",
+            "................",
             "................",
     };
     static final Object[] ELITE_ALLOY_KEY = {
-            'o', VIOLET[0], 'l', VIOLET[2], 'd', VIOLET[1], 'p', VIOLET[2], 'P', VIOLET[3], 'Q', VIOLET[3],
-            'q', VIOLET[4], 'h', VIOLET[5], 'H', VIOLET[6],
-            'K', BRASS[0], 'k', BRASS[1], 'B', BRASS[2], 'b', BRASS[3], 'y', BRASS[4], 'Y', BRASS[5],
+            'A', 0xFF453B58, 'B', 0xFF94562E, 'C', 0xFFE6D8FB, 'D', 0xFFF5CB63, 'E', 0xFF5A2A1F, 'F', 0xFF73609A,
+            'G', 0xFFA48BD0, 'H', 0xFFB0712F, 'I', 0xFF54446F, 'J', 0xFFD9A043, 'K', 0xFF7DEEE6, 'L', 0xFF84462A,
+            'M', 0xFF3B3150, 'N', 0xFF35BFC0, 'O', 0xFF2A2338, 'P', 0xFF16121D,
     };
 
-    // ---- calibration die: a steel cylinder seen three-quarter; rim lit on the upper left, a recess whose far wall is in
-    // shadow and near lip is lit, a brass socket with a violet crystal, three brass ticks on the side wall ----
+    // ---- calibration die: a brass gear wheel with a red crystal in the hub and a steel pin (26.12.2026) ----
     static final String[] CALIBRATION_DIE = {
             "................",
-            "......llll......",
-            "...lll6654llo...",
-            "..l6554444333o..",
-            ".l65411bB22332o.",
-            "l55412ywvB22332o",
-            "l54422bvnd23322o",
-            "l644322Bd223322o",
-            "l46544444333331o",
-            "l44655444343321o",
-            ".l4y4355442B11o.",
-            "..oy333b322B1o..",
-            "...ooo3b22ooo...",
-            "......oooo......",
             "................",
+            "......AAAAAA....",
+            "....AABCCCCCD...",
+            "...ABBCEEEECFD..",
+            "..ABBCECEFEEFFD.",
+            ".ABBCCCCFFFEEFD.",
+            ".ABEECGHIFEEEJD.",
+            ".ACECCHIKJJEEJD.",
+            ".ACEEFIKLJEMMMN.",
+            ".ACEFFEJJEMOPQN.",
+            ".ACCEEEEEEMRSQN.",
+            "..ACFEEEEJMSQN..",
+            "...DFFFJJJNNN...",
+            "....DDDDDD......",
             "................",
     };
     static final Object[] CALIBRATION_DIE_KEY = {
-            'o', STEEL[0], 'l', STEEL[2], '1', STEEL[1], '2', STEEL[2], '3', STEEL[3], '4', STEEL[4], '5', STEEL[5], '6', STEEL[6],
-            'd', BRASS[1], 'B', BRASS[2], 'b', BRASS[3], 'y', BRASS[4],
-            'n', VIOLET[2], 'v', VIOLET[4], 'w', VIOLET[6],
+            'A', 0xFF94562E, 'B', 0xFFFFFBE4, 'C', 0xFFFFEBA3, 'D', 0xFF5A2A1F, 'E', 0xFF84462A, 'F', 0xFFF5CB63,
+            'G', 0xFFFFF0EC, 'H', 0xFFFFBCC4, 'I', 0xFFFF86A0, 'J', 0xFFD9A043, 'K', 0xFFE8557F, 'L', 0xFFC23566,
+            'M', 0xFF505159, 'N', 0xFF2E2E34, 'O', 0xFFF8F9FA, 'P', 0xFFBCBEC4, 'Q', 0xFF74757E, 'R', 0xFFDCDEE2,
+            'S', 0xFF989AA2,
     };
 
-    // ---- energised mega core: a brass housing (same cylinder) holding a glowing teal orb in a socket; three teal
-    // windows in the side wall ----
+    // ---- energised mega core: an orb of many colours in a brass cup, inside the overcharged rim (26.12.2026) ----
     static final String[] MEGA_CORE = {
             "................",
-            "................",
-            ".....llllll.....",
-            "...llAWWDDDll...",
-            "..lAWWACCDDDDo..",
-            ".lAWACCCCDDDEEo.",
-            ".lAACCCAACDEEEo.",
-            ".lDkCCCACCEEkEEo",
-            ".lD5DCCCCCEE3EEo",
-            ".56DDDEEEEEEF43o",
-            ".K4666EEEE54411o",
-            "..K44355552221K.",
-            "...KK3333322KK..",
-            ".....KKKKKK.....",
-            "................",
+            "......AABB......",
+            "....AACCCCBB....",
+            "...ACCDDEEFGH...",
+            "..ACDIIDEJJKLH..",
+            "..ACIIDDJMMNOH..",
+            ".AGPDDDJMMMNNOH.",
+            ".AGJPPJJMMQNNOH.",
+            ".BRMJJJMMQSSSTU.",
+            ".BVWMMMMQSXSYZU.",
+            "..BZaaaaYYYYZU..",
+            "..BVaaYYYYXXZU..",
+            "...HZZYYXXZZU...",
+            "....HHZZZZUU....",
+            "......HHUU......",
             "................",
     };
     static final Object[] MEGA_CORE_KEY = {
-            'o', TEAL[0], 'l', TEAL[2], 'K', BRASS[0], 'k', BRASS[1],
-            '1', BRASS[1], '2', BRASS[2], '3', BRASS[3], '4', BRASS[4], '5', BRASS[5], '6', BRASS[6],
-            'G', TEAL[0], 'F', TEAL[1], 'E', TEAL[2], 'D', TEAL[3], 'C', TEAL[4], 'A', TEAL[5], 'W', TEAL[6],
+            'A', 0xFFD5FFF6, 'B', 0xFFA1FBE8, 'C', 0xFFA8408C, 'D', 0xFFFFCDEC, 'E', 0xFFFF9FD8, 'F', 0xFF5C1A4E,
+            'G', 0xFF8260C0, 'H', 0xFF20C5B5, 'I', 0xFFFFF2FB, 'J', 0xFFC2A0F4, 'K', 0xFF8058C8, 'L', 0xFF4A3080,
+            'M', 0xFF98BBF5, 'N', 0xFF5678CC, 'O', 0xFF2F4080, 'P', 0xFFE0CAFF, 'Q', 0xFF95E87A, 'R', 0xFF5A78C4,
+            'S', 0xFF379A4C, 'T', 0xFF17432E, 'U', 0xFF11727A, 'V', 0xFF94562E, 'W', 0xFFFFEBA3, 'X', 0xFFB0712F,
+            'Y', 0xFFD9A043, 'Z', 0xFF5A2A1F, 'a', 0xFFF5CB63,
     };
 
-    // ---- charged ability capsule: a glass cylinder at 45° with brass end caps, a white glint along the lit side and a
-    // calm teal charge ----
-    static final String[] CAPSULE = {
+    // ---- overlays: layer1 over another mod's item, whose texture the model takes by reference (FmItems.overlaid) ----
+    static final Object[] CHARGE_KEY = {'W', 0xFFD5FFF6, 'L', 0xFFA1FBE8, 'T', 0xFF20C5B5, 'D', 0xFF11727A};
+    /** The overcharged rim around Cobblemon's Ability Capsule. */
+    static final String[] CHARGE_CAPSULE = {
             "................",
             "................",
             "................",
-            ".......llloo....",
-            "......lWvBybo...",
-            ".....lWvvudBo...",
-            "....lWYvuqrdo...",
-            "...lWggYqrrmo...",
-            "...lggtcbrmmo...",
-            "...lBtcnnbmo....",
-            "...lydnnkko.....",
-            "...lbBdkko......",
-            "....ooooo.......",
+            "...WWWWLLLLL....",
+            "..W.........T...",
+            ".W...........TT.",
+            "W..............T",
+            "W...............",
+            "W...............",
+            "W..............D",
+            ".L...........DD.",
+            "..L.........D...",
+            "...LTTTTTTDD....",
             "................",
             "................",
             "................",
     };
-    static final Object[] CAPSULE_KEY = {
-            'o', 0xFF1E2A44, 'l', 0xFF3E5674,
-            'd', BRASS[1], 'B', BRASS[2], 'b', BRASS[3], 'y', BRASS[4], 'Y', BRASS[5], 'H', BRASS[6],
-            'W', GLASS, 'g', TEAL[5], 't', TEAL[4], 'c', TEAL[3], 'n', TEAL[2], 'k', TEAL[1],
-            'v', VIOLET[5], 'u', VIOLET[4], 'q', VIOLET[3], 'r', VIOLET[2], 'm', VIOLET[1],
+    /** The overcharged rim around the raidite of Cobblemon Raid Dens. */
+    static final String[] CHARGE_RAIDITE = {
+            "......WW........",
+            ".....W..LLL.....",
+            "....W......L....",
+            "...W........T...",
+            "..W.........T...",
+            "..W..........T..",
+            "..W..........T..",
+            "...L.........T..",
+            "...L.........T..",
+            "...L........T...",
+            "..L........T....",
+            "..L.......T.....",
+            "...T......D.....",
+            "....T....D......",
+            ".....T..D.......",
+            "......TD........",
     };
+    /** A spark of echo in the middle of the darkened Ability Patch. */
+    static final String[] ECHO_SPARK = {
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "........W.......",
+            ".......WLT......",
+            "........T.......",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+    };
+    static final Object[] ECHO_KEY = {'W', 0xFF7DEEE6, 'L', 0xFFE4FFFB, 'T', 0xFF35BFC0};
 
-    // ---- dormant ability patch: an asymmetric shard of dark alloy, a lit upper-left facet, a shaded lower-right facet,
-    // its thickness on the lower edge, chipped corners and a dim teal inclusion ----
-    static final String[] PATCH = {
+    /** Embers on Cobblemon's Hard Stone, reddened by the game. */
+    static final String[] EMBERS = {
             "................",
             "................",
-            ".......lllo.....",
-            "......l6555oo...",
-            ".....l6544442o..",
-            "....l6544k4432o.",
-            "...l6544kct442o.",
-            "..l6544kct4442o.",
-            "..l644kct44432o.",
-            "...l44ct44432o..",
-            "...l54444432o...",
-            "..l51344432o....",
-            "..l4322332o.....",
-            "..o222222o......",
-            "...oooooo.......",
+            "................",
+            "................",
+            "................",
+            "................",
+            "..........A.....",
+            ".....A....B.....",
+            "......BA........",
+            "........B.......",
+            "................",
+            "......B.........",
+            "................",
+            "................",
+            "................",
             "................",
     };
-    static final Object[] PATCH_KEY = {
-            'o', DEAD_STEEL[0], 'l', DEAD_STEEL[2], '1', DEAD_STEEL[0], '2', DEAD_STEEL[1], '3', DEAD_STEEL[3],
-            '4', DEAD_STEEL[4], '5', DEAD_STEEL[5], '6', DEAD_STEEL[6],
-            'k', DIM_STRIP[0], 'c', DIM_STRIP[1], 't', DIM_STRIP[2],
+    static final Object[] EMBERS_KEY = {
+            'A', 0xFFFFEBA3, 'B', 0xFFF5CB63,
     };
 
     static int[][] paint(String[] rows, Object[] key) {

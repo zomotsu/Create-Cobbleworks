@@ -24,6 +24,10 @@ import java.util.Map;
 public final class FmItems {
     private static final CreateRegistrate R = FactorioMon.REGISTRATE;
     private static final List<ItemEntry<? extends Item>> ORDER = new ArrayList<>();
+    /** Darkens Cobblemon's Ability Patch: the dormant one is the same patch, still asleep. */
+    private static final int DORMANT_TINT = 0xFF93A0AC;
+    /** Reddens Cobblemon's Hard Stone for the heated blank of a weather rock. */
+    private static final int HEATED_TINT = 0xFFF09070;
 
     /** Metal tiers of blanks, bases, mechanisms and scrap. */
     public enum Tier {
@@ -210,8 +214,11 @@ public final class FmItems {
             "Заготовка погодного камня");
     public static final ItemEntry<Item> DAMP_WEATHER_ROCK_BLANK = simple("damp_weather_rock_blank", "Damp Weather Rock Blank",
             "Отсыревшая заготовка погодного камня");
-    public static final ItemEntry<Item> HEATED_WEATHER_ROCK_BLANK = simple("heated_weather_rock_blank", "Heated Weather Rock Blank",
-            "Раскалённая заготовка погодного камня");
+    public static final ItemEntry<Item> HEATED_WEATHER_ROCK_BLANK = add(R.item("heated_weather_rock_blank", Item::new)
+            .lang("Heated Weather Rock Blank")
+            .color(() -> () -> (stack, layer) -> layer == 0 ? HEATED_TINT : 0xFFFFFFFF)
+            .model((ctx, prov) -> overlaid(ctx.getName(), prov, "cobblemon:item/held_items/hard_stone", "embers"))
+            .register(), "Раскалённая заготовка погодного камня");
     public static final ItemEntry<Item> FROZEN_WEATHER_ROCK_BLANK = simple("frozen_weather_rock_blank", "Frozen Weather Rock Blank",
             "Промёрзшая заготовка погодного камня");
     public static final ItemEntry<Item> POLISHED_WEATHER_ROCK_BLANK = simple("polished_weather_rock_blank",
@@ -242,20 +249,19 @@ public final class FmItems {
         FmLang.ru("item." + FactorioMon.ID + ".unfinished_battle_item", "Незавершённый боевой предмет");
     }
 
-    // 0.9.0 (PLAN_090 1.2): the two intermediates of the Ability Patch chain (cooking mode CREATE). Each has its own 16x16 texture (0.9.0 polish).
+    // 0.9.0 (PLAN_090 1.2): the two intermediates of the Ability Patch chain (cooking mode CREATE). Both show Cobblemon's own item by reference, see overlaid().
 
     /** A capsule after the Energiser (or the assembly): glints, the dormant patch is made of two of them. */
     public static final ItemEntry<Item> CHARGED_ABILITY_CAPSULE = add(R.item("charged_ability_capsule", Item::new)
             .lang("Charged Ability Capsule")
             .properties(p -> p.component(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true))
-            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), "item/generated")
-                    .texture("layer0", net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("factoriomon", "item/charged_ability_capsule")))
+            .model((ctx, prov) -> overlaid(ctx.getName(), prov, "cobblemon:item/ability_capsule", "charge_ability_capsule"))
             .register(), "Заряженная капсула способности");
     /** The patch before the ending: the vat makes it, the ending (or the Mixer) wraps it into the Ability Patch. */
     public static final ItemEntry<Item> DORMANT_ABILITY_PATCH = add(R.item("dormant_ability_patch", Item::new)
             .lang("Dormant Ability Patch")
-            .model((ctx, prov) -> prov.withExistingParent(ctx.getName(), "item/generated")
-                    .texture("layer0", net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("factoriomon", "item/dormant_ability_patch")))
+            .color(() -> () -> (stack, layer) -> layer == 0 ? DORMANT_TINT : 0xFFFFFFFF)
+            .model((ctx, prov) -> overlaid(ctx.getName(), prov, "cobblemon:item/ability_patch", "echo_spark"))
             .register(), "Спящий пластырь способности");
 
     // Golden Cap chain (Bottle Caps; four stages): the three intermediates. Each has its own texture.
@@ -280,9 +286,11 @@ public final class FmItems {
                     .texture("layer0", net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("factoriomon", "item/dormant_golden_cap")))
             .register(), "Спящая золотая крышка");
 
-    /** 1.3.0, only with Cobblemon Raid Dens: raidite after the Energiser (or the superheated Mixer). The rim is that of the overcharged parts. */
+    /** 1.3.0, only with Cobblemon Raid Dens: raidite after the Energiser (or the superheated Mixer). The rim is that of the overcharged parts.
+     * Without that mod its texture is missing, so the item is hidden in the creative tab and in JEI. */
     public static final ItemEntry<Item> CHARGED_RAIDITE = add(R.item("charged_raidite", Item::new)
             .lang("Charged Raidite")
+            .model((ctx, prov) -> overlaid(ctx.getName(), prov, "cobblemonraiddens:item/raidite", "charge_raidite"))
             .register(), "Заряженный рейдит");
 
     /** Ids of every {@code factoriomon:*_ball_lid}: blank, wooden, wet, coloured, coated and special lids (0.9.0, the Dragons Plus coloring tag). */
@@ -318,6 +326,15 @@ public final class FmItems {
 
     public static List<ItemEntry<? extends Item>> inTabOrder() {
         return Collections.unmodifiableList(ORDER);
+    }
+
+    /** An item that is another mod's item in a new state: its texture by reference (never copied) under a small overlay of ours. */
+    private static void overlaid(String name, com.tterrag.registrate.providers.RegistrateItemModelProvider prov, String original, String overlay) {
+        var base = net.minecraft.resources.ResourceLocation.parse(original);
+        // the other mod need not be there during runData
+        prov.existingFileHelper.trackGenerated(base, net.minecraft.server.packs.PackType.CLIENT_RESOURCES, ".png", "textures");
+        prov.withExistingParent(name, "item/generated").texture("layer0", base)
+                .texture("layer1", net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("factoriomon", "item/overlay/" + overlay));
     }
 
     private static ItemEntry<Item> simple(String id, String en, String ru) {

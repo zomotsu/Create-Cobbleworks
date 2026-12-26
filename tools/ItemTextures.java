@@ -69,7 +69,7 @@ public class ItemTextures {
         int[][] hardStone = ext("hard_stone");
         write(written, "weather_rock_blank", weatherBlank(hardStone));
         write(written, "damp_weather_rock_blank", dampBlank(hardStone));
-        write(written, "heated_weather_rock_blank", heatedBlank(hardStone));
+        // heated_weather_rock_blank: Hard Stone by reference and item/overlay/embers (FmItems.overlaid)
         write(written, "frozen_weather_rock_blank", frozenBlank(hardStone));
         write(written, "polished_weather_rock_blank", polishedBlank(hardStone));
         write(written, "power_core", powerCore(ext("power_weight")));
@@ -327,11 +327,6 @@ public class ItemTextures {
         set(c, water, 10, 5, 6, 9, 8, 14);                     // the third drop falls from the bottom
         set(c, deep, 10, 6, 6, 10);
         return c;
-    }
-
-    static int[][] heatedBlank(int[][] hardStone) {
-        int[] hot = {0x892D46, 0x9D3653, 0xAD4464, 0xD65D84, 0xEC759D, 0xF48EB1, 0xF6B6CD};   // Heat Rock's crystals
-        return recolour(hardStone, sevenTones(hardStone), hot);
     }
 
     static int[][] frozenBlank(int[][] hardStone) {

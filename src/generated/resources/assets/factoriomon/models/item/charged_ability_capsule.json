@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "factoriomon:item/charged_ability_capsule"
+    "layer0": "cobblemon:item/ability_capsule",
+    "layer1": "factoriomon:item/overlay/charge_ability_capsule"
   }
 }

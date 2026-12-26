@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "factoriomon:item/heated_weather_rock_blank"
+    "layer0": "cobblemon:item/held_items/hard_stone",
+    "layer1": "factoriomon:item/overlay/embers"
   }
 }

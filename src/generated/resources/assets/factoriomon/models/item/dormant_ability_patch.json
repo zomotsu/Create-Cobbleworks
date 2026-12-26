@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "factoriomon:item/dormant_ability_patch"
+    "layer0": "cobblemon:item/ability_patch",
+    "layer1": "factoriomon:item/overlay/echo_spark"
   }
 }
