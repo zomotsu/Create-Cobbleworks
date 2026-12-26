@@ -52,6 +52,8 @@ public final class FmConfig {
         FmLang.both(key("needs"), "Needs %s. It is not installed, so this does nothing now.", "Нужен мод %s. Он не установлен, поэтому сейчас настройка ничего не меняет.");
         FmLang.both(key("reenter"), "Applies after you enter the world again.", "Подействует, когда снова зайдёте в мир.");
 
+        FmConfigHints.register();
+
         var common = new ModConfigSpec.Builder().configure(Common::new);
         COMMON = common.getLeft();
         COMMON_SPEC = common.getRight();

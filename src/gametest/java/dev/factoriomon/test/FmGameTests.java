@@ -218,6 +218,9 @@ public final class FmGameTests {
             for (var spec : specs) {
                 readable(h, texts, spec, "", lang);
             }
+            // The line under a name has room for about 40 letters.
+            texts.entrySet().stream().filter(e -> e.getKey().startsWith("factoriomon.configuration.") && e.getKey().matches(".*\\.hint(\\.[a-z]+)?"))
+                    .forEach(e -> check(h, e.getValue().getAsString().length() <= 40, lang + ": too long: " + e.getValue()));
         }
         h.succeed();
     }

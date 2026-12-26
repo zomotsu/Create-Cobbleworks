@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.3
+
+- New settings screen: every option has an icon, a short line that says what it does right now, and a place under a clear heading. Options for a mod you do not have are greyed out and name the mod.
+- Nothing changes in recipes, machines or worlds, and your settings are kept.
+
 ## 1.3.2
 
 - New sprites for eleven items. The Charged Ability Capsule, the Charged Raidite, the Dormant Ability Patch and the Heated Weather Rock Blank now show the item they are made from, with a glowing rim, a spark or embers over it. The Elite Alloy, the Precision Calibration Die, the Unfinished Mega Stone, the Energized Mega Core and the three stages of the Golden Bottle Cap are redrawn to match the items next to them.
