@@ -134,6 +134,10 @@ Java 21.
 ./gradlew test               # unit tests
 ```
 
+## Support
+
+The mod is free. If you enjoy it, you can [support me on Ko-fi](https://ko-fi.com/zomotsu).
+
 ## License
 
 MIT © 2026 Zomotsu, see [`LICENSE`](LICENSE). 85 textures by xKcinnay (MIT) and 17 derived from them, 11 derived from
