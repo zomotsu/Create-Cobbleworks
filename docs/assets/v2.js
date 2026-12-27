@@ -92,7 +92,7 @@
   function icon(n) { var s = el('span', 'slot lg'), v = DB.i[n]; if (!v) { s.appendChild(el('span', 'abbr', n.split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 3))); return s; } if (/\.png$/.test(v)) { var g = el('img', 'px'); g.src = v; g.alt = ''; s.appendChild(g); } else { s.className += ' fluid'; var c = el('i'); c.style.setProperty('--c', v); s.appendChild(c); } return s; }
   function list(box, ids, from) {
     ids.slice(from, from + 12).forEach(function (id) {
-      var r = DB.r[id], w = el('div', 'v2rec'); w.innerHTML = r[0]; var a = el('a', 'src', T.open + ': ' + r[1]); a.href = r[2]; a.addEventListener('click', function () { dlg.close(); }); w.appendChild(a); wire(w); w.firstChild.classList.remove('v2k-na', 'v2k-no'); box.appendChild(w);
+      var r = DB.r[id], w = el('div', 'v2rec'); w.innerHTML = r[0]; if (r[2]) { var a = el('a', 'src', T.open + ': ' + r[1]); a.href = r[2]; a.addEventListener('click', function () { dlg.close(); }); w.appendChild(a); } wire(w); w.firstChild.classList.remove('v2k-na', 'v2k-no'); box.appendChild(w);
     });
     if (ids.length > from + 12) { var b = el('button', 'btn ghost', T.more + ' (' + (from + 12) + ' ' + T.of + ' ' + ids.length + ')'); b.type = 'button'; b.addEventListener('click', function () { b.remove(); list(box, ids, from + 12); }); box.appendChild(b); }
   }
@@ -125,7 +125,7 @@
     document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && document.activeElement.classList.contains('v2go')) { e.preventDefault(); openItem(document.activeElement); } });
   }
   // the little window over a slot: picture, name, mod, how it is made; it pops out of the slot under the pointer or the keyboard focus
-  var MODS = { mc: 'Minecraft', create: 'Create', cobblemon: 'Cobblemon', fm: 'Create: Cobbleworks', newage: 'Create: New Age' }, over = null;
+  var MODS = { mc: 'Minecraft', create: 'Create', cobblemon: 'Cobblemon', fm: 'Create: Cobbleworks', newage: 'Create: New Age', msd: 'Cobblemon: Mega Showdown', zamega: 'ZA Mega', raiddens: 'Cobblemon Raid Dens', caps: "Brendon's Bottle Caps" }, over = null;
   function tipFill(s, n) {
     tip.innerHTML = ''; var row = el('div', 'hd'), tx = el('div'), v = DB && has(DB.i, n) ? DB.i[n] : '', any = s.classList.contains('tag'), mod = /tex\/([^\/]+)\//.exec(v);
     row.appendChild(icon(n)); tx.appendChild(el('b', '', n));
