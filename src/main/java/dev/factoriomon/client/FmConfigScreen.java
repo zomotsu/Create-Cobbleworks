@@ -136,6 +136,11 @@ public final class FmConfigScreen extends RowsScreen {
     }
 
     @Override
+    protected SidePanel panel() {
+        return new WorkPanel(title, Component.translatable(text("panel")));
+    }
+
+    @Override
     protected String icon(String path) {
         return iconOf(path);
     }

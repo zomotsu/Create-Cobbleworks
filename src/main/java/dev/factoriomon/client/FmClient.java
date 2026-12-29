@@ -39,7 +39,7 @@ public final class FmClient {
     public static void init(ModContainer container, IEventBus modBus) {
         // Mods → FactorioMon → Config: both files, with the translated names from en_us/ru_ru.
         container.registerExtensionPoint(IConfigScreenFactory.class,
-                (mod, parent) -> new SettingsHub(new ConfigurationScreen(mod, parent), parent, FactorioMon.ID, FmConfigScreen.PAGES, FmConfigScreen::new));
+                (mod, parent) -> new SettingsHub(new ConfigurationScreen(mod, parent), parent, FactorioMon.ID, FmConfigScreen.PAGES, FmConfigScreen::new, WorkPanel::new));
         // Partial models must exist before the models are loaded.
         FmPartials.init();
         dev.factoriomon.radar.RadarServer.client = RadarScreen::receive;

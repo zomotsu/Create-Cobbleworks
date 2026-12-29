@@ -17,6 +17,10 @@ final class FmConfigHints {
         FmLang.both(KEY + "page.1", "Speeds, energy and Pokémon at work", "Скорость, энергия и покемоны-рабочие");
         FmLang.both(KEY + "page.closed", "Open a world of your own to change it", "Можно менять в своём открытом мире");
         FmLang.both(KEY + "blocked", "Needs %s", "Нужен мод %s");
+        FmLang.both(KEY + "search", "Search", "Поиск");
+        FmLang.both(KEY + "panel", "Point at a row to read about it here. The arrow beside a button brings the default back.", "Наведите на строку, и здесь появится рассказ о ней. Стрелка у кнопки вернёт значение по умолчанию.");
+        FmLang.both(KEY + "changed", "Changed here: %s", "Изменено: %s");
+        FmLang.both(KEY + "nothing", "Nothing found", "Ничего не найдено");
 
         flag("recipes.disableCobblemonBallCrafting", "The crafting table makes no Poké Balls", "The crafting table works too",
                 "На верстаке покебол не сделать", "Верстак тоже работает");

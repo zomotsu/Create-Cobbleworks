@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.0
+
+- The settings are easier to use. A panel on the left explains the option under the pointer and shows with a small picture what it does: what goes in, on which machine, and what comes out.
+- Search in all settings at once: just start typing. All sections are on one page now, and each shows how many options you changed.
+- An arrow beside every changed option brings its default back.
+- On and off are switches now, a button that opens another page has an arrow, and a button with several choices has a dot for each.
+- Nothing changes in recipes, machines or worlds, and your settings are kept.
+
 ## 1.5.0
 
 - Add your own Pokémon to the map of the Pokémon Radar: click the Poké Ball in its corner, type a name and pick from the list. Names work in English and in the language of your game. Click a Pokémon on the list again to take it off.
