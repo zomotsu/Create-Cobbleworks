@@ -10,9 +10,9 @@ Create and Cobblemon are required dependencies. Textures live in `src/main/resou
 |---:|---|
 | 85 | Create: Cobblemon Balls Overhaul by xKcinnay, unchanged (MIT) |
 | 17 | the same project, modified by Zomotsu (MIT) |
-| 11 | Cobblemon, modified by Zomotsu (MPL-2.0) |
-| 37 | original work of Zomotsu (MIT) |
-| **150** | |
+| 10 | Cobblemon, modified by Zomotsu (MPL-2.0) |
+| 43 | original work of Zomotsu (MIT) |
+| **155** | |
 
 ## Create: Cobblemon Balls Overhaul by xKcinnay
 
@@ -227,7 +227,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Original work of Zomotsu (38)
+## Original work of Zomotsu (43)
 
 ### Create-style parts (3)
 
@@ -258,6 +258,16 @@ one has the overcharged rim (four colour values of Create: New Age, no pixels).
 The mega stone (redrawn 2026-12-26) and the accessory are drawn by hand. The energised mega core is an explicit 16×16 character map
 in `tools/CobbleworksTextures.java` (redrawn 2026-12-26). The outlines follow the mega stone and the keystone of Mega Showdown; no
 pixels and no colour values are taken.
+
+### Pokémon Radar (5)
+
+- `gui/sprites/radar/card.png`
+- `gui/sprites/radar/frame.png`
+- `gui/sprites/radar/plate.png`
+- `item/pokemon_radar.png`
+- `item/unfinished_radar.png`
+
+Added in 1.4.0. The frame of the map screen is drawn by `tools/radar_frame.py` in the colours of the radar item.
 
 ### Weather rocks (1)
 

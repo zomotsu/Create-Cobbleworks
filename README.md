@@ -145,7 +145,7 @@ The mod is free. If you enjoy it, you can [support me on Ko-fi](https://ko-fi.co
 
 ## License
 
-MIT © 2026 Zomotsu, see [`LICENSE`](LICENSE). 85 textures by xKcinnay (MIT) and 17 derived from them, 11 derived from
+MIT © 2026 Zomotsu, see [`LICENSE`](LICENSE). 85 textures by xKcinnay (MIT) and 17 derived from them, 10 derived from
 Cobblemon (MPL-2.0), the rest by Zomotsu. Details in [`CREDITS.md`](CREDITS.md).
 
 What is new in each version: [`CHANGELOG.md`](CHANGELOG.md).
