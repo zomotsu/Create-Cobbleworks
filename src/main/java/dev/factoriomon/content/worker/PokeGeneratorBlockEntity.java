@@ -1,5 +1,6 @@
 package dev.factoriomon.content.worker;
 
+import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import dev.factoriomon.config.FmConfig;
 import dev.factoriomon.content.worker.WorkerMath.Job;
 import net.minecraft.ChatFormatting;
@@ -11,8 +12,10 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
@@ -22,6 +25,7 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.BiConsumer;
 
 /** The Poké Generator (PLAN_110 18): Electric Pokémon charge it; it hands the energy to the machines and wires that touch it. */
 public class PokeGeneratorBlockEntity extends WorkerBlockEntity {
@@ -73,6 +77,8 @@ public class PokeGeneratorBlockEntity extends WorkerBlockEntity {
     private int firstSide;
     private boolean changed;
     private boolean delivered;
+    /** An item on a Depot got energy since the last sync, so the clients see its charge. */
+    private boolean charging;
     private int syncTimer;
 
     public PokeGeneratorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -109,6 +115,10 @@ public class PokeGeneratorBlockEntity extends WorkerBlockEntity {
                 crew().award(WorkerAdvancements.LIVE_WIRE);
             }
             delivered = false;
+            if (charging) {
+                charging = false;
+                forEachCharged((depot, energy) -> depot.notifyUpdate());
+            }
             if (changed) {
                 changed = false;
                 notifyUpdate();
@@ -136,6 +146,38 @@ public class PokeGeneratorBlockEntity extends WorkerBlockEntity {
                 }
             }
         }
+        if (stored > 0) {
+            forEachCharged(this::charge);
+        }
+    }
+
+    /** 1.4.0: a radar, or another item that holds energy, on a Depot that touches the generator. */
+    private void charge(DepotBlockEntity depot, IEnergyStorage item) {
+        int given = item.receiveEnergy(stored, false);
+        if (given <= 0) {
+            return;
+        }
+        setStored(stored - given);
+        delivered = true;
+        charging = true;
+        depot.setChanged();
+        if (item.getEnergyStored() >= item.getMaxEnergyStored()) {
+            depot.notifyUpdate();
+            level.playSound(null, depot.getBlockPos(), SoundEvents.COPPER_BULB_TURN_ON, SoundSource.BLOCKS, 0.5f, 1.6f);
+        }
+    }
+
+    /** Every Depot beside the generator whose single item takes energy; also right on the client. */
+    private void forEachCharged(BiConsumer<DepotBlockEntity, IEnergyStorage> action) {
+        for (Direction side : Direction.values()) {
+            if (level.getBlockEntity(worldPosition.relative(side)) instanceof DepotBlockEntity depot) {
+                ItemStack held = depot.getHeldItem();
+                IEnergyStorage energy = held.getCount() == 1 ? held.getCapability(Capabilities.EnergyStorage.ITEM) : null;
+                if (energy != null && energy.canReceive()) {
+                    action.accept(depot, energy);
+                }
+            }
+        }
     }
 
     @Override
@@ -147,6 +189,15 @@ public class PokeGeneratorBlockEntity extends WorkerBlockEntity {
             if (random.nextInt(160) == 0) {
                 sound(SoundEvents.BEE_LOOP, random, 0.15f);
             }
+        }
+        if (stored > 0 && random.nextInt(4) == 0) {
+            forEachCharged((depot, energy) -> {
+                if (energy.getEnergyStored() < energy.getMaxEnergyStored()) {
+                    BlockPos at = depot.getBlockPos();
+                    level.addParticle(ParticleTypes.ELECTRIC_SPARK, at.getX() + 0.25 + random.nextDouble() * 0.5, at.getY() + 0.95,
+                            at.getZ() + 0.25 + random.nextDouble() * 0.5, 0, 0.03, 0);
+                }
+            });
         }
     }
 
@@ -169,5 +220,8 @@ public class PokeGeneratorBlockEntity extends WorkerBlockEntity {
             WorkerCrew.lang("energy_rate", String.format(Locale.ROOT, "%.1f", WorkerMath.energyPerTick(crew().power(), FmConfig.workers())))
                     .style(ChatFormatting.YELLOW).forGoggles(tooltip, 1);
         }
+        forEachCharged((depot, energy) -> WorkerCrew.lang("charging", depot.getHeldItem().getHoverName(),
+                (int) (100L * energy.getEnergyStored() / Math.max(1, energy.getMaxEnergyStored())))
+                .style(ChatFormatting.AQUA).forGoggles(tooltip, 1));
     }
 }

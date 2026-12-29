@@ -11,6 +11,7 @@ final class FmConfigHints {
     }
 
     static void register() {
+        flag("radar.enabled", "Radar available", "Radar disabled", "Радар доступен", "Радар отключён");
         FmLang.both(KEY + "open", "Open", "Открыть");
         FmLang.both(KEY + "page.0", "What can be made and automated", "Что можно сделать и автоматизировать");
         FmLang.both(KEY + "page.1", "Speeds, energy and Pokémon at work", "Скорость, энергия и покемоны-рабочие");

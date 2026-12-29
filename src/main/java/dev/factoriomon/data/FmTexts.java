@@ -24,6 +24,7 @@ public final class FmTexts {
     /** 1.1.0. */
     public static final String INFO_POKE_SPRING = key("jei.info.poke_spring");
     public static final String INFO_POKE_GENERATOR = key("jei.info.poke_generator");
+    public static final String INFO_POKEMON_RADAR = key("jei.info.pokemon_radar");
     public static final String INFO_POKE_FREEZER = key("jei.info.poke_freezer");
     public static final String INFO_POKE_HEARTH = key("jei.info.poke_hearth");
     public static final String INFO_POKE_TREADMILL = key("jei.info.poke_treadmill");
@@ -330,8 +331,32 @@ public final class FmTexts {
             "A Display Link on the vat shows its status, progress and water, so the Factory Gauge can wait for the result",
             "Передатчик информации на чане показывает статус, ход варки и воду, так что датчик может дождаться результата");
 
+    public static final Scene PONDER_POKEMON_RADAR = scene("pokemon_radar", "Charging and Using the Pokémon Radar", "Зарядка и работа радара покемонов",
+            "The Pokémon Radar runs on energy (FE). Lay it on a Depot that touches a Poké Generator, and it charges there",
+            "Радар покемонов работает на энергии (FE). Положите его на депо вплотную к Поке-генератору, и он зарядится",
+            "Goggles on the generator show how full the radar is",
+            "Очки, наведённые на генератор, показывают, насколько заряжен радар",
+            "In a hurry, right-click the generator with the radar: it takes the energy stored there at once",
+            "Если спешите, нажмите радаром ПКМ по генератору: он сразу заберёт накопленную там энергию",
+            "Right-click the air to open the map: the land around you and the Pokémon on it. It takes 20 FE per tick",
+            "ПКМ в воздух открывает карту: местность вокруг и покемонов на ней. Она тратит 20 FE в тик",
+            "Click a Pokémon on the map, and a beam of light follows it. Only you see it, and it costs 25,000 FE",
+            "Нажмите на покемона на карте, и за ним пойдёт луч света. Его видите только вы, стоит он 25 000 FE",
+            "The map shows rare Pokémon. With Cobblemon Ultimate Notifier you choose who is on it",
+            "На карте видны редкие покемоны. С Cobblemon Ultimate Notifier можно выбрать, кого показывать");
+
+    public static final Scene PONDER_RADAR_ENERGISER = scene("radar_energiser", "Charging the Radar with an Energiser", "Зарядка радара электризатором",
+            "An Energiser of Create: New Age charges the Pokémon Radar on a Depot or a belt under it",
+            "Электризатор из Create: New Age заряжает радар покемонов на депо или конвейере под ним",
+            "It needs rotation and energy (FE). The faster it turns and the higher its tier, the faster it charges",
+            "Ему нужны вращение и энергия (FE). Чем быстрее вращение и выше уровень электризатора, тем быстрее зарядка",
+            "A Poké Generator that touches the Energiser gives it the energy. Any other source of FE works too",
+            "Поке-генератор вплотную к электризатору даёт ему энергию. Подойдёт и любой другой источник FE",
+            "The radar keeps the energy it already had. On a belt it waits until it is full, then moves on",
+            "Прежний заряд радара сохраняется. На конвейере он ждёт полной зарядки и едет дальше");
+
     public static final List<Scene> PONDER_SCENES = List.of(PONDER_BASICS, PONDER_LEVERS, PONDER_SCRAP_LOOP, PONDER_STAMP_PRESS,
-            PONDER_APOTHECARY_VAT, PONDER_VAT_LOGISTICS, PONDER_POKE_DYNAMO, PONDER_POKE_TREADMILL, PONDER_POKE_HEARTH, PONDER_POKE_HEARTH_PIPES, PONDER_POKE_WATER, PONDER_POKE_GENERATOR,
+            PONDER_APOTHECARY_VAT, PONDER_VAT_LOGISTICS, PONDER_POKE_DYNAMO, PONDER_POKE_TREADMILL, PONDER_POKE_HEARTH, PONDER_POKE_HEARTH_PIPES, PONDER_POKE_WATER, PONDER_POKE_GENERATOR, PONDER_POKEMON_RADAR, PONDER_RADAR_ENERGISER,
             PONDER_BALL_LINE, PONDER_HARVEST, PONDER_LOGISTICS, PONDER_MACHINES, PONDER_TM_MACHINE, PONDER_TRAIN_CONDUCTOR, PONDER_POKE_FARM);
 
     private FmTexts() {
@@ -351,6 +376,36 @@ public final class FmTexts {
 
     /** Registers every text; called from the mod constructor (see {@link FmDataGen#init()}). */
     static void register() {
+        FmLang.both(key("radar.controls"), "Drag to orbit · Scroll to zoom · Right-click to reset", "ЛКМ — вращение · Колесо — масштаб · ПКМ — сброс");
+        FmLang.both(key("radar.outdoors"), "Surface", "Поверхность");
+        FmLang.both(key("radar.indoors"), "Your level", "Ваш уровень");
+        FmLang.both(key("radar.level_up"), "Level above · Up arrow", "Уровень выше · стрелка вверх");
+        FmLang.both(key("radar.level_down"), "Level below · Down arrow", "Уровень ниже · стрелка вниз");
+        FmLang.both(key("radar.beam_cost"), "Click a Pokémon to track it · 25,000 FE", "Нажмите на покемона для слежения · 25 000 FE");
+        FmLang.both(key("radar.low_beam"), "Not enough charge for a beam · 25,000 FE", "Не хватает заряда на луч · 25 000 FE");
+        FmLang.both(key("radar.level"), "Lv. %s", "Ур. %s");
+        FmLang.both(key("radar.normal"), "Ordinary", "Обычный");
+        FmLang.both(key("radar.legendary"), "Legendary", "Легендарный");
+        FmLang.both(key("radar.mythical"), "Mythical", "Мифический");
+        FmLang.both(key("radar.ultra"), "Ultra Beast", "Ультрачудовище");
+        FmLang.both(key("radar.paradox"), "Paradox", "Парадокс");
+        FmLang.both(key("radar.shiny"), "Shiny", "Шайни");
+        FmLang.both(key("radar.range"), "Distance · %s m", "Расстояние · %s м");
+        FmLang.both(key("radar.above"), "%s m above you", "Выше на %s м");
+        FmLang.both(key("radar.below"), "%s m below you", "Ниже на %s м");
+        FmLang.both(key("radar.same_height"), "Same elevation", "На вашей высоте");
+        FmLang.both(key("radar.energy"), "%s / %s FE", "%s / %s FE");
+        FmLang.both(key("radar.disabled"), "Radar disabled on this server", "Радар отключён на сервере");
+        FmLang.both(key("radar.empty"), "Radar is empty. Put it on a Depot beside a Poké Generator", "Радар разряжен. Положите его на депо рядом с Поке-генератором");
+        FmLang.both(key("radar.charge"), "Charges on a Depot beside a Poké Generator", "Заряжается на депо рядом с Поке-генератором");
+        FmLang.both(key("radar.charge_new_age"), "Charges on a Depot beside a Poké Generator or under an Energiser",
+                "Заряжается на депо рядом с Поке-генератором или под электризатором");
+        FmLang.both(key("radar.source_empty"), "No energy in this block", "В этом блоке нет энергии");
+        FmLang.both(key("radar.none"), "No rare Pokémon nearby", "Редких покемонов рядом нет");
+        FmLang.both(key("radar.none_choose"), "Nobody nearby · Choose in Notifier settings, Map", "Рядом никого · Выбор: настройки Notifier, «Карта»");
+        FmLang.both(key("radar.beyond"), "Beyond the map: %s · %s m", "За краем карты: %s · %s м");
+        FmLang.both(key("radar.choose"), "With Cobblemon Ultimate Notifier 1.10.0+ you choose who is shown",
+                "С Cobblemon Ultimate Notifier 1.10.0+ можно выбрать, кого показывать");
         // Window names (recipe "window": low, high, high_strict, copper, copper_fine, high_overcharged, or fixed numbers = custom);
         // used as «%s: 32–64 об/мин»
         FmLang.both(key("window.low"), "Low", "Низкие");
@@ -613,6 +668,7 @@ public final class FmTexts {
         FmLang.both(key("goggles.workers.nobody.charging"), "No free Electric Pokémon in the Pasture", "В пастбище нет свободных электрических покемонов");
         FmLang.both(key("goggles.workers.energy"), "Energy: %1$s / %2$s FE", "Энергия: %1$s / %2$s FE");
         FmLang.both(key("goggles.workers.energy_rate"), "Makes %1$s FE per tick", "Даёт %1$s FE в тик");
+        FmLang.both(key("goggles.workers.charging"), "Charging: %1$s, %2$s%%", "Заряжает: %1$s, %2$s%%");
         FmLang.both(key("display.workers.charging"), "Electric power %1$s, workers: %2$s", "Сила тока %1$s, рабочих: %2$s");
         FmLang.both(key("goggles.workers.water"), "Water: %1$s / %2$s mB", "Вода: %1$s / %2$s мВ");
         FmLang.both(key("goggles.workers.water_rate"), "Makes %1$s mB per tick", "Даёт %1$s мВ в тик");
@@ -741,10 +797,19 @@ public final class FmTexts {
         FmLang.both(INFO_POKE_GENERATOR,
                 "Place it against a Pasture: up to four Electric Pokémon make energy (FE), a crew of about level 50 about 40 FE per tick. It hands "
                         + "the energy to every machine and connector that touches it: a Restoration Tank works faster with it, and so do machines of "
-                        + "Create: New Age and other mods that run on FE. Berries work as in the Poké Dynamo.",
+                        + "Create: New Age and other mods that run on FE. A Pokémon Radar on a Depot that touches it charges too. Berries work as in the Poké Dynamo.",
                 "Поставьте вплотную к пастбищу: до четырёх электрических покемонов вырабатывают энергию (FE), бригада примерно 50 уровня — около "
                         + "40 FE в тик. Он сам отдаёт её всем машинам и коннекторам, которые его касаются: восстанавливающий резервуар с ней работает "
-                        + "быстрее, берут её и машины Create: New Age и других модов на FE. Ягоды работают как у Поке-динамо.");
+                        + "быстрее, берут её и машины Create: New Age и других модов на FE. Радар покемонов на депо, которое касается генератора, тоже заряжается. Ягоды работают как у Поке-динамо.");
+        FmLang.both(INFO_POKEMON_RADAR,
+                "Right-click to open a 3D map of the land around you with the rare Pokémon on it. Click one of them, and a beam of light that only you "
+                        + "see follows it. The map takes 20 FE per tick, a beam 25,000 FE. Charge the radar on a Depot that touches a Poké Generator, "
+                        + "or under an Energiser of Create: New Age. It shows legendary, mythical, Ultra Beast, Paradox and shiny "
+                        + "Pokémon; with Cobblemon Ultimate Notifier 1.10.0 or newer you choose who is shown in its settings, on the page Map.",
+                "Правый клик открывает 3D-карту местности вокруг вас с редкими покемонами. Нажмите на одного из них, и за ним пойдёт луч света, "
+                        + "который видите только вы. Карта тратит 20 FE в тик, луч — 25 000 FE. Заряжайте радар на депо, которое касается "
+                        + "Поке-генератора, или под электризатором Create: New Age. Видны легендарные, мифические покемоны, "
+                        + "ультрачудовища, парадоксы и шайни; с Cobblemon Ultimate Notifier 1.10.0 или новее кого показывать, выбирают в его настройках, на странице «Карта».");
         FmLang.both(INFO_POKE_FREEZER,
                 "Place it against a Pasture and bring water: up to four Ice Pokémon turn every 1000 mB into a block of ice, a crew of about "
                         + "level 50 in about 5 seconds. Take the ice with an empty hand or a funnel. A Mixer makes obsidian from a block of it and 1000 mB of lava, or a Powder Snow Bucket from ice, a snow block and a bucket; a Millstone grinds it into snowballs. Berries work as in the Poké Dynamo.",

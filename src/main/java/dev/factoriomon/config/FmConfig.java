@@ -365,6 +365,7 @@ public final class FmConfig {
     }
 
     public static final class Server {
+        public final ModConfigSpec.BooleanValue radarEnabled;
         public final ModConfigSpec.DoubleValue stressLight;
         public final ModConfigSpec.DoubleValue stressHeavy;
         public final ModConfigSpec.DoubleValue timeMultiplier;
@@ -381,6 +382,11 @@ public final class FmConfig {
         public final ModConfigSpec.BooleanValue yieldLevers;
 
         Server(ModConfigSpec.Builder b) {
+            heading("radar", "Pokémon Radar", "Радар покемонов");
+            section(b, "radar", "Radar", "Радар", "Radar access", "Доступ к радару");
+            radarEnabled = flag(b, "radar.enabled", true, "Allow radar", "Разрешить радар",
+                    "Allow maps and tracking beams on this server.", "Разрешить карты и лучи слежения на сервере.");
+            b.pop();
             CalibrationMath.Settings c = CalibrationMath.Settings.DEFAULTS;
             heading("calibrator", "Poké Balls", "Покеболы");
             section(b, "calibrator", "Ball Calibrator", "Калибратор шаров",

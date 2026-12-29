@@ -62,6 +62,8 @@ public final class FmConfigScreen extends RowsScreen {
             Map.entry("hints", "minecraft:writable_book"),
             Map.entry("hints.nextStep", "factoriomon:unfinished_mechanism"),
             Map.entry("calibrator", "factoriomon:ball_calibrator"),
+            Map.entry("radar", "factoriomon:pokemon_radar"),
+            Map.entry("radar.enabled", "factoriomon:pokemon_radar"),
             Map.entry("calibrator.stressLight", "create:cogwheel"),
             Map.entry("calibrator.stressHeavy", "create:large_cogwheel"),
             Map.entry("calibrator.timeMultiplier", "minecraft:clock"),

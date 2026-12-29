@@ -29,6 +29,11 @@ public final class FmItems {
     /** Reddens Cobblemon's Hard Stone for the heated blank of a weather rock. */
     private static final int HEATED_TINT = 0xFFF09070;
 
+    public static final ItemEntry<dev.factoriomon.content.PokemonRadarItem> RADAR =
+            item("pokemon_radar", dev.factoriomon.content.PokemonRadarItem::new, "Pokémon Radar", "Радар покемонов");
+    public static final ItemEntry<SequencedAssemblyItem> UNFINISHED_RADAR =
+            item("unfinished_radar", SequencedAssemblyItem::new, "Incomplete Pokémon Radar", "Незавершённый радар покемонов");
+
     /** Metal tiers of blanks, bases, mechanisms and scrap. */
     public enum Tier {
         COPPER("copper", "Copper", "Медный", "Медная"),

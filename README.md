@@ -60,6 +60,11 @@ The first Pokémon of a Hearth or Spring crew stands at the block and breathes f
 Level, type and base stats decide how strong a crew is (on the treadmill the type does not matter), and berries keep it at full strength. Your Pokémon themselves are
 never changed.
 
+### Pokémon Radar
+A 3D map of the land around you with the rare Pokémon on it, and a beam of light to the one you click. It runs on energy: charge
+it on a Depot beside a Poké Generator or under an Energiser of Create: New Age. With Cobblemon
+Ultimate Notifier 1.10.0 or newer you choose who is shown.
+
 ### Help for new players
 - **Advancements** lead from the first apricorn to the Master Ball.
 - **Hints** on lids, blanks, mechanisms and scrap say what to do with them next.

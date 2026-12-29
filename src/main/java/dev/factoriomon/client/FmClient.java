@@ -16,6 +16,7 @@ import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.event.level.ChunkEvent;
 
 /**
  * Client-only setup. Item tints are registered by Registrate ({@code ItemBuilder.color}); the Calibrator's
@@ -25,12 +26,35 @@ public final class FmClient {
     private FmClient() {
     }
 
+    public static void radarBlockChanged(net.minecraft.core.BlockPos pos) {
+        if (Minecraft.getInstance().screen instanceof RadarScreen screen) screen.terrain.changed(pos);
+    }
+
+    private static void radarChunk(ChunkEvent event) {
+        if (event.getLevel() == Minecraft.getInstance().level && Minecraft.getInstance().screen instanceof RadarScreen screen) {
+            screen.terrain.chunkChanged(event.getChunk().getPos(), event instanceof ChunkEvent.Unload);
+        }
+    }
+
     public static void init(ModContainer container, IEventBus modBus) {
         // Mods → FactorioMon → Config: both files, with the translated names from en_us/ru_ru.
         container.registerExtensionPoint(IConfigScreenFactory.class,
                 (mod, parent) -> new SettingsHub(new ConfigurationScreen(mod, parent), parent, FactorioMon.ID, FmConfigScreen.PAGES, FmConfigScreen::new));
         // Partial models must exist before the models are loaded.
         FmPartials.init();
+        dev.factoriomon.radar.RadarServer.client = RadarScreen::receive;
+        dev.factoriomon.radar.RadarServer.models = RadarScreen::models;
+        dev.factoriomon.radar.RadarServer.beam = RadarBeam::receive;
+        NeoForge.EVENT_BUS.addListener(RadarBeam::render);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ClientTickEvent.Post.class,
+                event -> RadarBeam.tick());
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.level.LevelEvent.Unload.class, event -> {
+            if (event.getLevel() == Minecraft.getInstance().level) RadarBeam.clear();
+        });
+        NeoForge.EVENT_BUS.addListener(ChunkEvent.Load.class, FmClient::radarChunk);
+        NeoForge.EVENT_BUS.addListener(ChunkEvent.Unload.class, FmClient::radarChunk);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut.class,
+                event -> RadarBeam.clear());
         modBus.addListener(FMLClientSetupEvent.class, event -> PonderIndex.addPlugin(new FmPonderPlugin()));
         NeoForge.EVENT_BUS.addListener(FmClient::potTooltip);
         NeoForge.EVENT_BUS.addListener(FmClient::ballTooltip);

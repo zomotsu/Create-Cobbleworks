@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.0
+
+- New item: the Pokémon Radar. It opens a 3D map of the loaded area around you with the rare Pokémon on it, and in caves and buildings it shows the level you stand on. Two buttons on the map, or the up and down arrows, show the levels above and below, up to 12 blocks away.
+- Click a Pokémon on the map to mark it with a beam of light that only you see. It follows the Pokémon until it is caught or leaves.
+- The radar runs on energy (FE): the map takes 20 FE per tick, a beam 25,000 FE. Lay the radar on a Depot that touches a Poké Generator to charge it, and Goggles show how full it is. An Energiser of Create: New Age charges it on a Depot or a belt. In a hurry, right-click a Poké Generator with it.
+- Two Ponder scenes show the radar, and it has a page in JEI.
+- It works on its own and shows legendary, mythical, Ultra Beast, Paradox and shiny Pokémon. With Cobblemon Ultimate Notifier 1.10.0 or newer you choose who is shown on the new page Map of its settings.
+- A server can turn the radar off with `radar.enabled`.
+
 ## 1.3.3
 
 - New settings screen: every option has an icon, a short line that says what it does right now, and a place under a clear heading. Options for a mod you do not have are greyed out and name the mod.

@@ -1,0 +1,94 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "minecraft:nether_star"
+  },
+  "loops": 4,
+  "results": [
+    {
+      "id": "factoriomon:pokemon_radar"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_radar"
+        },
+        {
+          "item": "create:precision_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_radar"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_radar"
+        },
+        {
+          "item": "factoriomon:sturdy_ball_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_radar"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_radar"
+        },
+        {
+          "item": "minecraft:netherite_ingot"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_radar"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_radar"
+        },
+        {
+          "item": "factoriomon:sturdy_ancient_ball_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_radar"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "factoriomon:unfinished_radar"
+        }
+      ],
+      "results": [
+        {
+          "id": "factoriomon:unfinished_radar"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "factoriomon:unfinished_radar"
+  }
+}

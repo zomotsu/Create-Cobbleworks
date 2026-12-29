@@ -316,7 +316,7 @@ public final class RecipeGameTests {
         int held = s.heldItemCreate() ? 73 + (s.megaShowdown() ? 5 + 6 + (s.zamega() ? 5 : 0) : 0) : 0;
         // final balance: with Bottle Caps, the Golden Cap (with New Age) and the six silver caps (flag bottleCapsSilver) add theirs
         int caps = (s.bottleCaps() && s.newAge() ? 1 : 0) + (s.bottleCapsSilver() ? 6 : 0);
-        check(h, walked == 37 + 8 + (s.createCooking() ? 1 : 0) + (s.createCooking() && !s.newAge() ? 1 : 0) + held + caps + (s.raidDens() ? 3 : 0)
+        check(h, walked == 37 + 8 + 1 /* radar */ + (s.createCooking() ? 1 : 0) + (s.createCooking() && !s.newAge() ? 1 : 0) + held + caps + (s.raidDens() ? 3 : 0)
                 + (s.megaShowdown() ? dev.factoriomon.helditems.FormItemIds.LINE.size() - 1 : 0), "assemblies walked: " + walked);
         check(h, wrong.isEmpty(), "assemblies: " + first(wrong));
         h.succeed();

@@ -105,6 +105,23 @@ public class PonderSchematics {
         generator.put(0, 1, 2, "cobblemon:fossil_analyzer", "facing", "south", "on", "false");
         generator.put(0, 2, 2, "cobblemon:monitor", "facing", "south", "screen", "off");
         generator.write("poke_generator");
+        // 1.4.0: the Pokémon Radar on a Depot, beside a generator and under an Energiser of Create: New Age
+        Schematic radar = pasture();
+        radar.put(2, 1, 2, "factoriomon:poke_generator");
+        radar.put(1, 1, 2, "create:depot", "waterlogged", "false");
+        radar.write("pokemon_radar");
+        Schematic energiser = new Schematic(5, 4, 5);
+        plate(energiser);
+        energiser.put(2, 1, 2, "create:depot", "waterlogged", "false");
+        energiser.put(2, 3, 2, "create_new_age:basic_energiser", "facing", "north");
+        energiser.put(2, 3, 3, "create:shaft", "axis", "z", "waterlogged", "false");
+        energiser.put(2, 3, 4, "create:cogwheel", "axis", "z", "waterlogged", "false");
+        energiser.put(2, 2, 4, "create:cogwheel", "axis", "z", "waterlogged", "false");
+        energiser.put(2, 1, 4, "create:cogwheel", "axis", "z", "waterlogged", "false");
+        energiser.put(3, 1, 2, "create:andesite_casing");
+        energiser.put(3, 2, 2, "create:andesite_casing");
+        energiser.put(3, 3, 2, "factoriomon:poke_generator");
+        energiser.write("radar_energiser");
 
         // 1.1.0, ProductionScenes: two rows of stations, seven blocks apart from left to right as the viewer sees them
         Schematic line = new Schematic(7, 5, 7);

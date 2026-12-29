@@ -480,7 +480,7 @@ public final class WorkerScenes {
         }
     }
 
-    private static void begin(CreateSceneBuilder scene, SceneBuildingUtil util, FmTexts.Scene texts) {
+    static void begin(CreateSceneBuilder scene, SceneBuildingUtil util, FmTexts.Scene texts) {
         scene.title(texts.id(), texts.titleEn());
         scene.configureBasePlate(0, 0, 5);
         scene.world().showSection(util.select().layer(0), Direction.UP);
@@ -499,12 +499,12 @@ public final class WorkerScenes {
         return heat(level).setValue(PokeHearthBlock.BURNER, true);
     }
 
-    private static void pokemon(CreateSceneBuilder scene, String name, int place) {
+    static void pokemon(CreateSceneBuilder scene, String name, int place) {
         pokemon(scene, name, PLACES[place], 150 + place * 15);
     }
 
     /** A Pokémon that only stands there, looking at the viewer. */
-    private static ElementLink<EntityElement> pokemon(CreateSceneBuilder scene, String name, Vec3 pos, float yaw) {
+    static ElementLink<EntityElement> pokemon(CreateSceneBuilder scene, String name, Vec3 pos, float yaw) {
         return scene.world().createEntity(level -> {
             Pokemon pokemon = new Pokemon();
             Species species = PokemonSpecies.getByName(name);

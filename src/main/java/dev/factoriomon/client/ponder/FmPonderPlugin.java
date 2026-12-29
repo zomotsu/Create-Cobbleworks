@@ -81,6 +81,12 @@ public final class FmPonderPlugin implements PonderPlugin {
                 .addStoryBoard(FmTexts.PONDER_POKE_WATER.id(), WorkerScenes::water);
         helper.forComponents(FmBlocks.POKE_GENERATOR.getId())
                 .addStoryBoard(FmTexts.PONDER_POKE_GENERATOR.id(), WorkerScenes::generator);
+        helper.forComponents(FmItems.RADAR.getId(), FmBlocks.POKE_GENERATOR.getId())
+                .addStoryBoard(FmTexts.PONDER_POKEMON_RADAR.id(), RadarScenes::radar);
+        if (ModList.get().isLoaded(NEW_AGE)) {
+            helper.forComponents(FmItems.RADAR.getId(), newAge("basic_energiser"), newAge("advanced_energiser"), newAge("reinforced_energiser"))
+                    .addStoryBoard(FmTexts.PONDER_RADAR_ENERGISER.id(), RadarScenes::energiser);
+        }
         helper.forComponents(FmBlocks.POKE_HEARTH.getId(), FmBlocks.POKE_SPRING.getId(), FmBlocks.POKE_DYNAMO.getId(), cobblemon("pasture"))
                 .addStoryBoard(FmTexts.PONDER_POKE_FARM.id(), WorkerScenes::farm);
     }
@@ -103,7 +109,7 @@ public final class FmPonderPlugin implements PonderPlugin {
         var tag = helper.addToTag(COBBLEWORKS);
         tag.add(FmBlocks.BALL_CALIBRATOR.getId()).add(FmBlocks.STAMP_PRESS.getId()).add(FmItems.BLANK_BALL_LID.getId())
                 .add(FmBlocks.POKE_DYNAMO.getId()).add(FmBlocks.POKE_TREADMILL.getId()).add(FmBlocks.POKE_HEARTH.getId()).add(FmBlocks.POKE_SPRING.getId()).add(FmBlocks.POKE_FREEZER.getId())
-                .add(FmBlocks.POKE_GENERATOR.getId())
+                .add(FmBlocks.POKE_GENERATOR.getId()).add(FmItems.RADAR.getId())
                 .add(cobblemon("pasture")).add(cobblemon("red_apricorn")).add(cobblemon("gilded_chest")).add(cobblemon("restoration_tank")).add(cobblemon("tm_machine"))
                 .add(AllItems.SCHEDULE.getId());
         if (FmConfig.COMMON.cookingMode.get() == CookingMode.CREATE) { // hidden in mode POT

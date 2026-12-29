@@ -45,6 +45,7 @@ public final class FactorioMon {
         FmFluids.init();
         FmBlocks.register(modBus);
         FmAutomation.register(modBus);
+        dev.factoriomon.radar.RadarServer.register(modBus);
         FmDisplaySources.register(modBus);
         FmRecipes.register(modBus);
         FmCreativeTab.register(modBus);

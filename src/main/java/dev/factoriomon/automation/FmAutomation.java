@@ -104,6 +104,8 @@ public final class FmAutomation {
      * (only the vanilla hopper does). Skipped where some other mod already registered one.
      */
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, context) -> new RadarEnergyStorage(stack),
+                dev.factoriomon.registry.FmItems.RADAR.get());
         var items = Capabilities.ItemHandler.BLOCK;
         if (!event.isBlockRegistered(items, CobblemonBlocks.GILDED_CHEST)) {
             event.registerBlockEntity(items, CobblemonBlockEntities.GILDED_CHEST, (chest, side) -> {

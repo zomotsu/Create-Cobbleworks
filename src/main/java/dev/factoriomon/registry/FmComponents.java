@@ -16,6 +16,10 @@ public final class FmComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Coating>> COATING =
             REGISTER.registerComponentType("coating", b -> b.persistent(Coating.CODEC).networkSynchronized(Coating.STREAM_CODEC));
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> RADAR_FE =
+            REGISTER.registerComponentType("radar_fe", b -> b.persistent(com.mojang.serialization.Codec.INT)
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.VAR_INT));
+
     private FmComponents() {
     }
 

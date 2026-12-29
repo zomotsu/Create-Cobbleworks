@@ -62,7 +62,7 @@ import java.util.TreeSet;
 @GameTestHolder("factoriomon_test")
 @PrefixGameTestTemplate(false)
 public final class FmGameTests {
-    private static final int ITEMS = 122 + 1; // 1.3.0: + the charged raidite // 0.6.0: + stamped copper blank back in the tab, + baked apricorn; 0.9.0: + the charged ability capsule and the dormant ability patch; golden cap chain: + the soldered and the saturated golden blank and the dormant golden cap
+    private static final int ITEMS = 122 + 1 + 2; // Radar and incomplete radar. 1.3.0: + the charged raidite // 0.6.0: + stamped copper blank back in the tab, + baked apricorn; 0.9.0: + the charged ability capsule and the dormant ability patch; golden cap chain: + the soldered and the saturated golden blank and the dormant golden cap
     /**
      * Items left out of the tab, transitional items: the unfinished Exp. Candy XL of cooking mode CREATE (0.4.0), the
      * unfinished held and battle items of held item mode CREATE (0.5.0).
