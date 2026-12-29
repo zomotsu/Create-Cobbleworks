@@ -55,6 +55,7 @@ public final class RadarServer {
         int remaining = 60;
         Select filter;
         int nextScan;
+        int scanned;
         int cooldown;
         final Set<UUID> visible = new HashSet<>();
 
@@ -83,7 +84,9 @@ public final class RadarServer {
             registrar.playToServer(Select.TYPE, Select.CODEC, (packet, context) -> {
                 if (!(context.player() instanceof ServerPlayer player)) return;
                 Session s = sessions.get(player.getUUID());
-                if (s != null && s.valid(player) && s.token == packet.token() && s.filter == null && packet.mask() <= 63) {
+                if (s != null && s.valid(player) && s.token == packet.token() && packet.mask() <= 63) {
+                    // The player may change the list while the map is open. Never scan more often than every 5 ticks.
+                    if (s.filter != null) s.nextScan = Math.min(s.nextScan, Math.max(1, s.scanned + 5 - player.tickCount));
                     s.filter = packet;
                 }
             });
@@ -136,6 +139,7 @@ public final class RadarServer {
                 if (s.filter != null && --s.nextScan <= 0) {
                     scan(player, s);
                     s.nextScan = 20;
+                    s.scanned = player.tickCount;
                 }
                 return;
             }

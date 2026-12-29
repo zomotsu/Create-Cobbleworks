@@ -62,8 +62,8 @@ never changed.
 
 ### Pokémon Radar
 A 3D map of the land around you with the rare Pokémon on it, and a beam of light to the one you click. It runs on energy: charge
-it on a Depot beside a Poké Generator or under an Energiser of Create: New Age. With Cobblemon
-Ultimate Notifier 1.10.0 or newer you choose who is shown.
+it on a Depot beside a Poké Generator or under an Energiser of Create: New Age. The Poké Ball on the map adds any other
+Pokémon by name, and with Cobblemon Ultimate Notifier 1.10.0 or newer you also choose the rare kinds.
 
 ### Help for new players
 - **Advancements** lead from the first apricorn to the Master Ball.

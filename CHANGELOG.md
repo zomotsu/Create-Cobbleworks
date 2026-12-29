@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+
+- Add your own Pokémon to the map of the Pokémon Radar: click the Poké Ball in its corner, type a name and pick from the list. Names work in English and in the language of your game. Click a Pokémon on the list again to take it off.
+- The list is saved on your computer and changes the map at once. It works with and without Cobblemon Ultimate Notifier, and adds to what you chose there.
+- The Pokémon Radar is made from an echo shard instead of a nether star.
+
 ## 1.4.0
 
 - New item: the Pokémon Radar. It opens a 3D map of the loaded area around you with the rare Pokémon on it, and in caves and buildings it shows the level you stand on. Two buttons on the map, or the up and down arrows, show the levels above and below, up to 12 blocks away.

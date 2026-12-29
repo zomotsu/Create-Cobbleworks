@@ -222,6 +222,14 @@ class FmRecipeMatrixTest {
         assertFalse(BallLines.LINES.get(Ball.PARK).needsNewAgePair());
     }
 
+    /** 1.5.0: the radar starts from an echo shard, no longer from a nether star. */
+    @Test
+    void radarStartsFromAnEchoShard() {
+        var radar = matrix.entries().stream().filter(e -> e.id().toString().endsWith("sequenced_assembly/pokemon_radar")).findFirst().orElseThrow();
+        assertEquals("minecraft:echo_shard", radar.body().getAsJsonObject("ingredient").get("item").getAsString());
+        assertFalse(radar.body().toString().contains("nether_star"));
+    }
+
     @Test
     void masterLidNeedsANetherStar() {
         FmRecipeMatrix.Entry lid = matrix.entries().stream()

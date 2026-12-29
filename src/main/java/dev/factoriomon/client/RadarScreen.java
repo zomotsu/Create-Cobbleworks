@@ -3,6 +3,7 @@ package dev.factoriomon.client;
 import dev.factoriomon.compat.NotifierCompat;
 import dev.factoriomon.automation.RadarEnergyStorage;
 import net.minecraft.world.InteractionHand;
+import dev.factoriomon.radar.RadarSearch;
 import dev.factoriomon.radar.RadarServer;
 import dev.factoriomon.radar.RadarData.*;
 import com.cobblemon.mod.common.api.pokemon.PokemonSpecies;
@@ -59,6 +60,7 @@ final class RadarScreen extends Screen {
 
     private TextureTarget capture;
     private static final float MIN_SPAN = 18;
+    private final RadarSearchPanel search = new RadarSearchPanel(this::select);
 
     private record Model(Target target, RenderablePokemon pokemon, FloatingState state, int revision, int color) {}
     private final Map<UUID, RadarSilhouette> masks = new HashMap<>();
@@ -109,8 +111,15 @@ final class RadarScreen extends Screen {
         if (mc.screen instanceof RadarScreen) mc.setScreen(null);
         mc.setScreen(new RadarScreen(packet.token(), packet.offhand()));
         mc.player.playSound(net.minecraft.sounds.SoundEvents.COPPER_BULB_TURN_ON, 0.45f, 1.25f);
+        ((RadarScreen) mc.screen).select();
+    }
+
+    /** Tells the server who belongs on the map, now and after every change of the player's list. */
+    private void select() {
         var filter = NotifierCompat.filter();
-        PacketDistributor.sendToServer(new Select(packet.token(), filter.mask(), filter.species()));
+        var own = RadarList.all();
+        PacketDistributor.sendToServer(new Select(token, RadarSearch.mask(filter.mask(), own),
+                RadarSearch.species(filter.mask(), filter.species(), own)));
     }
 
     private RadarScreen(int token, boolean offhand) {
@@ -120,6 +129,7 @@ final class RadarScreen extends Screen {
     }
 
     protected void init() {
+        search.place(SIDE, TOP, width - SIDE, height - BOTTOM);
         tick();
     }
 
@@ -133,6 +143,7 @@ final class RadarScreen extends Screen {
 
     @Override
     public boolean keyPressed(int key, int scan, int modifiers) {
+        if (search.keyPressed(key, scan, modifiers)) return true;
         boolean up = key == InputConstants.KEY_UP || key == InputConstants.KEY_PAGEUP;
         if (up || key == InputConstants.KEY_DOWN || key == InputConstants.KEY_PAGEDOWN) {
             shift(up ? 1 : -1);
@@ -142,6 +153,11 @@ final class RadarScreen extends Screen {
         if (!minecraft.options.keyInventory.matches(key, scan)) return false;
         onClose();
         return true;
+    }
+
+    @Override
+    public boolean charTyped(char c, int modifiers) {
+        return search.charTyped(c, modifiers) || super.charTyped(c, modifiers);
     }
 
     private void shift(int direction) {
@@ -174,7 +190,7 @@ final class RadarScreen extends Screen {
     }
 
     private Marker pick(double x, double y) {
-        if (levelButton(x, y) != 0) return null;
+        if (levelButton(x, y) != 0 || search.covers(x, y)) return null;
         if (x < SIDE || x >= width - SIDE || y < TOP || y >= height - BOTTOM) return null;
         for (int i = markers.size() - 1; i >= 0; i--) {
             Marker m = markers.get(i);
@@ -185,6 +201,7 @@ final class RadarScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double x, double y, int button) {
+        if (search.mouseClicked(x, y, button)) return true;
         if (button == 1) {
             yaw = INITIAL_YAW;
             tilt = INITIAL_TILT;
@@ -231,6 +248,7 @@ final class RadarScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
+        if (search.mouseScrolled(x, y, vertical)) return true;
         zoom = (float) Math.clamp(zoom * Math.pow(1.18, vertical), 0.65, 20.0);
         return true;
     }
@@ -349,14 +367,16 @@ final class RadarScreen extends Screen {
         drawFrame(g);
         int over = dragging ? 0 : levelButton(mx, my);
         drawLevels(g, over);
+        search.render(g, mx, my, partial);
         if (!onMap && revision > 0) {
-            var note = beyond == null ? Component.translatable(NotifierCompat.configurable() ? "factoriomon.radar.none_choose" : "factoriomon.radar.none")
+            var note = beyond == null ? Component.translatable(RadarList.all().isEmpty() ? "factoriomon.radar.none_choose" : "factoriomon.radar.none")
                     : Component.translatable("factoriomon.radar.beyond", beyond.pokemon.getSpecies().getTranslatedName(),
                             Math.round(Math.sqrt(nearest)));
             g.drawCenteredString(font, note, width / 2, TOP + 6, 0xffffbd56);
         }
         g.pose().popPose();
         if (hover != null) drawCard(g, hover);
+        if (!dragging && !search.isOpen() && search.overButton(mx, my)) g.renderTooltip(font, search.tooltip(), mx, my);
         if (over != 0 && terrain.hasLevel(over)) {
             g.renderTooltip(font, Component.translatable(over > 0 ? "factoriomon.radar.level_up" : "factoriomon.radar.level_down"), mx, my);
         }

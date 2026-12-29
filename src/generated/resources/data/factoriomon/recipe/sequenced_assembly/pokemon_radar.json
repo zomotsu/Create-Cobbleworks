@@ -1,7 +1,7 @@
 {
   "type": "create:sequenced_assembly",
   "ingredient": {
-    "item": "minecraft:nether_star"
+    "item": "minecraft:echo_shard"
   },
   "loops": 4,
   "results": [
@@ -17,7 +17,7 @@
           "item": "factoriomon:unfinished_radar"
         },
         {
-          "item": "create:precision_mechanism"
+          "item": "factoriomon:sturdy_ball_mechanism"
         }
       ],
       "results": [
@@ -33,7 +33,7 @@
           "item": "factoriomon:unfinished_radar"
         },
         {
-          "item": "factoriomon:sturdy_ball_mechanism"
+          "item": "create:precision_mechanism"
         }
       ],
       "results": [

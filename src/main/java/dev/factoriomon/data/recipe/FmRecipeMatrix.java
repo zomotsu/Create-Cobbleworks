@@ -120,9 +120,10 @@ public final class FmRecipeMatrix {
     // Tooling: the stamp, the precision die and the Calibrator itself
 
     private void tooling() {
-        put("sequenced_assembly/pokemon_radar", assembly("minecraft:nether_star", fm("unfinished_radar"),
-                fm("pokemon_radar"), 4, List.of(Step.deploy("create:precision_mechanism"),
-                        Step.deploy(fm("sturdy_ball_mechanism")), Step.deploy("minecraft:netherite_ingot"),
+        // The precision mechanism is not first: Booster Energy starts with one on an echo shard.
+        put("sequenced_assembly/pokemon_radar", assembly("minecraft:echo_shard", fm("unfinished_radar"),
+                fm("pokemon_radar"), 4, List.of(Step.deploy(fm("sturdy_ball_mechanism")),
+                        Step.deploy("create:precision_mechanism"), Step.deploy("minecraft:netherite_ingot"),
                         Step.deploy(fm("sturdy_ancient_ball_mechanism")), Step.press())));
         put("crafting/ball_stamp", shaped(fm("ball_stamp"), 1,
                 new String[]{" I ", "IAI", " I "}, "I", "#c:ingots/iron", "A", "create:andesite_alloy"));

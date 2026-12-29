@@ -42,6 +42,7 @@ public final class PokemonRadarItem extends Item {
         lines.add(Component.translatable("factoriomon.radar.energy", new RadarEnergyStorage(stack).getEnergyStored(),
                 RadarEnergyStorage.CAPACITY));
         lines.add(Component.translatable(ModList.get().isLoaded("create_new_age") ? "factoriomon.radar.charge_new_age" : "factoriomon.radar.charge").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("factoriomon.radar.own_hint").withStyle(ChatFormatting.GRAY));
         if (!NotifierCompat.configurable()) {
             lines.add(Component.translatable("factoriomon.radar.choose").withStyle(ChatFormatting.DARK_GRAY));
         }
