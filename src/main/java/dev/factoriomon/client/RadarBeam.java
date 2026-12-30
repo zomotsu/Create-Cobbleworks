@@ -1,12 +1,8 @@
 package dev.factoriomon.client;
 
 import dev.factoriomon.radar.RadarData.Beam;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.blockentity.BeaconRenderer;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
@@ -14,7 +10,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import net.neoforged.neoforge.client.model.pipeline.VertexConsumerWrapper;
 
 /** No world block or global particle. Only the addressed client receives the target. */
 final class RadarBeam {
@@ -24,6 +19,7 @@ final class RadarBeam {
     private static final int SILENCE_TICKS = 100;
     private static int silence, fading;
     private static Vec3 point;
+    private static float width = 1;
     private static ClientLevel world;
     private static LostSignal sound;
 
@@ -93,16 +89,6 @@ final class RadarBeam {
         }
     }
 
-    // Vanilla uses an opaque core and a fixed-alpha halo. Fade both in the translucent pass.
-    private static MultiBufferSource translucent(MultiBufferSource buffers, float opacity) {
-        return ignored -> new VertexConsumerWrapper(buffers.getBuffer(RenderType.beaconBeam(BeaconRenderer.BEAM_LOCATION, true))) {
-            @Override
-            public VertexConsumer setColor(int r, int g, int b, int a) {
-                return super.setColor(r, g, b, Math.round(a * opacity));
-            }
-        };
-    }
-
     static void render(RenderLevelStageEvent event) {
         if (current == null || event.getStage() != RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES) return;
         var mc = Minecraft.getInstance();
@@ -114,20 +100,21 @@ final class RadarBeam {
         float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
         if (fading == 0) {
             var entity = level.getEntity(current.entity());
-            if (entity != null && current.id().equals(entity.getUUID())) point = entity.getPosition(partial);
+            if (entity != null && current.id().equals(entity.getUUID())) {
+                point = entity.getPosition(partial);
+                width = entity.getBbWidth();
+            }
         }
         var relative = point.subtract(event.getCamera().getPosition());
         var pose = event.getPoseStack();
         var buffers = mc.renderBuffers().bufferSource();
         pose.pushPose();
         try {
-            pose.translate(relative.x - 0.5, relative.y, relative.z - 0.5);
             float opacity = fading == 0 ? 1f : Math.clamp((fading - partial) / FADE_TICKS, 0f, 1f);
-            MultiBufferSource source = fading == 0 ? buffers : translucent(buffers, opacity);
-            BeaconRenderer.renderBeaconBeam(pose, source, BeaconRenderer.BEAM_LOCATION, partial, 1f,
-                    level.getGameTime(), 0, Math.max(64, level.getMaxBuildHeight() - (int) point.y + 64),
-                    0xff55ffcf, 0.14f * opacity, 0.23f * opacity);
-            buffers.endBatch();
+            pose.translate(relative.x, relative.y, relative.z);
+            // Up to the top of the world, so that the light of a Pokémon in a cave comes out of the ground.
+            float height = (float) Math.max(64, level.getMaxBuildHeight() - point.y + 64);
+            RadarBeamArt.draw(pose.last().pose(), buffers, relative.x, relative.z, width, height, level.getGameTime() % 72000 + partial, opacity);
         } finally {
             pose.popPose();
         }

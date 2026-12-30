@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.1
+
+- The beam of the Pokémon Radar has a new look: a bright light with rings that run up it, and waves on the ground around the Pokémon.
+- It is wider for bigger Pokémon and grows with distance, so you can find it from far away. It still comes out of the ground when the Pokémon is in a cave.
+- Nothing else changes, and your worlds and settings are kept.
+
 ## 1.6.0
 
 - The settings are easier to use. A panel on the left explains the option under the pointer and shows with a small picture what it does: what goes in, on which machine, and what comes out.
