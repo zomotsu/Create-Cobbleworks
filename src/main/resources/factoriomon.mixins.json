@@ -12,7 +12,7 @@
     "FossilStructureAccessor",
     "RestorationTankTickMixin"
   ],
-  "client": ["RadarBlockUpdateMixin"],
+  "client": ["RadarBlockUpdateMixin", "RadarHidesWorldMixin"],
   "injectors": {
     "defaultRequire": 1
   }

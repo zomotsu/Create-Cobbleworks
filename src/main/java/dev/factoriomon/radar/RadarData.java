@@ -59,6 +59,40 @@ public final class RadarData {
         public Type<Mark> type() { return TYPE; }
     }
 
+    /** The map is on the screen. Until then the radar does not use energy. */
+    public record Ready(int token) implements CustomPacketPayload {
+        static final Type<Ready> TYPE = new Type<>(FactorioMon.id("radar_ready"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Ready> CODEC = StreamCodec.of(
+                (b, p) -> b.writeInt(p.token), b -> new Ready(b.readInt()));
+        public Type<Ready> type() { return TYPE; }
+    }
+
+    /** Asks who of these rare kinds can appear around the player right now. */
+    public record Check(int token, int mask) implements CustomPacketPayload {
+        static final Type<Check> TYPE = new Type<>(FactorioMon.id("radar_check"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Check> CODEC = StreamCodec.of(
+                (b, p) -> b.writeInt(p.token).writeByte(p.mask), b -> new Check(b.readInt(), b.readUnsignedByte()));
+        public Type<Check> type() { return TYPE; }
+    }
+
+    /** @param percent the share among everything that appears there */
+    public record Spawn(ResourceLocation species, int rarity, float percent) {}
+
+    /** The answer, or a step towards it: {@code step} chunks of {@link RadarSpawns#CHUNKS} are done. */
+    public record Spawns(int token, int step, List<Spawn> found) implements CustomPacketPayload {
+        public static final int LOW = -1;
+        public static final int OFF = -2;
+        /** No addon or datapack makes these kinds appear by themselves. */
+        public static final int NEVER = -3;
+        static final Type<Spawns> TYPE = new Type<>(FactorioMon.id("radar_spawns"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Spawns> CODEC = StreamCodec.of((b, p) -> {
+            b.writeInt(p.token).writeByte(p.step);
+            b.writeCollection(p.found, (buf, s) -> buf.writeResourceLocation(s.species).writeByte(s.rarity).writeFloat(s.percent));
+        }, b -> new Spawns(b.readInt(), b.readByte(), b.readCollection(FriendlyByteBuf.limitValue(ArrayList::new, 512),
+                buf -> new Spawn(buf.readResourceLocation(), buf.readUnsignedByte(), buf.readFloat()))));
+        public Type<Spawns> type() { return TYPE; }
+    }
+
     /** A lost target fades out. A change of world or owner state clears the beam silently. */
     public record Beam(int entity, UUID id, BlockPos pos, ResourceLocation dimension) implements CustomPacketPayload {
         public static final int LOST = -1;

@@ -19,6 +19,8 @@ import java.util.HashSet;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.ChunkPos;
+import dev.factoriomon.config.FmConfig;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Comparator;
@@ -36,10 +38,13 @@ import net.minecraft.resources.ResourceLocation;
 import dev.factoriomon.FactorioMon;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-final class RadarScreen extends Screen {
+public final class RadarScreen extends Screen {
     private final int token;
     private final InteractionHand hand;
-    final RadarTerrain terrain = new RadarTerrain(Minecraft.getInstance().player.blockPosition());
+    final RadarTerrain terrain = RadarTerrain.open(Minecraft.getInstance().level, Minecraft.getInstance().player.blockPosition());
+    /** Not null while the first map is being built. */
+    private RadarStart start;
+    private static final long STARTING_WORK = 12_000_000, WORK = 2_000_000;
     private int ticks;
     private static final float INITIAL_YAW = (float) Math.toRadians(45);
     private static final float INITIAL_TILT = (float) Math.toRadians(32);
@@ -61,6 +66,7 @@ final class RadarScreen extends Screen {
     private TextureTarget capture;
     private static final float MIN_SPAN = 18;
     private final RadarSearchPanel search = new RadarSearchPanel(this::select);
+    private final RadarTools tools = new RadarTools(mask -> PacketDistributor.sendToServer(new Check(token(), mask)));
 
     private record Model(Target target, RenderablePokemon pokemon, FloatingState state, int revision, int color) {}
     private final Map<UUID, RadarSilhouette> masks = new HashMap<>();
@@ -102,6 +108,15 @@ final class RadarScreen extends Screen {
         }
     }
 
+    private int token() { return token; }
+
+    static void spawns(Spawns packet) {
+        if (Minecraft.getInstance().screen instanceof RadarScreen screen && packet.token() == screen.token) screen.tools.receive(packet);
+    }
+
+    /** The map hides the whole world, so the game need not draw it. */
+    public static boolean coversWorld() { return Minecraft.getInstance().screen instanceof RadarScreen; }
+
     static void receive(RadarServer.Window packet) {
         Minecraft mc = Minecraft.getInstance();
         if (packet.token() < 0) {
@@ -111,7 +126,9 @@ final class RadarScreen extends Screen {
         if (mc.screen instanceof RadarScreen) mc.setScreen(null);
         mc.setScreen(new RadarScreen(packet.token(), packet.offhand()));
         mc.player.playSound(net.minecraft.sounds.SoundEvents.COPPER_BULB_TURN_ON, 0.45f, 1.25f);
-        ((RadarScreen) mc.screen).select();
+        var opened = (RadarScreen) mc.screen;
+        opened.select();
+        if (opened.start == null) PacketDistributor.sendToServer(new Ready(opened.token));
     }
 
     /** Tells the server who belongs on the map, now and after every change of the player's list. */
@@ -126,10 +143,14 @@ final class RadarScreen extends Screen {
         super(Component.translatable("item.factoriomon.pokemon_radar"));
         this.token = token;
         hand = offhand ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+        var mc = Minecraft.getInstance();
+        terrain.update(mc.level, mc.player.blockPosition(), view());
+        if (!terrain.ready()) start = new RadarStart(mc.level);
     }
 
     protected void init() {
         search.place(SIDE, TOP, width - SIDE, height - BOTTOM);
+        tools.place(LEVEL_X, TOP + 3, width - SIDE, height - BOTTOM - 3);
         tick();
     }
 
@@ -138,12 +159,18 @@ final class RadarScreen extends Screen {
     public void tick() {
         if (minecraft.level == null || minecraft.player == null) return;
         if (++ticks % 20 == 0) PacketDistributor.sendToServer(new RadarServer.Window(token));
-        terrain.update(minecraft.level, minecraft.player.blockPosition(), minecraft.options.getEffectiveRenderDistance());
+        terrain.update(minecraft.level, minecraft.player.blockPosition(), view());
     }
+
+    /** How far the map reaches, in chunks: the part of the render distance chosen in the settings. */
+    private int view() { return FmConfig.CLIENT.radarMapRange.get().chunks(Minecraft.getInstance().options.getEffectiveRenderDistance()); }
 
     @Override
     public boolean keyPressed(int key, int scan, int modifiers) {
-        if (search.keyPressed(key, scan, modifiers)) return true;
+        if (start == null) {
+            if (search.keyPressed(key, scan, modifiers)) return true;
+            if (key == InputConstants.KEY_ESCAPE && tools.close()) return true;
+        }
         boolean up = key == InputConstants.KEY_UP || key == InputConstants.KEY_PAGEUP;
         if (up || key == InputConstants.KEY_DOWN || key == InputConstants.KEY_PAGEDOWN) {
             shift(up ? 1 : -1);
@@ -157,7 +184,7 @@ final class RadarScreen extends Screen {
 
     @Override
     public boolean charTyped(char c, int modifiers) {
-        return search.charTyped(c, modifiers) || super.charTyped(c, modifiers);
+        return start == null && search.charTyped(c, modifiers) || super.charTyped(c, modifiers);
     }
 
     private void shift(int direction) {
@@ -166,7 +193,7 @@ final class RadarScreen extends Screen {
         }
     }
 
-    private static final int LEVEL_X = SIDE + 3, LEVEL_Y = TOP + 3, LEVEL = 16;
+    private static final int LEVEL_X = SIDE + 3, LEVEL_Y = TOP + 3 + RadarTools.BUTTON + 4, LEVEL = 16;
 
     private boolean levels() { return terrain.level() != 0 || terrain.hasLevel(1) || terrain.hasLevel(-1); }
 
@@ -190,7 +217,7 @@ final class RadarScreen extends Screen {
     }
 
     private Marker pick(double x, double y) {
-        if (levelButton(x, y) != 0 || search.covers(x, y)) return null;
+        if (levelButton(x, y) != 0 || search.covers(x, y) || tools.covers(x, y)) return null;
         if (x < SIDE || x >= width - SIDE || y < TOP || y >= height - BOTTOM) return null;
         for (int i = markers.size() - 1; i >= 0; i--) {
             Marker m = markers.get(i);
@@ -201,7 +228,7 @@ final class RadarScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double x, double y, int button) {
-        if (search.mouseClicked(x, y, button)) return true;
+        if (start != null || search.mouseClicked(x, y, button) || tools.mouseClicked(x, y, button)) return true;
         if (button == 1) {
             yaw = INITIAL_YAW;
             tilt = INITIAL_TILT;
@@ -248,7 +275,7 @@ final class RadarScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double x, double y, double horizontal, double vertical) {
-        if (search.mouseScrolled(x, y, vertical)) return true;
+        if (start != null || search.mouseScrolled(x, y, vertical) || tools.mouseScrolled(x, y, vertical)) return true;
         zoom = (float) Math.clamp(zoom * Math.pow(1.18, vertical), 0.65, 20.0);
         return true;
     }
@@ -257,7 +284,7 @@ final class RadarScreen extends Screen {
         masks.values().forEach(RadarSilhouette::close);
         masks.clear();
         if (capture != null) capture.destroyBuffers();
-        terrain.close();
+        terrain.rest();
         if (minecraft.getConnection() != null) PacketDistributor.sendToServer(new RadarServer.Window(-token));
     }
 
@@ -270,7 +297,22 @@ final class RadarScreen extends Screen {
         if (minecraft.player == null || minecraft.level == null) return;
         var player = minecraft.player;
         var p = player.blockPosition();
-        int view = Math.clamp(minecraft.options.getEffectiveRenderDistance(), 2, 32);
+        int view = view();
+        terrain.work(minecraft.level, start == null ? WORK : STARTING_WORK);
+        if (start != null) {
+            if (!start.done(terrain)) {
+                g.fillGradient(0, 0, width, height, 0xff0d1d24, 0xff091118);
+                start.draw(g, terrain.progress(), width / 2, (int) centerY() - 12, height - TOP - BOTTOM);
+                g.pose().pushPose();
+                g.pose().translate(0, 0, 300);
+                drawFrame(g);
+                g.pose().popPose();
+                return;
+            }
+            start = null;
+            PacketDistributor.sendToServer(new Ready(token));
+            terrain.reveal();
+        }
         boolean inside = terrain.underground();
         float extent = (view * 16 + 8) * 1.414214f;
         float unit = zoom * Math.min((width - 2 * SIDE - 8) / 2f, (height - TOP - BOTTOM - 8) * 0.88f) / extent;
@@ -292,13 +334,21 @@ final class RadarScreen extends Screen {
         // Reading a mask back stalls the video card. While the camera turns, share the masks between frames.
         int stride = Math.max(1, (targets.size() + MASKS_PER_FRAME - 1) / MASKS_PER_FRAME), turn = frame++;
         Model beyond = null;
+        var chunk = new ChunkPos(p);
         boolean onMap = false;
         double nearest = Double.MAX_VALUE;
         for (Model model : targets.values()) {
             if (model.revision != revision) continue;
             BlockPos pos = model.target.pos();
             float floor = terrain.surface(pos);
-            if (!Float.isFinite(floor)) continue;
+            if (!Float.isFinite(floor)) {
+                // Past the range chosen in the settings.
+                if (!inside && chunk.getChessboardDistance(new ChunkPos(pos)) > view && pos.distSqr(p) < nearest) {
+                    nearest = pos.distSqr(p);
+                    beyond = model;
+                }
+                continue;
+            }
             // Outdoors preserve the server altitude below trees. Inside anchor to the drawn floor.
             int arrow = inside && !terrain.onLayer(pos) ? (pos.getY() > p.getY() + terrain.level() ? -1 : 1) : 0;
             Vector3f point = project(camera, pos, !inside ? pos.getY() : arrow == 0 ? floor : ground);
@@ -368,6 +418,7 @@ final class RadarScreen extends Screen {
         int over = dragging ? 0 : levelButton(mx, my);
         drawLevels(g, over);
         search.render(g, mx, my, partial);
+        tools.render(g, mx, my);
         if (!onMap && revision > 0) {
             var note = beyond == null ? Component.translatable(RadarList.all().isEmpty() ? "factoriomon.radar.none_choose" : "factoriomon.radar.none")
                     : Component.translatable("factoriomon.radar.beyond", beyond.pokemon.getSpecies().getTranslatedName(),
@@ -377,6 +428,8 @@ final class RadarScreen extends Screen {
         g.pose().popPose();
         if (hover != null) drawCard(g, hover);
         if (!dragging && !search.isOpen() && search.overButton(mx, my)) g.renderTooltip(font, search.tooltip(), mx, my);
+        var tip = dragging ? null : tools.tooltip(mx, my);
+        if (tip != null) g.renderTooltip(font, tip, mx, my);
         if (over != 0 && terrain.hasLevel(over)) {
             g.renderTooltip(font, Component.translatable(over > 0 ? "factoriomon.radar.level_up" : "factoriomon.radar.level_down"), mx, my);
         }

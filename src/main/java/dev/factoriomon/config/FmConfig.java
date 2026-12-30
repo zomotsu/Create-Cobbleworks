@@ -28,6 +28,9 @@ import java.util.Map;
 public final class FmConfig {
     public static final Common COMMON;
     public static final ModConfigSpec COMMON_SPEC;
+    /** 1.7.0: what each player chooses for themselves. */
+    public static final Client CLIENT;
+    public static final ModConfigSpec CLIENT_SPEC;
     public static final Server SERVER;
     public static final ModConfigSpec SERVER_SPEC;
     /** 1.3.0: headings of the settings screen: path of the option that opens a group, translation key. */
@@ -46,6 +49,8 @@ public final class FmConfig {
         FmLang.both("factoriomon.configuration.title", "Create: Cobbleworks Configuration", "Настройки Create: Cobbleworks");
         FmLang.both("factoriomon.configuration.section.factoriomon.common.toml", "Recipes and automation", "Рецепты и автоматизация");
         FmLang.both("factoriomon.configuration.section.factoriomon.common.toml.title", "Recipes and automation", "Рецепты и автоматизация");
+        FmLang.both("factoriomon.configuration.section.factoriomon.client.toml", "Map of the radar", "Карта радара");
+        FmLang.both("factoriomon.configuration.section.factoriomon.client.toml.title", "Map of the radar", "Карта радара");
         FmLang.both("factoriomon.configuration.section.factoriomon.server.toml", "Machines and Pokémon: numbers", "Машины и покемоны: числа");
         FmLang.both("factoriomon.configuration.section.factoriomon.server.toml.title", "Machines and Pokémon", "Машины и покемоны");
         FmLang.both(key("default"), "Default: %s", "По умолчанию: %s");
@@ -57,12 +62,30 @@ public final class FmConfig {
         var common = new ModConfigSpec.Builder().configure(Common::new);
         COMMON = common.getLeft();
         COMMON_SPEC = common.getRight();
+        var client = new ModConfigSpec.Builder().configure(Client::new);
+        CLIENT = client.getLeft();
+        CLIENT_SPEC = client.getRight();
         var server = new ModConfigSpec.Builder().configure(Server::new);
         SERVER = server.getLeft();
         SERVER_SPEC = server.getRight();
     }
 
     private FmConfig() {
+    }
+
+    public static final class Client {
+        public final ModConfigSpec.EnumValue<MapRange> radarMapRange;
+
+        Client(ModConfigSpec.Builder b) {
+            String en = "How much of your render distance the map of the Pokémon Radar shows. Less is easier for the computer. The radar still tells you about Pokémon further away.";
+            texts("radarMapRange", "Map distance", "Дальность карты", en,
+                    "Какую часть вашей прогрузки показывает карта радара. Чем меньше, тем легче компьютеру. О покемонах дальше края радар всё равно подскажет.");
+            FmLang.both(key("radarMapRange.quarter"), "25%", "25%");
+            FmLang.both(key("radarMapRange.half"), "50%", "50%");
+            FmLang.both(key("radarMapRange.most"), "75%", "75%");
+            FmLang.both(key("radarMapRange.full"), "100%", "100%");
+            radarMapRange = b.comment(en).translation(key("radarMapRange")).defineEnum("radarMapRange", MapRange.FULL);
+        }
     }
 
     public static final class Common {

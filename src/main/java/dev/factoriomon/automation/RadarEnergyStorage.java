@@ -9,6 +9,8 @@ public record RadarEnergyStorage(ItemStack stack) implements IEnergyStorage {
     public static final int CAPACITY = 1_000_000;
     public static final int MAP_TICK = 20;
     public static final int BEAM = 25_000;
+    /** One look at who can appear around the player. */
+    public static final int SPAWNS = CAPACITY / 2;
 
     public int getEnergyStored() {
         return Math.clamp(stack.getOrDefault(FmComponents.RADAR_FE.get(), 0), 0, CAPACITY);

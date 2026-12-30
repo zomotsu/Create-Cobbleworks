@@ -377,6 +377,20 @@ public final class FmTexts {
     /** Registers every text; called from the mod constructor (see {@link FmDataGen#init()}). */
     static void register() {
         FmLang.both(key("radar.controls"), "Drag to orbit · Scroll to zoom · Right-click to reset", "ЛКМ — вращение · Колесо — масштаб · ПКМ — сброс");
+        FmLang.both(key("radar.starting"), "Starting the Pokémon Radar", "Включение радара покемонов");
+        FmLang.both(key("radar.kind.legendary"), "Legendary", "Легендарные");
+        FmLang.both(key("radar.kind.mythical"), "Mythical", "Мифические");
+        FmLang.both(key("radar.kind.ultra"), "Ultra Beasts", "Ультрачудовища");
+        FmLang.both(key("radar.kind.paradox"), "Paradox", "Парадоксы");
+        FmLang.both(key("radar.spawns_ask"), "Who can appear here?", "Кто тут появляется?");
+        FmLang.both(key("radar.spawns_look"), "Look around", "Посмотреть вокруг");
+        FmLang.both(key("radar.spawns_cost"), "3×3 chunks around you · 500,000 FE", "3×3 чанка вокруг вас · 500 000 FE");
+        FmLang.both(key("radar.spawns_now"), "Of all that appear here now", "Из всех, кто сейчас появляется");
+        FmLang.both(key("radar.spawns_none"), "Nobody rare right now", "Сейчас никого из редких");
+        FmLang.both(key("radar.spawns_never"), "They never appear by themselves", "Сами они в этом мире не появляются");
+        FmLang.both(key("radar.spawns_low"), "Needs half of the charge", "Нужна половина заряда");
+        FmLang.both(key("radar.spawns_off"), "No wild Pokémon in this world", "В этом мире нет диких покемонов");
+        FmLang.both(key("radar.spawns_kinds"), "Turn on at least one kind", "Включите хотя бы один вид");
         FmLang.both(key("radar.outdoors"), "Surface", "Поверхность");
         FmLang.both(key("radar.indoors"), "Your level", "Ваш уровень");
         FmLang.both(key("radar.level_up"), "Level above · Up arrow", "Уровень выше · стрелка вверх");
@@ -410,8 +424,8 @@ public final class FmTexts {
         FmLang.both(key("radar.search_none"), "No such Pokémon", "Нет такого покемона");
         FmLang.both(key("radar.own_hint"), "The Poké Ball on the map adds your own Pokémon", "Покебол на карте добавляет своего покемона");
         FmLang.both(key("radar.beyond"), "Beyond the map: %s · %s m", "За краем карты: %s · %s м");
-        FmLang.both(key("radar.choose"), "With Cobblemon Ultimate Notifier 1.10.0+ you also choose the rare kinds",
-                "С Cobblemon Ultimate Notifier 1.10.0+ можно выбрать и виды редких");
+        FmLang.both(key("radar.choose"), "The spyglass on the map tells who can appear here",
+                "Подзорная труба на карте подскажет, кто тут появляется");
         // Window names (recipe "window": low, high, high_strict, copper, copper_fine, high_overcharged, or fixed numbers = custom);
         // used as «%s: 32–64 об/мин»
         FmLang.both(key("window.low"), "Low", "Низкие");
@@ -811,13 +825,13 @@ public final class FmTexts {
                 "Right-click to open a 3D map of the land around you with the rare Pokémon on it. Click one of them, and a beam of light that only you "
                         + "see follows it. The map takes 20 FE per tick, a beam 25,000 FE. Charge the radar on a Depot that touches a Poké Generator, "
                         + "or under an Energiser of Create: New Age. It shows legendary, mythical, Ultra Beast, Paradox and shiny "
-                        + "Pokémon. The Poké Ball in the corner of the map adds any other Pokémon by name. With Cobblemon Ultimate Notifier 1.10.0 or newer "
-                        + "you also choose the rare kinds in its settings, on the page Map.",
+                        + "Pokémon. The Poké Ball in the corner of the map adds any other Pokémon by name. The spyglass on the left "
+                        + "lists who of the rare kinds you choose can appear in the 3×3 chunks around you, for 500,000 FE.",
                 "Правый клик открывает 3D-карту местности вокруг вас с редкими покемонами. Нажмите на одного из них, и за ним пойдёт луч света, "
                         + "который видите только вы. Карта тратит 20 FE в тик, луч — 25 000 FE. Заряжайте радар на депо, которое касается "
                         + "Поке-генератора, или под электризатором Create: New Age. Видны легендарные, мифические покемоны, "
-                        + "ультрачудовища, парадоксы и шайни. Покебол в углу карты добавляет любого другого покемона по имени. С Cobblemon Ultimate Notifier 1.10.0 "
-                        + "или новее виды редких тоже можно выбрать: в его настройках, на странице «Карта».");
+                        + "ультрачудовища, парадоксы и шайни. Покебол в углу карты добавляет любого другого покемона по имени. Подзорная труба слева "
+                        + "за 500 000 FE скажет, кто из выбранных вами редких может появиться в 3×3 чанках вокруг вас.");
         FmLang.both(INFO_POKE_FREEZER,
                 "Place it against a Pasture and bring water: up to four Ice Pokémon turn every 1000 mB into a block of ice, a crew of about "
                         + "level 50 in about 5 seconds. Take the ice with an empty hand or a funnel. A Mixer makes obsidian from a block of it and 1000 mB of lava, or a Powder Snow Bucket from ice, a snow block and a bucket; a Millstone grinds it into snowballs. Berries work as in the Poké Dynamo.",

@@ -16,6 +16,7 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ChunkTrackingView;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
@@ -35,7 +36,11 @@ import org.joml.Matrix4f;
 
 import java.util.*;
 
-/** Retained terrain and cutout meshes per loaded chunk. Camera movement never resamples blocks. */
+/**
+ * Retained terrain and cutout meshes per loaded chunk. Camera movement never resamples blocks. Only chunks the game
+ * already has are read; the server is not asked for more. The meshes outlive the screen for a while, so the next look
+ * at the map does not build them again.
+ */
 final class RadarTerrain implements AutoCloseable {
     private static final Direction[] SIDES = {Direction.WEST, Direction.EAST, Direction.NORTH, Direction.SOUTH};
     private final Map<ChunkPos, Tile> tiles = new LinkedHashMap<>();
@@ -43,6 +48,8 @@ final class RadarTerrain implements AutoCloseable {
     private final Survey survey = new Survey();
     private final LinkedHashSet<ChunkPos> dirty = new LinkedHashSet<>();
     private final LinkedHashSet<ChunkPos> pending = new LinkedHashSet<>();
+    /** Built chunks whose neighbour came later. They wait until every chunk is there, so each is closed only once. */
+    private final LinkedHashSet<ChunkPos> seams = new LinkedHashSet<>();
     private final LinkedHashSet<ChunkPos> recheck = new LinkedHashSet<>();
     private final List<Tile> visible = new ArrayList<>();
     private final ByteBufferBuilder scratch = new ByteBufferBuilder(128 * 1024);
@@ -58,12 +65,65 @@ final class RadarTerrain implements AutoCloseable {
         return revision;
     }
     private ChunkPos center;
-    private int tick, radius;
+    private int tick, radius, inspected, arrived;
+    /** Whether these meshes were on the screen before. */
+    private boolean known;
+    /** Whether the server never sent a part of the land. The next look does not wait for it that long again. */
+    private boolean gaps;
+    private int counted = -1, wanted, missing;
+    private boolean fresh = true, stale;
     private TextureAtlasSprite water;
     final BlockPos origin;
 
     RadarTerrain(BlockPos origin) {
         this.origin = origin.immutable();
+    }
+
+    /** How long the meshes are kept after the map closes. */
+    private static final int REST_TICKS = 20 * 120;
+    private static RadarTerrain resting;
+    private static int rest;
+
+    /** The terrain of the last map when it still fits, or a new one. */
+    static RadarTerrain open(ClientLevel level, BlockPos pos) {
+        RadarTerrain last = resting;
+        resting = null;
+        if (last != null && last.survey.level == level && last.origin.distManhattan(pos) < 2000) {
+            last.wake();
+            return last;
+        }
+        if (last != null) last.close();
+        return new RadarTerrain(pos);
+    }
+
+    void rest() {
+        drop();
+        if (backdrop != null) backdrop.destroyBuffers();
+        backdrop = null;
+        resting = this;
+        rest = REST_TICKS;
+    }
+
+    private void wake() {
+        caves.reset();
+        fresh = true;
+        picked = underground = false;
+        pendingMode = redraw = 0;
+        fadeStart = switched = 0;
+        arrived = tick;
+        known = true;
+        counted = -1;
+    }
+
+    static RadarTerrain resting() { return resting; }
+
+    static void tickResting() {
+        if (resting != null && (--rest <= 0 || resting.survey.level != Minecraft.getInstance().level)) drop();
+    }
+
+    static void drop() {
+        if (resting != null) resting.close();
+        resting = null;
     }
 
     private static LevelChunk loaded(ClientLevel level, ChunkPos p) {
@@ -162,12 +222,13 @@ final class RadarTerrain implements AutoCloseable {
             pending.remove(p);
             dirty.remove(p);
         } else if (center != null && p.getChessboardDistance(center) <= radius) {
+            arrived = tick;
             if (tiles.containsKey(p)) dirty.add(p);
             else pending.add(p);
         }
         for (Direction side : SIDES) {
             ChunkPos neighbor = new ChunkPos(p.x + side.getStepX(), p.z + side.getStepZ());
-            if (tiles.containsKey(neighbor)) pending.add(neighbor);
+            if (tiles.containsKey(neighbor)) seams.add(neighbor);
         }
     }
 
@@ -179,6 +240,7 @@ final class RadarTerrain implements AutoCloseable {
             tile.release();
         }
         recheck.remove(p);
+        seams.remove(p);
     }
 
     private final RadarSlice slice = new RadarSlice();
@@ -250,14 +312,19 @@ final class RadarTerrain implements AutoCloseable {
             caves.reset();
             clearTiles();
             center = null;
-            tick = pendingMode = redraw = 0;
-            underground = false;
+            tick = pendingMode = redraw = arrived = 0;
+            counted = -1;
+            known = gaps = underground = false;
         }
         player = player.atY(RadarCaves.feet(survey, player.getX(), player.getY(), player.getZ()));
         caves.update(survey, player.getX(), player.getY(), player.getZ(), underground);
         feet = player;
         holdLevel(player.getY());
         tick++;
+        if (stale) {
+            stale = false;
+            revision++;
+        }
         // Ignore short threshold crossings. Fade through the background, never blend two layers.
         if (underground == caves.indoors()) {
             pendingMode = 0;
@@ -266,15 +333,16 @@ final class RadarTerrain implements AutoCloseable {
                 switched = now - Math.max(0L, 200_000_000L - (now - fadeStart));
                 fadeStart = 0;
             }
-        } else if (tick == 1 || ++pendingMode >= 7) {
+        } else if (fresh || ++pendingMode >= 7) {
             fadeStart = 0;
             underground = caves.indoors();
             pendingMode = redraw = 0;
-            if (tick > 1) switched = System.nanoTime();
+            if (!fresh) switched = System.nanoTime();
             revision++;
         } else if (pendingMode == 3) {
             fadeStart = System.nanoTime();
         }
+        fresh = false;
         if (water != sprite("water_still")) {
             clearTiles();
             water = sprite("water_still");
@@ -300,26 +368,83 @@ final class RadarTerrain implements AutoCloseable {
             for (ChunkPos p : List.copyOf(tiles.keySet())) {
                 if (p.getChessboardDistance(center) > radius) release(p);
             }
-            pending.removeIf(p -> p.getChessboardDistance(center) > radius);
+            // Again from the nearest one.
+            pending.clear();
             ChunkPos.rangeClosed(center, view).filter(p -> !tiles.containsKey(p))
                     .sorted(Comparator.comparingInt(center::distanceSquared)).forEach(pending::add);
         }
+    }
 
-        // Local edits take priority even during the first sweep. Rebuild them unconditionally:
-        // a block below a canopy can change without altering either height map.
-        int rebuilt = 0;
-        int budget = Math.max(4, (tiles.size() + 119) / 120);
-        for (int n = 0; n < 32 && rebuilt < 8; n++) {
+    /** When the server stops sending chunks for that long, the map opens without the missing ones. New land takes
+        a big modpack many seconds before the first chunk, so it waits less only for the last few of them. */
+    private static final int PATIENCE = 20 * 20, LAST_FEW = 20 * 3;
+
+    /** Whether all the land around the player is there and built. */
+    boolean ready() {
+        return underground || center != null && pending.isEmpty() && seams.isEmpty() && !arriving();
+    }
+
+    private boolean arriving() {
+        int silent = tick - arrived;
+        if (silent >= PATIENCE) {
+            gaps = true;
+            return false;
+        }
+        count();
+        if (missing * 10 > wanted) return !gaps || silent < LAST_FEW;
+        // A map seen a moment ago opens at once when only its edge is new.
+        return !known && missing > 0 && silent < LAST_FEW;
+    }
+
+    /** Compares the built chunks with the circle the server sends. */
+    private void count() {
+        if (counted == tick) return;
+        counted = tick;
+        wanted = missing = 0;
+        int sent = Minecraft.getInstance().options.getEffectiveRenderDistance();
+        for (int x = center.x - radius; x <= center.x + radius; x++) {
+            for (int z = center.z - radius; z <= center.z + radius; z++) {
+                if (!ChunkTrackingView.isWithinDistance(center.x, center.z, sent, x, z, false)) continue;
+                wanted++;
+                if (!tiles.containsKey(new ChunkPos(x, z))) missing++;
+            }
+        }
+    }
+
+    /** How much of the land is built, from 0 to 1. */
+    float progress() {
+        if (ready()) return 1;
+        if (center == null) return 0;
+        count();
+        int built = wanted - missing - seams.size();
+        return wanted == 0 ? 0 : Math.clamp(built / (float) wanted, 0, 1);
+    }
+
+    void reveal() { switched = System.nanoTime(); }
+
+    /** Builds waiting chunks for about that long, once per frame. */
+    void work(ClientLevel level, long nanos) {
+        if (center == null || survey.level != level || underground && pendingMode == 0) return;
+        long end = System.nanoTime() + nanos;
+        int budget = inspected == tick ? 0 : Math.max(4, (tiles.size() + 119) / 120);
+        inspected = tick;
+        do {
+            // Local edits take priority even during the first sweep. Rebuild them unconditionally:
+            // a block below a canopy can change without altering either height map.
             boolean force = !dirty.isEmpty();
-            boolean periodic = !force && pending.isEmpty();
+            boolean periodic = !force && pending.isEmpty() && seams.isEmpty();
             ChunkPos p;
             if (force) {
                 p = dirty.removeFirst();
                 pending.remove(p);
+                seams.remove(p);
             } else if (!pending.isEmpty()) {
                 p = pending.removeFirst();
+                seams.remove(p);
+            } else if (!seams.isEmpty()) {
+                p = seams.removeFirst();
             } else {
-                if (budget-- == 0 || recheck.isEmpty() || tick - tiles.get(recheck.getFirst()).checked < 100) break;
+                if (budget-- <= 0 || recheck.isEmpty() || tick - tiles.get(recheck.getFirst()).checked < 100) return;
                 p = recheck.removeFirst();
             }
             if (p.getChessboardDistance(center) > radius) continue;
@@ -332,13 +457,12 @@ final class RadarTerrain implements AutoCloseable {
             boolean inspect = !periodic || surfaceChanged(chunk, tile);
             if (inspect && (sample(level, chunk, tile) || force)) {
                 build(level, chunk, tile);
-                revision++;
-                redraw = 0;
-                rebuilt++;
+                stale = true;
+                if (force) redraw = 0;
             }
             tile.checked = tick;
             recheck.addLast(p);
-        }
+        } while (System.nanoTime() < end);
     }
 
     private static int height(LevelChunk chunk, int x, int z) {
@@ -647,6 +771,7 @@ final class RadarTerrain implements AutoCloseable {
         tiles.clear();
         recheck.clear();
         pending.clear();
+        seams.clear();
         dirty.clear();
         visible.clear();
     }

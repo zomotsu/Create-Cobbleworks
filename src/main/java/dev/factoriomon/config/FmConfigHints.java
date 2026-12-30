@@ -11,10 +11,15 @@ final class FmConfigHints {
     }
 
     static void register() {
+        value("radarMapRange", "quarter", "A quarter of the render distance", "Четверть вашей прогрузки");
+        value("radarMapRange", "half", "Half of the render distance", "Половина вашей прогрузки");
+        value("radarMapRange", "most", "Most of the render distance", "Три четверти вашей прогрузки");
+        value("radarMapRange", "full", "The whole render distance", "Вся ваша прогрузка");
         flag("radar.enabled", "Radar available", "Radar disabled", "Радар доступен", "Радар отключён");
         FmLang.both(KEY + "open", "Open", "Открыть");
         FmLang.both(KEY + "page.0", "What can be made and automated", "Что можно сделать и автоматизировать");
-        FmLang.both(KEY + "page.1", "Speeds, energy and Pokémon at work", "Скорость, энергия и покемоны-рабочие");
+        FmLang.both(KEY + "page.1", "How far the map of the radar reaches", "Как далеко видно на карте радара");
+        FmLang.both(KEY + "page.2", "Speeds, energy and Pokémon at work", "Скорость, энергия и покемоны-рабочие");
         FmLang.both(KEY + "page.closed", "Open a world of your own to change it", "Можно менять в своём открытом мире");
         FmLang.both(KEY + "blocked", "Needs %s", "Нужен мод %s");
         FmLang.both(KEY + "search", "Search", "Поиск");

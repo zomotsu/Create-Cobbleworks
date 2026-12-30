@@ -36,6 +36,7 @@ public final class RadarServer {
     public static Consumer<Window> client = ignored -> {};
     public static Consumer<Batch> models = ignored -> {};
     public static Consumer<Beam> beam = ignored -> {};
+    public static Consumer<Spawns> spawns = ignored -> {};
     private record Tracking(UUID target, ItemStack radar, net.minecraft.server.level.ServerLevel level) {}
     private static final Map<UUID, Tracking> beams = new HashMap<>();
 
@@ -52,12 +53,17 @@ public final class RadarServer {
         final ItemStack stack;
         final net.minecraft.server.level.ServerLevel level;
         final int token;
-        int remaining = 60;
+        /** The client reports every second. A slow computer may fall silent for long while the land loads. */
+        static final int SILENCE = 20 * 20;
+        int remaining = SILENCE;
+        /** Free ticks while the map loads. They end by themselves if the client never says it is ready. */
+        int loading = 20 * 62;
         Select filter;
         int nextScan;
         int scanned;
         int cooldown;
         final Set<UUID> visible = new HashSet<>();
+        RadarSpawns search;
 
         Session(ServerPlayer player, InteractionHand hand) {
             this.hand = hand;
@@ -75,11 +81,20 @@ public final class RadarServer {
 
     public static void register(IEventBus bus) {
         bus.addListener(RegisterPayloadHandlersEvent.class, event -> {
-            var registrar = event.registrar("2");
+            var registrar = event.registrar("3");
             registrar.playToClient(Beam.TYPE, Beam.CODEC, (packet, context) -> beam.accept(packet));
             registrar.playToServer(Mark.TYPE, Mark.CODEC, (packet, context) -> {
                 if (context.player() instanceof ServerPlayer player) mark(player, packet);
             });
+            registrar.playToServer(Ready.TYPE, Ready.CODEC, (packet, context) -> {
+                if (!(context.player() instanceof ServerPlayer player)) return;
+                Session s = sessions.get(player.getUUID());
+                if (s != null && s.token == packet.token()) s.loading = 0;
+            });
+            registrar.playToServer(Check.TYPE, Check.CODEC, (packet, context) -> {
+                if (context.player() instanceof ServerPlayer player) check(player, packet);
+            });
+            registrar.playToClient(Spawns.TYPE, Spawns.CODEC, (packet, context) -> spawns.accept(packet));
             registrar.playToClient(Batch.TYPE, Batch.CODEC, (packet, context) -> models.accept(packet));
             registrar.playToServer(Select.TYPE, Select.CODEC, (packet, context) -> {
                 if (!(context.player() instanceof ServerPlayer player)) return;
@@ -95,7 +110,7 @@ public final class RadarServer {
                     Session s = sessions.get(player.getUUID());
                     if (s == null) return;
                     if (packet.token == -s.token) sessions.remove(player.getUUID());
-                    if (packet.token == s.token) s.remaining = 60;
+                    if (packet.token == s.token) s.remaining = Session.SILENCE;
                 } else client.accept(packet);
             });
         });
@@ -135,18 +150,53 @@ public final class RadarServer {
         if (s == null) return;
         if (--s.remaining > 0 && s.valid(player)) {
             if (s.cooldown > 0) s.cooldown--;
-            if (new RadarEnergyStorage(s.stack).spend(RadarEnergyStorage.MAP_TICK)) {
+            if (s.loading > 0) s.loading--;
+            if (s.loading > 0 || new RadarEnergyStorage(s.stack).spend(RadarEnergyStorage.MAP_TICK)) {
                 if (s.filter != null && --s.nextScan <= 0) {
                     scan(player, s);
                     s.nextScan = 20;
                     s.scanned = player.tickCount;
                 }
+                if (s.search != null) search(player, s);
                 return;
             }
             message(player, "empty");
         }
         sessions.remove(player.getUUID());
         PacketDistributor.sendToPlayer(player, new Window(-s.token));
+    }
+
+    private static void check(ServerPlayer player, Check request) {
+        Session s = sessions.get(player.getUUID());
+        if (s == null || request.token() != s.token || s.search != null || !s.valid(player) || (request.mask() & RadarRules.RARE) == 0) return;
+        if (!RadarSpawns.possible(player)) answer(player, s, Spawns.OFF, java.util.List.of());
+        else if (new RadarEnergyStorage(s.stack).getEnergyStored() < RadarEnergyStorage.SPAWNS) answer(player, s, Spawns.LOW, java.util.List.of());
+        else {
+            var search = new RadarSpawns(player, request.mask());
+            if (search.anybody()) s.search = search;
+            else answer(player, s, Spawns.NEVER, java.util.List.of());
+        }
+    }
+
+    /** The energy goes with the answer: a map closed halfway costs nothing. */
+    private static void search(ServerPlayer player, Session s) {
+        int step = s.search.step();
+        // Several small pieces per tick, or one big one.
+        long end = System.nanoTime() + 3_000_000;
+        boolean done;
+        do done = s.search.advance(); while (!done && System.nanoTime() < end);
+        if (!done) {
+            if (s.search.step() != step) answer(player, s, s.search.step(), java.util.List.of());
+            return;
+        }
+        var found = s.search.found();
+        s.search = null;
+        if (new RadarEnergyStorage(s.stack).spend(RadarEnergyStorage.SPAWNS)) answer(player, s, RadarSpawns.CHUNKS, found);
+        else answer(player, s, Spawns.LOW, java.util.List.of());
+    }
+
+    private static void answer(ServerPlayer player, Session s, int step, java.util.List<Spawn> found) {
+        PacketDistributor.sendToPlayer(player, new Spawns(s.token, step, found));
     }
 
     private static int distance(ServerPlayer player) {

@@ -6,6 +6,8 @@ import java.util.Set;
 public final class RadarRules {
     /** Who is on the map without Notifier: every rare kind and shiny Pokémon. */
     public static final int DEFAULT_MASK = 31;
+    /** The kinds "Who can appear here?" knows. */
+    public static final int RARE = 15;
 
     // Match Notifier's legendary exceptions even when the data pack only labels these species paradox.
     private static final Set<String> LEGENDARY_PARADOX = Set.of("koraidon", "miraidon", "walkingwake", "gougingfire",

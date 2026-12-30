@@ -363,7 +363,7 @@ var verifyReleaseJar = tasks.register('verifyReleaseJar') {
         //    of held item mode CREATE (DESIGN.md 18), each with the factoriomon:held_item_mode condition: 420 in all, and its
         //    part 2 the 220 mega lines (DESIGN.md 19), also held item mode: 640.
         List<String> MIXINS = ['FanFiringMixin', 'HarvesterMovementBehaviourMixin', 'HealingMachineChargeMixin', 'PokemonEntityMixin', 'PokemonPoseMixin', 'FossilStructureAccessor', 'RestorationTankTickMixin']
-        List<String> CLIENT_MIXINS = ['RadarBlockUpdateMixin']
+        List<String> CLIENT_MIXINS = ['RadarBlockUpdateMixin', 'RadarHidesWorldMixin']
         String mixinConfig = "${modId}.mixins.json"
         if (!entries.containsKey(mixinConfig)) {
             errors << "missing ${mixinConfig}"

@@ -60,6 +60,7 @@ public final class FactorioMon {
         FmDataGen.init();
 
         container.registerConfig(ModConfig.Type.COMMON, FmConfig.COMMON_SPEC);
+        container.registerConfig(ModConfig.Type.CLIENT, FmConfig.CLIENT_SPEC);
         container.registerConfig(ModConfig.Type.SERVER, FmConfig.SERVER_SPEC);
 
         modBus.addListener(FmDataGen::gather);

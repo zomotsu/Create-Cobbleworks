@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.7.0
+
+- The map of the Pokémon Radar opens much more smoothly: the land is built little by little, the world behind the map is not drawn, and the map is remembered for two minutes, so the next look is instant.
+- While the first map loads, a Poké Ball turns on the screen, and the bar under it shows how much of your land is ready. The radar uses no energy until the map is there.
+- New setting: how much of your render distance the map shows, 25, 50, 75 or 100%. The radar still tells you about the nearest Pokémon beyond the map.
+- New on the map: a spyglass, "Who can appear here?". Switch on the kinds you want (Legendary, Mythical, Ultra Beasts, Paradox) and press "Look around": it lists the Pokémon of these kinds that can appear in the 3×3 chunks around you at this time and in this weather, and beside each the chance: its share among all wild Pokémon that appear there now. It uses half of a full charge, 500,000 FE. Cobblemon alone does not make rare Pokémon appear by themselves, addons and datapacks do; without them the search says so and costs nothing.
+- The server and the players need the same version of the mod. Your worlds and settings are kept.
+
 ## 1.6.1
 
 - The beam of the Pokémon Radar has a new look: a bright light with rings that run up it, and waves on the ground around the Pokémon.

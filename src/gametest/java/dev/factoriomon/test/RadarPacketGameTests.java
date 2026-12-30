@@ -30,6 +30,10 @@ public final class RadarPacketGameTests {
         check(h, Select.CODEC, new Select(19, 63, Set.of(species)));
         check(h, Batch.CODEC, new Batch(19, true, List.of(target)));
         check(h, Batch.CODEC, new Batch(19, true, List.of()));
+        check(h, Ready.CODEC, new Ready(19));
+        check(h, Check.CODEC, new Check(19, 15));
+        check(h, Spawns.CODEC, new Spawns(19, 9, List.of(new Spawn(species, 2, 0.25f))));
+        check(h, Spawns.CODEC, new Spawns(19, Spawns.OFF, List.of()));
         check(h, Mark.CODEC, new Mark(19, id));
         check(h, Beam.CODEC, new Beam(71, id, pos, h.getLevel().dimension().location()));
         h.succeed();

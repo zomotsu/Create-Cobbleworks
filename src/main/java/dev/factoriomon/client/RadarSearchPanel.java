@@ -1,11 +1,6 @@
 package dev.factoriomon.client;
 
 import com.cobblemon.mod.common.api.pokemon.PokemonSpecies;
-import com.cobblemon.mod.common.client.gui.PokemonGuiUtilsKt;
-import com.cobblemon.mod.common.client.gui.ProfileTransformType;
-import com.cobblemon.mod.common.client.render.models.blockbench.FloatingState;
-import com.cobblemon.mod.common.entity.PoseType;
-import com.cobblemon.mod.common.pokemon.RenderablePokemon;
 import com.cobblemon.mod.common.pokemon.Species;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.factoriomon.FactorioMon;
@@ -20,13 +15,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
-import org.joml.Quaternionf;
 
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 /** A Poké Ball in the corner of the map. It opens a search field; below it the found Pokémon or the player's own list. */
@@ -37,12 +29,11 @@ final class RadarSearchPanel {
     private static final ItemStack BALL = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("cobblemon", "poke_ball")));
 
     private record Row(ResourceLocation id, Component name) {}
-    private record Portrait(RenderablePokemon pokemon, FloatingState state) {}
 
     private final Runnable changed;
     private final Font font = Minecraft.getInstance().font;
     private final EditBox field = new EditBox(font, 0, 0, 100, 10, Component.translatable("factoriomon.radar.search"));
-    private final Map<ResourceLocation, Portrait> portraits = new HashMap<>();
+    private final RadarPortraits portraits = new RadarPortraits();
     private List<Row> rows = List.of();
     private boolean open;
     private int right, top, width, visible, scroll;
@@ -229,7 +220,7 @@ final class RadarSearchPanel {
         int end = right - 7;
         boolean own = RadarList.all().contains(row.id);
         if (hover) g.fill(x, y, end, y + ROW - 1, 0x4064ffd1);
-        drawPortrait(g, row.id, x + 1, y);
+        portraits.draw(g, row.id, x + 1, y);
         String name = row.name.getString();
         int room = end - 14 - (x + 20);
         if (font.width(name) > room) name = font.plainSubstrByWidth(name, room - font.width("…")) + "…";
@@ -263,24 +254,6 @@ final class RadarSearchPanel {
         g.fill(x, y + 1, x + 1, y + 5, color);
         g.fill(x + 5, y + 1, x + 6, y + 5, color);
         for (int i = 0; i < 3; i++) g.fill(x + 5 + i, y + 5 + i, x + 7 + i, y + 7 + i, color);
-    }
-
-    private void drawPortrait(GuiGraphics g, ResourceLocation id, int x, int y) {
-        var portrait = portraits.computeIfAbsent(id, key -> {
-            var species = PokemonSpecies.getByIdentifier(key);
-            return species == null ? null : new Portrait(new RenderablePokemon(species, Set.of(), ItemStack.EMPTY), new FloatingState());
-        });
-        if (portrait == null) return;
-        g.flush();
-        g.enableScissor(x, y, x + 18, y + ROW - 1);
-        g.pose().pushPose();
-        g.pose().translate(x + 9, y + 1, 0);
-        g.pose().scale(2, 2, 1);
-        PokemonGuiUtilsKt.drawProfilePokemon(portrait.pokemon, g.pose(),
-                new Quaternionf().rotationXYZ((float) Math.toRadians(13), (float) Math.toRadians(35), 0), PoseType.PROFILE, portrait.state,
-                0, 4.5f, ProfileTransformType.PROFILE, false, 1, 1, 1, 1, 0, 0, 15);
-        g.pose().popPose();
-        g.disableScissor();
     }
 
     Component tooltip() {

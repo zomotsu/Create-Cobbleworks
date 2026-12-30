@@ -18,8 +18,8 @@ import java.util.Set;
 /** The settings of Cobbleworks in the look of {@link RowsScreen}; options of mods that are not installed are grey. */
 public final class FmConfigScreen extends RowsScreen {
     private static final String KEY = "factoriomon.configuration.";
-    /** Icons of the first page: recipes and automation, machines and Pokémon. */
-    static final List<String> PAGES = List.of("factoriomon:copper_ball_mechanism", "factoriomon:ball_calibrator");
+    /** Icons of the first page: recipes and automation, the map of the radar, machines and Pokémon. */
+    static final List<String> PAGES = List.of("factoriomon:copper_ball_mechanism", "factoriomon:pokemon_radar", "factoriomon:ball_calibrator");
     /** The item before each option or section. */
     public static final Map<String, String> ICONS = Map.<String, String>ofEntries(
             Map.entry("recipes", "minecraft:crafting_table"),
@@ -63,6 +63,7 @@ public final class FmConfigScreen extends RowsScreen {
             Map.entry("hints.nextStep", "factoriomon:unfinished_mechanism"),
             Map.entry("calibrator", "factoriomon:ball_calibrator"),
             Map.entry("radar", "factoriomon:pokemon_radar"),
+            Map.entry("radarMapRange", "minecraft:filled_map"),
             Map.entry("radar.enabled", "factoriomon:pokemon_radar"),
             Map.entry("calibrator.stressLight", "create:cogwheel"),
             Map.entry("calibrator.stressHeavy", "create:large_cogwheel"),

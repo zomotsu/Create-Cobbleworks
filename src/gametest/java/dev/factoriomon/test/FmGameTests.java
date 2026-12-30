@@ -209,7 +209,7 @@ public final class FmGameTests {
     /** 1.3.0: the settings screen cuts names longer than 150 pixels; headings and mod marks must point at real options. */
     @GameTest(template = "empty")
     public static void settingsAreReadable(GameTestHelper h) throws java.io.IOException {
-        List<com.electronwill.nightconfig.core.UnmodifiableConfig> specs = List.of(FmConfig.COMMON_SPEC.getSpec(), FmConfig.SERVER_SPEC.getSpec());
+        List<com.electronwill.nightconfig.core.UnmodifiableConfig> specs = List.of(FmConfig.COMMON_SPEC.getSpec(), FmConfig.CLIENT_SPEC.getSpec(), FmConfig.SERVER_SPEC.getSpec());
         java.util.stream.Stream.concat(FmConfig.HEADINGS.keySet().stream(), FmConfig.NEEDS.keySet().stream())
                 .forEach(path -> check(h, specs.stream().anyMatch(spec -> spec.contains(path)), "no option " + path));
         for (String lang : List.of("en_us", "ru_ru")) {

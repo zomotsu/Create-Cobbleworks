@@ -27,12 +27,19 @@ public final class FmClient {
     }
 
     public static void radarBlockChanged(net.minecraft.core.BlockPos pos) {
-        if (Minecraft.getInstance().screen instanceof RadarScreen screen) screen.terrain.changed(pos);
+        var terrain = terrain();
+        if (terrain != null) terrain.changed(pos);
+    }
+
+    /** The land of the open map, or of the one closed a moment ago. */
+    private static RadarTerrain terrain() {
+        return Minecraft.getInstance().screen instanceof RadarScreen screen ? screen.terrain : RadarTerrain.resting();
     }
 
     private static void radarChunk(ChunkEvent event) {
-        if (event.getLevel() == Minecraft.getInstance().level && Minecraft.getInstance().screen instanceof RadarScreen screen) {
-            screen.terrain.chunkChanged(event.getChunk().getPos(), event instanceof ChunkEvent.Unload);
+        var terrain = terrain();
+        if (terrain != null && event.getLevel() == Minecraft.getInstance().level) {
+            terrain.chunkChanged(event.getChunk().getPos(), event instanceof ChunkEvent.Unload);
         }
     }
 
@@ -45,11 +52,18 @@ public final class FmClient {
         dev.factoriomon.radar.RadarServer.client = RadarScreen::receive;
         dev.factoriomon.radar.RadarServer.models = RadarScreen::models;
         dev.factoriomon.radar.RadarServer.beam = RadarBeam::receive;
+        dev.factoriomon.radar.RadarServer.spawns = RadarScreen::spawns;
         NeoForge.EVENT_BUS.addListener(RadarBeam::render);
         NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.ClientTickEvent.Post.class,
-                event -> RadarBeam.tick());
+                event -> {
+                    RadarBeam.tick();
+                    RadarTerrain.tickResting();
+                });
         NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.level.LevelEvent.Unload.class, event -> {
-            if (event.getLevel() == Minecraft.getInstance().level) RadarBeam.clear();
+            if (event.getLevel() == Minecraft.getInstance().level) {
+                RadarBeam.clear();
+                RadarTerrain.drop();
+            }
         });
         NeoForge.EVENT_BUS.addListener(ChunkEvent.Load.class, FmClient::radarChunk);
         NeoForge.EVENT_BUS.addListener(ChunkEvent.Unload.class, FmClient::radarChunk);
